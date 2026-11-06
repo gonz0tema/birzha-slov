@@ -11,7 +11,7 @@ vm.createContext(sandbox);vm.runInContext(code,sandbox);
 vm.runInContext(`
 $('startyear').value='2020';$('startyear').oninput();assert.equal(chosenStartYear(),2020);assert.equal($('startyearvalue').textContent,2020);assert.equal($('introyear').textContent,2020);assert.equal($('duration').textContent,'7 лет');assert.equal($('start').textContent,'Начать с 2020-го →');$('startyear').value='1998';$('startyear').oninput();
 assert.equal(assets.length,180);assert.equal(events.length,210);
-assert.equal(assets.filter(a=>a.born===0).length,21);
+assert.equal(assets.filter(a=>a.born===0).length,12);
 assert(events.filter(e=>!e.ids.length).length===38);
 assert(!events.some(e=>e.title.includes('Новая волна интереса:')));
 for(const a of assets){assert.equal(a.prices.length,348);assert(a.prices.every(p=>Number.isFinite(p)&&p>=3));}
@@ -41,7 +41,7 @@ reset(2025);for(let i=0;i<24;i++){advance();if(g.pendingEpoch)resolveEpoch(false
 reset();
 console.log('PASS: 29 start years; epoch pause, holding, multi-position liquidation and early finish, empty-portfolio exit, duplicate action guard, equity offsets and shorter game finish.');
 console.log('PASS: 60 seconds per month; pause, hidden tab and speeds 0.25x, 1x, 4x, 16x.');
-console.log('PASS: 720 source handovers; 180 assets, 210 news, 21 initial listings, locked assets, fractional trades, all 348 ticks, final score, records, saves and restart.');
+console.log('PASS: 720 source handovers; 180 assets, 210 news, 12 initial listings, locked assets, fractional trades, all 348 ticks, final score, records, saves and restart.');
 `,sandbox);
 // Re-open a saved game while an epoch choice is pending.
 vm.runInContext("reset(2000);g.m=35;g.equity=Array(12).fill(INITIAL);advance();assert.equal(g.pendingEpoch,36);",sandbox);
@@ -85,3 +85,34 @@ vm.runInContext(`syncHardcore();assert.equal(g.m,348);assert(g.done);assert(!run
 
 vm.runInContext(`reset(1998,false);assert(!hardcoreUnloadAttached);let normalWarning=false;warnHardcoreExit({preventDefault(){normalWarning=true}});assert(!normalWarning);console.log('PASS: exit warning only during an unfinished hardcore game.');`,hardSandbox);
 assert(!code.includes('--pull-offset'));assert(!code.includes("classList.toggle('pulling'"));
+
+// Calendar regression: context-specific dates and every listing boundary.
+vm.runInContext(`
+const expectedListings={'Черемша':'2026-04','База':'2021-09','Сигма':'2021-01','Серебро':'2007-03','Сочи':'2007-07','Третье сентября':'2011-09','Маска':'2020-03','Антисептик':'2020-03','Облако':'2012-04','Нейросеть':'2022-07','Вжух':'2016-11','Челябинский метеорит':'2013-02','Плейстейшен 4':'2013-02','Дюна':'1998-01'};
+for(const [name,date] of Object.entries(expectedListings))assert.equal(assets.find(a=>a.name===name).listed,date,name);
+reset(1998,false);
+for(const asset of assets.filter(a=>a.born>0)){
+ g.m=asset.born-1;selected=0;render();
+ assert(!$('market').innerHTML.includes('data-id="'+asset.id+'"'),asset.name+' before listing');
+ assert(!$('ticker').innerHTML.includes('<span>'+asset.name.toUpperCase()+' <b'),asset.name+' ticker');
+ pick(asset.id);assert.equal(selected,0);assert.equal(price(asset.id),0);
+ selected=asset.id;const cashBefore=g.cash;trade(false);assert.equal(g.cash,cashBefore);assert(!g.hold[asset.id]);
+ g.m=asset.born;render();pick(asset.id);assert.equal(selected,asset.id);
+ assert($('market').innerHTML.includes('data-id="'+asset.id+'"'),asset.name+' at listing');
+ assert(price(asset.id)>0);assert.equal(chartPoints.length,1,'chart must start at listing');
+}
+console.log('PASS: all 168 later assets hidden and untradeable before listing; available with one-point history at listing.');
+// A saved position admitted by the old calendar keeps its value after migration.
+reset(1998,false);const cheremsha=assets.find(a=>a.name==='Черемша');
+g.hold[cheremsha.id]={n:.5,cost:10};g.hold[0]={n:2,cost:20};
+const legacyTotal=g.cash+.5*curves[cheremsha.id][0]+2*price(0);
+g.equity=[legacyTotal];save();
+`,sandbox);
+vm.runInNewContext(code+`
+
+const target=assets.find(a=>a.name==='Черемша');assert(!g.hold[target.id]);assert.equal(g.hold[0].n,2);
+assert(Math.abs(worth()-g.equity[0])<1e-6);assert(g.listingRefund>0);
+assert($('listingnotice').textContent.includes('переведены в деньги'));
+assert(!read(KEY,null).hold[target.id]);const once=g.cash;reconcileListings();assert.equal(g.cash,once);
+console.log('PASS: old early positions convert to cash without value loss; valid holdings retained; migration is saved and idempotent.');
+`,{...sandbox});

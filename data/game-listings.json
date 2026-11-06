@@ -1,722 +1,902 @@
 [
   {
     "name": "Тамагочи",
-    "listed": "1998-01"
+    "listed": "1998-01",
+    "precision": "year"
   },
   {
     "name": "Пейджер",
-    "listed": "1998-01"
+    "listed": "1998-01",
+    "precision": "year"
   },
   {
     "name": "Титаник",
-    "listed": "1998-01"
+    "listed": "1998-01",
+    "precision": "year"
   },
   {
     "name": "Виндоус 98",
-    "listed": "1998-06"
+    "listed": "1998-06",
+    "precision": "legacy-month"
   },
   {
     "name": "Проблема 2000",
-    "listed": "1998-01"
+    "listed": "1998-01",
+    "precision": "year"
   },
   {
     "name": "Матрица",
-    "listed": "1999-03"
+    "listed": "1999-03",
+    "precision": "legacy-month"
   },
   {
     "name": "Аська",
-    "listed": "1998-01"
+    "listed": "1998-01",
+    "precision": "legacy-month"
   },
   {
     "name": "Симс",
-    "listed": "2000-02"
+    "listed": "2000-02",
+    "precision": "legacy-month"
   },
   {
     "name": "Плейстейшен 2",
-    "listed": "2000-03"
+    "listed": "2000-03",
+    "precision": "legacy-month"
   },
   {
     "name": "Контр-Страйк",
-    "listed": "1999-06"
+    "listed": "1999-06",
+    "precision": "legacy-month"
   },
   {
     "name": "Алсу",
-    "listed": "1998-09"
+    "listed": "1998-09",
+    "precision": "legacy-month"
   },
   {
     "name": "Евровидение",
-    "listed": "1998-01"
+    "listed": "1998-01",
+    "precision": "legacy-month"
   },
   {
     "name": "Мп3",
-    "listed": "1998-01"
+    "listed": "1998-01",
+    "precision": "legacy-month"
   },
   {
     "name": "Масяня",
-    "listed": "2001-01"
+    "listed": "2001-01",
+    "precision": "year"
   },
   {
     "name": "ЖЖ (Живой журнал)",
-    "listed": "1999-03"
+    "listed": "1999-03",
+    "precision": "legacy-month"
   },
   {
     "name": "Виндоус ХП",
-    "listed": "2001-08"
+    "listed": "2001-08",
+    "precision": "legacy-month"
   },
   {
     "name": "Айпод",
-    "listed": "2001-10"
+    "listed": "2001-10",
+    "precision": "legacy-month"
   },
   {
     "name": "За стеклом",
-    "listed": "2001-01"
+    "listed": "2001-01",
+    "precision": "year"
   },
   {
     "name": "Последний герой",
-    "listed": "2001-01"
+    "listed": "2001-01",
+    "precision": "year"
   },
   {
     "name": "Фабрика звёзд",
-    "listed": "2002-01"
+    "listed": "2002-01",
+    "precision": "year"
   },
   {
     "name": "Гарри Поттер",
-    "listed": "1998-01"
+    "listed": "1998-01",
+    "precision": "legacy-month"
   },
   {
     "name": "Флешмоб",
-    "listed": "2003-01"
+    "listed": "2003-01",
+    "precision": "year"
   },
   {
     "name": "Стим",
-    "listed": "2003-09"
+    "listed": "2003-09",
+    "precision": "legacy-month"
   },
   {
     "name": "Морровинд",
-    "listed": "2002-01"
+    "listed": "2002-01",
+    "precision": "year"
   },
   {
     "name": "ГТА 3",
-    "listed": "2001-01"
+    "listed": "2001-01",
+    "precision": "year"
   },
   {
     "name": "Ворлд оф Варкрафт",
-    "listed": "2004-01"
+    "listed": "2004-01",
+    "precision": "year"
   },
   {
     "name": "Халф-Лайф 2",
-    "listed": "2004-01"
+    "listed": "2004-01",
+    "precision": "year"
   },
   {
     "name": "Тату",
-    "listed": "1999-01"
+    "listed": "1999-01",
+    "precision": "legacy-month"
   },
   {
     "name": "Дом-2",
-    "listed": "2004-01"
+    "listed": "2004-01",
+    "precision": "year"
   },
   {
     "name": "Ночной дозор",
-    "listed": "2004-01"
+    "listed": "2004-01",
+    "precision": "year"
   },
   {
     "name": "Ютуб",
-    "listed": "2005-02"
+    "listed": "2005-02",
+    "precision": "legacy-month"
   },
   {
     "name": "Турецкий гамбит",
-    "listed": "2005-01"
+    "listed": "2005-01",
+    "precision": "year"
   },
   {
     "name": "АДСЛ",
-    "listed": "2005-01"
+    "listed": "2005-01",
+    "precision": "year"
   },
   {
     "name": "Превед",
-    "listed": "2006-01"
+    "listed": "2006-01",
+    "precision": "year"
   },
   {
     "name": "Ктулху",
-    "listed": "2006-01"
+    "listed": "2006-01",
+    "precision": "year"
   },
   {
     "name": "Упячка",
-    "listed": "2007-01"
+    "listed": "2007-01",
+    "precision": "year"
   },
   {
     "name": "ВКонтакте",
-    "listed": "2006-10"
+    "listed": "2006-10",
+    "precision": "legacy-month"
   },
   {
     "name": "Одноклассники",
-    "listed": "2006-03"
+    "listed": "2006-03",
+    "precision": "legacy-month"
   },
   {
     "name": "Айфон",
-    "listed": "2007-01"
+    "listed": "2007-01",
+    "precision": "legacy-month"
   },
   {
     "name": "Плейстейшен 3",
-    "listed": "2006-01"
+    "listed": "2006-01",
+    "precision": "year"
   },
   {
     "name": "Роблокс",
-    "listed": "2006-09"
+    "listed": "2006-09",
+    "precision": "legacy-month"
   },
   {
     "name": "Серебро",
-    "listed": "1998-01"
+    "listed": "2007-03",
+    "precision": "month"
   },
   {
     "name": "Дима Билан",
-    "listed": "2006-01"
+    "listed": "2006-01",
+    "precision": "year"
   },
   {
     "name": "Аршавин",
-    "listed": "2008-01"
+    "listed": "2008-01",
+    "precision": "year"
   },
   {
     "name": "Гус Хиддинк",
-    "listed": "2008-01"
+    "listed": "2008-01",
+    "precision": "year"
   },
   {
     "name": "ГТА 4",
-    "listed": "2009-01"
+    "listed": "2009-01",
+    "precision": "year"
   },
   {
     "name": "Симс 3",
-    "listed": "2009-01"
+    "listed": "2009-01",
+    "precision": "year"
   },
   {
     "name": "ЕГЭ",
-    "listed": "2009-01"
+    "listed": "2009-01",
+    "precision": "year"
   },
   {
     "name": "Свиной грипп",
-    "listed": "2009-01"
+    "listed": "2009-01",
+    "precision": "year"
   },
   {
     "name": "Лига легенд",
-    "listed": "2009-01"
+    "listed": "2009-01",
+    "precision": "year"
   },
   {
     "name": "Айпад",
-    "listed": "2010-01"
+    "listed": "2010-01",
+    "precision": "year"
   },
   {
     "name": "Энгри Бёрдс",
-    "listed": "2010-01"
+    "listed": "2010-01",
+    "precision": "year"
   },
   {
     "name": "Трололо",
-    "listed": "2010-01"
+    "listed": "2010-01",
+    "precision": "year"
   },
   {
     "name": "Президент.рф",
-    "listed": "2010-01"
+    "listed": "2010-01",
+    "precision": "year"
   },
   {
     "name": "Фейсбук",
-    "listed": "2004-02"
+    "listed": "2004-02",
+    "precision": "legacy-month"
   },
   {
     "name": "Чатрулетка",
-    "listed": "2010-01"
+    "listed": "2010-01",
+    "precision": "year"
   },
   {
     "name": "Твиттер",
-    "listed": "2006-07"
+    "listed": "2006-07",
+    "precision": "legacy-month"
   },
   {
     "name": "Авито",
-    "listed": "2007-03"
+    "listed": "2007-03",
+    "precision": "legacy-month"
   },
   {
     "name": "Олимпиада",
-    "listed": "1998-01"
+    "listed": "1998-01",
+    "precision": "legacy-month"
   },
   {
     "name": "+100500",
-    "listed": "2011-01"
+    "listed": "2011-01",
+    "precision": "year"
   },
   {
     "name": "Биглион",
-    "listed": "2011-01"
+    "listed": "2011-01",
+    "precision": "year"
   },
   {
     "name": "Майнкрафт",
-    "listed": "2009-05"
+    "listed": "2009-05",
+    "precision": "legacy-month"
   },
   {
     "name": "Твич",
-    "listed": "2011-01"
+    "listed": "2011-01",
+    "precision": "year"
   },
   {
     "name": "Гангнам стайл",
-    "listed": "2012-01"
+    "listed": "2012-01",
+    "precision": "year"
   },
   {
     "name": "Бурановские бабушки",
-    "listed": "2012-01"
+    "listed": "2012-01",
+    "precision": "year"
   },
   {
     "name": "Телеграм",
-    "listed": "2013-08"
+    "listed": "2013-08",
+    "precision": "legacy-month"
   },
   {
     "name": "Дота 2",
-    "listed": "2011-08"
+    "listed": "2011-08",
+    "precision": "legacy-month"
   },
   {
     "name": "ГТА 5",
-    "listed": "2013-01"
+    "listed": "2013-01",
+    "precision": "year"
   },
   {
     "name": "Плейстейшен 4",
-    "listed": "2013-01"
+    "listed": "2013-02",
+    "precision": "month"
   },
   {
     "name": "Челябинский метеорит",
-    "listed": "2013-01"
+    "listed": "2013-02",
+    "precision": "month"
   },
   {
     "name": "Гарлем шейк",
-    "listed": "2013-01"
+    "listed": "2013-01",
+    "precision": "year"
   },
   {
     "name": "Биткоин",
-    "listed": "2009-01"
+    "listed": "2009-01",
+    "precision": "legacy-month"
   },
   {
     "name": "Сочи",
-    "listed": "1998-01"
+    "listed": "2007-07",
+    "precision": "month"
   },
   {
     "name": "Кончита Вурст",
-    "listed": "2014-01"
+    "listed": "2014-01",
+    "precision": "year"
   },
   {
     "name": "Айс бакет челлендж",
-    "listed": "2014-01"
+    "listed": "2014-01",
+    "precision": "year"
   },
   {
     "name": "Игра престолов",
-    "listed": "2014-01"
+    "listed": "2014-01",
+    "precision": "year"
   },
   {
     "name": "Как приручить дракона",
-    "listed": "2014-01"
+    "listed": "2014-01",
+    "precision": "year"
   },
   {
     "name": "Малефисента",
-    "listed": "2014-01"
+    "listed": "2014-01",
+    "precision": "year"
   },
   {
     "name": "Волк с Уолл-стрит",
-    "listed": "2014-01"
+    "listed": "2014-01",
+    "precision": "year"
   },
   {
     "name": "Чемпионат мира по хоккею",
-    "listed": "1998-01"
+    "listed": "1998-01",
+    "precision": "legacy-month"
   },
   {
     "name": "Карл",
-    "listed": "2015-01"
+    "listed": "2015-01",
+    "precision": "year"
   },
   {
     "name": "Ничоси",
-    "listed": "2015-01"
+    "listed": "2015-01",
+    "precision": "year"
   },
   {
     "name": "Третье сентября",
-    "listed": "1998-01"
+    "listed": "2011-09",
+    "precision": "editorial-month"
   },
   {
     "name": "Гарольд, скрывающий боль",
-    "listed": "2015-01"
+    "listed": "2015-01",
+    "precision": "year"
   },
   {
     "name": "Пепе",
-    "listed": "2015-01"
+    "listed": "2015-01",
+    "precision": "year"
   },
   {
     "name": "Сине-чёрное платье",
-    "listed": "2015-01"
+    "listed": "2015-01",
+    "precision": "year"
   },
   {
     "name": "Дискорд",
-    "listed": "2015-05"
+    "listed": "2015-05",
+    "precision": "legacy-month"
   },
   {
     "name": "Крафтовый",
-    "listed": "2015-01"
+    "listed": "2015-01",
+    "precision": "year"
   },
   {
     "name": "Покемон Го",
-    "listed": "2016-07"
+    "listed": "2016-07",
+    "precision": "legacy-month"
   },
   {
     "name": "Вейп",
-    "listed": "2016-01"
+    "listed": "2016-01",
+    "precision": "year"
   },
   {
     "name": "Дратути",
-    "listed": "2016-01"
+    "listed": "2016-01",
+    "precision": "year"
   },
   {
     "name": "Патимейкер",
-    "listed": "2016-01"
+    "listed": "2016-01",
+    "precision": "year"
   },
   {
     "name": "Рофл",
-    "listed": "2016-01"
+    "listed": "2016-01",
+    "precision": "year"
   },
   {
     "name": "Сергей Лазарев",
-    "listed": "2016-01"
+    "listed": "2016-01",
+    "precision": "year"
   },
   {
     "name": "Джамала",
-    "listed": "2016-01"
+    "listed": "2016-01",
+    "precision": "year"
   },
   {
     "name": "Спиннер",
-    "listed": "2017-01"
+    "listed": "2017-01",
+    "precision": "year"
   },
   {
     "name": "Ждун",
-    "listed": "2017-01"
+    "listed": "2017-01",
+    "precision": "year"
   },
   {
     "name": "Это фиаско, братан",
-    "listed": "2017-01"
+    "listed": "2017-01",
+    "precision": "year"
   },
   {
     "name": "На донышке",
-    "listed": "2017-01"
+    "listed": "2017-01",
+    "precision": "year"
   },
   {
     "name": "Вжух",
-    "listed": "2017-01"
+    "listed": "2016-11",
+    "precision": "month"
   },
   {
     "name": "Эщкере",
-    "listed": "2017-01"
+    "listed": "2017-01",
+    "precision": "year"
   },
   {
     "name": "Фортнайт",
-    "listed": "2017-07"
+    "listed": "2017-07",
+    "precision": "legacy-month"
   },
   {
     "name": "Нинтендо Свитч",
-    "listed": "2017-01"
+    "listed": "2017-01",
+    "precision": "year"
   },
   {
     "name": "Кубок конфедераций",
-    "listed": "2017-01"
+    "listed": "2017-01",
+    "precision": "year"
   },
   {
     "name": "Слайм",
-    "listed": "2018-01"
+    "listed": "2018-01",
+    "precision": "year"
   },
   {
     "name": "Сквиши",
-    "listed": "2018-01"
+    "listed": "2018-01",
+    "precision": "year"
   },
   {
     "name": "Кринж",
-    "listed": "2018-01"
+    "listed": "2018-01",
+    "precision": "year"
   },
   {
     "name": "Чемпионат мира по футболу (ЧМ)",
-    "listed": "1998-01"
+    "listed": "1998-01",
+    "precision": "legacy-month"
   },
   {
     "name": "Акинфеев",
-    "listed": "2018-01"
+    "listed": "2018-01",
+    "precision": "year"
   },
   {
     "name": "Дзюба",
-    "listed": "2018-01"
+    "listed": "2018-01",
+    "precision": "year"
   },
   {
     "name": "Головин",
-    "listed": "2018-01"
+    "listed": "2018-01",
+    "precision": "year"
   },
   {
     "name": "Хабиб",
-    "listed": "2018-01"
+    "listed": "2018-01",
+    "precision": "year"
   },
   {
     "name": "Сын маминой подруги",
-    "listed": "2018-01"
+    "listed": "2018-01",
+    "precision": "year"
   },
   {
     "name": "Чернобыль",
-    "listed": "2019-01"
+    "listed": "2019-01",
+    "precision": "year"
   },
   {
     "name": "Фонк",
-    "listed": "2019-01"
+    "listed": "2019-01",
+    "precision": "year"
   },
   {
     "name": "Глэмпинг",
-    "listed": "2019-01"
+    "listed": "2019-01",
+    "precision": "year"
   },
   {
     "name": "Симп",
-    "listed": "2019-01"
+    "listed": "2019-01",
+    "precision": "year"
   },
   {
     "name": "Фудпорн",
-    "listed": "2019-01"
+    "listed": "2019-01",
+    "precision": "year"
   },
   {
     "name": "Коронавирус",
-    "listed": "2020-01"
+    "listed": "2020-01",
+    "precision": "year"
   },
   {
     "name": "Самоизоляция",
-    "listed": "2020-01"
+    "listed": "2020-01",
+    "precision": "year"
   },
   {
     "name": "Локдаун",
-    "listed": "2020-01"
+    "listed": "2020-01",
+    "precision": "year"
   },
   {
     "name": "Маска",
-    "listed": "1998-01"
+    "listed": "2020-03",
+    "precision": "editorial-month"
   },
   {
     "name": "Антисептик",
-    "listed": "1998-01"
+    "listed": "2020-03",
+    "precision": "editorial-month"
   },
   {
     "name": "Зум",
-    "listed": "2013-01"
+    "listed": "2013-01",
+    "precision": "legacy-month"
   },
   {
     "name": "Облако",
-    "listed": "1998-01"
+    "listed": "2012-04",
+    "precision": "month"
   },
   {
     "name": "Амонг Ас",
-    "listed": "2018-06"
+    "listed": "2018-06",
+    "precision": "legacy-month"
   },
   {
     "name": "Геншин",
-    "listed": "2020-09"
+    "listed": "2020-09",
+    "precision": "legacy-month"
   },
   {
     "name": "Плейстейшен 5",
-    "listed": "2020-06"
+    "listed": "2020-06",
+    "precision": "legacy-month"
   },
   {
     "name": "Ход королевы",
-    "listed": "2020-01"
+    "listed": "2020-01",
+    "precision": "year"
   },
   {
     "name": "Литл Биг",
-    "listed": "2020-01"
+    "listed": "2020-01",
+    "precision": "year"
   },
   {
     "name": "Поп-ит",
-    "listed": "2021-01"
+    "listed": "2021-01",
+    "precision": "year"
   },
   {
     "name": "Симпл-димпл",
-    "listed": "2021-01"
+    "listed": "2021-01",
+    "precision": "year"
   },
   {
     "name": "Клабхаус",
-    "listed": "2020-04"
+    "listed": "2020-04",
+    "precision": "legacy-month"
   },
   {
     "name": "НФТ",
-    "listed": "2017-01"
+    "listed": "2017-01",
+    "precision": "legacy-month"
   },
   {
     "name": "Рыбов",
-    "listed": "2021-01"
+    "listed": "2021-01",
+    "precision": "year"
   },
   {
     "name": "Удивлённый Багз Банни",
-    "listed": "2021-01"
+    "listed": "2021-01",
+    "precision": "year"
   },
   {
     "name": "О, повезло, повезло",
-    "listed": "2021-01"
+    "listed": "2021-01",
+    "precision": "year"
   },
   {
     "name": "Манижа",
-    "listed": "2021-01"
+    "listed": "2021-01",
+    "precision": "year"
   },
   {
     "name": "Дюна",
-    "listed": "1998-01"
+    "listed": "1998-01",
+    "precision": "existing-wave"
   },
   {
     "name": "ПЦР-тест",
-    "listed": "2021-01"
+    "listed": "2021-01",
+    "precision": "year"
   },
   {
     "name": "Евро-2020",
-    "listed": "2021-01"
+    "listed": "2021-01",
+    "precision": "year"
   },
   {
     "name": "Хагги Вагги",
-    "listed": "2022-01"
+    "listed": "2022-01",
+    "precision": "year"
   },
   {
     "name": "Киси Миси",
-    "listed": "2022-01"
+    "listed": "2022-01",
+    "precision": "year"
   },
   {
     "name": "Вордл",
-    "listed": "2022-01"
+    "listed": "2022-01",
+    "precision": "year"
   },
   {
     "name": "Кинн",
-    "listed": "2022-01"
+    "listed": "2022-01",
+    "precision": "year"
   },
   {
     "name": "Нейросеть",
-    "listed": "2010-01"
+    "listed": "2022-07",
+    "precision": "editorial-month"
   },
   {
     "name": "Чатгпт",
-    "listed": "2022-12"
+    "listed": "2022-12",
+    "precision": "legacy-month"
   },
   {
     "name": "Миджорни",
-    "listed": "2022-07"
+    "listed": "2022-07",
+    "precision": "legacy-month"
   },
   {
     "name": "Чушпан",
-    "listed": "2023-11"
+    "listed": "2023-11",
+    "precision": "legacy-month"
   },
   {
     "name": "Скибиди-туалет",
-    "listed": "2023-02"
+    "listed": "2023-02",
+    "precision": "legacy-month"
   },
   {
     "name": "Барбенгеймер",
-    "listed": "2023-06"
+    "listed": "2023-06",
+    "precision": "legacy-month"
   },
   {
     "name": "Промпт",
-    "listed": "2023-01"
+    "listed": "2023-01",
+    "precision": "year"
   },
   {
     "name": "База",
-    "listed": "1998-01"
+    "listed": "2021-09",
+    "precision": "documented-by"
   },
   {
     "name": "Имба",
-    "listed": "2023-01"
+    "listed": "2023-01",
+    "precision": "year"
   },
   {
     "name": "Скуф",
-    "listed": "2024-01"
+    "listed": "2024-01",
+    "precision": "year"
   },
   {
     "name": "Квадробика",
-    "listed": "2023-01"
+    "listed": "2023-01",
+    "precision": "year"
   },
   {
     "name": "Тапать хомяка",
-    "listed": "2024-03"
+    "listed": "2024-03",
+    "precision": "legacy-month"
   },
   {
     "name": "Альтушка",
-    "listed": "2022-01"
+    "listed": "2022-01",
+    "precision": "year"
   },
   {
     "name": "Пикми",
-    "listed": "2024-01"
+    "listed": "2024-01",
+    "precision": "year"
   },
   {
     "name": "Сигма",
-    "listed": "1998-01"
+    "listed": "2021-01",
+    "precision": "year"
   },
   {
     "name": "Хоббихорсинг",
-    "listed": "2024-01"
+    "listed": "2024-01",
+    "precision": "year"
   },
   {
     "name": "Вайб",
-    "listed": "2024-01"
+    "listed": "2024-01",
+    "precision": "year"
   },
   {
     "name": "Чиназес",
-    "listed": "2023-01"
+    "listed": "2023-01",
+    "precision": "year"
   },
   {
     "name": "Чилл гай",
-    "listed": "2024-09"
+    "listed": "2024-09",
+    "precision": "legacy-month"
   },
   {
     "name": "Дубайский шоколад",
-    "listed": "2024-06"
+    "listed": "2024-06",
+    "precision": "legacy-month"
   },
   {
     "name": "Лабубу",
-    "listed": "2025-01"
+    "listed": "2025-01",
+    "precision": "year"
   },
   {
     "name": "Итальянский брейнрот",
-    "listed": "2025-01"
+    "listed": "2025-01",
+    "precision": "year"
   },
   {
     "name": "Нейрослоп",
-    "listed": "2025-01"
+    "listed": "2025-01",
+    "precision": "year"
   },
   {
     "name": "Вайбкодинг",
-    "listed": "2025-01"
+    "listed": "2025-01",
+    "precision": "year"
   },
   {
     "name": "Зумер",
-    "listed": "2025-01"
+    "listed": "2025-01",
+    "precision": "year"
   },
   {
     "name": "Сикс-севен",
-    "listed": "2025-08"
+    "listed": "2025-08",
+    "precision": "legacy-month"
   },
   {
     "name": "Черемша",
-    "listed": "1998-01"
+    "listed": "2026-04",
+    "precision": "month"
   },
   {
     "name": "Бурмалда",
-    "listed": "2026-01"
+    "listed": "2026-01",
+    "precision": "year"
   },
   {
     "name": "Котость",
-    "listed": "2026-01"
+    "listed": "2026-01",
+    "precision": "year"
   },
   {
     "name": "Нишевость",
-    "listed": "2026-01"
+    "listed": "2026-01",
+    "precision": "year"
   },
   {
     "name": "Луксмаксинг",
-    "listed": "2026-01"
+    "listed": "2026-01",
+    "precision": "year"
   },
   {
     "name": "Бекрумс",
-    "listed": "2026-01"
+    "listed": "2026-01",
+    "precision": "year"
   },
   {
     "name": "Панч",
-    "listed": "2026-01"
+    "listed": "2026-01",
+    "precision": "legacy-month"
   },
   {
     "name": "Милан — Кортина",
-    "listed": "2025-10"
+    "listed": "2025-10",
+    "precision": "legacy-month"
   },
   {
     "name": "Бангаранга",
-    "listed": "2026-03"
+    "listed": "2026-03",
+    "precision": "legacy-month"
   }
 ]

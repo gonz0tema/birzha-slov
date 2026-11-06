@@ -6,16 +6,23 @@ R=Path(__file__).resolve().parents[1]
 atlas=json.loads((R/'data/chart-series.json').read_text())
 news=(R/'news-1998-2026.md').read_text()
 def key(s): return s.lower().replace('ё','е').split(' (')[0].strip()
-# Exchange listing dates are editorial game settings, not claims about word origins.
+# Legacy month settings; reviewed context-specific decisions below take precedence.
+# January fallback is a year-level approximation, never a verified release month.
 listing={
-'аська':'1998-01','евровидение':'1998-01','олимпиада':'1998-01','чемпионат мира по футболу':'1998-01','чемпионат мира по хоккею':'1998-01','сочи':'1998-01','мп3':'1998-01','гарри поттер':'1998-01',
-'матрица':'1999-03','симс':'2000-02','плейстейшен 2':'2000-03','контр-страйк':'1999-06','алсу':'1998-09','жж':'1999-03','виндоус хп':'2001-08','айпод':'2001-10','стим':'2003-09','ютуб':'2005-02','вконтакте':'2006-10','одноклассники':'2006-03','айфон':'2007-01','роблокс':'2006-09','фейсбук':'2004-02','твиттер':'2006-07','авито':'2007-03','майнкрафт':'2009-05','биткоин':'2009-01','телеграм':'2013-08','дота 2':'2011-08','дискорд':'2015-05','покемон го':'2016-07','фортнайт':'2017-07','зум':'2013-01','амонг ас':'2018-06','геншин':'2020-09','плейстейшен 5':'2020-06','клабхаус':'2020-04','нфт':'2017-01','нейросеть':'2010-01','чатгпт':'2022-12','миджорни':'2022-07','чушпан':'2023-11','скибиди-туалет':'2023-02','барбенгеймер':'2023-06','тапать хомяка':'2024-03','чилл гай':'2024-09','дубайский шоколад':'2024-06','сикс-севен':'2025-08','черемша':'1998-01','панч':'2026-01','милан — кортина':'2025-10','бангаранга':'2026-03',
-'маска':'1998-01','антисептик':'1998-01','облако':'1998-01','дюна':'1998-01','серебро':'1998-01','база':'1998-01','сигма':'1998-01','тату':'1999-01','третье сентября':'1998-01','виндоус 98':'1998-06'}
+'аська':'1998-01','евровидение':'1998-01','олимпиада':'1998-01','чемпионат мира по футболу':'1998-01','чемпионат мира по хоккею':'1998-01','мп3':'1998-01','гарри поттер':'1998-01',
+'матрица':'1999-03','симс':'2000-02','плейстейшен 2':'2000-03','контр-страйк':'1999-06','алсу':'1998-09','жж':'1999-03','виндоус хп':'2001-08','айпод':'2001-10','стим':'2003-09','ютуб':'2005-02','вконтакте':'2006-10','одноклассники':'2006-03','айфон':'2007-01','роблокс':'2006-09','фейсбук':'2004-02','твиттер':'2006-07','авито':'2007-03','майнкрафт':'2009-05','биткоин':'2009-01','телеграм':'2013-08','дота 2':'2011-08','дискорд':'2015-05','покемон го':'2016-07','фортнайт':'2017-07','зум':'2013-01','амонг ас':'2018-06','геншин':'2020-09','плейстейшен 5':'2020-06','клабхаус':'2020-04','нфт':'2017-01','чатгпт':'2022-12','миджорни':'2022-07','чушпан':'2023-11','скибиди-туалет':'2023-02','барбенгеймер':'2023-06','тапать хомяка':'2024-03','чилл гай':'2024-09','дубайский шоколад':'2024-06','сикс-севен':'2025-08','панч':'2026-01','милан — кортина':'2025-10','бангаранга':'2026-03',
+'тату':'1999-01','виндоус 98':'1998-06'}
+reviewed=json.loads((R/'data/game-listing-overrides.json').read_text())
+assert len({key(row['name']) for row in reviewed})==len(reviewed), 'Duplicate listing decision'
+assert all(key(row['name']) in {key(a['name']) for a in atlas['assets']} for row in reviewed), 'Unknown listing asset'
+assert all(re.fullmatch(r'(?:19|20)\d{2}-(?:0[1-9]|1[0-2])', row['listed']) and row['basis'] and row['sources'] for row in reviewed)
+reviewed={key(row['name']):row for row in reviewed}
 def month(d): y,m=map(int,d.split('-')[:2]);return (y-1998)*12+m-1
 assets=[]; seams=[]
 for i,a in enumerate(atlas['assets']):
  k=key(a['name']); ys=re.findall(r'(?:19|20)\d{2}',a['period']); year=int(ys[0]) if ys else 2000
- date=listing.get(k,f'{year}-01'); born=max(0,min(347,month(date)))
+ date=reviewed[k]['listed'] if k in reviewed else listing.get(k,f'{year}-01')
+ born=month(date); assert 0<=born<=347, (a['name'],date)
  gt={d:(.5 if v=='<1' else v) for d,v in a['google']}; ws={d:float(v) for d,v,_ in a['wordstat']}
  ratios=[ws[d]/v for d,v in gt.items() if d in ws and v>0 and ws[d]>0]
  scale=statistics.median(ratios) if ratios else 100
@@ -66,7 +73,7 @@ for c in cards:
  if c['fiction'] and not c['ids'] and c['date']=='1998-01': c['m']=0
 payload=dict(assets=assets,news=cards)
 (R/'data/game-data.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2))
-(R/'data/game-listings.json').write_text(json.dumps([dict(name=a['name'],listed=a['listed']) for a in assets],ensure_ascii=False,indent=2))
+(R/'data/game-listings.json').write_text(json.dumps([dict(name=a['name'],listed=a['listed'],precision=reviewed[key(a['name'])]['precision'] if key(a['name']) in reviewed else ('legacy-month' if key(a['name']) in listing else 'year')) for a in assets],ensure_ascii=False,indent=2))
 (R/'data/game-seams.json').write_text(json.dumps(seams,ensure_ascii=False,indent=2))
 s=(R/'scripts/game-template.html').read_text();start=s.index('// Anchors:');end=s.index('let g, events=')
 s=s[:start]+"const GAME_DATA="+json.dumps(payload,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+";\nconst assets=GAME_DATA.assets;\n"+s[end:]
@@ -91,6 +98,8 @@ s=s.replace('ЦЕНА / ЧИСЛО ЗАПРОСОВ','ЦЕНА / ИГРОВЫЕ 
 s=s.replace('Цена слова равна его игровому числу запросов. Можно купить несколько единиц.', 'Цена следует за поисковым интересом. Слова появляются постепенно — всего их 180. Можно покупать доли от 0,001 единицы.')
 s=s.replace('Все числовые ряды в этой автономной версии смоделированы, подключения к Wordstat нет.', 'Котировки используют Google Trends с 2004 года и Wordstat с 2018-го. Ранние годы и декабрь 2026-го реконструированы. Источники согласованы по масштабу; цены выражены в игровых единицах. Календарь появления слов — настройка игры. Вымышленные события добавляют небольшие временные колебания.')
 s=s.replace('if(stored&&stored.v===1', 'if(stored&&stored.v===2').replace('g={v:1','g={v:2')
-s=s.replace("let h=g.hold[selected],q=", "let h=g.hold[selected],q=")
+s=s.replace("buildEvents();$('continue').classList.remove", "buildEvents();reconcileListings();$('continue').classList.remove")
+s=s.replace('function worth()', """function reconcileListings(){let refunded=0;for(const [id,h] of Object.entries(g.hold)){const a=assets[+id];if(a&&a.born>g.m){refunded+=h.n*curves[+id][Math.min(g.m,347)];delete g.hold[id]}}if(refunded){g.cash+=refunded;g.listingRefund=(g.listingRefund||0)+refunded;save()}}
+function worth()""")
 (R/'slovo.html').write_text(s)
 print('Built game:',len(assets),'assets,',len(cards),'news;',sum(a['born']==0 for a in assets),'listed at start')

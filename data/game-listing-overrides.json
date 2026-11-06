@@ -1,0 +1,133 @@
+[
+  {
+    "name": "Черемша",
+    "listed": "2026-04",
+    "precision": "month",
+    "basis": "Мемный ИИ-персонаж в роликах про СССР. Картинка с этим именем встречалась в 2025-м, но выбранная самостоятельная волна — апрель 2026-го; растение не основание для раннего допуска.",
+    "sources": [
+      "https://yandex.ru/company/researches/2026/memes",
+      "https://memepedia.world/cheremsha/"
+    ]
+  },
+  {
+    "name": "База",
+    "listed": "2021-09",
+    "precision": "documented-by",
+    "basis": "Одобрительная сленговая реплика уже описана в словаре мемов от 17 сентября 2021 года. Это подтверждённое употребление, не доказанная дата рождения. Хранилища и базы данных исключены.",
+    "sources": [
+      "https://memepedia.world/yazyk-memov-2021-kratkij-slovar-molodezhnogo-slenga/"
+    ]
+  },
+  {
+    "name": "Сигма",
+    "listed": "2021-01",
+    "precision": "year",
+    "basis": "Сетевой типаж: Грамота относит известность термина к 2021 году. Месяц неизвестен, январь — годовое приближение. Греческая буква и математическое обозначение исключены.",
+    "sources": [
+      "https://gramota.ru/journal/stati/zhizn-yazyka/sigma-nezavisimyy-odinochka"
+    ]
+  },
+  {
+    "name": "Серебро",
+    "listed": "2007-03",
+    "precision": "month",
+    "basis": "Музыкальная группа и публичная премьера Song #1 в марте 2007-го; металл и украшения не основание для раннего допуска.",
+    "sources": [
+      "https://eurovisionary.com/eurovision-2007-russias-serebro-in-focus/"
+    ]
+  },
+  {
+    "name": "Сочи",
+    "listed": "2007-07",
+    "precision": "month",
+    "basis": "Олимпийский контекст: выбор города хозяином Игр 4 июля 2007 года. Само существование курорта не основание для допуска с 1998-го.",
+    "sources": [
+      "https://www.olympics.com/ioc/news/sport-and-athletes-experience-key-to-sochi-success"
+    ]
+  },
+  {
+    "name": "Третье сентября",
+    "listed": "2011-09",
+    "precision": "editorial-month",
+    "basis": "Мемная история начинается в 2011 году; сентябрь выбран по ежегодному сюжету, точный месяц первой картинки не подтверждён. Выпуск песни сам по себе не основание для допуска с 1998-го.",
+    "sources": [
+      "https://news.rambler.ru/starlife/53352459-kak-zarodilsya-mem-o-pesne-trete-sentyabrya-shufutinskogo/",
+      "https://yandex.ru/company/researches/2026/memes"
+    ]
+  },
+  {
+    "name": "Маска",
+    "listed": "2020-03",
+    "precision": "editorial-month",
+    "basis": "Выбранная волна — медицинские маски и телешоу 2020-го. Март — редакционная привязка к этому контексту, в том числе премьере шоу из N143; бытовые маски и старый фильм исключены.",
+    "sources": [
+      "https://trends.withgoogle.com/year-in-search/2020/ru/",
+      "news-1998-2026.md#n143"
+    ]
+  },
+  {
+    "name": "Антисептик",
+    "listed": "2020-03",
+    "precision": "editorial-month",
+    "basis": "Выбранная волна — пандемийный интерес к изготовлению дома. Март — редакционный месяц внутри подтверждённого года, не дата возникновения вещества.",
+    "sources": [
+      "https://trends.withgoogle.com/year-in-search/2020/ru/"
+    ]
+  },
+  {
+    "name": "Облако",
+    "listed": "2012-04",
+    "precision": "month",
+    "basis": "Потребительское хранение файлов: подтверждённый ранний повод — запуск Яндекс.Диска 5 апреля 2012 года. Погода не основание для раннего допуска.",
+    "sources": [
+      "https://yandex.ru/company/news/2012-0405"
+    ]
+  },
+  {
+    "name": "Нейросеть",
+    "listed": "2022-07",
+    "precision": "editorial-month",
+    "basis": "Генеративные пользовательские сервисы: допуск вместе с Миджорни, уже имеющим дату 2022-07. Это игровой выбор раннего контекста перед волной 2023-го, не дата изобретения нейросетей.",
+    "sources": [
+      "trend-words-1998-2026.md"
+    ]
+  },
+  {
+    "name": "Вжух",
+    "listed": "2016-11",
+    "precision": "month",
+    "basis": "Кот-волшебник с подписью: первая указанная публикация 6 ноября 2016 года; рейтинг Яндекса подтверждает популярность в 2016-м.",
+    "sources": [
+      "https://memepedia.world/vjuh/",
+      "https://yandex.ru/company/researches/2026/memes"
+    ]
+  },
+  {
+    "name": "Челябинский метеорит",
+    "listed": "2013-02",
+    "precision": "month",
+    "basis": "Событие 15 февраля 2013 года. Январский допуск был ошибкой годового округления.",
+    "sources": [
+      "https://science.nasa.gov/blogs/earth-matters/2013/02/15/meteor-fragments-blaze-over-the-ural-mountains/"
+    ]
+  },
+  {
+    "name": "Плейстейшен 4",
+    "listed": "2013-02",
+    "precision": "month",
+    "basis": "Официальное представление 20 февраля 2013 года; допуск по анонсу, а не по ноябрьскому релизу.",
+    "sources": [
+      "https://sonyinteractive.com/en/press-releases/sony-computer-entertainment-inc-introduces-playstation4-ps4/"
+    ]
+  },
+  {
+    "name": "Дюна",
+    "listed": "1998-01",
+    "precision": "existing-wave",
+    "basis": "Сохраняем ранний допуск: подтверждённая самостоятельная история музыкальной группы, затем новые кино- и книжные волны.",
+    "sources": [
+      "https://www.km.ru/muzyka/encyclopedia/dyuna",
+      "https://radiokp.ru/podcast/dialogi-na-radio-kp/700917"
+    ]
+  }
+]
