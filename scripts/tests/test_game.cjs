@@ -22,5 +22,15 @@ for(let i=0;i<TOTAL;i++){advance();assert(Number.isFinite(worth()));assert(g.cas
 assert(g.done);assert.equal(g.m,348);assert.equal(assets.filter(a=>a.born<=g.m).length,180);assert(events.every(e=>e.m<=g.m));
 const finalCash=g.cash;trade(false);assert.equal(g.cash,finalCash);assert.equal(read(KEY,null).v,2);assert.equal(read(RK,[]).length,1);
 reset();assert.equal(g.m,0);assert.equal(g.cash,INITIAL);assert.equal(Object.keys(g.hold).length,0);
+// Exercise the actual animation loop with a simulated clock, without real waits.
+let clock=0;const frames=n=>{for(let i=0;i<n;i++){clock+=250;loop(clock)}};
+speed=1;frames(239);assert.equal(g.m,0);frames(1);assert.equal(g.m,1);
+setRunning(false);frames(240);assert.equal(g.m,1);
+setRunning(true);clock=0;speed=4;frames(59);assert.equal(g.m,1);frames(1);assert.equal(g.m,2);
+speed=.25;frames(959);assert.equal(g.m,2);frames(1);assert.equal(g.m,3);
+speed=16;frames(14);assert.equal(g.m,3);frames(1);assert.equal(g.m,4);
+document.hidden=true;frames(240);assert.equal(g.m,4);document.hidden=false;
+speed=1;reset();
+console.log('PASS: 60 seconds per month; pause, hidden tab and speeds 0.25x, 1x, 4x, 16x.');
 console.log('PASS: 720 source handovers; 180 assets, 210 news, 21 initial listings, locked assets, fractional trades, all 348 ticks, final score, records, saves and restart.');
 `,sandbox);
