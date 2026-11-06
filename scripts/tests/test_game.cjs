@@ -5,8 +5,8 @@ const seams=JSON.parse(fs.readFileSync(path.join(root,'data/game-seams.json'),'u
 const code=html.split('<script>')[1].split('</script>')[0];
 const elements=new Map(),storage=new Map();
 const noop=()=>{};const context=new Proxy({createLinearGradient:()=>({addColorStop:noop})},{get:(o,k)=>o[k]||noop,set:(o,k,v)=>(o[k]=v,true)});
-function element(id){if(!elements.has(id))elements.set(id,{id,value:id==='qty'?'1':'',checked:false,open:false,textContent:'',innerHTML:'',style:{setProperty:noop},setAttribute:noop,addEventListener:noop,classList:{add:noop,remove:noop,toggle:noop},getBoundingClientRect:()=>({width:600,height:220,left:0}),getContext:()=>context,showModal(){this.open=true},close(){this.open=false}});return elements.get(id)}
-const sandbox={console,performance:{now:()=>0},requestAnimationFrame:noop,setTimeout:noop,clearTimeout:noop,window:{devicePixelRatio:1,addEventListener:noop},document:{hidden:false,getElementById:element,querySelectorAll:()=>[],querySelector:()=>null,addEventListener:noop,activeElement:{tagName:'BODY'}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},assert};
+function element(id){if(!elements.has(id))elements.set(id,{id,value:id==='qty'?'1':'',checked:false,open:false,textContent:'',innerHTML:'',offsetHeight:220,offsetWidth:340,focus:noop,style:{setProperty:noop},setAttribute:noop,addEventListener:noop,classList:{add:noop,remove:noop,toggle:noop},getBoundingClientRect:()=>({width:600,height:220,left:20,top:100,right:620,bottom:320}),getContext:()=>context,showModal(){this.open=true},close(){this.open=false}});return elements.get(id)}
+const sandbox={console,performance:{now:()=>0},requestAnimationFrame:noop,setTimeout:noop,clearTimeout:noop,window:{devicePixelRatio:1,innerWidth:1280,innerHeight:800,scrollY:0,scrollTo:noop,addEventListener:noop},document:{documentElement:{style:{overflow:''}},hidden:false,getElementById:element,querySelectorAll:()=>[],querySelector:()=>null,addEventListener:noop,activeElement:{tagName:'BODY'}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},assert};
 vm.createContext(sandbox);vm.runInContext(code,sandbox);
 vm.runInContext(`
 $('startyear').value='2020';$('startyear').oninput();assert.equal(chosenStartYear(),2020);assert.equal($('startyearvalue').textContent,2020);assert.equal($('introyear').textContent,2020);assert.equal($('duration').textContent,'7 лет');assert.equal($('start').textContent,'Начать с 2020-го →');$('startyear').value='1998';$('startyear').oninput();
@@ -53,3 +53,13 @@ vm.runInNewContext(code+`\nassert.equal(g.startM,0);assert.equal(g.pendingEpoch,
 // A cashed-out game stays finished after reloading and opening its result again.
 vm.runInContext("reset(2000);g.m=35;g.equity=Array(12).fill(INITIAL);advance();resolveEpoch(true);",sandbox);
 vm.runInNewContext(code+`\nassert(g.done);assert.equal(g.endReason,'cashout');const endedMonth=g.m,endedTotal=worth();$('continue').onclick();assert($('result').open);advance();setRunning(true);assert(!running);assert.equal(g.m,endedMonth);assert.equal(worth(),endedTotal);assert($('resultbody').innerHTML.includes('2001 / РЕЗУЛЬТАТ ЗАФИКСИРОВАН'));console.log('PASS: cashed-out result remains final after reload.');`,{...sandbox});
+
+// Onboarding pauses the game, blocks trades, supports back/close, and resumes.
+const tourSandbox={...sandbox};
+vm.runInNewContext(code+`
+$('skiptraining').checked=false;$('startyear').value='2020';launchNewGame();assert(tourActive);assert.equal(tourIndex,0);assert(!running);assert(g.tutorialPending);assert($('tutorial').open);const tourMonth=g.m,tourCash=g.cash;advance();trade(false);setRunning(true);assert.equal(g.m,tourMonth);assert.equal(g.cash,tourCash);assert(!running);assert($('tourback').disabled);$('tournext').onclick();assert.equal(tourIndex,1);$('tourback').onclick();assert.equal(tourIndex,0);$('tourclose').onclick();assert(!tourActive);assert(!g.tutorialPending);assert(running);assert.equal(g.m,tourMonth);finishTutorial();assert(running);
+startTutorial();for(let i=0;i<tourSteps.length;i++)$('tournext').onclick();assert(!tourActive);assert(running);assert.equal(g.m,tourMonth);
+$('skiptraining').checked=true;$('skiptraining').onchange();assert.equal(read('slovo-skip-tutorial',false),true);launchNewGame();assert(!tourActive);assert(!g.tutorialPending);assert(running);
+$('skiptraining').checked=false;$('skiptraining').onchange();launchNewGame();assert(read(KEY,null).tutorialPending);console.log('PASS: 7-step onboarding, paused time and trades, back/next/close, completion and saved skip preference.');
+`,tourSandbox);
+vm.runInNewContext(code+`\nassert(g.tutorialPending);$('continue').onclick();assert(tourActive);assert(!running);finishTutorial();assert(running);assert(!read(KEY,null).tutorialPending);console.log('PASS: interrupted onboarding resumes after reload.');`,{...sandbox});
