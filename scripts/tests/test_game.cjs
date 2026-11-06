@@ -6,7 +6,7 @@ const code=html.split('<script>')[1].split('</script>')[0];
 const elements=new Map(),storage=new Map();
 const noop=()=>{};const context=new Proxy({createLinearGradient:()=>({addColorStop:noop})},{get:(o,k)=>o[k]||noop,set:(o,k,v)=>(o[k]=v,true)});
 function element(id){if(!elements.has(id))elements.set(id,{id,value:id==='qty'?'1':'',checked:false,open:false,textContent:'',innerHTML:'',offsetHeight:220,offsetWidth:340,focus:noop,style:{setProperty:noop},setAttribute:noop,addEventListener:noop,classList:{add:noop,remove:noop,toggle:noop},getBoundingClientRect:()=>({width:600,height:220,left:20,top:100,right:620,bottom:320}),getContext:()=>context,showModal(){this.open=true},close(){this.open=false}});return elements.get(id)}
-const sandbox={console,performance:{now:()=>0},requestAnimationFrame:noop,setTimeout:noop,clearTimeout:noop,window:{devicePixelRatio:1,innerWidth:1280,innerHeight:800,scrollY:0,scrollTo:noop,addEventListener:noop},document:{documentElement:{style:{overflow:''}},hidden:false,getElementById:element,querySelectorAll:()=>[],querySelector:()=>null,addEventListener:noop,activeElement:{tagName:'BODY'}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},assert};
+const sandbox={console,performance:{now:()=>0},requestAnimationFrame:noop,setTimeout:noop,clearTimeout:noop,setInterval:noop,window:{devicePixelRatio:1,innerWidth:1280,innerHeight:800,scrollY:0,scrollTo:noop,addEventListener:noop},document:{body:{classList:{toggle:noop}},documentElement:{style:{overflow:''}},hidden:false,getElementById:element,querySelectorAll:selector=>selector==='[data-speed]'?['0.25','1','4','16'].map(speed=>{const b=element('speed'+speed);b.dataset={speed};return b}):[],querySelector:()=>null,addEventListener:noop,activeElement:{tagName:'BODY'}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},assert};
 vm.createContext(sandbox);vm.runInContext(code,sandbox);
 vm.runInContext(`
 $('startyear').value='2020';$('startyear').oninput();assert.equal(chosenStartYear(),2020);assert.equal($('startyearvalue').textContent,2020);assert.equal($('introyear').textContent,2020);assert.equal($('duration').textContent,'7 лет');assert.equal($('start').textContent,'Начать с 2020-го →');$('startyear').value='1998';$('startyear').oninput();
@@ -63,3 +63,22 @@ $('skiptraining').checked=true;$('skiptraining').onchange();assert.equal(read('s
 $('skiptraining').checked=false;$('skiptraining').onchange();launchNewGame();assert(read(KEY,null).tutorialPending);console.log('PASS: 7-step onboarding, paused time and trades, back/next/close, completion and saved skip preference.');
 `,tourSandbox);
 vm.runInNewContext(code+`\nassert(g.tutorialPending);$('continue').onclick();assert(tourActive);assert(!running);finishTutorial();assert(running);assert(!read(KEY,null).tutorialPending);console.log('PASS: interrupted onboarding resumes after reload.');`,{...sandbox});
+
+// Hardcore uses wall time, not speed, active-tab time or the animation frame delta.
+let hardNow=1800000000000;
+class HardcoreDate extends Date{constructor(...args){super(...(args.length?args:[hardNow]))}static now(){return hardNow}}
+const hardSandbox={...sandbox,Date:HardcoreDate};
+vm.runInNewContext(code+`\n
+setHardcorePreview(false);pullYear(89,90);assert(!hardcoreSelected);pullYear(90,90);assert(hardcoreSelected);assert($('hardcoreinfo').open);cancelHardcore();assert(!hardcoreSelected);assert.equal(Number($('startyear').value),2026);
+setHardcorePreview(true);$('hardcoreinfo').close();$('skiptraining').checked=false;launchNewGame();assert(g.hardcore);assert.equal(g.startM,0);assert.equal(g.m,0);assert(!tourActive);assert(!g.tutorialPending);assert.equal(speed,1);assert($('pause').disabled);assert($('autopause').disabled);document.querySelectorAll('[data-speed]').forEach(b=>{assert(b.disabled);b.onclick()});assert.equal(speed,1);setRunning(false);assert(running);startTutorial();assert(!tourActive);assert.equal(g.hardcoreStartedAt,Date.now());console.log('PASS: resisted slider unlock, cancellation, forced 1998 start, no tutorial and locked controls.');
+`,hardSandbox);
+hardNow+=299999;vm.runInContext('syncHardcore();assert.equal(g.m,0);',hardSandbox);
+hardNow++;vm.runInContext('syncHardcore();assert.equal(g.m,1);',hardSandbox);
+hardNow+=3300000;vm.runInContext("document.hidden=true;$('intro').showModal();syncHardcore();assert.equal(g.m,12);assert(!g.pendingEpoch);",hardSandbox);
+hardNow+=10800000;vm.runInContext("syncHardcore();assert.equal(g.m,48);assert(!g.pendingEpoch);const before=worth();resolveEpoch(true);assert(!g.done);assert.equal(worth(),before);",hardSandbox);
+hardNow+=10800000;
+vm.runInContext(`assert.equal(Object.keys(read(KEY,null)).length,1);assert(read(KEY,null).hardcoreRestart);console.log('PASS: running hardcore stores no portfolio, trades, clock or replay state.');`,hardSandbox);
+const restartedHard={...hardSandbox};
+vm.runInNewContext(code+`\nassert(hardcoreSelected);assert(!g.hardcore);assert.equal(g.m,0);assert.equal(g.cash,INITIAL);assert.equal(Object.keys(g.hold).length,0);launchNewGame();assert(g.hardcore);assert.equal(g.m,0);assert.equal(g.hardcoreStartedAt,Date.now());assert(!g.pendingEpoch);assert(!g.tutorialPending);console.log('PASS: reopening hardcore starts a fresh 1998 game with no catch-up.');`,restartedHard);
+hardNow=1800000000000+29*3600000;
+vm.runInContext(`syncHardcore();assert.equal(g.m,348);assert(g.done);assert(!running);assert.equal(g.equity.length,349);assert(read(RK,[]).some(r=>r.seed===g.seed&&r.hardcore&&r.endYear===2027));const finished=worth();syncHardcore();trade(false);assert.equal(worth(),finished);console.log('PASS: hardcore ends after exactly 29 wall-clock hours and records its mode.');`,hardSandbox);

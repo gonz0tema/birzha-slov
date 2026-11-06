@@ -90,7 +90,7 @@ s=s.replace("${monthNames[e.m%12]} ${1998+Math.floor(e.m/12)} · ${e.major?'СО
 s=s.replace('ЦЕНА / ЧИСЛО ЗАПРОСОВ','ЦЕНА / ИГРОВЫЕ ЕДИНИЦЫ')
 s=s.replace('Цена слова равна его игровому числу запросов. Можно купить несколько единиц.', 'Цена следует за поисковым интересом. Слова появляются постепенно — всего их 180. Можно покупать доли от 0,001 единицы.')
 s=s.replace('Все числовые ряды в этой автономной версии смоделированы, подключения к Wordstat нет.', 'Котировки используют Google Trends с 2004 года и Wordstat с 2018-го. Ранние годы и декабрь 2026-го реконструированы. Источники согласованы по масштабу; цены выражены в игровых единицах. Календарь появления слов — настройка игры. Вымышленные события добавляют небольшие временные колебания.')
-s=s.replace('let stored=read(KEY,null);if(stored&&stored.v===1', 'let stored=read(KEY,null);if(stored&&stored.v===2').replace('g={v:1','g={v:2')
+s=s.replace('if(stored&&stored.v===1', 'if(stored&&stored.v===2').replace('g={v:1','g={v:2')
 s=s.replace("let h=g.hold[selected],q=", "let h=g.hold[selected],q=")
 (R/'slovo.html').write_text(s)
 print('Built game:',len(assets),'assets,',len(cards),'news;',sum(a['born']==0 for a in assets),'listed at start')
