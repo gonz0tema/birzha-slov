@@ -17,6 +17,14 @@ assert len({key(row['name']) for row in reviewed})==len(reviewed), 'Duplicate li
 assert all(key(row['name']) in {key(a['name']) for a in atlas['assets']} for row in reviewed), 'Unknown listing asset'
 assert all(re.fullmatch(r'(?:19|20)\d{2}-(?:0[1-9]|1[0-2])', row['listed']) and row['basis'] and row['sources'] for row in reviewed)
 reviewed={key(row['name']):row for row in reviewed}
+# Keep the research record and the actual admission calendar in agreement.
+audit=json.loads((R/'data/listing-audit-116.json').read_text())['assets']
+assert len(audit)==116 and len({key(row['name']) for row in audit})==116, 'Incomplete listing audit'
+for row in audit:
+ decision=reviewed[key(row['name'])]
+ assert all(row[field]==decision[field] for field in ('listed','precision','basis','sources')), ('Audit/calendar mismatch',row['name'])
+ assert row['evidence_month']==(row['evidence_date'][:7] if len(row['evidence_date'] or '')>=7 else None)
+ assert row['evidence_month'] or row['precision'] in ('year','period','existing-wave'), ('Unproven listing month',row['name'])
 def month(d): y,m=map(int,d.split('-')[:2]);return (y-1998)*12+m-1
 assets=[]; seams=[]
 for i,a in enumerate(atlas['assets']):

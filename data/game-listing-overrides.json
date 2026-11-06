@@ -19,15 +19,6 @@
     ]
   },
   {
-    "name": "Сигма",
-    "listed": "2021-01",
-    "precision": "year",
-    "basis": "Сетевой типаж: Грамота относит известность термина к 2021 году. Месяц неизвестен, январь — годовое приближение. Греческая буква и математическое обозначение исключены.",
-    "sources": [
-      "https://gramota.ru/journal/stati/zhizn-yazyka/sigma-nezavisimyy-odinochka"
-    ]
-  },
-  {
     "name": "Серебро",
     "listed": "2007-03",
     "precision": "month",
@@ -128,6 +119,1067 @@
     "sources": [
       "https://www.km.ru/muzyka/encyclopedia/dyuna",
       "https://radiokp.ru/podcast/dialogi-na-radio-kp/700917"
+    ]
+  },
+  {
+    "name": "Тамагочи",
+    "listed": "1998-01",
+    "precision": "existing-wave",
+    "basis": "Игрушка выпущена до начала партии; январь 1998 — граница игры, не дата появления.",
+    "sources": [
+      "https://ithistory.org/hardware/bandai-tamagotchi"
+    ]
+  },
+  {
+    "name": "Пейджер",
+    "listed": "1998-01",
+    "precision": "existing-wave",
+    "basis": "Современная рынку публикация подтверждает самостоятельную российскую волну до начала игры. Начало волны по месяцу не установлено.",
+    "sources": [
+      "https://www.kommersant.ru/doc/172720"
+    ]
+  },
+  {
+    "name": "Титаник",
+    "listed": "1998-02",
+    "precision": "month",
+    "basis": "Выбран российский прокат фильма; пресс-показ также состоялся в феврале. Мировая премьера была раньше.",
+    "sources": [
+      "https://www.kinopoisk.ru/film/2213/",
+      "https://www.kommersant.ru/doc/192112"
+    ]
+  },
+  {
+    "name": "Проблема 2000",
+    "listed": "1998-01",
+    "precision": "existing-wave",
+    "basis": "Руководство GAO 1997 года уже посвящено подготовке систем к 2000 году. Контекст существовал до игры; месяц возникновения не установлен.",
+    "sources": [
+      "https://www.gao.gov/assets/158206.pdf"
+    ]
+  },
+  {
+    "name": "Масяня",
+    "listed": "2001-10",
+    "precision": "month",
+    "basis": "Дата запуска сайта mult.ru и публичный день рождения проекта. Это не доказанная дата самого первого рисунка.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Масяня"
+    ]
+  },
+  {
+    "name": "За стеклом",
+    "listed": "2001-10",
+    "precision": "month",
+    "basis": "Премьера реалити-шоу в ночь 27–28 октября.",
+    "sources": [
+      "https://www.vokrug.tv/product/show/16051819391/"
+    ]
+  },
+  {
+    "name": "Последний герой",
+    "listed": "2001-11",
+    "precision": "month",
+    "basis": "Первый сезон российского реалити-шоу.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Последний_герой_(реалити-шоу)"
+    ]
+  },
+  {
+    "name": "Фабрика звёзд",
+    "listed": "2002-10",
+    "precision": "month",
+    "basis": "Современный анонс Яндекса от 11 октября сообщает о первом выпуске 13 октября.",
+    "sources": [
+      "https://yandex.ru/company/news/2002-1011"
+    ]
+  },
+  {
+    "name": "Флешмоб",
+    "listed": "2003-08",
+    "precision": "month",
+    "basis": "Первые российские акции в Москве и Петербурге; международная история началась раньше.",
+    "sources": [
+      "https://www.kommersant.ru/doc/1014590"
+    ]
+  },
+  {
+    "name": "Морровинд",
+    "listed": "2002-05",
+    "precision": "month",
+    "basis": "Дата выпуска по ретроспективе Bethesda; допуск по релизу.",
+    "sources": [
+      "https://bethesda.net/en-US/news/making-morrowind-20th-anniversary"
+    ]
+  },
+  {
+    "name": "ГТА 3",
+    "listed": "2001-10",
+    "precision": "month",
+    "basis": "Первый выпуск GTA III, а не поздний порт на ПК.",
+    "sources": [
+      "https://www.rockstargames.com/games/grandtheftauto3?m=wap"
+    ]
+  },
+  {
+    "name": "Ворлд оф Варкрафт",
+    "listed": "2004-11",
+    "precision": "month",
+    "basis": "Запуск игры в Северной Америке; российская локализация позже.",
+    "sources": [
+      "https://www.gamespot.com/articles/world-of-warcraft-sells-more-than-600000-units/1100-6116075/"
+    ]
+  },
+  {
+    "name": "Халф-Лайф 2",
+    "listed": "2004-11",
+    "precision": "month",
+    "basis": "Первый релиз, подтверждённый юбилейным объявлением Valve.",
+    "sources": [
+      "https://steamcommunity.com/app/220/announcements/"
+    ]
+  },
+  {
+    "name": "Дом-2",
+    "listed": "2004-05",
+    "precision": "month",
+    "basis": "Первый эфир телешоу.",
+    "sources": [
+      "https://www.kinopoisk.ru/series/600822/"
+    ]
+  },
+  {
+    "name": "Ночной дозор",
+    "listed": "2004-07",
+    "precision": "month",
+    "basis": "Кинопремьера экранизации; дата книги не подменяет кино-контекст.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Ночной_Дозор_(роман)"
+    ]
+  },
+  {
+    "name": "Турецкий гамбит",
+    "listed": "2005-02",
+    "precision": "month",
+    "basis": "Российский кинопрокат.",
+    "sources": [
+      "https://www.kinopoisk.ru/film/40775/dates/"
+    ]
+  },
+  {
+    "name": "АДСЛ",
+    "listed": "2004-03",
+    "precision": "documented-by",
+    "basis": "Домашние тарифы «Стрим» уже описаны в современной статье. Это верхняя граница подтверждённого существования массовой услуги, не месяц изобретения ADSL.",
+    "sources": [
+      "https://www.osp.ru/pcworld/2004/03/167535"
+    ]
+  },
+  {
+    "name": "Превед",
+    "listed": "2006-02",
+    "precision": "month",
+    "basis": "Источник датирует появление мема февралем 2006 года; день не утверждается.",
+    "sources": [
+      "https://culture.wikireading.ru/90397"
+    ]
+  },
+  {
+    "name": "Ктулху",
+    "listed": "2006-06",
+    "precision": "event-month",
+    "basis": "Современная мемная волна вокруг сбора интернет-вопросов описана как июнь 2006-го. Это не дата создания литературного персонажа и не первое употребление мема.",
+    "sources": [
+      "https://habr.com/ru/companies/ruvds/articles/741858/"
+    ]
+  },
+  {
+    "name": "Упячка",
+    "listed": "2007-04",
+    "precision": "month",
+    "basis": "Открытие тематического сайта; отдельные предшествующие картинки не датированы этим решением.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Упячка"
+    ]
+  },
+  {
+    "name": "Плейстейшен 3",
+    "listed": "2006-11",
+    "precision": "month",
+    "basis": "Первый запуск консоли в Японии. Источник — анонс Sony с датой выпуска; допуск по выпуску.",
+    "sources": [
+      "https://sonyinteractive.com/en/press-releases/2006/playstation3-launcheson-november-11-2006-in-japan/"
+    ]
+  },
+  {
+    "name": "Дима Билан",
+    "listed": "2006-03",
+    "precision": "month",
+    "basis": "Выбор участником Евровидения-2006. Не начало музыкальной карьеры; майское второе место — последующее событие этой волны.",
+    "sources": [
+      "https://eurovision.org.ru/publ/evrovidenie_2008/10-1-0-161"
+    ]
+  },
+  {
+    "name": "Аршавин",
+    "listed": "2008-06",
+    "precision": "event-month",
+    "basis": "Подтверждённый повод выбранной волны — четвертьфинал Евро-2008. Месяц события известен; начало карьеры и первый интерес к человеку этим не датируются.",
+    "sources": [
+      "https://www.uefa.com/uefaeuro/history/news/0254-0d7bf384e993-4895045e7f8b-1000--classy-russia-squeeze-out-oranje/"
+    ]
+  },
+  {
+    "name": "Гус Хиддинк",
+    "listed": "2008-06",
+    "precision": "event-month",
+    "basis": "Подтверждённый повод выбранной волны — четвертьфинал Евро-2008. Месяц события известен; начало карьеры и первый интерес к человеку этим не датируются.",
+    "sources": [
+      "https://www.uefa.com/uefaeuro/history/news/0254-0d7bf384e993-4895045e7f8b-1000--classy-russia-squeeze-out-oranje/"
+    ]
+  },
+  {
+    "name": "ГТА 4",
+    "listed": "2008-04",
+    "precision": "month",
+    "basis": "Первый релиз GTA IV. Прежний 2009-й обозначал поисковый рейтинг, не появление игры.",
+    "sources": [
+      "https://www.rockstargames.com/games/IV?mobile-app=true"
+    ]
+  },
+  {
+    "name": "Симс 3",
+    "listed": "2009-06",
+    "precision": "month",
+    "basis": "Официальное сообщение EA о начале продаж.",
+    "sources": [
+      "https://news.ea.com/press-releases/press-releases-details/2009/EAs-Highly-Anticipated-Launch-of-The-Sims-3-is-Here/default.aspx"
+    ]
+  },
+  {
+    "name": "ЕГЭ",
+    "listed": "2001-02",
+    "precision": "month",
+    "basis": "Постановление об эксперименте по введению ЕГЭ. Это подтверждённая ранняя история до массового обязательного экзамена 2009-го.",
+    "sources": [
+      "https://cmkosakha.ru/o-tsmko/obshhaya-informatsiya/"
+    ]
+  },
+  {
+    "name": "Свиной грипп",
+    "listed": "2009-04",
+    "precision": "month",
+    "basis": "Публичное сообщение CDC о новом H1N1. Ранние заболевания начались до объявления; выбран месяц публичного события.",
+    "sources": [
+      "https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/2009-pandemic-timeline.html"
+    ]
+  },
+  {
+    "name": "Лига легенд",
+    "listed": "2009-10",
+    "precision": "month",
+    "basis": "Официальный релиз; более ранние анонс и бета не выдаются за этот релиз.",
+    "sources": [
+      "https://wiki.leagueoflegends.com/en-us/League_of_Legends"
+    ]
+  },
+  {
+    "name": "Айпад",
+    "listed": "2010-01",
+    "precision": "month",
+    "basis": "Официальное представление Apple; дата продаж другая.",
+    "sources": [
+      "https://www.apple.com/newsroom/2010/01/27Apple-Launches-iPad/"
+    ]
+  },
+  {
+    "name": "Энгри Бёрдс",
+    "listed": "2009-12",
+    "precision": "month",
+    "basis": "Первый выпуск по годовому отчёту Rovio; поисковая волна 2010-го началась после релиза.",
+    "sources": [
+      "https://www.rovio.com/investor-archive/annual-report-2019/"
+    ]
+  },
+  {
+    "name": "Трололо",
+    "listed": "2010-02",
+    "precision": "event-month",
+    "basis": "Internetmuseum датирует массовое вирусное распространение февралем. Это выбранная интернет-волна, не запись песни и не первое размещение ролика.",
+    "sources": [
+      "https://internetmuseum.se/utstallningar/virala-succeer/trololo-blir-trollens-egen-sang/"
+    ]
+  },
+  {
+    "name": "Президент.рф",
+    "listed": "2010-05",
+    "precision": "month",
+    "basis": "Начало работы кириллического сайта в ночь 12–13 мая.",
+    "sources": [
+      "https://wwhois.ru/news/news-new-zone-2-domain"
+    ]
+  },
+  {
+    "name": "Чатрулетка",
+    "listed": "2009-11",
+    "precision": "month",
+    "basis": "Запуск сервиса в ноябре 2009-го, ранее годового поискового пика. Точный день не фиксируется.",
+    "sources": [
+      "https://www.wired.com/story/chatroulette-rise-again-help-ai/"
+    ]
+  },
+  {
+    "name": "+100500",
+    "listed": "2010-08",
+    "precision": "month",
+    "basis": "Первый выпуск «Разборка» на YouTube.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Список_эпизодов_шоу_«+100500»"
+    ]
+  },
+  {
+    "name": "Биглион",
+    "listed": "2010-03",
+    "precision": "month",
+    "basis": "Запуск сервиса коллективных покупок, подтверждённый компанией и современной публикацией.",
+    "sources": [
+      "https://www.biglion.ru/company/news/?id_19=428&page=28&page=72",
+      "https://www.kommersant.ru/doc/1478511"
+    ]
+  },
+  {
+    "name": "Твич",
+    "listed": "2011-06",
+    "precision": "month",
+    "basis": "Запуск Twitch.tv по истории самой платформы.",
+    "sources": [
+      "https://blog.twitch.tv/en/2022/03/30/breaking-the-monolith-at-twitch/"
+    ]
+  },
+  {
+    "name": "Гангнам стайл",
+    "listed": "2012-07",
+    "precision": "month",
+    "basis": "Публикация клипа, дата подтверждена YouTube.",
+    "sources": [
+      "https://blog.youtube/creator-and-artist-stories/10-years-of-youtubes-billion-views-club-psy-gangnam-style/"
+    ]
+  },
+  {
+    "name": "Бурановские бабушки",
+    "listed": "2012-03",
+    "precision": "month",
+    "basis": "Победа в российском отборе Евровидения в марте. Не дата возникновения коллектива.",
+    "sources": [
+      "https://www.interfax.ru/culture/234952"
+    ]
+  },
+  {
+    "name": "ГТА 5",
+    "listed": "2013-09",
+    "precision": "month",
+    "basis": "Первый релиз игры по сообщению Rockstar.",
+    "sources": [
+      "https://www.rockstargames.com/de/newswire/article/o349k552518949/grand-theft-auto-v-now-available.html"
+    ]
+  },
+  {
+    "name": "Гарлем шейк",
+    "listed": "2013-02",
+    "precision": "month",
+    "basis": "Видеофлешмоб возник в феврале 2013-го; песня и танец-предшественник старше.",
+    "sources": [
+      "https://knowyourmeme.com/sensitive/memes/harlem-shake"
+    ]
+  },
+  {
+    "name": "Кончита Вурст",
+    "listed": "2013-09",
+    "precision": "month",
+    "basis": "Объявление участия в Евровидении-2014 предшествовало победе. Ранний публичный контекст уже существовал.",
+    "sources": [
+      "https://eurovision.org.ru/news/avstrija_otpravit_na_evrovidenie_2014_borodatuju_pevicu/2013-09-23-7342"
+    ]
+  },
+  {
+    "name": "Айс бакет челлендж",
+    "listed": "2014-07",
+    "precision": "month",
+    "basis": "Начало эстафеты именно в поддержку борьбы с ALS по истории благотворительной организации.",
+    "sources": [
+      "https://www.als.org/blog/challenge-me-finish-what-was-started"
+    ]
+  },
+  {
+    "name": "Игра престолов",
+    "listed": "2011-04",
+    "precision": "month",
+    "basis": "Первый эфир сериала; год поискового рейтинга 2014 не является его появлением.",
+    "sources": [
+      "https://www.imdb.com/title/tt0944947/releaseinfo/"
+    ]
+  },
+  {
+    "name": "Как приручить дракона",
+    "listed": "2010-03",
+    "precision": "month",
+    "basis": "Подтверждённая ранняя самостоятельная волна — российский прокат первой части. Рейтинг 2014-го относился ко второй.",
+    "sources": [
+      "https://www.kinopoisk.ru/film/280172/"
+    ]
+  },
+  {
+    "name": "Малефисента",
+    "listed": "2014-05",
+    "precision": "month",
+    "basis": "Премьера фильма в СНГ.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Малефисента_(фильм)"
+    ]
+  },
+  {
+    "name": "Волк с Уолл-стрит",
+    "listed": "2014-02",
+    "precision": "month",
+    "basis": "Российский прокат, выбранный в каталоге; международная премьера состоялась раньше.",
+    "sources": [
+      "https://www.kinopoisk.ru/film/462682/dates/"
+    ]
+  },
+  {
+    "name": "Карл",
+    "listed": "2013-12",
+    "precision": "documented-by",
+    "basis": "Мем-комикс уже существовал в декабрьской подборке BuzzFeed, описанной Мемепедией. Российская волна 2015-го — более поздняя; точное начало мема не установлено.",
+    "sources": [
+      "https://memepedia.world/mem-karl/"
+    ]
+  },
+  {
+    "name": "Ничоси",
+    "listed": "2015-04",
+    "precision": "event-month",
+    "basis": "Подтверждённое распространение через интерфейс ВКонтакте. Происхождение рисунка спорно, встречался раньше; апрель — дата этой акции, не доказанная дата рождения мема.",
+    "sources": [
+      "https://memepedia.world/kartinki-nichosi/"
+    ]
+  },
+  {
+    "name": "Гарольд, скрывающий боль",
+    "listed": "2011-09",
+    "precision": "month",
+    "basis": "Именно мемный образ и название датируются сентябрём 2011-го; январские стоковые фото — предшественник.",
+    "sources": [
+      "https://knowyourmeme.com/editorials/guides/where-are-they-now-wheres-what-andras-arato-better-known-as-hide-the-pain-harold-has-been-up-to-since-his-stock-photos-went-viral"
+    ]
+  },
+  {
+    "name": "Пепе",
+    "listed": "2008-01",
+    "precision": "year",
+    "basis": "Мемные переработки на 4chan подтверждены для 2008-го, но месяц в проверенном источнике не указан. Январь — только техническое годовое приближение.",
+    "sources": [
+      "https://www.dictionary.com/culture/memes/pepe-the-frog"
+    ]
+  },
+  {
+    "name": "Сине-чёрное платье",
+    "listed": "2015-02",
+    "precision": "month",
+    "basis": "Спор о фотографии возник в феврале; источники расходятся на один день, поэтому день не фиксируется.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Феномен_синего_или_белого_платья",
+      "https://memepedia.ru/kakogo-cveta-plate/"
+    ]
+  },
+  {
+    "name": "Крафтовый",
+    "listed": "2013-01",
+    "precision": "year",
+    "basis": "Профессиональная история описывает самостоятельную российскую крафтовую волну 2013-го. Месяц её начала не установлен; январь технический.",
+    "sources": [
+      "https://profibeer.ru/beer/11923/"
+    ]
+  },
+  {
+    "name": "Вейп",
+    "listed": "2016-01",
+    "precision": "year",
+    "basis": "Подтверждён год российской поисковой волны. Английское vape было словом года уже в 2014-м, но месяц российской волны не установлен. Январь технический.",
+    "sources": [
+      "https://yandex.ru/company/researches/2024/new-words",
+      "https://style.rbc.ru/life/5bfe63ef9a7947b45339dc60"
+    ]
+  },
+  {
+    "name": "Дратути",
+    "listed": "2016-08",
+    "precision": "documented-by",
+    "basis": "Мем с фанерной собакой опубликован на Пикабу 8 августа; это датированное распространение, не первое произнесение слова.",
+    "sources": [
+      "https://memepedia.ru/chto-znachit-dratuti/"
+    ]
+  },
+  {
+    "name": "Патимейкер",
+    "listed": "2016-04",
+    "precision": "month",
+    "basis": "Песня вышла на альбоме в апреле, официальный клип — в июне. Ранний музыкальный контекст подтверждён.",
+    "sources": [
+      "https://memepedia.world/patimejker/"
+    ]
+  },
+  {
+    "name": "Рофл",
+    "listed": "2016-01",
+    "precision": "year",
+    "basis": "Подтверждён год поисковой волны; надёжного месяца русского употребления не найдено. Январь технический. Утверждение другой энциклопедии о первом запросе в ноябре 2014-го не принято без исходных данных.",
+    "sources": [
+      "https://yandex.ru/company/researches/2024/new-words",
+      "https://ru.ruwiki.ru/wiki/Рофл"
+    ]
+  },
+  {
+    "name": "Сергей Лазарев",
+    "listed": "2015-12",
+    "precision": "month",
+    "basis": "Объявлен представителем России на Евровидении-2016 в декабре 2015-го. Не начало сольной карьеры.",
+    "sources": [
+      "https://www.interfax.ru/culture/484367",
+      "https://www.vokrug.tv/person/show/sergei_lazarev/"
+    ]
+  },
+  {
+    "name": "Джамала",
+    "listed": "2016-02",
+    "precision": "month",
+    "basis": "Победа в национальном отборе Евровидения. Майская победа — продолжение этой волны.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Украина_на_«Евровидении-2016»"
+    ]
+  },
+  {
+    "name": "Спиннер",
+    "listed": "2017-04",
+    "precision": "event-month",
+    "basis": "Современная статья с данными рынка указывает резкий рост популярности в апреле. Это мода 2017-го, не изобретение игрушки.",
+    "sources": [
+      "https://vm.ru/news/287724-spros-na-spinnery-v-rossii-za-poslednij-mesyac-vyros-v-tri-raza/amp"
+    ]
+  },
+  {
+    "name": "Ждун",
+    "listed": "2017-01",
+    "precision": "event-month",
+    "basis": "Русскоязычный мем распространился в январе 2017-го, сама скульптура создана в 2016-м.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Ждун",
+      "https://mgazeta.com/articles/khoroshee-nastroenie/2017-01-27/novyy-mem-zhdun-otkuda-on-vzyalsya-i-pochemu-takoy-smeshnoy-1038533"
+    ]
+  },
+  {
+    "name": "Это фиаско, братан",
+    "listed": "2017-09",
+    "precision": "month",
+    "basis": "Загрузка исходного видео на YouTube; распространение продолжилось в конце сентября.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Это_фиаско,_братан"
+    ]
+  },
+  {
+    "name": "На донышке",
+    "listed": "2017-01",
+    "precision": "month",
+    "basis": "Первый эфир с фразой, ставшей мемом. Содержание новых игровых новостей не менялось.",
+    "sources": [
+      "https://memepedia.ru/na-donyshke/"
+    ]
+  },
+  {
+    "name": "Эщкере",
+    "listed": "2017-01",
+    "precision": "year",
+    "basis": "Русское междометие фиксируется с 2017-го; проверенные источники не устанавливают месяц. Январь технический.",
+    "sources": [
+      "https://ru.wiktionary.org/wiki/эщкере",
+      "https://memepedia.ru/eshhkere/"
+    ]
+  },
+  {
+    "name": "Нинтендо Свитч",
+    "listed": "2017-03",
+    "precision": "month",
+    "basis": "Выпуск консоли по истории Nintendo; допуск по релизу, не по предшествующему анонсу.",
+    "sources": [
+      "https://press.nintendo.com/CompanyHistory"
+    ]
+  },
+  {
+    "name": "Кубок конфедераций",
+    "listed": "2017-06",
+    "precision": "event-month",
+    "basis": "Начало российского турнира. Предыдущие турниры и анонсы не являются выбранной волной.",
+    "sources": [
+      "https://www.rfs.ru/news/202248?mobile=no"
+    ]
+  },
+  {
+    "name": "Слайм",
+    "listed": "2016-01",
+    "precision": "year",
+    "basis": "Современная история увлечения указывает лето 2016-го, без месяца. Это международная DIY-волна, предшествующая российскому пику 2018-го. Январь — техническая годовая привязка, не подтверждённое летнее событие.",
+    "sources": [
+      "https://rb.ru/stories/slime-convention/"
+    ]
+  },
+  {
+    "name": "Сквиши",
+    "listed": "2018-01",
+    "precision": "year",
+    "basis": "Источник подтверждает российскую поисковую волну 2018-го, не первый месяц. Январь технический; надёжной более ранней помесячной датировки не найдено.",
+    "sources": [
+      "https://yandex.ru/company/researches/2024/new-words"
+    ]
+  },
+  {
+    "name": "Кринж",
+    "listed": "2018-01",
+    "precision": "period",
+    "basis": "Исследование указывает конец 2017 — начало 2018; точный месяц неизвестен. Сохранён прежний январь 2018 как техническая привязка внутри этой неопределённости.",
+    "sources": [
+      "https://pureportal.spbu.ru/files/98079044/_.pdf"
+    ]
+  },
+  {
+    "name": "Акинфеев",
+    "listed": "2018-06",
+    "precision": "event-month",
+    "basis": "Участие в первом матче сборной на ЧМ-2018 — подтверждённый повод выбранной волны. Это не дебют игрока в профессии.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Матчи_сборной_России_по_футболу_2018"
+    ]
+  },
+  {
+    "name": "Дзюба",
+    "listed": "2018-06",
+    "precision": "event-month",
+    "basis": "Участие в первом матче сборной на ЧМ-2018 — подтверждённый повод выбранной волны. Это не дебют игрока в профессии.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Матчи_сборной_России_по_футболу_2018"
+    ]
+  },
+  {
+    "name": "Головин",
+    "listed": "2018-06",
+    "precision": "event-month",
+    "basis": "Участие в первом матче сборной на ЧМ-2018 — подтверждённый повод выбранной волны. Это не дебют игрока в профессии.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Матчи_сборной_России_по_футболу_2018"
+    ]
+  },
+  {
+    "name": "Хабиб",
+    "listed": "2018-04",
+    "precision": "event-month",
+    "basis": "Первый чемпионский титул UFC — подтверждённое самостоятельное событие до осеннего боя с Макгрегором. Не начало карьеры.",
+    "sources": [
+      "https://www.ufc.com/event/ufc-223"
+    ]
+  },
+  {
+    "name": "Сын маминой подруги",
+    "listed": "2016-01",
+    "precision": "year",
+    "basis": "Нарастание самостоятельных мемов подтверждено в 2016-м. Месяц не установлен; январь — техническое годовое приближение.",
+    "sources": [
+      "https://memepedia.ru/syn-maminoj-podrugi/"
+    ]
+  },
+  {
+    "name": "Чернобыль",
+    "listed": "2019-05",
+    "precision": "month",
+    "basis": "Премьера сериала HBO. Историческая авария не используется для раннего допуска этой сериальной волны.",
+    "sources": [
+      "https://www.afisha.ru/movie/chernobyl-257263/"
+    ]
+  },
+  {
+    "name": "Фонк",
+    "listed": "2019-01",
+    "precision": "period",
+    "basis": "История современной танцевальной формы в интервью датирована 2016–2017 годами без месяца; поисковая волна в России — 2019. Сохранена прежняя техническая привязка 2019-01, не объявленная появлением жанра.",
+    "sources": [
+      "https://suspilne.media/culture/454938-tiktok-soundcloud-danzel-curry-i-ci-e-zvazok-z-rosieu-poasnuemo-so-take-fonk/",
+      "https://yandex.ru/company/researches/2024/new-words"
+    ]
+  },
+  {
+    "name": "Глэмпинг",
+    "listed": "2016-01",
+    "precision": "year",
+    "basis": "Первый российский глэмпинг описан для 2016 года. Месяц не указан, январь — техническая привязка.",
+    "sources": [
+      "https://www.foconsult.ru/wp-content/uploads/2025/07/itog_issledovanie.pdf"
+    ]
+  },
+  {
+    "name": "Симп",
+    "listed": "2019-01",
+    "precision": "year",
+    "basis": "Массовая интернет-волна и переосмысление в TikTok — конец 2019 года; точного месяца нет. Более старое английское слово не датирует русскую волну. Январь технический.",
+    "sources": [
+      "https://tjournal.ru/internet/249969-chto-takoe-simp-kak-poyavilos-i-evolyucionirovalo-odno-iz-samyh-protivorechivyh-slov-2020-goda",
+      "https://yandex.ru/company/researches/2024/new-words"
+    ]
+  },
+  {
+    "name": "Фудпорн",
+    "listed": "2013-06",
+    "precision": "documented-by",
+    "basis": "Датированная русскоязычная фотоподборка использует слово в нужном значении. Это свидетельство существования, не доказанное первое употребление.",
+    "sources": [
+      "https://bugaga.ru/pictures/1146739226-fudporn-ili-appetitnye-vkusnyashki.html"
+    ]
+  },
+  {
+    "name": "Коронавирус",
+    "listed": "2020-01",
+    "precision": "month",
+    "basis": "Новый возбудитель выделен в январе 2020-го. Декабрьские сообщения о неизвестной пневмонии ещё не называли его коронавирусом; дата древнего семейства вирусов исключена.",
+    "sources": [
+      "https://www.who.int/docs/default-source/coronaviruse/who-china-joint-mission-on-covid-19---final-report-1100hr-28feb2020-11mar-update.pdf"
+    ]
+  },
+  {
+    "name": "Самоизоляция",
+    "listed": "2020-03",
+    "precision": "event-month",
+    "basis": "Введение домашнего режима для всех жителей Москвы — конкретный повод массовой российской волны. Не первое использование термина.",
+    "sources": [
+      "https://www.interfax.ru/moscow/701460"
+    ]
+  },
+  {
+    "name": "Локдаун",
+    "listed": "2020-01",
+    "precision": "event-month",
+    "basis": "Ограничения в Ухане — подтверждённый ранний повод пандемийного контекста. Это не дата заимствования слова русским языком.",
+    "sources": [
+      "https://www.who.int/docs/default-source/coronaviruse/who-china-joint-mission-on-covid-19---final-report-1100hr-28feb2020-11mar-update.pdf"
+    ]
+  },
+  {
+    "name": "Ход королевы",
+    "listed": "2020-10",
+    "precision": "month",
+    "basis": "Netflix подтверждает выпуск сериала в октябре; день здесь не уточняется.",
+    "sources": [
+      "https://about.netflix.com/ru/news/the-queens-gambit-netflix-most-watched-scripted-limited-series"
+    ]
+  },
+  {
+    "name": "Литл Биг",
+    "listed": "2020-03",
+    "precision": "month",
+    "basis": "Объявление участия в Евровидении; выбран этот каталоговый контекст, не создание группы в 2013-м.",
+    "sources": [
+      "https://www.interfax.ru/culture/697467"
+    ]
+  },
+  {
+    "name": "Поп-ит",
+    "listed": "2021-05",
+    "precision": "documented-by",
+    "basis": "Современная публикация подтверждает массовый спрос к маю 2021-го. Это верхняя граница подтверждённой моды; месяц её первого появления не установлен.",
+    "sources": [
+      "https://srsly.ru/article/show/10213/"
+    ]
+  },
+  {
+    "name": "Симпл-димпл",
+    "listed": "2021-05",
+    "precision": "documented-by",
+    "basis": "Современная публикация подтверждает массовый спрос к маю 2021-го. Это верхняя граница подтверждённой моды; месяц её первого появления не установлен.",
+    "sources": [
+      "https://srsly.ru/article/show/10213/"
+    ]
+  },
+  {
+    "name": "Рыбов",
+    "listed": "2021-07",
+    "precision": "month",
+    "basis": "Мем с диалогом про рыбов появился в июле; старая фотография котов без этой подписи не является тем же мемом.",
+    "sources": [
+      "https://donnu.ru/public/journals/files/Vestnik_DonNU_D_2025_N3.pdf"
+    ]
+  },
+  {
+    "name": "Удивлённый Багз Банни",
+    "listed": "2020-12",
+    "precision": "documented-by",
+    "basis": "Датированная статья уже описывает этот мем в декабре 2020-го. Это свидетельство существования, не установленный первый пост.",
+    "sources": [
+      "https://memepedia.ru/udivlennyj-bagz-banni/"
+    ]
+  },
+  {
+    "name": "О, повезло, повезло",
+    "listed": "2021-02",
+    "precision": "event-month",
+    "basis": "Мем с человеком в маске стал популярен в начале февраля. Дату исходной записи фразы этим не устанавливаем.",
+    "sources": [
+      "https://memepedia.world/povezlo-povezlo/"
+    ]
+  },
+  {
+    "name": "Манижа",
+    "listed": "2021-03",
+    "precision": "month",
+    "basis": "Победа в национальном отборе Евровидения.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Россия_на_«Евровидении-2021»"
+    ]
+  },
+  {
+    "name": "ПЦР-тест",
+    "listed": "2020-01",
+    "precision": "documented-by",
+    "basis": "Роспотребнадзор уже сообщает о ПЦР-наборах для нового коронавируса. Подтверждён пандемийный контекст до 2021-го; не дата изобретения ПЦР.",
+    "sources": [
+      "https://28.rospotrebnadzor.ru/content/1/13068/"
+    ]
+  },
+  {
+    "name": "Евро-2020",
+    "listed": "2021-06",
+    "precision": "event-month",
+    "basis": "Начало перенесённого турнира в июне 2021-го; название с 2020 не является датой проведения.",
+    "sources": [
+      "https://www.uefa.com/uefaeuro/history/news/0257-0e1aacb02802-5bcf2514fb6c-1000--where-is-euro-2020-taking-place/"
+    ]
+  },
+  {
+    "name": "Хагги Вагги",
+    "listed": "2021-10",
+    "precision": "month",
+    "basis": "Выход первой главы игры с персонажем предшествует игрушечной волне 2022-го; ранний самостоятельный контекст подтверждён.",
+    "sources": [
+      "https://rskrf.ru/tips/spetsproekty/huggy-wuggy/"
+    ]
+  },
+  {
+    "name": "Киси Миси",
+    "listed": "2021-10",
+    "precision": "month",
+    "basis": "Персонаж уже изображён на плакате в первой главе Poppy Playtime. Выход главы подтверждён отдельно; физическое появление во второй главе — позже.",
+    "sources": [
+      "https://poppyplaytime.wiki.gg/wiki/Kissy_Missy",
+      "https://rskrf.ru/tips/spetsproekty/huggy-wuggy/"
+    ]
+  },
+  {
+    "name": "Вордл",
+    "listed": "2021-10",
+    "precision": "month",
+    "basis": "Публичный запуск головоломки в октябре, раньше пика 2022-го. Частная версия была раньше; точный день публичного запуска не установлен.",
+    "sources": [
+      "https://www.wabe.org/the-new-york-times-buys-wordle/"
+    ]
+  },
+  {
+    "name": "Кинн",
+    "listed": "2022-01",
+    "precision": "year",
+    "basis": "Исследование устанавливает год роста интереса, не месяц рождения слова. Январь технический.",
+    "sources": [
+      "https://yandex.ru/company/researches/2024/new-words"
+    ]
+  },
+  {
+    "name": "Промпт",
+    "listed": "2023-01",
+    "precision": "year",
+    "basis": "Массовая русская генеративная лексика отмечена в итогах 2023-го; соответствующие технологии и английский prompt старше. Месяц русской волны не установлен, прежняя январская привязка остаётся технической.",
+    "sources": [
+      "https://psyjournals.ru/journals/exppsy/archive/2025_n2/exppsy_2025_n2_Shamshev_Selivanov.pdf"
+    ]
+  },
+  {
+    "name": "Имба",
+    "listed": "2010-07",
+    "precision": "documented-by",
+    "basis": "В датированном обсуждении игры на Хабре употреблено русское «имба». Подтверждена самостоятельная игровая история до слова года 2023; первое употребление неизвестно.",
+    "sources": [
+      "https://habr.com/ru/articles/99662/comments/"
+    ]
+  },
+  {
+    "name": "Скуф",
+    "listed": "2018-01",
+    "precision": "year",
+    "basis": "Источник относит происхождение типажа к видео 2018-го; точный месяц не указан. Январь — техническая годовая привязка, не доказанная дата.",
+    "sources": [
+      "https://trends.rbc.ru/trends/social/6662e0aa9a794732d5da5d7d"
+    ]
+  },
+  {
+    "name": "Квадробика",
+    "listed": "2022-01",
+    "precision": "year",
+    "basis": "Тематическое российское VK-сообщество существовало с 2022-го; точный месяц в источнике не указан. Это более ранний контекст, чем рейтинг 2023. Январь технический.",
+    "sources": [
+      "https://daily.afisha.ru/infoporn/28105-kak-smi-deputaty-i-rpc-prevratili-kvadroberov-v-kozlov-otpuscheniya-polnaya-hronologiya/"
+    ]
+  },
+  {
+    "name": "Альтушка",
+    "listed": "2020-01",
+    "precision": "year",
+    "basis": "Мемепедия относит российскую субкультуру к 2020-му; мемы и популярность — 2021, Госуслуги — 2023. Месяц появления раннего контекста неизвестен; январь технический.",
+    "sources": [
+      "https://memepedia.ru/altushka-na-gosuslugax/"
+    ]
+  },
+  {
+    "name": "Пикми",
+    "listed": "2024-01",
+    "precision": "year",
+    "basis": "Подтверждён российский поисковый пик 2024-го. Английский хэштег существовал в 2016-м, но точный месяц русского заимствования не установлен. Сохранён технический январь 2024.",
+    "sources": [
+      "https://yandex.ru/company/researches/2024/new-words",
+      "https://news.zerkalo.io/cellar/86262.html"
+    ]
+  },
+  {
+    "name": "Сигма",
+    "listed": "2021-01",
+    "precision": "year",
+    "basis": "Грамота относит известность сетевого типажа к 2021 году, без месяца. Январь остаётся техническим годовым приближением; греческая буква исключена.",
+    "sources": [
+      "https://gramota.ru/journal/stati/zhizn-yazyka/sigma-nezavisimyy-odinochka"
+    ]
+  },
+  {
+    "name": "Хоббихорсинг",
+    "listed": "2017-03",
+    "precision": "event-month",
+    "basis": "Документальный фильм о самостоятельной субкультуре показан на фестивале в марте 2017-го. Подтверждён ранний публичный повод; дата изобретения увлечения и первого русского употребления неизвестна.",
+    "sources": [
+      "https://filmrise.com/uploads/press-kits/HobbyhorseRevolution_PressKit_English.pdf"
+    ]
+  },
+  {
+    "name": "Вайб",
+    "listed": "2019-11",
+    "precision": "documented-by",
+    "basis": "Русскоязычная статья 2019-го уже описывает сленговый вайб. Номинация в словах года 2024 не равна появлению; первая дата употребления не установлена.",
+    "sources": [
+      "https://memepedia.ru/vaib-chek/"
+    ]
+  },
+  {
+    "name": "Чиназес",
+    "listed": "2020-01",
+    "precision": "year",
+    "basis": "Видео Боярского датируется 2020 годом; подтверждённого месяца нет. Январь — техническая годовая привязка.",
+    "sources": [
+      "https://mel.fm/amp/gramotnost/chto-eto-znachit/7023685-chto-takoye-chinazes-slovo-kotoroye-polyubili-podrostki"
+    ]
+  },
+  {
+    "name": "Лабубу",
+    "listed": "2019-01",
+    "precision": "year",
+    "basis": "Подтверждён самостоятельный выпуск игрушек Pop Mart в 2019-м, раньше бума 2025-го. Персонаж старше, но месяц игрушечной волны не установлен. Январь — техническое приближение.",
+    "sources": [
+      "https://finuslugi.ru/navigator/kak-ehto-rabotaet/stat_labubu_chto_eto_i_kak_oni_poluchili_vsemirnuyu_populyarnost"
+    ]
+  },
+  {
+    "name": "Итальянский брейнрот",
+    "listed": "2025-01",
+    "precision": "month",
+    "basis": "Источник указывает первый ролик с Тралалеро Тралала 13 января. Не дата появления генеративных картинок вообще.",
+    "sources": [
+      "https://t-j.ru/italian-brainrot/"
+    ]
+  },
+  {
+    "name": "Нейрослоп",
+    "listed": "2024-05",
+    "precision": "documented-by",
+    "basis": "Датированная авторская публикация описывает slop как нежелательный ИИ-контент. Подтверждён ранний контекст явления; месяц появления именно русского слова «нейрослоп» не установлен.",
+    "sources": [
+      "https://simonwillison.net/2024/May/8/slop/"
+    ]
+  },
+  {
+    "name": "Вайбкодинг",
+    "listed": "2025-02",
+    "precision": "month",
+    "basis": "Пост Карпати, вводящий термин vibe coding. Прямая страница X закрыта для чтения; дата и текст сверены по опубликованной копии и независимому разбору.",
+    "sources": [
+      "https://x.com/karpathy/status/1886192184808149383",
+      "https://github.com/ismael-joffroy-chandoutis/agentic-cli-filmmaker/blob/main/sources/2025-02-02-karpathy-vibe-coding.md",
+      "https://claudelab.ru/journal/guides/vaybkoding-chto-eto"
+    ]
+  },
+  {
+    "name": "Зумер",
+    "listed": "2019-08",
+    "precision": "documented-by",
+    "basis": "Русскоязычная статья уже описывает сленговый и мемный типаж. Это датированное свидетельство, не рождение слова и не дата выбора словом года 2025.",
+    "sources": [
+      "https://memepedia.ru/kto-takie-bumery-zumery-i-dumery/"
+    ]
+  },
+  {
+    "name": "Бурмалда",
+    "listed": "2026-01",
+    "precision": "year",
+    "basis": "ИИ-животное описано для весны 2026 без точного месяца; более ранний стримерский эвфемизм не датирует этого персонажа. Январь остаётся технической, неподтверждённой привязкой.",
+    "sources": [
+      "https://www.rbc.ru/life/news/6a6b55929a7947c4e9bdc5bf",
+      "https://www-cdn.mlg.ru/blog/viral_smm/medialogiya-opredelila-samye-populyarnye-memy-pervoy-poloviny-2026-goda/"
+    ]
+  },
+  {
+    "name": "Котость",
+    "listed": "2026-01",
+    "precision": "year",
+    "basis": "Источники говорят о начале 2026-го и суммарном интересе за январь–июль. Точный месяц мема не установлен; дата старого фото 2023-го его не заменяет. Январь технический.",
+    "sources": [
+      "https://cybersport.metaratings.ru/otkuda-mem/melstroynost-kotost-i-smeny-s-melstroem-chto-za-memy-v-chyom-smysl/",
+      "https://www-cdn.mlg.ru/blog/viral_smm/medialogiya-opredelila-samye-populyarnye-memy-pervoy-poloviny-2026-goda/"
+    ]
+  },
+  {
+    "name": "Нишевость",
+    "listed": "2026-01",
+    "precision": "year",
+    "basis": "Мемная ирония подтверждена рейтингом за январь–июль, который учитывает и старые растущие мемы. Месяц возникновения не установлен, январь — прежняя техническая привязка.",
+    "sources": [
+      "https://www-cdn.mlg.ru/blog/viral_smm/medialogiya-opredelila-samye-populyarnye-memy-pervoy-poloviny-2026-goda/"
+    ]
+  },
+  {
+    "name": "Луксмаксинг",
+    "listed": "2024-01",
+    "precision": "year",
+    "basis": "Массовая TikTok-волна описана для 2024-го, задолго до рейтинга 2026. Форумные истоки ещё старше; месяц выбранной массовой волны неизвестен, январь технический.",
+    "sources": [
+      "https://ru.wikipedia.org/wiki/Луксмаксинг",
+      "https://trends.rbc.ru/trends/social/67bfeb539a79472923d2325d"
+    ]
+  },
+  {
+    "name": "Бекрумс",
+    "listed": "2019-05",
+    "precision": "month",
+    "basis": "Самостоятельный интернет-хоррор возник в треде 4chan в мае 2019-го. Рейтинг 2026-го отражает новую волну, не рождение явления.",
+    "sources": [
+      "https://knowyourmeme.com/memes/the-backrooms"
     ]
   }
 ]

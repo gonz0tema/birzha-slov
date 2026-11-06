@@ -1,6 +1,18 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const path=require('path');const root=path.resolve(__dirname,'../..');
 const html=fs.readFileSync(path.join(root,'slovo.html'),'utf8');
+const audit=JSON.parse(fs.readFileSync(path.join(root,'data/listing-audit-116.json'),'utf8')).assets;
+const calendar=JSON.parse(fs.readFileSync(path.join(root,'data/game-listings.json'),'utf8'));
+assert.equal(audit.length,116);assert.equal(new Set(audit.map(a=>a.name)).size,116);
+for(const a of audit){
+ const listing=calendar.find(b=>b.name===a.name);assert(listing,a.name);
+ assert.equal(listing.listed,a.listed,a.name);assert.equal(listing.precision,a.precision,a.name);
+ assert(a.sources.length&&a.sources.every(s=>s.startsWith('https://')),a.name+' sources');
+ if(a.review_status==='month-unresolved')assert.equal(a.evidence_month,null,a.name+' unknown month');
+}
+assert.equal(audit.filter(a=>a.review_status==='month-unresolved').length,25);
+assert.equal(audit.find(a=>a.name==='Бурмалда').evidence_period,'весна 2026; рейтинг за январь–июль');
+console.log('PASS: 116 audit records agree with calendar; 25 unresolved months remain explicitly unknown.');
 const seams=JSON.parse(fs.readFileSync(path.join(root,'data/game-seams.json'),'utf8'));assert.equal(seams.length,720);for(const join of seams)assert(Math.abs(join.ratio-join.reference)<1e-6,join.word+' '+join.month);
 const code=html.split('<script>')[1].split('</script>')[0];
 const elements=new Map(),storage=new Map();
@@ -11,7 +23,7 @@ vm.createContext(sandbox);vm.runInContext(code,sandbox);
 vm.runInContext(`
 $('startyear').value='2020';$('startyear').oninput();assert.equal(chosenStartYear(),2020);assert.equal($('startyearvalue').textContent,2020);assert.equal($('introyear').textContent,2020);assert.equal($('duration').textContent,'7 лет');assert.equal($('start').textContent,'Начать с 2020-го →');$('startyear').value='1998';$('startyear').oninput();
 assert.equal(assets.length,180);assert.equal(events.length,210);
-assert.equal(assets.filter(a=>a.born===0).length,12);
+assert.equal(assets.filter(a=>a.born===0).length,11);
 assert(events.filter(e=>!e.ids.length).length===38);
 assert(!events.some(e=>e.title.includes('Новая волна интереса:')));
 for(const a of assets){assert.equal(a.prices.length,348);assert(a.prices.every(p=>Number.isFinite(p)&&p>=3));}
@@ -41,7 +53,7 @@ reset(2025);for(let i=0;i<24;i++){advance();if(g.pendingEpoch)resolveEpoch(false
 reset();
 console.log('PASS: 29 start years; epoch pause, holding, multi-position liquidation and early finish, empty-portfolio exit, duplicate action guard, equity offsets and shorter game finish.');
 console.log('PASS: 60 seconds per month; pause, hidden tab and speeds 0.25x, 1x, 4x, 16x.');
-console.log('PASS: 720 source handovers; 180 assets, 210 news, 12 initial listings, locked assets, fractional trades, all 348 ticks, final score, records, saves and restart.');
+console.log('PASS: 720 source handovers; 180 assets, 210 news, 11 initial listings, locked assets, fractional trades, all 348 ticks, final score, records, saves and restart.');
 `,sandbox);
 // Re-open a saved game while an epoch choice is pending.
 vm.runInContext("reset(2000);g.m=35;g.equity=Array(12).fill(INITIAL);advance();assert.equal(g.pendingEpoch,36);",sandbox);
@@ -90,6 +102,8 @@ assert(!code.includes('--pull-offset'));assert(!code.includes("classList.toggle(
 vm.runInContext(`
 const expectedListings={'Черемша':'2026-04','База':'2021-09','Сигма':'2021-01','Серебро':'2007-03','Сочи':'2007-07','Третье сентября':'2011-09','Маска':'2020-03','Антисептик':'2020-03','Облако':'2012-04','Нейросеть':'2022-07','Вжух':'2016-11','Челябинский метеорит':'2013-02','Плейстейшен 4':'2013-02','Дюна':'1998-01'};
 for(const [name,date] of Object.entries(expectedListings))assert.equal(assets.find(a=>a.name===name).listed,date,name);
+const researchedListings={'Титаник':'1998-02','Фабрика звёзд':'2002-10','ГТА 4':'2008-04','Энгри Бёрдс':'2009-12','Игра престолов':'2011-04','Имба':'2010-07','Киси Миси':'2021-10','Бекрумс':'2019-05','Вайбкодинг':'2025-02'};
+for(const [name,date] of Object.entries(researchedListings))assert.equal(assets.find(a=>a.name===name).listed,date,name);
 reset(1998,false);
 for(const asset of assets.filter(a=>a.born>0)){
  g.m=asset.born-1;selected=0;render();
@@ -101,7 +115,7 @@ for(const asset of assets.filter(a=>a.born>0)){
  assert($('market').innerHTML.includes('data-id="'+asset.id+'"'),asset.name+' at listing');
  assert(price(asset.id)>0);assert.equal(chartPoints.length,1,'chart must start at listing');
 }
-console.log('PASS: all 168 later assets hidden and untradeable before listing; available with one-point history at listing.');
+console.log('PASS: all 169 later assets hidden and untradeable before listing; available with one-point history at listing.');
 // A saved position admitted by the old calendar keeps its value after migration.
 reset(1998,false);const cheremsha=assets.find(a=>a.name==='Черемша');
 g.hold[cheremsha.id]={n:.5,cost:10};g.hold[0]={n:2,cost:20};
