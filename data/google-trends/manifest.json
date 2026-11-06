@@ -1,0 +1,3602 @@
+[
+  {
+    "query": "тамагочи",
+    "googleQuery": "тамагочи",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%82%D0%B0%D0%BC%D0%B0%D0%B3%D0%BE%D1%87%D0%B8",
+    "files": [
+      {
+        "file": "тамагочи.csv",
+        "sha256": "2ba1d614c8c855a8c023039683643a2cfe2fcd5d221368f64b2ef9295bb00fd5"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "пейджер",
+    "googleQuery": "пейджер",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BF%D0%B5%D0%B9%D0%B4%D0%B6%D0%B5%D1%80",
+    "files": [
+      {
+        "file": "пейджер.csv",
+        "sha256": "1fd685006ca9487f786973bef921a9c9513d68babbe71ba752803ad99497ef63"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "титаник",
+    "googleQuery": "титаник",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%82%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D0%BA",
+    "files": [
+      {
+        "file": "титаник.csv",
+        "sha256": "01c6506f194379bb2a33abe79a065b95e070fcb2806a9861b45634a4572e6fc5"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "виндоус 98",
+    "googleQuery": "виндоус 98",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B2%D0%B8%D0%BD%D0%B4%D0%BE%D1%83%D1%81%2098",
+    "files": [
+      {
+        "file": "виндоус-98.csv",
+        "sha256": "391fe38cf02adeccaf68b331bdefef28b59d273945f0ce8fae24884a4cbe1d77"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "проблема 2000",
+    "googleQuery": "проблема 2000",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BF%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D0%B0%202000",
+    "files": [
+      {
+        "file": "47b3a64e26a88b91.csv",
+        "sha256": "d2f7280ce0c30e933ad8944a625511bbfb2fc100146da4f1383e9a519412afd4"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "матрица",
+    "googleQuery": "матрица",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BC%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0",
+    "files": [
+      {
+        "file": "d760d3431815ee5c.csv",
+        "sha256": "2a30a96b2767e7fa4a077e1252135180b4bfd1d2e5bd88f1f4c0b4cca488a255"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "аська",
+    "googleQuery": "аська",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B0%D1%81%D1%8C%D0%BA%D0%B0",
+    "files": [
+      {
+        "file": "284d77fd261a8e20.csv",
+        "sha256": "a32004c6c6f8ea28e182fd0fafbecbc80b0395953ea0101b2e6991868de7312d"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "симс",
+    "googleQuery": "симс",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%81%D0%B8%D0%BC%D1%81",
+    "files": [
+      {
+        "file": "18c47998381f5ace.csv",
+        "sha256": "04860b1f8ff354ef19fb3e1c120871676169a94048ce79c040277a67f0e7332e"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "плейстейшен 2",
+    "googleQuery": "плейстейшен 2",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BF%D0%BB%D0%B5%D0%B9%D1%81%D1%82%D0%B5%D0%B9%D1%88%D0%B5%D0%BD%202",
+    "files": [
+      {
+        "file": "ec2c6e5a2d5b6da8.csv",
+        "sha256": "693d6c723b9a3a5ae1bc4325e123b9b890b2066ec2e33000b0b9b8f3a68d8283"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "контр-страйк",
+    "googleQuery": "контр-страйк",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BA%D0%BE%D0%BD%D1%82%D1%80-%D1%81%D1%82%D1%80%D0%B0%D0%B9%D0%BA",
+    "files": [
+      {
+        "file": "c44f933f652e2128.csv",
+        "sha256": "658a6158100877196fd7b6a6900e8fc612ba3f568e9be72b4ed71d4b5da08d9a"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "алсу",
+    "googleQuery": "алсу",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B0%D0%BB%D1%81%D1%83",
+    "files": [
+      {
+        "file": "509f7e5f12ef3f0b.csv",
+        "sha256": "d18e25419fd393f3cd82771d374a16f527e07e091d55e8988de266c36a6f46a1"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "евровидение",
+    "googleQuery": "евровидение",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B5%D0%B2%D1%80%D0%BE%D0%B2%D0%B8%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5",
+    "files": [
+      {
+        "file": "1bd0ee8f73b18fa5.csv",
+        "sha256": "ecd12d552a999275e59d50ea37795a31f499586594b1870f6e8a71f21922bb16"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "мп3",
+    "googleQuery": "мп3",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BC%D0%BF3",
+    "files": [
+      {
+        "file": "e0bbcbc0673959f9.csv",
+        "sha256": "45354b3b8314c3fb4313f9554ce699f9ce7153ba2925bff764c6e849aa3f2153"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "масяня",
+    "googleQuery": "масяня",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BC%D0%B0%D1%81%D1%8F%D0%BD%D1%8F",
+    "files": [
+      {
+        "file": "dae2bf700d2cf8ae.csv",
+        "sha256": "d32f77c52bf94cb87a7b31a34b09210f126831afe2fdb4dcc575715ca01a7cbf"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "жж",
+    "googleQuery": "жж",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B6%D0%B6",
+    "files": [
+      {
+        "file": "5e1c061eda965b09.csv",
+        "sha256": "44ca3c41c4752b2c4fea923c357437973b606c515f91798cda8a4946d5d79675"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "виндоус хп",
+    "googleQuery": "виндоус хп",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B2%D0%B8%D0%BD%D0%B4%D0%BE%D1%83%D1%81%20%D1%85%D0%BF",
+    "files": [
+      {
+        "file": "931cf41b4b1a74a2.csv",
+        "sha256": "b6e9cb14ab518c01bd5e1fc08d765aa104b87298c8705a293bb363413d269360"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "айпод",
+    "googleQuery": "айпод",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B0%D0%B9%D0%BF%D0%BE%D0%B4",
+    "files": [
+      {
+        "file": "278fd6f217acdf2d.csv",
+        "sha256": "77f6698028564ea6515d2223c2ff3c9dd3a5f0e06c581d1ce5b07ab024d2933a"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "за стеклом",
+    "googleQuery": "за стеклом",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B7%D0%B0%20%D1%81%D1%82%D0%B5%D0%BA%D0%BB%D0%BE%D0%BC",
+    "files": [
+      {
+        "file": "78efee6091e015b7.csv",
+        "sha256": "4a52b5d7ced8aec2eb64ca97ebcdcf788974e39dd2ce37fd9c702d9fda5697dc"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "последний герой",
+    "googleQuery": "последний герой",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BF%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%B9%20%D0%B3%D0%B5%D1%80%D0%BE%D0%B9",
+    "files": [
+      {
+        "file": "1d6520bab3b4e703.csv",
+        "sha256": "97ef1cef69a29694930f51d0b9f41bbed8743b6e04f3c9448a745416eedadaca"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "фабрика звёзд",
+    "googleQuery": "фабрика звёзд",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%84%D0%B0%D0%B1%D1%80%D0%B8%D0%BA%D0%B0%20%D0%B7%D0%B2%D1%91%D0%B7%D0%B4",
+    "files": [
+      {
+        "file": "f8d57808215e3531.csv",
+        "sha256": "05352e8c8351475d77a3b58854c0e04abe4cfa028494e30141ff93f257bb7c1a"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "гарри поттер",
+    "googleQuery": "гарри поттер",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B3%D0%B0%D1%80%D1%80%D0%B8%20%D0%BF%D0%BE%D1%82%D1%82%D0%B5%D1%80",
+    "files": [
+      {
+        "file": "d53f67e9559a3db7.csv",
+        "sha256": "0a2aaa6df04c7c042d204856ef19d76dc743ac1139c7f55ead047816dd1610cf"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "флешмоб",
+    "googleQuery": "флешмоб",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%84%D0%BB%D0%B5%D1%88%D0%BC%D0%BE%D0%B1",
+    "files": [
+      {
+        "file": "6fd970ad4e04fc36.csv",
+        "sha256": "bf8773fa8c66b752ab9d45338fed0a07a8b035e078ec820003ea9637cf5a6636"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "стим",
+    "googleQuery": "стим",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%81%D1%82%D0%B8%D0%BC",
+    "files": [
+      {
+        "file": "894d0e9e6a4a8d9c.csv",
+        "sha256": "0dfb4251c1a20a11361d0d55a5272722c5b1554b4df8578503390d40cd2efe72"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "морровинд",
+    "googleQuery": "морровинд",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BC%D0%BE%D1%80%D1%80%D0%BE%D0%B2%D0%B8%D0%BD%D0%B4",
+    "files": [
+      {
+        "file": "afe3d6b8fa0c856c.csv",
+        "sha256": "f3139db861ac723ba8690284a275a53563a09f2775a3276622ca54500b642050"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "гта 3",
+    "googleQuery": "гта 3",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B3%D1%82%D0%B0%203",
+    "files": [
+      {
+        "file": "877d34989c0e2cec.csv",
+        "sha256": "308f26f44aed60708f483e51cbe64ff4f298eef12487f60319538df563d8a9fd"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "ворлд оф варкрафт",
+    "googleQuery": "ворлд оф варкрафт",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B2%D0%BE%D1%80%D0%BB%D0%B4%20%D0%BE%D1%84%20%D0%B2%D0%B0%D1%80%D0%BA%D1%80%D0%B0%D1%84%D1%82",
+    "files": [
+      {
+        "file": "15df0f22a8998acf.csv",
+        "sha256": "3cb2aa0cabb67286bc2fada202d58e741adb62a9875f5932f4e08eae66252b8d"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "халф-лайф 2",
+    "googleQuery": "халф-лайф 2",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%85%D0%B0%D0%BB%D1%84-%D0%BB%D0%B0%D0%B9%D1%84%202",
+    "files": [
+      {
+        "file": "265f3d9decd38d73.csv",
+        "sha256": "77e26269c046cb84331b19f2f65ba1e4afe30dac6d2b09f2e4c9d690747c1f29"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "тату",
+    "googleQuery": "тату",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%82%D0%B0%D1%82%D1%83",
+    "files": [
+      {
+        "file": "d59e596324e8744f.csv",
+        "sha256": "edc36eeb39d0fb3902fe6f659fd6733b761e6662120b6403c19b6fc464ef0e5e"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "дом-2",
+    "googleQuery": "дом-2",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B4%D0%BE%D0%BC-2",
+    "files": [
+      {
+        "file": "b0d4b673f34e90ff.csv",
+        "sha256": "54c53830fee64ec495e8b8c6548ef74ac7dd29dc55da2086583d17b9e35a6853"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "ночной дозор",
+    "googleQuery": "ночной дозор",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BD%D0%BE%D1%87%D0%BD%D0%BE%D0%B9%20%D0%B4%D0%BE%D0%B7%D0%BE%D1%80",
+    "files": [
+      {
+        "file": "9335c40e3a43d015.csv",
+        "sha256": "53369dec01290c77206e5f3d60e9ce5fc292b73b5a17da83e0a3689519cd306c"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "ютуб",
+    "googleQuery": "ютуб",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%8E%D1%82%D1%83%D0%B1",
+    "files": [
+      {
+        "file": "c4cb5c98221a22c5.csv",
+        "sha256": "7d2344d09ee99970ee9a7d3f96c78058ad3486fcafef0ed3bed5475cec264bab"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "турецкий гамбит",
+    "googleQuery": "турецкий гамбит",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%82%D1%83%D1%80%D0%B5%D1%86%D0%BA%D0%B8%D0%B9%20%D0%B3%D0%B0%D0%BC%D0%B1%D0%B8%D1%82",
+    "files": [
+      {
+        "file": "e01a3506f2a266a0.csv",
+        "sha256": "19a6d85ba9714b172f7fcaed64ee739cae0a18fa52ce9479fa92a8d568a857c7"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "адсл",
+    "googleQuery": "адсл",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B0%D0%B4%D1%81%D0%BB",
+    "files": [
+      {
+        "file": "c4cdaf01ee83dadb.csv",
+        "sha256": "ececa64a74a44c9cace6211e4cd7561ac4c466ea6a075dbcdccb59be9597a1a9"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "превед",
+    "googleQuery": "превед",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BF%D1%80%D0%B5%D0%B2%D0%B5%D0%B4",
+    "files": [
+      {
+        "file": "3191f53b44eae821.csv",
+        "sha256": "90e86c33ccce2e18c56cb6fd749ec8f5ee075bf0f5b9c1ba910a311958a6a654"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "ктулху",
+    "googleQuery": "ктулху",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BA%D1%82%D1%83%D0%BB%D1%85%D1%83",
+    "files": [
+      {
+        "file": "9115151a8a5e52d2.csv",
+        "sha256": "a3b68d3b0e44f830bbfe2376bc6fc8eb69dfbd6ba6eb0c4eacebd13688d2eea0"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "упячка",
+    "googleQuery": "упячка",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%83%D0%BF%D1%8F%D1%87%D0%BA%D0%B0",
+    "files": [
+      {
+        "file": "e236e57fc81bdd81.csv",
+        "sha256": "772d8f4e6caaab510e5ca29412b4c7ac4114deca4bc3020aac252656ef2b7284"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "вконтакте",
+    "googleQuery": "вконтакте",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B2%D0%BA%D0%BE%D0%BD%D1%82%D0%B0%D0%BA%D1%82%D0%B5",
+    "files": [
+      {
+        "file": "06dad9fecd6e7098.csv",
+        "sha256": "77c4161ef104f33b6ec6a5315080663a2564805acb5ac97a6abb690282b0385a"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "одноклассники",
+    "googleQuery": "одноклассники",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BE%D0%B4%D0%BD%D0%BE%D0%BA%D0%BB%D0%B0%D1%81%D1%81%D0%BD%D0%B8%D0%BA%D0%B8",
+    "files": [
+      {
+        "file": "3c24bf0a5b79612f.csv",
+        "sha256": "82eddaeb10c10abe8b48de905855683923622607f7fe5329353c02a8ea6c591f"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "айфон",
+    "googleQuery": "айфон",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B0%D0%B9%D1%84%D0%BE%D0%BD",
+    "files": [
+      {
+        "file": "6bcc0e4f3fa47a22.csv",
+        "sha256": "55a7b160d36e2ab66d36141c6a9667e61878268b59e7f719760732c032c31ba4"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "плейстейшен 3",
+    "googleQuery": "плейстейшен 3",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BF%D0%BB%D0%B5%D0%B9%D1%81%D1%82%D0%B5%D0%B9%D1%88%D0%B5%D0%BD%203",
+    "files": [
+      {
+        "file": "c136dd2919ebe16f.csv",
+        "sha256": "12e9ebcbfa7b03b0585934a220bbd942fcea50cb07360092ae1a5ee4c79a0c07"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "роблокс",
+    "googleQuery": "роблокс",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%80%D0%BE%D0%B1%D0%BB%D0%BE%D0%BA%D1%81",
+    "files": [
+      {
+        "file": "3c62c3318269aa0a.csv",
+        "sha256": "89352a6f3197354a7c55161973af73fe0b71f4e53fa7a72a79f1d0da21146534"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "серебро",
+    "googleQuery": "серебро",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%81%D0%B5%D1%80%D0%B5%D0%B1%D1%80%D0%BE",
+    "files": [
+      {
+        "file": "d383453746a9d0f2.csv",
+        "sha256": "8b361dcb88e530ed164cb7d937d0492cd82a891e67ba5577a79b1bc00e512b43"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "дима билан",
+    "googleQuery": "дима билан",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B4%D0%B8%D0%BC%D0%B0%20%D0%B1%D0%B8%D0%BB%D0%B0%D0%BD",
+    "files": [
+      {
+        "file": "4c30e6a83b116e5e.csv",
+        "sha256": "dd52fd4a480ec5b16c3d507e83ecc584bfab02483fe8d19912cd57d164dff463"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "аршавин",
+    "googleQuery": "аршавин",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B0%D1%80%D1%88%D0%B0%D0%B2%D0%B8%D0%BD",
+    "files": [
+      {
+        "file": "a46133f732eca605.csv",
+        "sha256": "0f0bf8bcdd54f9abfea0417fa44241a71dfd25280b0db330bbc2c1413daca851"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "гус хиддинк",
+    "googleQuery": "гус хиддинк",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B3%D1%83%D1%81%20%D1%85%D0%B8%D0%B4%D0%B4%D0%B8%D0%BD%D0%BA",
+    "files": [
+      {
+        "file": "f295e109ad08b635.csv",
+        "sha256": "5882eda5c8a751e65c560fc17840c68c689b627c8f318662d00280db5d9df7c6"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "гта 4",
+    "googleQuery": "гта 4",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B3%D1%82%D0%B0%204",
+    "files": [
+      {
+        "file": "d745da4042aecc32.csv",
+        "sha256": "f7ef675343cdea586055f9c6afd1798bc0ccb4cd81d15fd0dfbbcd68cfcd4739"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "симс 3",
+    "googleQuery": "симс 3",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%81%D0%B8%D0%BC%D1%81%203",
+    "files": [
+      {
+        "file": "9ffdfae46e58f12b.csv",
+        "sha256": "5c84c8704a4b068b61819edb0259aa64d0c132f7b3f1f6049d561c923d85d575"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "егэ",
+    "googleQuery": "егэ",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B5%D0%B3%D1%8D",
+    "files": [
+      {
+        "file": "82d667307aab9e56.csv",
+        "sha256": "27d052de8e21d19337198def2d3405da47fd2b21fd530c318cae647d3c8db035"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "свиной грипп",
+    "googleQuery": "свиной грипп",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%81%D0%B2%D0%B8%D0%BD%D0%BE%D0%B9%20%D0%B3%D1%80%D0%B8%D0%BF%D0%BF",
+    "files": [
+      {
+        "file": "09cee4aa2720967f.csv",
+        "sha256": "48c443dbc68b4bc60c358380475e3e0b410b2baba657ad39949236116b7abec6"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "лига легенд",
+    "googleQuery": "лига легенд",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BB%D0%B8%D0%B3%D0%B0%20%D0%BB%D0%B5%D0%B3%D0%B5%D0%BD%D0%B4",
+    "files": [
+      {
+        "file": "09220dfcfae72598.csv",
+        "sha256": "af887ce48d431e3ac001589e028c36e0ab687f846904298a9975a4297cb581d8"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "айпад",
+    "googleQuery": "айпад",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B0%D0%B9%D0%BF%D0%B0%D0%B4",
+    "files": [
+      {
+        "file": "34353cc2562885ee.csv",
+        "sha256": "ab58e392c489750ef691f3d59c6ad94fdc2f1bc26d5b5ccba562bc393f2ec7a5"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "энгри бёрдс",
+    "googleQuery": "энгри бёрдс",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%8D%D0%BD%D0%B3%D1%80%D0%B8%20%D0%B1%D1%91%D1%80%D0%B4%D1%81",
+    "files": [
+      {
+        "file": "e16add260183ade3.csv",
+        "sha256": "8c4b8459a3a747e070f54e69e1ebb9211e5ba9d70d0e13a3d1784125790678ba"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "трололо",
+    "googleQuery": "трололо",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%82%D1%80%D0%BE%D0%BB%D0%BE%D0%BB%D0%BE",
+    "files": [
+      {
+        "file": "c71929f56426d712.csv",
+        "sha256": "d8266949f880f4d3f47363f3e997cd8b551f8274e0c978e6c0cdd9578304c587"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "президент.рф",
+    "googleQuery": "президент.рф",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BF%D1%80%D0%B5%D0%B7%D0%B8%D0%B4%D0%B5%D0%BD%D1%82.%D1%80%D1%84",
+    "files": [
+      {
+        "file": "fa194a8671d0211c.csv",
+        "sha256": "fadc806b2c18d4323ebc137e68c651e4847eba9d70caf38cfd726d3ac65be86b"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "фейсбук",
+    "googleQuery": "фейсбук",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%84%D0%B5%D0%B9%D1%81%D0%B1%D1%83%D0%BA",
+    "files": [
+      {
+        "file": "5f598063906e4ea7.csv",
+        "sha256": "135af58bef81de151fbbed165660e84a27cd1939c118cd03963d2ccc47e1f87e"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "чатрулетка",
+    "googleQuery": "чатрулетка",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%87%D0%B0%D1%82%D1%80%D1%83%D0%BB%D0%B5%D1%82%D0%BA%D0%B0",
+    "files": [
+      {
+        "file": "7af4ac131a02a090.csv",
+        "sha256": "30a10960bd8927d2a46aecbc0e7b16e91892712c63a8fe896fd248917b3131c1"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "твиттер",
+    "googleQuery": "твиттер",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%82%D0%B2%D0%B8%D1%82%D1%82%D0%B5%D1%80",
+    "files": [
+      {
+        "file": "ee7898499095ac59.csv",
+        "sha256": "80c525e6fea9330f501be43030c93dcdea665c0861319cf85ede27d35f9d19de"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "авито",
+    "googleQuery": "авито",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B0%D0%B2%D0%B8%D1%82%D0%BE",
+    "files": [
+      {
+        "file": "45d6b05c947d85c0.csv",
+        "sha256": "a985ed7565ec105a769fc95e2f58194944bb9ea0430d9aed8b858be2587af7cc"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "олимпиада",
+    "googleQuery": "олимпиада",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BE%D0%BB%D0%B8%D0%BC%D0%BF%D0%B8%D0%B0%D0%B4%D0%B0",
+    "files": [
+      {
+        "file": "be8b184c431c7723.csv",
+        "sha256": "9f5dea4db66c0c102fa889ea8af0c639b6dd7cabda6b7f72866a1680f0463a2c"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "+100500",
+    "googleQuery": "100500",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=100500",
+    "files": [
+      {
+        "file": "d1fa2e0937dc0516.csv",
+        "sha256": "cadfa58d461366247c1144b77c6938665e395dd74f60048fbe42aae95fd4bba1"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "биглион",
+    "googleQuery": "биглион",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B1%D0%B8%D0%B3%D0%BB%D0%B8%D0%BE%D0%BD",
+    "files": [
+      {
+        "file": "a93d47913a15d397.csv",
+        "sha256": "df26e638f2e704b5ae25c21836006ee7f52a45e920087117c85b361662977bbd"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "майнкрафт",
+    "googleQuery": "майнкрафт",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BC%D0%B0%D0%B9%D0%BD%D0%BA%D1%80%D0%B0%D1%84%D1%82",
+    "files": [
+      {
+        "file": "01da2991cf274b3b.csv",
+        "sha256": "d086cbeeb05d5ac28a38f66da97ab47080f9919afff7a9dcf9f086902c6a5f67"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "твич",
+    "googleQuery": "твич",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%82%D0%B2%D0%B8%D1%87",
+    "files": [
+      {
+        "file": "fc6fead9d390a8cc.csv",
+        "sha256": "472351916f312fa84e202c98a0169b00e33d6d81a97334d466d5ec6495f159dd"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "гангнам стайл",
+    "googleQuery": "гангнам стайл",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B3%D0%B0%D0%BD%D0%B3%D0%BD%D0%B0%D0%BC%20%D1%81%D1%82%D0%B0%D0%B9%D0%BB",
+    "files": [
+      {
+        "file": "01ba793e4986fd20.csv",
+        "sha256": "7bef78aedf1acba26da4eedf9054754f7ec6de69e5473edecafe57d7f7b327e9"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "бурановские бабушки",
+    "googleQuery": "бурановские бабушки",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B1%D1%83%D1%80%D0%B0%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B5%20%D0%B1%D0%B0%D0%B1%D1%83%D1%88%D0%BA%D0%B8",
+    "files": [
+      {
+        "file": "9adc67a96f0457a3.csv",
+        "sha256": "0b4407f306298333bcc3ff144b50de07b3230508a55064802a11caba67af6d0f"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "телеграм",
+    "googleQuery": "телеграм",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%82%D0%B5%D0%BB%D0%B5%D0%B3%D1%80%D0%B0%D0%BC",
+    "files": [
+      {
+        "file": "ab8131c98aa35a0c.csv",
+        "sha256": "e88d0f51bf47a00c026f5e9ab1109b33fd9b5ca809213e90f807e01f38aef24c"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "дота 2",
+    "googleQuery": "дота 2",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B4%D0%BE%D1%82%D0%B0%202",
+    "files": [
+      {
+        "file": "8ef31689288a2d35.csv",
+        "sha256": "07cb0b7c9ef027a89f31a33538c669e59090d8ba14bcecb4049ef0d0174b7e1a"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "гта 5",
+    "googleQuery": "гта 5",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B3%D1%82%D0%B0%205",
+    "files": [
+      {
+        "file": "6d28bfe5e0eec7d7.csv",
+        "sha256": "58b19ebfd36ed8efa596b5de4beb4d2c34425311bac55ce59f35a3f6219bbde9"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "плейстейшен 4",
+    "googleQuery": "плейстейшен 4",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BF%D0%BB%D0%B5%D0%B9%D1%81%D1%82%D0%B5%D0%B9%D1%88%D0%B5%D0%BD%204",
+    "files": [
+      {
+        "file": "98941de1f0f74a2b.csv",
+        "sha256": "66c22b4f4ba5c1a9198e59fbb283c1dc2c533114eef4441ca12bf57ee96846df"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "челябинский метеорит",
+    "googleQuery": "челябинский метеорит",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%87%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BC%D0%B5%D1%82%D0%B5%D0%BE%D1%80%D0%B8%D1%82",
+    "files": [
+      {
+        "file": "470b2f41281efac4.csv",
+        "sha256": "f22b0405fe061dd11075bfaf12c6b6994d30941a07168448b71c51bdb01aa473"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "гарлем шейк",
+    "googleQuery": "гарлем шейк",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B3%D0%B0%D1%80%D0%BB%D0%B5%D0%BC%20%D1%88%D0%B5%D0%B9%D0%BA",
+    "files": [
+      {
+        "file": "4b823228ac6045f2.csv",
+        "sha256": "79fa24aa5195e74d4a3fa6097201bc6c68525c6dd012b43fae5a52190110f243"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "биткоин",
+    "googleQuery": "биткоин",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B1%D0%B8%D1%82%D0%BA%D0%BE%D0%B8%D0%BD",
+    "files": [
+      {
+        "file": "9ce83eab9a4e54c2.csv",
+        "sha256": "74e0de781adf73ac62506f7c5fa2131939719fb8a2304fd186d4d11428a9b101"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "сочи",
+    "googleQuery": "сочи",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%81%D0%BE%D1%87%D0%B8",
+    "files": [
+      {
+        "file": "f73d8750441f38d6.csv",
+        "sha256": "05871b87af2db0979f9d4dd43288685cac80fd0d61c2766e08148b76ac047c50"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "кончита вурст",
+    "googleQuery": "кончита вурст",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BA%D0%BE%D0%BD%D1%87%D0%B8%D1%82%D0%B0%20%D0%B2%D1%83%D1%80%D1%81%D1%82",
+    "files": [
+      {
+        "file": "3c8b3966e6c1fd30.csv",
+        "sha256": "656e9361d735953c6a6277be12b31f192d5ef907e98e9edd5492a5fdfb2d9e91"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "айс бакет челлендж",
+    "googleQuery": "айс бакет челлендж",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B0%D0%B9%D1%81%20%D0%B1%D0%B0%D0%BA%D0%B5%D1%82%20%D1%87%D0%B5%D0%BB%D0%BB%D0%B5%D0%BD%D0%B4%D0%B6",
+    "files": [
+      {
+        "file": "c65dfdea22474130.csv",
+        "sha256": "0eee6d699f4f9e8566a1a270cc9ad2ef384e6706442978f617c1e1f838cc79f8"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "игра престолов",
+    "googleQuery": "игра престолов",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B8%D0%B3%D1%80%D0%B0%20%D0%BF%D1%80%D0%B5%D1%81%D1%82%D0%BE%D0%BB%D0%BE%D0%B2",
+    "files": [
+      {
+        "file": "ee5e7037741be882.csv",
+        "sha256": "e6de52393851c4fc644dd6a9452dd12bf0cf98464122c125a4fe22ea46569ae6"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "как приручить дракона",
+    "googleQuery": "как приручить дракона",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BA%D0%B0%D0%BA%20%D0%BF%D1%80%D0%B8%D1%80%D1%83%D1%87%D0%B8%D1%82%D1%8C%20%D0%B4%D1%80%D0%B0%D0%BA%D0%BE%D0%BD%D0%B0",
+    "files": [
+      {
+        "file": "d5c86a456b029b8b.csv",
+        "sha256": "1335be7407adcef470e5e1fe9fe88b16071ca5ca01cacac21f4038a412a6f283"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "малефисента",
+    "googleQuery": "малефисента",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BC%D0%B0%D0%BB%D0%B5%D1%84%D0%B8%D1%81%D0%B5%D0%BD%D1%82%D0%B0",
+    "files": [
+      {
+        "file": "82a06b39b1b07ec8.csv",
+        "sha256": "c8bf15d0ac182a259bd28405820e0fe3b1e75ae14445f4e6debb7817adde7c57"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "волк с уолл-стрит",
+    "googleQuery": "волк с уолл-стрит",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B2%D0%BE%D0%BB%D0%BA%20%D1%81%20%D1%83%D0%BE%D0%BB%D0%BB-%D1%81%D1%82%D1%80%D0%B8%D1%82",
+    "files": [
+      {
+        "file": "a647a534372cd16e.csv",
+        "sha256": "53acc2df286bc5df0aa3ee16afc3da0fcf09af15c48541dc85c0b4fdbb25d6fa"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "чемпионат мира по хоккею",
+    "googleQuery": "чемпионат мира по хоккею",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%87%D0%B5%D0%BC%D0%BF%D0%B8%D0%BE%D0%BD%D0%B0%D1%82%20%D0%BC%D0%B8%D1%80%D0%B0%20%D0%BF%D0%BE%20%D1%85%D0%BE%D0%BA%D0%BA%D0%B5%D1%8E",
+    "files": [
+      {
+        "file": "c04838c6d04f1ebc.csv",
+        "sha256": "368cad8ffa3d7cb15ae13613993e21f8012485c296462f9382da5c2da10cb352"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "карл",
+    "googleQuery": "карл",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BA%D0%B0%D1%80%D0%BB",
+    "files": [
+      {
+        "file": "06928c169a3f29ae.csv",
+        "sha256": "7188df1a8f9c29fb6643f6d55a8d70e67f5eb767c9049e2a6989c9c333143c49"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "ничоси",
+    "googleQuery": "ничоси",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BD%D0%B8%D1%87%D0%BE%D1%81%D0%B8",
+    "files": [
+      {
+        "file": "4fc5da11a392bb61.csv",
+        "sha256": "7c9ce6dc97ae94764ea50acfa23b6438ff41f76bf3229c0949974b178c9bfba0"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "третье сентября",
+    "googleQuery": "третье сентября",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%82%D1%80%D0%B5%D1%82%D1%8C%D0%B5%20%D1%81%D0%B5%D0%BD%D1%82%D1%8F%D0%B1%D1%80%D1%8F",
+    "files": [
+      {
+        "file": "d9372836e556e6e5.csv",
+        "sha256": "01dc7d65c9d7d7cfa9dde658d063ef4a39359ed84f34b14f5a7b5ce57050a4e6"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "гарольд, скрывающий боль",
+    "googleQuery": "гарольд, скрывающий боль",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B3%D0%B0%D1%80%D0%BE%D0%BB%D1%8C%D0%B4%2C%20%D1%81%D0%BA%D1%80%D1%8B%D0%B2%D0%B0%D1%8E%D1%89%D0%B8%D0%B9%20%D0%B1%D0%BE%D0%BB%D1%8C",
+    "files": [
+      {
+        "file": "b311a72ac08d3ed8.csv",
+        "sha256": "09eccee51d6a8ecf2848a7ed72cbd9082a4a8276235805b832ff23b4b4ac7c84"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "пепе",
+    "googleQuery": "пепе",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BF%D0%B5%D0%BF%D0%B5",
+    "files": [
+      {
+        "file": "f58464c532f98b4a.csv",
+        "sha256": "eb6675fce3accdfcb1eb8bd584f38fab87092f9f8dc95b59f2038a2e7fc1a834"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "сине-чёрное платье",
+    "googleQuery": "сине-чёрное платье",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%81%D0%B8%D0%BD%D0%B5-%D1%87%D1%91%D1%80%D0%BD%D0%BE%D0%B5%20%D0%BF%D0%BB%D0%B0%D1%82%D1%8C%D0%B5",
+    "files": [
+      {
+        "file": "495edadf21a49a88.csv",
+        "sha256": "3317046b96e8ad9db45e72a3bc268bda06d8afc3ef90654ab1a873f345e4a63b"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "дискорд",
+    "googleQuery": "дискорд",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B4%D0%B8%D1%81%D0%BA%D0%BE%D1%80%D0%B4",
+    "files": [
+      {
+        "file": "dd5a1b0bcf667728.csv",
+        "sha256": "4a956143c48b31f5cb518ab1616e34e0392d8f11d9ae0fc1e163eb0919844ec2"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "крафтовый",
+    "googleQuery": "крафтовый",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BA%D1%80%D0%B0%D1%84%D1%82%D0%BE%D0%B2%D1%8B%D0%B9",
+    "files": [
+      {
+        "file": "15bac7420047cb86.csv",
+        "sha256": "8eb6bda8d72ebbd41ca49e09c77ca8b6f76467f9709a54b955d67980d13e9668"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "покемон го",
+    "googleQuery": "покемон го",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BF%D0%BE%D0%BA%D0%B5%D0%BC%D0%BE%D0%BD%20%D0%B3%D0%BE",
+    "files": [
+      {
+        "file": "981379e708737702.csv",
+        "sha256": "aa81bae42774f88591e16bafefa90c7a762eee46e34809179c2f8afc1d9b6d54"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "вейп",
+    "googleQuery": "вейп",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B2%D0%B5%D0%B9%D0%BF",
+    "files": [
+      {
+        "file": "895d0b84ecc3857c.csv",
+        "sha256": "1d8c819a68f8fa41b2d31455b0c280c5c620d31d6012882ad753edb61b8b8542"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "дратути",
+    "googleQuery": "дратути",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B4%D1%80%D0%B0%D1%82%D1%83%D1%82%D0%B8",
+    "files": [
+      {
+        "file": "25b0c1b1e46edbe1.csv",
+        "sha256": "52ebdbda9a20e93a0a107fa462158587048566faed36f3eb4cd502c50a47237e"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "патимейкер",
+    "googleQuery": "патимейкер",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BF%D0%B0%D1%82%D0%B8%D0%BC%D0%B5%D0%B9%D0%BA%D0%B5%D1%80",
+    "files": [
+      {
+        "file": "47efe3962d1f8e5b.csv",
+        "sha256": "f0de70b02329511fca16be209caff91aab200ea5130e480fb78fa5bec13d7982"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "рофл",
+    "googleQuery": "рофл",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%80%D0%BE%D1%84%D0%BB",
+    "files": [
+      {
+        "file": "5e3973fcc34f5f71.csv",
+        "sha256": "23ec24d72d6f4daba50740b27280435120e85630281d3a25b3579cd69d0b6e7a"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "сергей лазарев",
+    "googleQuery": "сергей лазарев",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%81%D0%B5%D1%80%D0%B3%D0%B5%D0%B9%20%D0%BB%D0%B0%D0%B7%D0%B0%D1%80%D0%B5%D0%B2",
+    "files": [
+      {
+        "file": "f39831fe521ee794.csv",
+        "sha256": "8d27e2f41397f2be000eb92c047e0e98fa9bf9e0fc5621bd235b43c50b8abb79"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "джамала",
+    "googleQuery": "джамала",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B4%D0%B6%D0%B0%D0%BC%D0%B0%D0%BB%D0%B0",
+    "files": [
+      {
+        "file": "9a65d3330a710173.csv",
+        "sha256": "6cccdd7e9900962ce0c14a486374c5a3ddf41248e17e056be2ad9caa56f34764"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "спиннер",
+    "googleQuery": "спиннер",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%81%D0%BF%D0%B8%D0%BD%D0%BD%D0%B5%D1%80",
+    "files": [
+      {
+        "file": "890cedb60b69a07a.csv",
+        "sha256": "e99cf2d4d9977ffa0da44f7dac33154e102cfe89588be6b9aeb8b26698668851"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "ждун",
+    "googleQuery": "ждун",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B6%D0%B4%D1%83%D0%BD",
+    "files": [
+      {
+        "file": "ea5bd4c32bc921ab.csv",
+        "sha256": "24fee0327a5c907f20309f29645e8a5225a9e966d30d9f2e8030cf53146c6e84"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "это фиаско, братан",
+    "googleQuery": "это фиаско, братан",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%8D%D1%82%D0%BE%20%D1%84%D0%B8%D0%B0%D1%81%D0%BA%D0%BE%2C%20%D0%B1%D1%80%D0%B0%D1%82%D0%B0%D0%BD",
+    "files": [
+      {
+        "file": "bbcd3ec2afb0f2be.csv",
+        "sha256": "618e25a83dcb1f75bfc572024d1017ce9f5ad8fb5dfff6554dc728825a7ad22b"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "на донышке",
+    "googleQuery": "на донышке",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BD%D0%B0%20%D0%B4%D0%BE%D0%BD%D1%8B%D1%88%D0%BA%D0%B5",
+    "files": [
+      {
+        "file": "31d518df8a1dbc3e.csv",
+        "sha256": "b2647c60997dd64dd145a47c0dad69046a8579c5c08b6490f50e148511fd8ab0"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "вжух",
+    "googleQuery": "вжух",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B2%D0%B6%D1%83%D1%85",
+    "files": [
+      {
+        "file": "1afa2b9d3c595833.csv",
+        "sha256": "d6218403f8eab1463f72cfb92f50065e35ba01da6f63e4820be43c079a5607f1"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "эщкере",
+    "googleQuery": "эщкере",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%8D%D1%89%D0%BA%D0%B5%D1%80%D0%B5",
+    "files": [
+      {
+        "file": "86af68f8c8c8f01f.csv",
+        "sha256": "d4a98d02b779a4909a6f66035904da77acd71c1771172b146575a88264084280"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "фортнайт",
+    "googleQuery": "фортнайт",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%84%D0%BE%D1%80%D1%82%D0%BD%D0%B0%D0%B9%D1%82",
+    "files": [
+      {
+        "file": "eef2e9760ecc6664.csv",
+        "sha256": "5c597e5700bb567a9915047ce78674e59e369e5bac466e6365e2c734409d336c"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "нинтендо свитч",
+    "googleQuery": "нинтендо свитч",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BD%D0%B8%D0%BD%D1%82%D0%B5%D0%BD%D0%B4%D0%BE%20%D1%81%D0%B2%D0%B8%D1%82%D1%87",
+    "files": [
+      {
+        "file": "7ffffb0b78d5c213.csv",
+        "sha256": "d1423ff7730d02adc079aad8786771633422483def0e000c02b098619f82e1ab"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "кубок конфедераций",
+    "googleQuery": "кубок конфедераций",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%20%D0%BA%D0%BE%D0%BD%D1%84%D0%B5%D0%B4%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D0%B9",
+    "files": [
+      {
+        "file": "c914ef2f7db3ba87.csv",
+        "sha256": "14ad3d9773ab9519548c2f24deab5a8a5b52e74fa2a7d24713620d2f080f90b2"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "слайм",
+    "googleQuery": "слайм",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%81%D0%BB%D0%B0%D0%B9%D0%BC",
+    "files": [
+      {
+        "file": "b87ca414ec932294.csv",
+        "sha256": "f8e0257582271f20bf9d7489a3e742f18dc01f285f715866b9e4f381dd1ab998"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "сквиши",
+    "googleQuery": "сквиши",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%81%D0%BA%D0%B2%D0%B8%D1%88%D0%B8",
+    "files": [
+      {
+        "file": "3ff9d0f2da30935e.csv",
+        "sha256": "794d1b116aa89ffc2fd1e2a8f61a0c53d8dc32e6e3d8cc54e915fedec518a4e6"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "кринж",
+    "googleQuery": "кринж",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BA%D1%80%D0%B8%D0%BD%D0%B6",
+    "files": [
+      {
+        "file": "cfdac313ecc08121.csv",
+        "sha256": "09eb1cac88b6e7a807e875a5c90c1e99338b3ebab3b5945c07c74f107684214e"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "чемпионат мира по футболу",
+    "googleQuery": "чемпионат мира по футболу",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%87%D0%B5%D0%BC%D0%BF%D0%B8%D0%BE%D0%BD%D0%B0%D1%82%20%D0%BC%D0%B8%D1%80%D0%B0%20%D0%BF%D0%BE%20%D1%84%D1%83%D1%82%D0%B1%D0%BE%D0%BB%D1%83",
+    "files": [
+      {
+        "file": "b26a181971e48662.csv",
+        "sha256": "fffec4176aa18695838d553f6725de1ac062d200b041c3517d739f652bfbc3bd"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "акинфеев",
+    "googleQuery": "акинфеев",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B0%D0%BA%D0%B8%D0%BD%D1%84%D0%B5%D0%B5%D0%B2",
+    "files": [
+      {
+        "file": "93c33af54af7d641.csv",
+        "sha256": "0e45abf8beeb322096fee7ee8ab2881df0b202a0971e2814dc456152fbc8df7d"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "дзюба",
+    "googleQuery": "дзюба",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B4%D0%B7%D1%8E%D0%B1%D0%B0",
+    "files": [
+      {
+        "file": "db1e9ab2b4ed928a.csv",
+        "sha256": "92bfcc956d549481f24ae87526d3a4b78ac7d6d4c8d3bfcfe335d739e4e4bc7b"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "головин",
+    "googleQuery": "головин",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B3%D0%BE%D0%BB%D0%BE%D0%B2%D0%B8%D0%BD",
+    "files": [
+      {
+        "file": "4cca2d364bfd9751.csv",
+        "sha256": "05b0c0b50fb6af5efa36d14e0343b292ffe8704c371c983ef75f8ef2ebf6b424"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "хабиб",
+    "googleQuery": "хабиб",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%85%D0%B0%D0%B1%D0%B8%D0%B1",
+    "files": [
+      {
+        "file": "41d75e1f47a59a51.csv",
+        "sha256": "324b85063b8352e6946f2f2ab118be49399f3abb92d2890d613202ed3b2c2977"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "сын маминой подруги",
+    "googleQuery": "сын маминой подруги",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%81%D1%8B%D0%BD%20%D0%BC%D0%B0%D0%BC%D0%B8%D0%BD%D0%BE%D0%B9%20%D0%BF%D0%BE%D0%B4%D1%80%D1%83%D0%B3%D0%B8",
+    "files": [
+      {
+        "file": "28186cf4365eab09.csv",
+        "sha256": "606557f3890de88ec3ed845b4b06b8a0d1bfb7ca4243d9a4ba20aef7ef459698"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "чернобыль",
+    "googleQuery": "чернобыль",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%87%D0%B5%D1%80%D0%BD%D0%BE%D0%B1%D1%8B%D0%BB%D1%8C",
+    "files": [
+      {
+        "file": "6ce9a939cd0390ac.csv",
+        "sha256": "9d977f50f0ca8186c2cbdb9475a40e73ace5da6a5ea482959a080d4fe97abcae"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "фонк",
+    "googleQuery": "фонк",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%84%D0%BE%D0%BD%D0%BA",
+    "files": [
+      {
+        "file": "73571db2fa858374.csv",
+        "sha256": "e3cba59b4b394a0ff0ca27f64f9202f4a805fca161a03d200b0b0090b8462a91"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "глэмпинг",
+    "googleQuery": "глэмпинг",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B3%D0%BB%D1%8D%D0%BC%D0%BF%D0%B8%D0%BD%D0%B3",
+    "files": [
+      {
+        "file": "56fc3d35a75b6e9b.csv",
+        "sha256": "e7c458480a8d1610ae4762461b6f99bbf107d77179cc90db77299dc00fba6a48"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "симп",
+    "googleQuery": "симп",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%81%D0%B8%D0%BC%D0%BF",
+    "files": [
+      {
+        "file": "091c212caf3d7d72.csv",
+        "sha256": "fec88d0b6e15561b10bd5bd5e71d27d6e4241523e9b71a59b911150075a89d1b"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "фудпорн",
+    "googleQuery": "фудпорн",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%84%D1%83%D0%B4%D0%BF%D0%BE%D1%80%D0%BD",
+    "files": [
+      {
+        "file": "98fcbd3fff782214.csv",
+        "sha256": "e45f17d7c96233400028bf697e096c0499ed1e03ac1803c21d9eb879d8cdec7b"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "коронавирус",
+    "googleQuery": "коронавирус",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BA%D0%BE%D1%80%D0%BE%D0%BD%D0%B0%D0%B2%D0%B8%D1%80%D1%83%D1%81",
+    "files": [
+      {
+        "file": "c655aa14239cae0b.csv",
+        "sha256": "2828ae37c8fb9e3744b066ad75832c06fca91f57e2dbca726e6a3642f22eab8e"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "самоизоляция",
+    "googleQuery": "самоизоляция",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%81%D0%B0%D0%BC%D0%BE%D0%B8%D0%B7%D0%BE%D0%BB%D1%8F%D1%86%D0%B8%D1%8F",
+    "files": [
+      {
+        "file": "b2f7803d818765b4.csv",
+        "sha256": "35b3681f88d965a3cc8d114de3561ad868b0f1413e1d726206dd00383a26db89"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "локдаун",
+    "googleQuery": "локдаун",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BB%D0%BE%D0%BA%D0%B4%D0%B0%D1%83%D0%BD",
+    "files": [
+      {
+        "file": "bd410ed98d03f2ee.csv",
+        "sha256": "aaf4d329ad3058b0e1e3dd4191c35048a6f9ee2aa815fe5657671f477dd2576d"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "маска",
+    "googleQuery": "маска",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BC%D0%B0%D1%81%D0%BA%D0%B0",
+    "files": [
+      {
+        "file": "03cf8634624472a0.csv",
+        "sha256": "714e9af0a3713637f79a7adc37153e0e60cefa93b7e83f5274f017a7ab98ac75"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "антисептик",
+    "googleQuery": "антисептик",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B0%D0%BD%D1%82%D0%B8%D1%81%D0%B5%D0%BF%D1%82%D0%B8%D0%BA",
+    "files": [
+      {
+        "file": "be395646a29aa39f.csv",
+        "sha256": "b979ff013e5d63dabdb79c2a7ef7ba3cd8c2c56a347966afa2d19e8dbc347628"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "зум",
+    "googleQuery": "зум",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B7%D1%83%D0%BC",
+    "files": [
+      {
+        "file": "3e4f3f41efac0a88.csv",
+        "sha256": "a2e90906484a71182c58f801a268783e42bb20fb947dcce1a1e60a07b8ca6eee"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "облако",
+    "googleQuery": "облако",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BE%D0%B1%D0%BB%D0%B0%D0%BA%D0%BE",
+    "files": [
+      {
+        "file": "92292b2c626f0cbc.csv",
+        "sha256": "b23d6ab2d17221d832b2858a23dd697cec180ce6d2315a9dd4f7a5580509e56d"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "амонг ас",
+    "googleQuery": "амонг ас",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B0%D0%BC%D0%BE%D0%BD%D0%B3%20%D0%B0%D1%81",
+    "files": [
+      {
+        "file": "a9bfb6a9d43e153e.csv",
+        "sha256": "36b2eca65eb3abd627cc953bec0857be5a111d367bab02fdff9b475e773ee1aa"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "геншин",
+    "googleQuery": "геншин",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B3%D0%B5%D0%BD%D1%88%D0%B8%D0%BD",
+    "files": [
+      {
+        "file": "67aa5dafc0b59ae0.csv",
+        "sha256": "3f2553c96d4e1fd5bacc89552d8f8f8465fc15dd6190acf54f96844783d293ce"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "плейстейшен 5",
+    "googleQuery": "плейстейшен 5",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BF%D0%BB%D0%B5%D0%B9%D1%81%D1%82%D0%B5%D0%B9%D1%88%D0%B5%D0%BD%205",
+    "files": [
+      {
+        "file": "20a44ad15ea14cd8.csv",
+        "sha256": "bf450cb75b65dfe5e7c5fa39f0eb0758690f42f17099e193894fda46c9a11673"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "ход королевы",
+    "googleQuery": "ход королевы",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%85%D0%BE%D0%B4%20%D0%BA%D0%BE%D1%80%D0%BE%D0%BB%D0%B5%D0%B2%D1%8B",
+    "files": [
+      {
+        "file": "c0f590942b1660c4.csv",
+        "sha256": "812fca98d3c4d5c3f75d90b7c7d44b05bca2f0d24059e88578443900b97be8af"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "литл биг",
+    "googleQuery": "литл биг",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BB%D0%B8%D1%82%D0%BB%20%D0%B1%D0%B8%D0%B3",
+    "files": [
+      {
+        "file": "edbdc957e132747b.csv",
+        "sha256": "e8b2ff5900d8b7e0d0e520d404ab8d73de287a2380603729540feb42c28876e9"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "поп-ит",
+    "googleQuery": "поп-ит",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BF%D0%BE%D0%BF-%D0%B8%D1%82",
+    "files": [
+      {
+        "file": "54e3d13f3f4b74d4.csv",
+        "sha256": "27ac6b64c05a6589aa2802f5ff77eea09d81a6866bcfac57855125744c4be39b"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "симпл-димпл",
+    "googleQuery": "симпл-димпл",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%81%D0%B8%D0%BC%D0%BF%D0%BB-%D0%B4%D0%B8%D0%BC%D0%BF%D0%BB",
+    "files": [
+      {
+        "file": "7cefedeb27f84791.csv",
+        "sha256": "0379cfa812743dae91369eaad87d1d0465db704b9020332012694d64ef079ec6"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "клабхаус",
+    "googleQuery": "клабхаус",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BA%D0%BB%D0%B0%D0%B1%D1%85%D0%B0%D1%83%D1%81",
+    "files": [
+      {
+        "file": "cc3689335782febf.csv",
+        "sha256": "73a2f7d20e1d7c5f4c610c787d77cc63bf542a72854dbcc79344b457f929e672"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "нфт",
+    "googleQuery": "нфт",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BD%D1%84%D1%82",
+    "files": [
+      {
+        "file": "f5036eee6e934951.csv",
+        "sha256": "ad849809f4c9bd8b5124af222bf089772d674e14c8058b52296462638ac9a3db"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "рыбов",
+    "googleQuery": "рыбов",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%80%D1%8B%D0%B1%D0%BE%D0%B2",
+    "files": [
+      {
+        "file": "716f6e7a61eae948.csv",
+        "sha256": "4b3c0ecdd6d273b7ec09bad9ef549f627e37251eb724c29815748fd7b905d623"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "удивлённый багз банни",
+    "googleQuery": "удивлённый багз банни",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%83%D0%B4%D0%B8%D0%B2%D0%BB%D1%91%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B1%D0%B0%D0%B3%D0%B7%20%D0%B1%D0%B0%D0%BD%D0%BD%D0%B8",
+    "files": [
+      {
+        "file": "ed9cc06b6aabcfc3.csv",
+        "sha256": "c47ddc15fca77068d57d80f92816cd8aaeb0e1841f042021eae448ad0eb2a442"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "о, повезло, повезло",
+    "googleQuery": "о повезло повезло",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BE%20%D0%BF%D0%BE%D0%B2%D0%B5%D0%B7%D0%BB%D0%BE%20%D0%BF%D0%BE%D0%B2%D0%B5%D0%B7%D0%BB%D0%BE",
+    "files": [
+      {
+        "file": "fdbc9f0527a96e50.csv",
+        "sha256": "cb180595cf14399cbc35c83c1d2ea52840788777e87c362fb11b98c259bf53e7"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "манижа",
+    "googleQuery": "манижа",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BC%D0%B0%D0%BD%D0%B8%D0%B6%D0%B0",
+    "files": [
+      {
+        "file": "5d8dab6efe40306a.csv",
+        "sha256": "2d09a6687988d14df77bceb6a9b49dbc82d428b183c105cd51aba701e6454562"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "дюна",
+    "googleQuery": "дюна",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B4%D1%8E%D0%BD%D0%B0",
+    "files": [
+      {
+        "file": "дюна.csv",
+        "sha256": "fd353ee5e9144a347b67cf9f758c3f02dd4902c220c2521429b9aa25e96ff365"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "пцр-тест",
+    "googleQuery": "пцр-тест",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BF%D1%86%D1%80-%D1%82%D0%B5%D1%81%D1%82",
+    "files": [
+      {
+        "file": "df6b44e270300968.csv",
+        "sha256": "12083831f925e95c984c9ebf6a8f082d662be9bb6a0c77513412de35e9a320a3"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "евро-2020",
+    "googleQuery": "евро-2020",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B5%D0%B2%D1%80%D0%BE-2020",
+    "files": [
+      {
+        "file": "7b91085988943a39.csv",
+        "sha256": "ba4975ad878de4410b72aa7c75e9e0255e07d1684cfba81736fe08078a648e66"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "хагги вагги",
+    "googleQuery": "хагги вагги",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%85%D0%B0%D0%B3%D0%B3%D0%B8%20%D0%B2%D0%B0%D0%B3%D0%B3%D0%B8",
+    "files": [
+      {
+        "file": "ed5206d99b55271a.csv",
+        "sha256": "f6bff7994c68ec8b8de4a3a5c97c5dc4f705ead5d9d70c8642e86b0f176dc1df"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "киси миси",
+    "googleQuery": "киси миси",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BA%D0%B8%D1%81%D0%B8%20%D0%BC%D0%B8%D1%81%D0%B8",
+    "files": [
+      {
+        "file": "967befa347b4f671.csv",
+        "sha256": "01dee49ae3a3cb480999a8b942cb3249a1cf5d4a58f9267875b7a30778ae6871"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "вордл",
+    "googleQuery": "вордл",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B2%D0%BE%D1%80%D0%B4%D0%BB",
+    "files": [
+      {
+        "file": "4bbc6bef671ace83.csv",
+        "sha256": "7ba4dab862aeb1b8906a8baef5cf8287fa0b229c6aa2951edc26a2b497e583d2"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "кинн",
+    "googleQuery": "кинн",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BA%D0%B8%D0%BD%D0%BD",
+    "files": [
+      {
+        "file": "0a7abf426c60ae4f.csv",
+        "sha256": "6b286b392b53ad5f07bfd35518133d6b19f25ad3ae8678cb08e244286c331616"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "нейросеть",
+    "googleQuery": "нейросеть",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D1%81%D0%B5%D1%82%D1%8C",
+    "files": [
+      {
+        "file": "a1312fd2c7ff2424.csv",
+        "sha256": "4f77e34cd6ed909e91745007595ffc879fe7436830c2e1d74f048fb886a38443"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "чатгпт",
+    "googleQuery": "чатгпт",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%87%D0%B0%D1%82%D0%B3%D0%BF%D1%82",
+    "files": [
+      {
+        "file": "c6707c0579b20a27.csv",
+        "sha256": "3bcab0a6c6ccf81c95b3dd53da4dc55cec4c85f1ea5855f0a7e0b2ac94c90151"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "миджорни",
+    "googleQuery": "миджорни",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BC%D0%B8%D0%B4%D0%B6%D0%BE%D1%80%D0%BD%D0%B8",
+    "files": [
+      {
+        "file": "9d67bfb11fe04305.csv",
+        "sha256": "2da93237a6a69850b85d5975cc6141d703e15f07b91e7c37ace586316425d769"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "чушпан",
+    "googleQuery": "чушпан",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%87%D1%83%D1%88%D0%BF%D0%B0%D0%BD",
+    "files": [
+      {
+        "file": "3eed7430c1bb712f.csv",
+        "sha256": "02b7f346c23d1c691f232a901db8529330d085bf74e2a6462e6847abb0d6bbe7"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "скибиди-туалет",
+    "googleQuery": "скибиди-туалет",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%81%D0%BA%D0%B8%D0%B1%D0%B8%D0%B4%D0%B8-%D1%82%D1%83%D0%B0%D0%BB%D0%B5%D1%82",
+    "files": [
+      {
+        "file": "a7e4638bb128a323.csv",
+        "sha256": "42c03c81271ebc3279370c7a5bf4122fc62b19b43d2451e0154cdb63d10d7678"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "барбенгеймер",
+    "googleQuery": "барбенгеймер",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B1%D0%B0%D1%80%D0%B1%D0%B5%D0%BD%D0%B3%D0%B5%D0%B9%D0%BC%D0%B5%D1%80",
+    "files": [
+      {
+        "file": "127ac1ac5c7ead83.csv",
+        "sha256": "2e8e25b2cf8edb78b418cdd65eb44a9b781a233d425073b919cc315bd639e240"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "промпт",
+    "googleQuery": "промпт",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BF%D1%80%D0%BE%D0%BC%D0%BF%D1%82",
+    "files": [
+      {
+        "file": "8ad48733f33c62c8.csv",
+        "sha256": "dc72d4b8cc74a98c96302e0f5ab65fa1e0c35b6c3a546d96ed07f73e6afe2011"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "база",
+    "googleQuery": "база",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B1%D0%B0%D0%B7%D0%B0",
+    "files": [
+      {
+        "file": "82ad6f7feacd5e33.csv",
+        "sha256": "ad3bb60b2d1f5ac31a5853d29a511d26d50d9a20c817eade689ff45c2666318c"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "имба",
+    "googleQuery": "имба",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B8%D0%BC%D0%B1%D0%B0",
+    "files": [
+      {
+        "file": "3684606894c35df1.csv",
+        "sha256": "730881e98abaea4a0243b228472fa8f3ff55d930002f3989e1a22875ab83e7eb"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "скуф",
+    "googleQuery": "скуф",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%81%D0%BA%D1%83%D1%84",
+    "files": [
+      {
+        "file": "80888a513b7b933e.csv",
+        "sha256": "950d2a2882faaf3efe10dd2c9d256301b8a453cef4ebaa25891723a309a9d7d3"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "квадробика",
+    "googleQuery": "квадробика",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BA%D0%B2%D0%B0%D0%B4%D1%80%D0%BE%D0%B1%D0%B8%D0%BA%D0%B0",
+    "files": [
+      {
+        "file": "9dc3002197df393f.csv",
+        "sha256": "b878e33d5c61106d0d68b3e68d7f6039cbc0f0c84937645ef9a880277d984d1d"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "тапать хомяка",
+    "googleQuery": "тапать хомяка",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%82%D0%B0%D0%BF%D0%B0%D1%82%D1%8C%20%D1%85%D0%BE%D0%BC%D1%8F%D0%BA%D0%B0",
+    "files": [
+      {
+        "file": "bd43d838f402dc69.csv",
+        "sha256": "e1e26a7d50a9ef14c1a796e23096a04d5a6f3fd788a45bb2417295f930dad4b4"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "альтушка",
+    "googleQuery": "альтушка",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B0%D0%BB%D1%8C%D1%82%D1%83%D1%88%D0%BA%D0%B0",
+    "files": [
+      {
+        "file": "d4021ea0bffb793f.csv",
+        "sha256": "869074943a4dbac7c3e44c4de462485bbf55e5318d050d9c7b9c9c5d8055b5df"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "пикми",
+    "googleQuery": "пикми",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BF%D0%B8%D0%BA%D0%BC%D0%B8",
+    "files": [
+      {
+        "file": "4245119dcb405eef.csv",
+        "sha256": "9fe9ef9b6391c0a2f70094e6703bdc4cb55d8a5482f7025917918ef45f2a285c"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "сигма",
+    "googleQuery": "сигма",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%81%D0%B8%D0%B3%D0%BC%D0%B0",
+    "files": [
+      {
+        "file": "73f04f45deb2a71c.csv",
+        "sha256": "a44ecff225e8545e9c9cac738b99b83aec4b8431ebd9b9b60bf0ab7baef08db3"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "хоббихорсинг",
+    "googleQuery": "хоббихорсинг",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%85%D0%BE%D0%B1%D0%B1%D0%B8%D1%85%D0%BE%D1%80%D1%81%D0%B8%D0%BD%D0%B3",
+    "files": [
+      {
+        "file": "7345c5490e513d44.csv",
+        "sha256": "2e276f7b0f189603c338eb1c244a5e2c676717fea4edd5fadda957779d7e0096"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "вайб",
+    "googleQuery": "вайб",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B2%D0%B0%D0%B9%D0%B1",
+    "files": [
+      {
+        "file": "0f4a816a1711d435.csv",
+        "sha256": "84dcc2a8d0dd23c74826be0b323b04ac2ccc6c89ab2bc996e5ccd35f396d42ed"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "чиназес",
+    "googleQuery": "чиназес",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%87%D0%B8%D0%BD%D0%B0%D0%B7%D0%B5%D1%81",
+    "files": [
+      {
+        "file": "415fe820ff678d68.csv",
+        "sha256": "c2aede04fc18b34b8138099bf1b4dc74c53c3503fe115b5e173c2cadb59daaf5"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "чилл гай",
+    "googleQuery": "чилл гай",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%87%D0%B8%D0%BB%D0%BB%20%D0%B3%D0%B0%D0%B9",
+    "files": [
+      {
+        "file": "11c318e0fd1ea268.csv",
+        "sha256": "7c8efc46bd69d3071567261a31c0e7a0b343d952d44410d4e732f8b3787c94e3"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "дубайский шоколад",
+    "googleQuery": "дубайский шоколад",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B4%D1%83%D0%B1%D0%B0%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D1%88%D0%BE%D0%BA%D0%BE%D0%BB%D0%B0%D0%B4",
+    "files": [
+      {
+        "file": "a4eab4d14d002edd.csv",
+        "sha256": "6c9c9d10372cf1059712395859f18f1d7061fb9ddd353539c3330f85aa089e5f"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "лабубу",
+    "googleQuery": "лабубу",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BB%D0%B0%D0%B1%D1%83%D0%B1%D1%83",
+    "files": [
+      {
+        "file": "28bb185338ea6964.csv",
+        "sha256": "6d14f398cd26361d4f91c3dce7b29af54dbd5b21ccf17cb4580c8314d54c4078"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "итальянский брейнрот",
+    "googleQuery": "итальянский брейнрот",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B8%D1%82%D0%B0%D0%BB%D1%8C%D1%8F%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B1%D1%80%D0%B5%D0%B9%D0%BD%D1%80%D0%BE%D1%82",
+    "files": [
+      {
+        "file": "77765f9ab019301e.csv",
+        "sha256": "d0461d983009d158fcda7cea7e66d434090f00113f33cf3546b292380754d83f"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "нейрослоп",
+    "googleQuery": "нейрослоп",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D1%81%D0%BB%D0%BE%D0%BF",
+    "files": [
+      {
+        "file": "8ab585c51dd0a88c.csv",
+        "sha256": "04b392d28d020f31a584aecfab3190587a9870fed0d8463ed5a0a786845e2843"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "вайбкодинг",
+    "googleQuery": "вайбкодинг",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B2%D0%B0%D0%B9%D0%B1%D0%BA%D0%BE%D0%B4%D0%B8%D0%BD%D0%B3",
+    "files": [
+      {
+        "file": "7c29fef020e9070b.csv",
+        "sha256": "5dd01f10c031bd266fd3ca01cca695205626022f34b46c53c46cd3ee5afe5d73"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "зумер",
+    "googleQuery": "зумер",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B7%D1%83%D0%BC%D0%B5%D1%80",
+    "files": [
+      {
+        "file": "62f76c248179e07b.csv",
+        "sha256": "ddfde7395b98ef96f1a2588c698f43eb0f019ca60b4afde3ed1e44643ecd64d3"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "сикс-севен",
+    "googleQuery": "сикс-севен",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%81%D0%B8%D0%BA%D1%81-%D1%81%D0%B5%D0%B2%D0%B5%D0%BD",
+    "files": [
+      {
+        "file": "cb1213933a205dd1.csv",
+        "sha256": "e12d34d84658395e65f109e2cbc8eea7353104be894f96c631804863a1d66e42"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "черемша",
+    "googleQuery": "черемша",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D1%87%D0%B5%D1%80%D0%B5%D0%BC%D1%88%D0%B0",
+    "files": [
+      {
+        "file": "5208f4e7b2efaedf.csv",
+        "sha256": "9f069654d96fb1107dc7d381286e29669f8bec40fa06b6c12bcda9191c2f1df6"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "бурмалда",
+    "googleQuery": "бурмалда",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B1%D1%83%D1%80%D0%BC%D0%B0%D0%BB%D0%B4%D0%B0",
+    "files": [
+      {
+        "file": "e8e477865610ffca.csv",
+        "sha256": "fc1972c5fd042aed839a0b5be5c070b4c5422d6ee8064d067682a7b83257e5d4"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "котость",
+    "googleQuery": "котость",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BA%D0%BE%D1%82%D0%BE%D1%81%D1%82%D1%8C",
+    "files": [
+      {
+        "file": "98ab5ce2bd787d71.csv",
+        "sha256": "3903c2ff9f474c7f52ba29559d1d6a9bcd981cb3a1d9ab5ee14cfb7d3fa0b8fe"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "нишевость",
+    "googleQuery": "нишевость",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BD%D0%B8%D1%88%D0%B5%D0%B2%D0%BE%D1%81%D1%82%D1%8C",
+    "files": [
+      {
+        "file": "1cefbd79c959338a.csv",
+        "sha256": "23a90e1573547bb66585d492035f4541e9804d575c068ac1a39cffaa2b082f07"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "луксмаксинг",
+    "googleQuery": "луксмаксинг",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BB%D1%83%D0%BA%D1%81%D0%BC%D0%B0%D0%BA%D1%81%D0%B8%D0%BD%D0%B3",
+    "files": [
+      {
+        "file": "48a7d2840b59beda.csv",
+        "sha256": "821df218ff58fc2f45cf5281bd2fcb3ed30282ccc4ff7bad53c39fac82dce482"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "бекрумс",
+    "googleQuery": "бекрумс",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B1%D0%B5%D0%BA%D1%80%D1%83%D0%BC%D1%81",
+    "files": [
+      {
+        "file": "3b7bfcebd3311951.csv",
+        "sha256": "9abc1563c7327b24397ad810778858eec4a74f482cb1fcd5e22d089692290c44"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "панч",
+    "googleQuery": "панч",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BF%D0%B0%D0%BD%D1%87",
+    "files": [
+      {
+        "file": "3ae8d59949b34939.csv",
+        "sha256": "a6fe0c157445e474ca074008b82130307f2bbf6312cc6434845da96df254a399"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "милан — кортина",
+    "googleQuery": "милан — кортина",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%BC%D0%B8%D0%BB%D0%B0%D0%BD%20%E2%80%94%20%D0%BA%D0%BE%D1%80%D1%82%D0%B8%D0%BD%D0%B0",
+    "files": [
+      {
+        "file": "690a2e20fa61d754.csv",
+        "sha256": "302d6e01c95bfb7dabdea8a3cab142beffaa1b4d507e466dc631f5f0f68df6cd"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  },
+  {
+    "query": "бангаранга",
+    "googleQuery": "бангаранга",
+    "status": "available",
+    "region": "RU",
+    "searchType": "web",
+    "category": "all",
+    "points": 275,
+    "firstMonth": "2004-01",
+    "lastMonth": "2026-11",
+    "partialMonth": "2026-11",
+    "sourceUrl": "https://trends.google.com/trends/explore?date=all&geo=RU&q=%D0%B1%D0%B0%D0%BD%D0%B3%D0%B0%D1%80%D0%B0%D0%BD%D0%B3%D0%B0",
+    "files": [
+      {
+        "file": "5ad3413d2bdc6297.csv",
+        "sha256": "4bf927a7638873c7bfcbba9e3221754990dfee57a9ce5ccd6aca0c48588fe8ff"
+      }
+    ],
+    "retrieved": "2026-11-05/06"
+  }
+]

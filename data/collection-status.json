@@ -1,0 +1,11 @@
+{
+  "state": "complete",
+  "observed": 180,
+  "api_series": 178,
+  "web_csv_series": 2,
+  "google_series": 180,
+  "updated": "2026-11-06T06:41:06.226151+00:00",
+  "validation": "180 words; complete monthly coverage; source values, CSV hashes and HTML payload verified",
+  "budget_file": "collection-budget.json",
+  "resolved": "ProtoJSON defaults handled; invalid responses stop the worker; final two series imported from Russian Wordstat CSV exports."
+}

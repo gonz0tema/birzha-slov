@@ -1,0 +1,16 @@
+# Local credentials and collector runtime files
+.env
+.env.*
+*.pem
+*.key
+*.log
+*.tmp
+data/wordstat/attempts.json
+
+# Python and editor state
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+.vscode/
+.idea/

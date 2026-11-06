@@ -1,0 +1,1624 @@
+[
+  {
+    "query": "проблема 2000",
+    "status": "downloaded",
+    "file": "47b3a64e26a88b91.csv",
+    "retrieved": "2026-11-05",
+    "region": "RU"
+  },
+  {
+    "query": "матрица",
+    "status": "downloaded",
+    "file": "d760d3431815ee5c.csv",
+    "retrieved": "2026-11-05",
+    "region": "RU"
+  },
+  {
+    "query": "аська",
+    "status": "downloaded",
+    "file": "284d77fd261a8e20.csv",
+    "retrieved": "2026-11-05",
+    "region": "RU"
+  },
+  {
+    "query": "симс",
+    "status": "retry_required",
+    "reason": "Error: Error: Could not check the click target's shadow root\nwaiting on click for selector internal:role=button[name=\"file_download\"s] >> nth=0\nLocator diagnostics: {\"kind\":\"no_mat"
+  },
+  {
+    "query": "плейстейшен 2",
+    "status": "retry_required",
+    "reason": "Error: Error: Could not check the click target's shadow root\nwaiting on click for selector internal:role=button[name=\"file_download\"s] >> nth=0\nLocator diagnostics: {\"kind\":\"no_mat"
+  },
+  {
+    "query": "контр-страйк",
+    "status": "downloaded",
+    "file": "c44f933f652e2128.csv",
+    "retrieved": "2026-11-05",
+    "region": "RU"
+  },
+  {
+    "query": "алсу",
+    "status": "downloaded",
+    "file": "509f7e5f12ef3f0b.csv",
+    "retrieved": "2026-11-05",
+    "region": "RU"
+  },
+  {
+    "query": "евровидение",
+    "status": "retry_required",
+    "reason": "Error: Error: Could not check the click target's shadow root\nwaiting on click for selector internal:role=button[name=\"file_download\"s] >> nth=0\nLocator diagnostics: {\"kind\":\"no_mat"
+  },
+  {
+    "query": "мп3",
+    "status": "downloaded",
+    "file": "e0bbcbc0673959f9.csv",
+    "retrieved": "2026-11-05",
+    "region": "RU"
+  },
+  {
+    "query": "масяня",
+    "status": "downloaded",
+    "file": "dae2bf700d2cf8ae.csv",
+    "retrieved": "2026-11-05",
+    "region": "RU"
+  },
+  {
+    "query": "жж",
+    "status": "downloaded",
+    "file": "5e1c061eda965b09.csv",
+    "retrieved": "2026-11-05",
+    "region": "RU"
+  },
+  {
+    "query": "виндоус хп",
+    "status": "downloaded",
+    "file": "931cf41b4b1a74a2.csv",
+    "retrieved": "2026-11-05",
+    "region": "RU"
+  },
+  {
+    "query": "айпод",
+    "status": "downloaded",
+    "file": "278fd6f217acdf2d.csv",
+    "retrieved": "2026-11-05",
+    "region": "RU"
+  },
+  {
+    "query": "за стеклом",
+    "status": "downloaded",
+    "file": "78efee6091e015b7.csv",
+    "retrieved": "2026-11-05",
+    "region": "RU"
+  },
+  {
+    "query": "алсу",
+    "status": "downloaded",
+    "file": "509f7e5f12ef3f0b.csv",
+    "retrieved": "2026-11-05",
+    "region": "RU"
+  },
+  {
+    "query": "евровидение",
+    "status": "downloaded",
+    "file": "1bd0ee8f73b18fa5.csv",
+    "retrieved": "2026-11-05",
+    "region": "RU"
+  },
+  {
+    "query": "мп3",
+    "status": "downloaded",
+    "file": "e0bbcbc0673959f9.csv",
+    "retrieved": "2026-11-05",
+    "region": "RU"
+  },
+  {
+    "query": "масяня",
+    "status": "downloaded",
+    "file": "dae2bf700d2cf8ae.csv",
+    "retrieved": "2026-11-05",
+    "region": "RU"
+  },
+  {
+    "query": "жж",
+    "status": "downloaded",
+    "file": "5e1c061eda965b09.csv",
+    "retrieved": "2026-11-05",
+    "region": "RU"
+  },
+  {
+    "query": "симс",
+    "status": "downloaded",
+    "file": "18c47998381f5ace.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "плейстейшен 2",
+    "status": "downloaded",
+    "file": "ec2c6e5a2d5b6da8.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "последний герой",
+    "status": "downloaded",
+    "file": "1d6520bab3b4e703.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "фабрика звёзд",
+    "status": "downloaded",
+    "file": "f8d57808215e3531.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "гарри поттер",
+    "status": "downloaded",
+    "file": "d53f67e9559a3db7.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "флешмоб",
+    "status": "downloaded",
+    "file": "6fd970ad4e04fc36.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "стим",
+    "status": "downloaded",
+    "file": "894d0e9e6a4a8d9c.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "морровинд",
+    "status": "downloaded",
+    "file": "afe3d6b8fa0c856c.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "гта 3",
+    "status": "downloaded",
+    "file": "877d34989c0e2cec.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "ворлд оф варкрафт",
+    "status": "downloaded",
+    "file": "15df0f22a8998acf.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "халф-лайф 2",
+    "status": "downloaded",
+    "file": "265f3d9decd38d73.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "тату",
+    "status": "downloaded",
+    "file": "d59e596324e8744f.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "дом-2",
+    "status": "downloaded",
+    "file": "b0d4b673f34e90ff.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "ночной дозор",
+    "status": "downloaded",
+    "file": "9335c40e3a43d015.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "ютуб",
+    "status": "downloaded",
+    "file": "c4cb5c98221a22c5.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "турецкий гамбит",
+    "status": "downloaded",
+    "file": "e01a3506f2a266a0.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "адсл",
+    "status": "downloaded",
+    "file": "c4cdaf01ee83dadb.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "превед",
+    "status": "downloaded",
+    "file": "3191f53b44eae821.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "ктулху",
+    "status": "downloaded",
+    "file": "9115151a8a5e52d2.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "упячка",
+    "status": "downloaded",
+    "file": "e236e57fc81bdd81.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "вконтакте",
+    "status": "downloaded",
+    "file": "06dad9fecd6e7098.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "одноклассники",
+    "status": "downloaded",
+    "file": "3c24bf0a5b79612f.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "айфон",
+    "status": "downloaded",
+    "file": "6bcc0e4f3fa47a22.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "плейстейшен 3",
+    "status": "downloaded",
+    "file": "c136dd2919ebe16f.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "роблокс",
+    "status": "downloaded",
+    "file": "3c62c3318269aa0a.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "серебро",
+    "status": "downloaded",
+    "file": "d383453746a9d0f2.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "дима билан",
+    "status": "downloaded",
+    "file": "4c30e6a83b116e5e.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "аршавин",
+    "status": "downloaded",
+    "file": "a46133f732eca605.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "гус хиддинк",
+    "status": "downloaded",
+    "file": "f295e109ad08b635.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "гта 4",
+    "status": "downloaded",
+    "file": "d745da4042aecc32.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "симс 3",
+    "status": "downloaded",
+    "file": "9ffdfae46e58f12b.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "егэ",
+    "status": "downloaded",
+    "file": "82d667307aab9e56.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "свиной грипп",
+    "status": "downloaded",
+    "file": "09cee4aa2720967f.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "лига легенд",
+    "status": "downloaded",
+    "file": "09220dfcfae72598.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "айпад",
+    "status": "downloaded",
+    "file": "34353cc2562885ee.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "энгри бёрдс",
+    "status": "downloaded",
+    "file": "e16add260183ade3.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "трололо",
+    "status": "downloaded",
+    "file": "c71929f56426d712.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "президент.рф",
+    "status": "downloaded",
+    "file": "fa194a8671d0211c.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "фейсбук",
+    "status": "downloaded",
+    "file": "5f598063906e4ea7.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "чатрулетка",
+    "status": "downloaded",
+    "file": "7af4ac131a02a090.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "твиттер",
+    "status": "downloaded",
+    "file": "ee7898499095ac59.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "авито",
+    "status": "downloaded",
+    "file": "45d6b05c947d85c0.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "олимпиада",
+    "status": "downloaded",
+    "file": "be8b184c431c7723.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "+100500",
+    "status": "retry_required",
+    "reason": "U\n\t\t\t\t\t1547 pop up button (collapsed) more_vert, Secondary Actions: Expand\n\t\t\t\t\t\t1548 text more_vert\n\t\t\t\t1549 container Проанализировать запрос \"100500 скачать\"\n\t\t\t\t\t1550 link Description: 3 100500 скачать Сверхпопулярность, Value: trends.google.com/trends/explore?q=100500+%D1%81%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C&date=all&geo=RU\n\t\t\t\t\t1551 pop up button (collapsed) more_vert, Secondary Actions: Expand\n\t\t\t\t\t\t1552 text more_vert\n\t\t\t\t1553 container Проанализировать запрос \"100500 ютуб\"\n\t\t\t\t\t1554 link Description: 4 100500 ютуб Сверхпопулярность, Value: trends.google.com/trends/explore?q=100500+%D1%8E%D1%82%D1%83%D0%B1&date=all&geo=RU\n\t\t\t\t\t1555 pop up button (collapsed) more_vert, Secondary Actions: Expand\n\t\t\t\t\t\t1556 text more_vert\n\t\t\t\t1557 container Проанализировать запрос \"карамба\"\n\t\t\t\t\t1558 link Description: 5 карамба Сверхпопулярность, Value: trends.google.com/trends/explore?q=%D0%BA%D0%B0%D1%80%D0%B0%D0%BC%D0%B1%D0%B0&date=all&geo=RU\n\t\t\t\t\t1559 pop up button (collapsed) more_vert, Secondary Actions: Expand\n\t\t\t\t\t\t1560 text more_vert\n\t\t\t\t1561 button (disabled) Previous\n\t\t\t\t1562 text Запросы: 1–5 из 9 \n\t\t\t\t1563 button Next\n\nThe focused UI element is 65 button file_download, Help: CSV"
+  },
+  {
+    "query": "биглион",
+    "status": "downloaded",
+    "file": "a93d47913a15d397.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "майнкрафт",
+    "status": "downloaded",
+    "file": "01da2991cf274b3b.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "твич",
+    "status": "downloaded",
+    "file": "fc6fead9d390a8cc.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "гангнам стайл",
+    "status": "downloaded",
+    "file": "01ba793e4986fd20.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "бурановские бабушки",
+    "status": "downloaded",
+    "file": "9adc67a96f0457a3.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "телеграм",
+    "status": "downloaded",
+    "file": "ab8131c98aa35a0c.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "дота 2",
+    "status": "downloaded",
+    "file": "8ef31689288a2d35.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "гта 5",
+    "status": "downloaded",
+    "file": "6d28bfe5e0eec7d7.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "плейстейшен 4",
+    "status": "downloaded",
+    "file": "98941de1f0f74a2b.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "челябинский метеорит",
+    "status": "downloaded",
+    "file": "470b2f41281efac4.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "гарлем шейк",
+    "status": "downloaded",
+    "file": "4b823228ac6045f2.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "биткоин",
+    "status": "downloaded",
+    "file": "9ce83eab9a4e54c2.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "сочи",
+    "status": "downloaded",
+    "file": "f73d8750441f38d6.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "кончита вурст",
+    "status": "downloaded",
+    "file": "3c8b3966e6c1fd30.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "айс бакет челлендж",
+    "status": "downloaded",
+    "file": "c65dfdea22474130.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "игра престолов",
+    "status": "downloaded",
+    "file": "ee5e7037741be882.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "как приручить дракона",
+    "status": "downloaded",
+    "file": "d5c86a456b029b8b.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "малефисента",
+    "status": "downloaded",
+    "file": "82a06b39b1b07ec8.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "волк с уолл-стрит",
+    "status": "downloaded",
+    "file": "a647a534372cd16e.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "чемпионат мира по хоккею",
+    "status": "downloaded",
+    "file": "c04838c6d04f1ebc.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "карл",
+    "status": "downloaded",
+    "file": "06928c169a3f29ae.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "ничоси",
+    "status": "downloaded",
+    "file": "4fc5da11a392bb61.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "третье сентября",
+    "status": "downloaded",
+    "file": "d9372836e556e6e5.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "гарольд, скрывающий боль",
+    "status": "downloaded",
+    "file": "b311a72ac08d3ed8.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "пепе",
+    "status": "downloaded",
+    "file": "f58464c532f98b4a.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "сине-чёрное платье",
+    "status": "downloaded",
+    "file": "495edadf21a49a88.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "дискорд",
+    "status": "downloaded",
+    "file": "dd5a1b0bcf667728.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "крафтовый",
+    "status": "downloaded",
+    "file": "15bac7420047cb86.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "покемон го",
+    "status": "downloaded",
+    "file": "981379e708737702.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "вейп",
+    "status": "downloaded",
+    "file": "895d0b84ecc3857c.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "дратути",
+    "status": "downloaded",
+    "file": "25b0c1b1e46edbe1.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "патимейкер",
+    "status": "downloaded",
+    "file": "47efe3962d1f8e5b.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "рофл",
+    "status": "downloaded",
+    "file": "5e3973fcc34f5f71.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "сергей лазарев",
+    "status": "downloaded",
+    "file": "f39831fe521ee794.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "джамала",
+    "status": "downloaded",
+    "file": "9a65d3330a710173.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "спиннер",
+    "status": "downloaded",
+    "file": "890cedb60b69a07a.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "ждун",
+    "status": "downloaded",
+    "file": "ea5bd4c32bc921ab.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "это фиаско, братан",
+    "status": "downloaded",
+    "file": "bbcd3ec2afb0f2be.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "на донышке",
+    "status": "downloaded",
+    "file": "31d518df8a1dbc3e.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "вжух",
+    "status": "downloaded",
+    "file": "1afa2b9d3c595833.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "эщкере",
+    "status": "downloaded",
+    "file": "86af68f8c8c8f01f.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "фортнайт",
+    "status": "downloaded",
+    "file": "eef2e9760ecc6664.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "нинтендо свитч",
+    "status": "downloaded",
+    "file": "7ffffb0b78d5c213.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU"
+  },
+  {
+    "query": "стим",
+    "status": "downloaded",
+    "file": "894d0e9e6a4a8d9c.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "стим"
+  },
+  {
+    "query": "тату",
+    "status": "downloaded",
+    "file": "d59e596324e8744f.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "тату"
+  },
+  {
+    "query": "ютуб",
+    "status": "downloaded",
+    "file": "c4cb5c98221a22c5.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "ютуб"
+  },
+  {
+    "query": "вконтакте",
+    "status": "downloaded",
+    "file": "06dad9fecd6e7098.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "вконтакте"
+  },
+  {
+    "query": "одноклассники",
+    "status": "downloaded",
+    "file": "3c24bf0a5b79612f.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "одноклассники"
+  },
+  {
+    "query": "айфон",
+    "status": "downloaded",
+    "file": "6bcc0e4f3fa47a22.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "айфон"
+  },
+  {
+    "query": "роблокс",
+    "status": "downloaded",
+    "file": "3c62c3318269aa0a.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "роблокс"
+  },
+  {
+    "query": "серебро",
+    "status": "downloaded",
+    "file": "d383453746a9d0f2.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "серебро"
+  },
+  {
+    "query": "аршавин",
+    "status": "downloaded",
+    "file": "a46133f732eca605.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "аршавин"
+  },
+  {
+    "query": "гта 4",
+    "status": "downloaded",
+    "file": "d745da4042aecc32.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "гта 4"
+  },
+  {
+    "query": "симс 3",
+    "status": "downloaded",
+    "file": "9ffdfae46e58f12b.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "симс 3"
+  },
+  {
+    "query": "егэ",
+    "status": "downloaded",
+    "file": "82d667307aab9e56.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "егэ"
+  },
+  {
+    "query": "лига легенд",
+    "status": "downloaded",
+    "file": "09220dfcfae72598.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "лига легенд"
+  },
+  {
+    "query": "айпад",
+    "status": "downloaded",
+    "file": "34353cc2562885ee.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "айпад"
+  },
+  {
+    "query": "фейсбук",
+    "status": "downloaded",
+    "file": "5f598063906e4ea7.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "фейсбук"
+  },
+  {
+    "query": "твиттер",
+    "status": "downloaded",
+    "file": "ee7898499095ac59.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "твиттер"
+  },
+  {
+    "query": "авито",
+    "status": "downloaded",
+    "file": "45d6b05c947d85c0.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "авито"
+  },
+  {
+    "query": "олимпиада",
+    "status": "downloaded",
+    "file": "be8b184c431c7723.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "олимпиада"
+  },
+  {
+    "query": "+100500",
+    "status": "downloaded",
+    "file": "d1fa2e0937dc0516.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "100500"
+  },
+  {
+    "query": "биглион",
+    "status": "downloaded",
+    "file": "a93d47913a15d397.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "биглион"
+  },
+  {
+    "query": "майнкрафт",
+    "status": "downloaded",
+    "file": "01da2991cf274b3b.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "майнкрафт"
+  },
+  {
+    "query": "твич",
+    "status": "downloaded",
+    "file": "fc6fead9d390a8cc.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "твич"
+  },
+  {
+    "query": "телеграм",
+    "status": "downloaded",
+    "file": "ab8131c98aa35a0c.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "телеграм"
+  },
+  {
+    "query": "дота 2",
+    "status": "downloaded",
+    "file": "8ef31689288a2d35.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "дота 2"
+  },
+  {
+    "query": "гта 5",
+    "status": "downloaded",
+    "file": "6d28bfe5e0eec7d7.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "гта 5"
+  },
+  {
+    "query": "биткоин",
+    "status": "downloaded",
+    "file": "9ce83eab9a4e54c2.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "биткоин"
+  },
+  {
+    "query": "сочи",
+    "status": "downloaded",
+    "file": "f73d8750441f38d6.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "сочи"
+  },
+  {
+    "query": "кончита вурст",
+    "status": "downloaded",
+    "file": "3c8b3966e6c1fd30.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "кончита вурст"
+  },
+  {
+    "query": "айс бакет челлендж",
+    "status": "downloaded",
+    "file": "c65dfdea22474130.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "айс бакет челлендж"
+  },
+  {
+    "query": "игра престолов",
+    "status": "downloaded",
+    "file": "ee5e7037741be882.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "игра престолов"
+  },
+  {
+    "query": "как приручить дракона",
+    "status": "downloaded",
+    "file": "d5c86a456b029b8b.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "как приручить дракона"
+  },
+  {
+    "query": "малефисента",
+    "status": "downloaded",
+    "file": "82a06b39b1b07ec8.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "малефисента"
+  },
+  {
+    "query": "волк с уолл-стрит",
+    "status": "downloaded",
+    "file": "a647a534372cd16e.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "волк с уолл-стрит"
+  },
+  {
+    "query": "чемпионат мира по хоккею",
+    "status": "downloaded",
+    "file": "c04838c6d04f1ebc.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "чемпионат мира по хоккею"
+  },
+  {
+    "query": "карл",
+    "status": "downloaded",
+    "file": "06928c169a3f29ae.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "карл"
+  },
+  {
+    "query": "кубок конфедераций",
+    "status": "downloaded",
+    "file": "c914ef2f7db3ba87.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "кубок конфедераций"
+  },
+  {
+    "query": "слайм",
+    "status": "downloaded",
+    "file": "b87ca414ec932294.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "слайм"
+  },
+  {
+    "query": "сквиши",
+    "status": "downloaded",
+    "file": "3ff9d0f2da30935e.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "сквиши"
+  },
+  {
+    "query": "кринж",
+    "status": "downloaded",
+    "file": "cfdac313ecc08121.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "кринж"
+  },
+  {
+    "query": "чемпионат мира по футболу",
+    "status": "downloaded",
+    "file": "b26a181971e48662.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "чемпионат мира по футболу"
+  },
+  {
+    "query": "акинфеев",
+    "status": "downloaded",
+    "file": "93c33af54af7d641.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "акинфеев"
+  },
+  {
+    "query": "дзюба",
+    "status": "downloaded",
+    "file": "db1e9ab2b4ed928a.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "дзюба"
+  },
+  {
+    "query": "головин",
+    "status": "downloaded",
+    "file": "4cca2d364bfd9751.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "головин"
+  },
+  {
+    "query": "хабиб",
+    "status": "downloaded",
+    "file": "41d75e1f47a59a51.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "хабиб"
+  },
+  {
+    "query": "сын маминой подруги",
+    "status": "downloaded",
+    "file": "28186cf4365eab09.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "сын маминой подруги"
+  },
+  {
+    "query": "чернобыль",
+    "status": "downloaded",
+    "file": "6ce9a939cd0390ac.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "чернобыль"
+  },
+  {
+    "query": "фонк",
+    "status": "downloaded",
+    "file": "73571db2fa858374.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "фонк"
+  },
+  {
+    "query": "глэмпинг",
+    "status": "downloaded",
+    "file": "56fc3d35a75b6e9b.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "глэмпинг"
+  },
+  {
+    "query": "симп",
+    "status": "downloaded",
+    "file": "091c212caf3d7d72.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "симп"
+  },
+  {
+    "query": "фудпорн",
+    "status": "downloaded",
+    "file": "98fcbd3fff782214.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "фудпорн"
+  },
+  {
+    "query": "коронавирус",
+    "status": "downloaded",
+    "file": "c655aa14239cae0b.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "коронавирус"
+  },
+  {
+    "query": "самоизоляция",
+    "status": "downloaded",
+    "file": "b2f7803d818765b4.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "самоизоляция"
+  },
+  {
+    "query": "локдаун",
+    "status": "downloaded",
+    "file": "bd410ed98d03f2ee.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "локдаун"
+  },
+  {
+    "query": "маска",
+    "status": "downloaded",
+    "file": "03cf8634624472a0.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "маска"
+  },
+  {
+    "query": "антисептик",
+    "status": "downloaded",
+    "file": "be395646a29aa39f.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "антисептик"
+  },
+  {
+    "query": "зум",
+    "status": "downloaded",
+    "file": "3e4f3f41efac0a88.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "зум"
+  },
+  {
+    "query": "облако",
+    "status": "downloaded",
+    "file": "92292b2c626f0cbc.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "облако"
+  },
+  {
+    "query": "амонг ас",
+    "status": "downloaded",
+    "file": "a9bfb6a9d43e153e.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "амонг ас"
+  },
+  {
+    "query": "геншин",
+    "status": "downloaded",
+    "file": "67aa5dafc0b59ae0.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "геншин"
+  },
+  {
+    "query": "плейстейшен 5",
+    "status": "downloaded",
+    "file": "20a44ad15ea14cd8.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "плейстейшен 5"
+  },
+  {
+    "query": "ход королевы",
+    "status": "downloaded",
+    "file": "c0f590942b1660c4.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "ход королевы"
+  },
+  {
+    "query": "литл биг",
+    "status": "downloaded",
+    "file": "edbdc957e132747b.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "литл биг"
+  },
+  {
+    "query": "поп-ит",
+    "status": "downloaded",
+    "file": "54e3d13f3f4b74d4.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "поп-ит"
+  },
+  {
+    "query": "симпл-димпл",
+    "status": "downloaded",
+    "file": "7cefedeb27f84791.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "симпл-димпл"
+  },
+  {
+    "query": "клабхаус",
+    "status": "downloaded",
+    "file": "cc3689335782febf.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "клабхаус"
+  },
+  {
+    "query": "нфт",
+    "status": "downloaded",
+    "file": "f5036eee6e934951.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "нфт"
+  },
+  {
+    "query": "рыбов",
+    "status": "downloaded",
+    "file": "716f6e7a61eae948.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "рыбов"
+  },
+  {
+    "query": "удивлённый багз банни",
+    "status": "downloaded",
+    "file": "ed9cc06b6aabcfc3.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "удивлённый багз банни"
+  },
+  {
+    "query": "о, повезло, повезло",
+    "status": "downloaded",
+    "file": "36cd517ea8525a2e.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "о, повезло, повезло"
+  },
+  {
+    "query": "манижа",
+    "status": "downloaded",
+    "file": "5d8dab6efe40306a.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "манижа"
+  },
+  {
+    "query": "пцр-тест",
+    "status": "downloaded",
+    "file": "df6b44e270300968.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "пцр-тест"
+  },
+  {
+    "query": "евро-2020",
+    "status": "downloaded",
+    "file": "7b91085988943a39.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "евро-2020"
+  },
+  {
+    "query": "хагги вагги",
+    "status": "downloaded",
+    "file": "ed5206d99b55271a.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "хагги вагги"
+  },
+  {
+    "query": "киси миси",
+    "status": "downloaded",
+    "file": "967befa347b4f671.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "киси миси"
+  },
+  {
+    "query": "вордл",
+    "status": "downloaded",
+    "file": "4bbc6bef671ace83.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "вордл"
+  },
+  {
+    "query": "кинн",
+    "status": "downloaded",
+    "file": "0a7abf426c60ae4f.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "кинн"
+  },
+  {
+    "query": "нейросеть",
+    "status": "downloaded",
+    "file": "a1312fd2c7ff2424.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "нейросеть"
+  },
+  {
+    "query": "чатгпт",
+    "status": "downloaded",
+    "file": "c6707c0579b20a27.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "чатгпт"
+  },
+  {
+    "query": "миджорни",
+    "status": "downloaded",
+    "file": "9d67bfb11fe04305.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "миджорни"
+  },
+  {
+    "query": "чушпан",
+    "status": "downloaded",
+    "file": "3eed7430c1bb712f.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "чушпан"
+  },
+  {
+    "query": "скибиди-туалет",
+    "status": "downloaded",
+    "file": "a7e4638bb128a323.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "скибиди-туалет"
+  },
+  {
+    "query": "барбенгеймер",
+    "status": "downloaded",
+    "file": "127ac1ac5c7ead83.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "барбенгеймер"
+  },
+  {
+    "query": "промпт",
+    "status": "downloaded",
+    "file": "8ad48733f33c62c8.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "промпт"
+  },
+  {
+    "query": "база",
+    "status": "downloaded",
+    "file": "82ad6f7feacd5e33.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "база"
+  },
+  {
+    "query": "имба",
+    "status": "downloaded",
+    "file": "3684606894c35df1.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "имба"
+  },
+  {
+    "query": "скуф",
+    "status": "downloaded",
+    "file": "80888a513b7b933e.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "скуф"
+  },
+  {
+    "query": "квадробика",
+    "status": "downloaded",
+    "file": "9dc3002197df393f.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "квадробика"
+  },
+  {
+    "query": "тапать хомяка",
+    "status": "downloaded",
+    "file": "bd43d838f402dc69.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "тапать хомяка"
+  },
+  {
+    "query": "альтушка",
+    "status": "downloaded",
+    "file": "d4021ea0bffb793f.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "альтушка"
+  },
+  {
+    "query": "пикми",
+    "status": "downloaded",
+    "file": "4245119dcb405eef.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "пикми"
+  },
+  {
+    "query": "сигма",
+    "status": "downloaded",
+    "file": "73f04f45deb2a71c.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "сигма"
+  },
+  {
+    "query": "хоббихорсинг",
+    "status": "downloaded",
+    "file": "7345c5490e513d44.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "хоббихорсинг"
+  },
+  {
+    "query": "вайб",
+    "status": "downloaded",
+    "file": "0f4a816a1711d435.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "вайб"
+  },
+  {
+    "query": "чиназес",
+    "status": "downloaded",
+    "file": "415fe820ff678d68.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "чиназес"
+  },
+  {
+    "query": "чилл гай",
+    "status": "downloaded",
+    "file": "11c318e0fd1ea268.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "чилл гай"
+  },
+  {
+    "query": "дубайский шоколад",
+    "status": "downloaded",
+    "file": "a4eab4d14d002edd.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "дубайский шоколад"
+  },
+  {
+    "query": "лабубу",
+    "status": "downloaded",
+    "file": "28bb185338ea6964.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "лабубу"
+  },
+  {
+    "query": "итальянский брейнрот",
+    "status": "downloaded",
+    "file": "77765f9ab019301e.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "итальянский брейнрот"
+  },
+  {
+    "query": "нейрослоп",
+    "status": "downloaded",
+    "file": "8ab585c51dd0a88c.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "нейрослоп"
+  },
+  {
+    "query": "вайбкодинг",
+    "status": "downloaded",
+    "file": "7c29fef020e9070b.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "вайбкодинг"
+  },
+  {
+    "query": "зумер",
+    "status": "downloaded",
+    "file": "62f76c248179e07b.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "зумер"
+  },
+  {
+    "query": "сикс-севен",
+    "status": "downloaded",
+    "file": "cb1213933a205dd1.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "сикс-севен"
+  },
+  {
+    "query": "черемша",
+    "status": "downloaded",
+    "file": "5208f4e7b2efaedf.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "черемша"
+  },
+  {
+    "query": "бурмалда",
+    "status": "downloaded",
+    "file": "e8e477865610ffca.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "бурмалда"
+  },
+  {
+    "query": "котость",
+    "status": "downloaded",
+    "file": "98ab5ce2bd787d71.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "котость"
+  },
+  {
+    "query": "нишевость",
+    "status": "downloaded",
+    "file": "1cefbd79c959338a.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "нишевость"
+  },
+  {
+    "query": "луксмаксинг",
+    "status": "downloaded",
+    "file": "48a7d2840b59beda.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "луксмаксинг"
+  },
+  {
+    "query": "бекрумс",
+    "status": "downloaded",
+    "file": "3b7bfcebd3311951.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "бекрумс"
+  },
+  {
+    "query": "панч",
+    "status": "downloaded",
+    "file": "3ae8d59949b34939.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "панч"
+  },
+  {
+    "query": "милан — кортина",
+    "status": "downloaded",
+    "file": "690a2e20fa61d754.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "милан — кортина"
+  },
+  {
+    "query": "бангаранга",
+    "status": "downloaded",
+    "file": "5ad3413d2bdc6297.csv",
+    "retrieved": "2026-11-06",
+    "region": "RU",
+    "googleQuery": "бангаранга"
+  }
+]

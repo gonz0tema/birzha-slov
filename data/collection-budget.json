@@ -1,0 +1,15 @@
+{
+  "maximum_calls": 250,
+  "attempted_calls_upper_bound": 234,
+  "price_rub_per_call": 0.02,
+  "cost_upper_bound_rub": 4.68,
+  "maximum_rub": 5,
+  "initial_attempts_upper_bound": 90,
+  "worker_successful_calls": 90,
+  "worker_schema_errors": 53,
+  "worker_http_errors": 1,
+  "web_csv_downloads": 2,
+  "billing_verified": false,
+  "updated": "2026-11-06T06:41:06.226151+00:00",
+  "pricing_source": "https://aistudio.yandex.ru/ru/docs/search-api/pricing"
+}
