@@ -5,7 +5,7 @@ const seams=JSON.parse(fs.readFileSync(path.join(root,'data/game-seams.json'),'u
 const code=html.split('<script>')[1].split('</script>')[0];
 const elements=new Map(),storage=new Map();
 const noop=()=>{};const context=new Proxy({createLinearGradient:()=>({addColorStop:noop})},{get:(o,k)=>o[k]||noop,set:(o,k,v)=>(o[k]=v,true)});
-function element(id){if(!elements.has(id))elements.set(id,{id,value:id==='qty'?'1':'',checked:false,open:false,textContent:'',innerHTML:'',style:{},classList:{add:noop,remove:noop,toggle:noop},getBoundingClientRect:()=>({width:600,height:220,left:0}),getContext:()=>context,showModal(){this.open=true},close(){this.open=false}});return elements.get(id)}
+function element(id){if(!elements.has(id))elements.set(id,{id,value:id==='qty'?'1':'',checked:false,open:false,textContent:'',innerHTML:'',style:{},addEventListener:noop,classList:{add:noop,remove:noop,toggle:noop},getBoundingClientRect:()=>({width:600,height:220,left:0}),getContext:()=>context,showModal(){this.open=true},close(){this.open=false}});return elements.get(id)}
 const sandbox={console,performance:{now:()=>0},requestAnimationFrame:noop,setTimeout:noop,clearTimeout:noop,window:{devicePixelRatio:1,addEventListener:noop},document:{hidden:false,getElementById:element,querySelectorAll:()=>[],querySelector:()=>null,addEventListener:noop,activeElement:{tagName:'BODY'}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},assert};
 vm.createContext(sandbox);vm.runInContext(code,sandbox);
 vm.runInContext(`
@@ -18,7 +18,7 @@ const future=assets.find(a=>a.name==='Чатгпт');pick(future.id);assert.equa
 $('qty').value='0.5';const cash=g.cash;trade(false);assert.equal(g.hold[0].n,.5);trade(true);assert(Math.abs(g.cash-cash)<1e-6);assert(!g.hold[0]);
 $('qty').value='0';trade(false);assert.equal(g.cash,cash);
 assert(!$('feed').innerHTML.includes('chips'));assert(!$('assetmeta').textContent.includes('2024'));
-for(let i=0;i<TOTAL;i++){advance();assert(Number.isFinite(worth()));assert(g.cash>=0);}
+for(let i=0;i<TOTAL;i++){advance();if(g.pendingEpoch)resolveEpoch(false);assert(Number.isFinite(worth()));assert(g.cash>=0);}
 assert(g.done);assert.equal(g.m,348);assert.equal(assets.filter(a=>a.born<=g.m).length,180);assert(events.every(e=>e.m<=g.m));
 const finalCash=g.cash;trade(false);assert.equal(g.cash,finalCash);assert.equal(read(KEY,null).v,2);assert.equal(read(RK,[]).length,1);
 reset();assert.equal(g.m,0);assert.equal(g.cash,INITIAL);assert.equal(Object.keys(g.hold).length,0);
@@ -31,6 +31,19 @@ speed=.25;frames(959);assert.equal(g.m,2);frames(1);assert.equal(g.m,3);
 speed=16;frames(14);assert.equal(g.m,3);frames(1);assert.equal(g.m,4);
 document.hidden=true;frames(240);assert.equal(g.m,4);document.hidden=false;
 speed=1;reset();
+// Every selected year starts with its own capital and only already-listed words.
+for(let y=1998;y<=2026;y++){reset(y);assert.equal(g.m,(y-1998)*12);assert.equal(g.startM,g.m);assert.equal(g.equity.length,1);assert.equal(g.cash,INITIAL);assert(assets[selected].born<=g.m);assert.equal(g.pendingEpoch,null);$('qty').value='.5';trade(false);assert.equal(g.equity.length,1);trade(true);assert.equal(g.equity.length,1);}
+reset(2000);g.m=35;g.equity=Array(12).fill(INITIAL);$('qty').value='.5';trade(false);const kept=g.hold[0].n;advance();assert.equal(g.m,36);assert.equal(g.pendingEpoch,36);assert(!running);assert.equal(read(KEY,null).pendingEpoch,36);const stoppedMonth=g.m;advance();assert.equal(g.m,stoppedMonth);setRunning(true);assert(!running);resolveEpoch(false);assert.equal(g.hold[0].n,kept);assert(running);assert.equal(g.pendingEpoch,null);const keptCash=g.cash;resolveEpoch(true);assert.equal(g.cash,keptCash);
+reset(2004);g.m=83;g.equity=Array(12).fill(INITIAL);$('qty').value='.5';trade(false);pick(1);$('qty').value='.25';trade(false);advance();assert.equal(g.pendingEpoch,84);const beforeCashout=worth(),soldCount=g.trades.length;resolveEpoch(true);assert.equal(Object.keys(g.hold).length,0);assert(Math.abs(g.cash-beforeCashout)<1e-6);assert.equal(g.trades.length,soldCount+2);assert(g.trades.slice(-2).every(t=>t.sell&&t.epoch));assert.equal(g.equity.length,13);assert.equal(g.equity.at(-1),g.cash);
+reset(2025);for(let i=0;i<24;i++){advance();if(g.pendingEpoch)resolveEpoch(false)}assert(g.done);assert.equal(g.equity.length,25);assert.equal(read(RK,[])[0].startYear!==undefined,true);
+reset();
+console.log('PASS: 29 start years; epoch pause, holding, multi-position liquidation, duplicate action guard, equity offsets and shorter game finish.');
 console.log('PASS: 60 seconds per month; pause, hidden tab and speeds 0.25x, 1x, 4x, 16x.');
 console.log('PASS: 720 source handovers; 180 assets, 210 news, 21 initial listings, locked assets, fractional trades, all 348 ticks, final score, records, saves and restart.');
 `,sandbox);
+// Re-open a saved game while an epoch choice is pending.
+vm.runInContext("reset(2000);g.m=35;g.equity=Array(12).fill(INITIAL);advance();assert.equal(g.pendingEpoch,36);",sandbox);
+vm.runInNewContext(code+`\nassert.equal(g.startM,24);assert.equal(g.pendingEpoch,36);$('continue').onclick();assert($('epoch').open);assert(!running);resolveEpoch(false);assert.equal(g.pendingEpoch,null);assert(running);console.log('PASS: pending epoch choice survives reload.');`,{...sandbox});
+// Old v2 saves have no selected start year; preserve them as 1998 games.
+const oldSave=JSON.parse(storage.get('slovo-game-v2'));delete oldSave.startM;delete oldSave.pendingEpoch;storage.set('slovo-game-v2',JSON.stringify(oldSave));
+vm.runInNewContext(code+`\nassert.equal(g.startM,0);assert.equal(g.pendingEpoch,null);console.log('PASS: existing saves without start year remain compatible.');`,{...sandbox});
