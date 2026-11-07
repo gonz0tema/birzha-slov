@@ -209,6 +209,15 @@ vm.runInNewContext(code+`assert.deepEqual(openTabs,[]);assert(!g.hardcore);`,{..
 console.log('PASS: tab order and closures survive reload; old saves, new games, invalid/future IDs and hardcore remain safe.');
 
 vm.runInNewContext(code+`
+reset();let pageScrollRequests=0;const workspace=$('workspace'),originalBounds=workspace.getBoundingClientRect,originalScroll=workspace.scrollIntoView;
+workspace.getBoundingClientRect=()=>({top:-100});workspace.scrollIntoView=()=>pageScrollRequests++;
+window.innerWidth=1280;pick(0);$('portfoliohome').onclick();activateTab(0);assert.equal(pageScrollRequests,0);
+window.innerWidth=600;$('portfoliohome').onclick();assert.equal(pageScrollRequests,1);
+workspace.getBoundingClientRect=originalBounds;workspace.scrollIntoView=originalScroll;window.innerWidth=1280;
+console.log('PASS: desktop tab changes never request vertical page scrolling; narrow-screen navigation still reveals the center.');
+`,{...sandbox});
+
+vm.runInNewContext(code+`
 reset();let prevented=0,stopped=0;const space={code:'Space',preventDefault(){prevented++},stopPropagation(){stopped++}};
 document.activeElement={tagName:'BUTTON'};const initialTrades=g.trades.length;
 handlePauseKey(space);assert(!running);handlePauseKey({...space,repeat:true});assert(!running);handlePauseKey(space);assert(running);assert.equal(g.trades.length,initialTrades);assert.equal(prevented,3);assert.equal(stopped,3);
