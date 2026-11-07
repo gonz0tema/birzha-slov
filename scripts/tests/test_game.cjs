@@ -185,3 +185,27 @@ reset();assert.equal(openTabs.length,0);assert.equal(centerView,'portfolio');
 console.log('PASS: newest tab next to home, no duplicates or reordering, background/active close, safe future-word guard and tab overflow controls.');
 `,{...sandbox});
 assert(!html.includes('id="marketcount"'));assert(!html.includes('data-filter="owned"'));assert(!html.includes('id="capital"'));assert(html.includes('prefers-reduced-motion:reduce'));
+
+// Reload from the actual serialized party, including changes made while paused.
+vm.runInNewContext(code+`
+reset(2010,false);setRunning(false);pick(0);pick(1);pick(4);pick(0);
+assert.deepEqual(read(KEY,null).openTabs,[4,1,0]);assert.equal(g.trades.length,0);
+`,{...sandbox});
+vm.runInNewContext(code+`
+assert.deepEqual(openTabs,[4,1,0]);assert.equal(centerView,'portfolio');assert.equal(g.startM,144);
+activateTab(1);closeTab(4);assert.deepEqual(read(KEY,null).openTabs,[1,0]);closeTab(1);assert.deepEqual(read(KEY,null).openTabs,[0]);
+`,{...sandbox});
+vm.runInNewContext(code+`
+assert.deepEqual(openTabs,[0]);reset();assert.deepEqual(read(KEY,null).openTabs,[]);
+`,{...sandbox});
+const tabSave=JSON.parse(storage.get('slovo-game-v2'));delete tabSave.openTabs;
+storage.set('slovo-game-v2',JSON.stringify(tabSave));
+vm.runInNewContext(code+`assert.deepEqual(openTabs,[]);assert.equal(g.cash,INITIAL);`,{...sandbox});
+tabSave.openTabs=[1,1,-1,999999,'0',0,null,2]; // Titanic is not available in January 1998.
+storage.set('slovo-game-v2',JSON.stringify(tabSave));
+vm.runInNewContext(code+`
+assert.deepEqual(openTabs,[1,0]);save();assert.deepEqual(read(KEY,null).openTabs,[1,0]);
+reset(1998,true);pick(0);assert.deepEqual(read(KEY,null),{hardcoreRestart:true});
+`,{...sandbox});
+vm.runInNewContext(code+`assert.deepEqual(openTabs,[]);assert(!g.hardcore);`,{...sandbox});
+console.log('PASS: tab order and closures survive reload; old saves, new games, invalid/future IDs and hardcore remain safe.');
