@@ -17,7 +17,7 @@ const seams=JSON.parse(fs.readFileSync(path.join(root,'data/game-seams.json'),'u
 const code=html.split('<script>')[1].split('</script>')[0];
 const elements=new Map(),storage=new Map();
 const noop=()=>{};const context=new Proxy({createLinearGradient:()=>({addColorStop:noop})},{get:(o,k)=>o[k]||noop,set:(o,k,v)=>(o[k]=v,true)});
-function element(id){if(!elements.has(id))elements.set(id,{id,value:id==='qty'?'1':'',checked:false,open:false,textContent:'',innerHTML:'',offsetHeight:220,offsetWidth:340,focus:noop,style:{setProperty:noop},setAttribute:noop,addEventListener:noop,classList:{add:noop,remove:noop,toggle:noop},getBoundingClientRect:()=>({width:600,height:220,left:20,top:100,right:620,bottom:320}),getContext:()=>context,showModal(){this.open=true},close(){this.open=false}});return elements.get(id)}
+function element(id){if(!elements.has(id))elements.set(id,{id,value:id==='qty'?'1':'',checked:false,open:false,textContent:'',innerHTML:'',offsetHeight:220,offsetWidth:340,focus:noop,scrollIntoView:noop,scrollBy:noop,scrollLeft:0,clientWidth:500,scrollWidth:500,style:{setProperty:noop},setAttribute:noop,addEventListener:noop,classList:{add:noop,remove:noop,toggle:noop},getBoundingClientRect:()=>({width:600,height:220,left:20,top:100,right:620,bottom:320}),getContext:()=>context,showModal(){this.open=true},close(){this.open=false}});return elements.get(id)}
 const sandbox={console,performance:{now:()=>0},requestAnimationFrame:noop,setTimeout:noop,clearTimeout:noop,setInterval:noop,window:{devicePixelRatio:1,innerWidth:1280,innerHeight:800,scrollY:0,scrollTo:noop,addEventListener:noop,removeEventListener:noop},document:{body:{classList:{toggle:noop}},documentElement:{style:{overflow:''}},hidden:false,getElementById:element,querySelectorAll:selector=>selector==='[data-speed]'?['0.25','1','4','16'].map(speed=>{const b=element('speed'+speed);b.dataset={speed};return b}):[],querySelector:()=>null,addEventListener:noop,activeElement:{tagName:'BODY'}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},assert};
 vm.createContext(sandbox);vm.runInContext(code,sandbox);
 vm.runInContext(`
@@ -154,18 +154,34 @@ assert(html.includes('inputmode="decimal"'));assert(!html.includes('id="sellall"
 // The portfolio is home; navigation never executes a trade or loses its form.
 vm.runInNewContext(code+`
 assert.equal(centerView,'portfolio');assert(!$('portfoliopanel').hidden);assert($('assetpanel').hidden);
-reset(2010,false);assert.equal(centerView,'portfolio');assert($('assetview').hidden);assert.equal(equityPoints.length,1);
+reset(2010,false);assert.equal(centerView,'portfolio');assert.equal(openTabs.length,0);assert.equal(equityPoints.length,1);
 assert(draw($('equity'),[0,0],'#c8ff80',true,g.startM).every(point=>point.every(Number.isFinite)));
-pick(0);assert.equal(centerView,'asset');assert(!$('assetpanel').hidden);assert($('portfoliopanel').hidden);assert(!$('assetview').hidden);
+pick(0);assert.equal(centerView,'asset');assert(!$('assetpanel').hidden);assert($('portfoliopanel').hidden);assert(openTabs.includes(0));
 $('qty').value='.125';$('tradeexecute').onclick();assert.equal(centerView,'asset');assert(g.hold[0]);
 const tradesBeforeHome=g.trades.length;$('sell').onclick();$('qty').value='.125';$('portfoliohome').onclick();
 assert.equal(centerView,'portfolio');assert.equal($('homecapital').textContent,fmt(worth()));assert($('holdings').innerHTML.includes('data-id="0"'));
 advance();assert.equal(centerView,'portfolio');assert.equal(equityPoints.length,2);assert.equal($('homecapital').textContent,fmt(worth()));
 $('equity').onpointermove({clientX:620});assert($('equitytip').textContent.includes('2010'));assert($('equitytip').textContent.includes(fmt(g.equity.at(-1))));
-$('assetview').onclick();assert.equal(centerView,'asset');assert.equal(tradeSide,'sell');assert.equal($('qty').value,'.125');assert.equal(g.trades.length,tradesBeforeHome);
+activateTab(0);assert.equal(centerView,'asset');assert.equal(tradeSide,'sell');assert.equal($('qty').value,'.125');assert.equal(g.trades.length,tradesBeforeHome);
 $('tradeexecute').onclick();assert(!g.hold[0]);assert.equal(centerView,'asset');
 $('portfoliohome').onclick();$('holdings').onclick({target:{closest:()=>({dataset:{id:'1'}})}});assert.equal(selected,1);assert.equal(centerView,'asset');
 reset(1998,false);startTutorial();tourIndex=2;renderTutorial();assert(!$('assetpanel').hidden);tourIndex=4;renderTutorial();assert(!$('portfoliopanel').hidden);finishTutorial();assert.equal(centerView,'portfolio');
 pick(0);startTutorial();tourIndex=4;renderTutorial();finishTutorial();assert.equal(centerView,'asset');
 console.log('PASS: portfolio home, word navigation, persistent trade form, full-sale view, capital history and tutorial view switching.');
 `,{...sandbox});
+
+vm.runInNewContext(code+`
+reset(2010,false);pick(0);pick(1);pick(4);assert.deepEqual(openTabs,[4,1,0]);
+pick(1);assert.deepEqual(openTabs,[4,1,0]);assert.equal(selected,1);
+$('qty').value='.25';closeTab(4);assert.equal(selected,1);assert.equal(centerView,'asset');assert.equal($('qty').value,'.25');assert.deepEqual(openTabs,[1,0]);
+closeTab(1);assert.equal(centerView,'portfolio');assert.deepEqual(openTabs,[0]);
+activateTab(0);assert.equal(centerView,'asset');assert.equal(selected,0);assert.equal(g.trades.length,0);
+closeTab(0);assert.equal(centerView,'portfolio');assert.equal(openTabs.length,0);
+pick(1);pick(0);assert.deepEqual(openTabs,[0,1]);$('portfoliohome').onclick();closeTab(1);assert.equal(centerView,'portfolio');assert.deepEqual(openTabs,[0]);
+const futureTab=assets.find(a=>a.born>g.m);pick(futureTab.id);assert.deepEqual(openTabs,[0]);
+const strip=$('wordtabs');strip.clientWidth=250;strip.scrollWidth=750;strip.scrollLeft=0;updateTabScroll();assert(!$('tabsright').hidden);assert($('tabsleft').disabled);assert(!$('tabsright').disabled);
+strip.scrollLeft=500;updateTabScroll();assert($('tabsright').disabled);assert(!$('tabsleft').disabled);strip.scrollWidth=250;strip.scrollLeft=0;updateTabScroll();assert($('tabsleft').hidden&&$('tabsright').hidden);
+reset();assert.equal(openTabs.length,0);assert.equal(centerView,'portfolio');
+console.log('PASS: newest tab next to home, no duplicates or reordering, background/active close, safe future-word guard and tab overflow controls.');
+`,{...sandbox});
+assert(!html.includes('id="marketcount"'));assert(!html.includes('data-filter="owned"'));assert(!html.includes('id="capital"'));assert(html.includes('prefers-reduced-motion:reduce'));
