@@ -236,3 +236,108 @@ const originalQuery=document.querySelector;document.querySelector=()=>({});handl
 reset(1998,true);handlePauseKey(space);assert(running);reset();g.done=true;setRunning(false);handlePauseKey(space);assert(!running);
 console.log('PASS: Space toggles pause from buttons without trading, ignores key repeat, typing, dialogs and modified keys, respects hardcore and finish.');
 `,{...sandbox});
+
+// Invalid trades must remain blocked both in the form and at execution time.
+vm.runInNewContext(code+`
+const rejectionCases=[
+ {setup:()=>{$('qty').value='abc'},reason:'Введите число от 0,001 до 1 000 000 000',warning:'Введите количество от 0,001 до 1 000 000 000'},
+ {setup:()=>{$('qty').value='0.0009'},reason:'Введите число от 0,001 до 1 000 000 000',warning:'Введите количество от 0,001 до 1 000 000 000'},
+ {setup:()=>{$('qty').value='1000000001'},reason:'Введите число от 0,001 до 1 000 000 000',warning:'Введите количество от 0,001 до 1 000 000 000'},
+ {setup:()=>{g.cash=0},reason:'Недостаточно денег',warning:'Недостаточно денег на покупку'},
+ {setup:()=>{tradeSide='sell'},reason:'Нет этого слова в портфеле',warning:'В портфеле недостаточно единиц'},
+ {setup:()=>{tradeSide='sell';$('qty').value='0'},reason:'Нет этого слова в портфеле',warning:'Введите количество от 0,001 до 1 000 000 000'},
+ {setup:()=>{tradeSide='sell';g.hold[selected]={n:.5,cost:1}},reason:'Недостаточно единиц в портфеле',warning:'В портфеле недостаточно единиц'},
+ {setup:()=>{selected=assets.find(a=>a.born>g.m).id},reason:'Слово пока недоступно',warning:null},
+ {setup:()=>{selected=assets.find(a=>a.born>g.m).id;$('qty').value='abc'},reason:'Слово пока недоступно',warning:'Введите количество от 0,001 до 1 000 000 000'},
+ {setup:()=>{g.tutorialPending=true},reason:'Сделки временно недоступны',warning:null},
+ {setup:()=>{tourActive=true},reason:'Сделки временно недоступны',warning:null},
+ {setup:()=>{g.pendingEpoch=36},reason:'Сделки временно недоступны',warning:null},
+ {setup:()=>{g.done=true},reason:'Партия завершена',warning:'Партия завершена'},
+ {setup:()=>{g.done=true;g.tutorialPending=true},reason:'Партия завершена',warning:null}
+];
+for(const test of rejectionCases){
+ tourActive=false;reset();test.setup();renderTrade();
+ assert($('tradeexecute').disabled,test.reason);assert.equal($('tradestatus').textContent,test.reason);
+ const before=JSON.stringify(g),saved=localStorage.getItem(KEY);$('toast').textContent='unchanged';
+ trade(tradeSide==='sell');assert.equal(JSON.stringify(g),before);assert.equal(localStorage.getItem(KEY),saved);
+ assert.equal($('toast').textContent,test.warning===null?'unchanged':test.warning);
+}
+tourActive=false;reset();$('qty').value=String((g.cash+5e-8)/price(selected));renderTrade();assert(!$('tradeexecute').disabled);trade(false);assert.equal(g.cash,0);assert.equal(g.trades.length,1);
+reset();renderTrade();assert(!$('tradeexecute').disabled);g.cash=0;trade(false);assert.equal(g.trades.length,0);
+reset();trade(false);setTradeSide('sell');$('qty').value='1';renderTrade();assert(!$('tradeexecute').disabled);g.hold={};trade(true);assert.equal(g.trades.length,1);
+console.log('PASS: trade rejection messages, priorities, silent blocks, unchanged saves, rounding tolerance and fresh balance/holdings checks.');
+`,{...sandbox});
+
+// Hardcore must validate the new price or finish reached between render and click.
+hardNow=1800000000000;
+const tradeHardSandbox={...sandbox,Date:HardcoreDate};
+vm.runInNewContext(code+`
+reset(1998,true);selected=assets.find(a=>a.born===0&&price(a.id,1)>price(a.id,0)).id;
+g.cash=price(selected);$('qty').value='1';renderTrade();assert(!$('tradeexecute').disabled);
+`,tradeHardSandbox);
+hardNow+=300000;
+vm.runInContext(`
+const cashBeforeClick=g.cash;trade(false);assert.equal(g.m,1);assert.equal(g.cash,cashBeforeClick);assert.equal(g.trades.length,0);assert.equal($('toast').textContent,'Недостаточно денег на покупку');
+reset(1998,true);renderTrade();assert(!$('tradeexecute').disabled);
+`,tradeHardSandbox);
+hardNow+=29*3600000;
+vm.runInContext(`
+trade(false);assert(g.done);assert.equal(g.m,TOTAL);assert.equal(g.trades.length,0);assert.equal(g.cash,INITIAL);assert.equal($('toast').textContent,'Партия завершена');
+console.log('PASS: execution rechecks hardcore price and calendar finish after synchronizing wall time.');
+`,tradeHardSandbox);
+
+// Quotes use the same monthly change as the market and keep the moving track intact.
+vm.runInNewContext(code+`
+reset(1998);renderTicker(assets.filter(a=>a.born<=g.m));
+assert($('tickergroup').innerHTML.includes('ticker-change muted'));
+assert(!$('tickergroup').innerHTML.includes('▲'));assert(!$('tickergroup').innerHTML.includes('▼'));
+assert.equal($('tickergroup').innerHTML,$('tickercopy').innerHTML);
+g.m=1;const listed=assets.filter(a=>a.born<=g.m);
+const rising=listed.find(a=>price(a.id)>price(a.id,Math.max(a.born,g.m-1)));
+const falling=listed.find(a=>price(a.id)<price(a.id,Math.max(a.born,g.m-1)));
+assert(rising&&falling);renderTicker([rising,falling]);
+assert($('tickergroup').innerHTML.includes('ticker-change up'));assert($('tickergroup').innerHTML.includes('▲'));
+assert($('tickergroup').innerHTML.includes('ticker-change down'));assert($('tickergroup').innerHTML.includes('▼'));
+let quoteHTML=$('tickergroup').innerHTML,quoteWrites=0;
+Object.defineProperty($('tickergroup'),'innerHTML',{configurable:true,get:()=>quoteHTML,set:value=>{quoteWrites++;quoteHTML=value}});
+renderTicker([rising,falling]);assert.equal(quoteWrites,0);
+render();for(const a of assets.filter(a=>a.born>g.m))assert(!quoteHTML.includes('>'+a.name+'</span>'));
+Object.defineProperty($('tickergroup'),'innerHTML',{configurable:true,writable:true,value:quoteHTML});
+console.log('PASS: ticker monthly up/down/neutral quotes, identical hidden copy, no future words and stable markup on unchanged renders.');
+`,{...sandbox});
+
+vm.runInNewContext(code+`
+const themeClasses=new Set(),originalToggle=document.body.classList.toggle;
+document.body.classList.toggle=(name,on)=>on?themeClasses.add(name):themeClasses.delete(name);
+reset(1998);setHardcorePreview(false);assert(!themeClasses.has('hardcore-theme'));
+pullYear(4,5);assert(!themeClasses.has('hardcore-theme'));
+pullYear(5,5);assert(themeClasses.has('hardcore-theme'));assert(!g.hardcore);
+cancelHardcore();assert(!themeClasses.has('hardcore-theme'));
+setHardcorePreview(true);$('continue').onclick();assert(!themeClasses.has('hardcore-theme'));assert(!hardcoreSelected);
+reset(1998,true);assert(themeClasses.has('hardcore-theme'));assert(themeClasses.has('hardcore'));
+reset(1998,false);setHardcorePreview(false);assert(!themeClasses.has('hardcore-theme'));
+document.body.classList.toggle=originalToggle;
+console.log('PASS: classic theme switches only at the hardcore threshold, cancels to light and follows the active game mode.');
+`,{...sandbox});
+
+// The desktop follows saved game time and only changes at existing epoch boundaries.
+vm.runInNewContext(code+`
+reset(1998);const office=$('pixeloffice');
+for(let year=1998;year<=2026;year++){
+ reset(year);const expected=[1998,...EPOCH_YEARS].filter(y=>y<=year).at(-1);
+ assert(office.innerHTML.includes('эпохи '+expected+':'),String(year));
+}
+let officeHTML=office.innerHTML,officeWrites=0;
+Object.defineProperty(office,'innerHTML',{configurable:true,get:()=>officeHTML,set:v=>{officeWrites++;officeHTML=v}});
+render();render();assert.equal(officeWrites,0,'ordinary renders must not restart the animation');
+for(const year of EPOCH_YEARS){
+ reset(year-1);g.m=(year-1998)*12-1;render();const writesBefore=officeWrites;
+ advance();assert.equal(g.pendingEpoch,(year-1998)*12);assert.equal(officeWrites,writesBefore+1);
+ assert(officeHTML.includes('эпохи '+year+':'));assert(officeHTML.includes('office-boot'));
+ resolveEpoch(false);assert.equal(officeWrites,writesBefore+1,'resuming the era must not restart the scene');
+}
+reset(1998,true);g.m=83;render();advance();assert(!g.pendingEpoch);assert(officeHTML.includes('эпохи 2005:'));
+g.m=348;render();assert(officeHTML.includes('эпохи 2025:'));
+Object.defineProperty(office,'innerHTML',{configurable:true,writable:true,value:officeHTML});
+console.log('PASS: desktop scene for all 29 start years, every epoch boundary, stable animation during renders/resume, hardcore transitions and final year.');
+`,{...sandbox});

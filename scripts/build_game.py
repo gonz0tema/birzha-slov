@@ -83,31 +83,9 @@ payload=dict(assets=assets,news=cards)
 (R/'data/game-data.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2))
 (R/'data/game-listings.json').write_text(json.dumps([dict(name=a['name'],listed=a['listed'],precision=reviewed[key(a['name'])]['precision'] if key(a['name']) in reviewed else ('legacy-month' if key(a['name']) in listing else 'year')) for a in assets],ensure_ascii=False,indent=2))
 (R/'data/game-seams.json').write_text(json.dumps(seams,ensure_ascii=False,indent=2))
-s=(R/'scripts/game-template.html').read_text();start=s.index('// Anchors:');end=s.index('let g, events=')
-s=s[:start]+"const GAME_DATA="+json.dumps(payload,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+";\nconst assets=GAME_DATA.assets;\n"+s[end:]
-s=s.replace("KEY='slovo-game-v1', RK='slovo-records-v1'","KEY='slovo-game-v2', RK='slovo-records-v2'")
-start=s.index('function buildEvents()');end=s.index('function worth()')
-s=s[:start]+'''let curves=[];
-function buildEvents(){events=GAME_DATA.news.map(e=>({...e,effect:e.fiction&&e.ids.length?(hash(Number(e.uid.slice(1)))<.35?-.18:.22):0,duration:4})).sort((a,b)=>a.m-b.m||a.uid.localeCompare(b.uid));curves=assets.map(a=>a.prices.map((p,m)=>{let impact=0;for(const e of events){const dt=m-e.m;if(e.ids.includes(a.id)&&dt>=0&&dt<24)impact+=e.effect*Math.sin(Math.PI*Math.min(1,dt/24))*Math.exp(-dt/8)}return Math.max(3,Math.round(p*Math.exp(impact)*100)/100)}))}
-function price(id,m=g.m){const a=assets[id];if(!a||m<a.born)return 0;return curves[id][Math.min(m,347)]}
-'''+s[end:]
-s=s.replace('function pick(id){selected=id;', 'function pick(id){if(!assets[id]||assets[id].born>g.m)return;selected=id;')
-s=s.replace("g.m++;g.equity.push", "g.m++;let listed=assets.filter(a=>a.born===g.m);if(listed.length)toast('На рынке: '+listed.map(a=>a.name).join(', '));g.equity.push")
-s=s.replace('Number.isSafeInteger(n)||n<1', 'Number.isFinite(n)||n<0.001').replace('Введите целое количество от 1 до 1 000 000 000','Введите количество от 0,001 до 1 000 000 000')
-s=s.replace('Number.isSafeInteger(q)&&q>0','Number.isFinite(q)&&q>=0.001').replace('Введите целое положительное количество','Минимальное количество — 0,001')
-s=s.replace('Math.floor(g.cash/price(selected))','Math.floor(g.cash/price(selected)*1000)/1000')
-s=s.replace('min="1" step="1"','min="0.001" step="0.001"')
-s=s.replace("const fmt=n=>Math.round(n).toLocaleString('ru-RU'),", "const units=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:3}), fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2}),")
-s=s.replace('fmt(n))','units(n))').replace('fmt(g.hold[a.id].n)','units(g.hold[a.id].n)').replace('fmt(h.n)','units(h.n)')
-s=s.replace("if(!h.n)delete", "if(h.n<1e-9)delete")
-s=s.replace('<div class="chips">${e.ids.filter(id=>assets[id].born<=m).map(id=>`<button data-id="${id}">${assets[id].name} →</button>`).join(\'\')}</div>','')
-s=s.replace("${monthNames[e.m%12]} ${1998+Math.floor(e.m/12)} · ${e.major?'СОБЫТИЕ':'НА РАДАРЕ'}", "${e.date.split('-').reverse().join('.')}")
-s=s.replace('ЦЕНА / ЧИСЛО ЗАПРОСОВ','ЦЕНА / ИГРОВЫЕ ЕДИНИЦЫ')
-s=s.replace('Цена слова равна его игровому числу запросов. Можно купить несколько единиц.', 'Цена следует за поисковым интересом. Слова появляются постепенно — всего их 180. Можно покупать доли от 0,001 единицы.')
-s=s.replace('Все числовые ряды в этой автономной версии смоделированы, подключения к Wordstat нет.', 'Котировки используют Google Trends с 2004 года и Wordstat с 2018-го. Ранние годы и декабрь 2026-го реконструированы. Источники согласованы по масштабу; цены выражены в игровых единицах. Календарь появления слов — настройка игры. Вымышленные события добавляют небольшие временные колебания.')
-s=s.replace('if(stored&&stored.v===1', 'if(stored&&stored.v===2').replace('g={v:1','g={v:2')
-s=s.replace("buildEvents();$('continue').classList.remove", "buildEvents();reconcileListings();$('continue').classList.remove")
-s=s.replace('function worth()', """function reconcileListings(){let refunded=0;for(const [id,h] of Object.entries(g.hold)){const a=assets[+id];if(a&&a.born>g.m){refunded+=h.n*curves[+id][Math.min(g.m,347)];delete g.hold[id]}}if(refunded){g.cash+=refunded;g.listingRefund=(g.listingRefund||0)+refunded;save()}}
-function worth()""")
+template=(R/'scripts/game-template.html').read_text()
+assert template.count('__GAME_DATA__')==1, 'Expected exactly one game data placeholder'
+embedded=json.dumps(payload,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+s=template.replace('__GAME_DATA__',embedded)
 (R/'slovo.html').write_text(s)
 print('Built game:',len(assets),'assets,',len(cards),'news;',sum(a['born']==0 for a in assets),'listed at start')
