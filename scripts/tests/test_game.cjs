@@ -17,7 +17,7 @@ const seams=JSON.parse(fs.readFileSync(path.join(root,'data/game-seams.json'),'u
 const code=html.split('<script>')[1].split('</script>')[0];
 const elements=new Map(),storage=new Map();
 const noop=()=>{};const context=new Proxy({createLinearGradient:()=>({addColorStop:noop})},{get:(o,k)=>o[k]||noop,set:(o,k,v)=>(o[k]=v,true)});
-function element(id){if(!elements.has(id))elements.set(id,{id,value:id==='qty'?'1':'',checked:false,open:false,textContent:'',innerHTML:'',offsetHeight:220,offsetWidth:340,focus:noop,scrollIntoView:noop,scrollBy:noop,scrollLeft:0,clientWidth:500,scrollWidth:500,style:{setProperty:noop},setAttribute:noop,addEventListener:noop,classList:{add:noop,remove:noop,toggle:noop},getBoundingClientRect:()=>({width:600,height:220,left:20,top:100,right:620,bottom:320}),getContext:()=>context,showModal(){this.open=true},close(){this.open=false}});return elements.get(id)}
+function element(id){if(!elements.has(id))elements.set(id,{id,value:id==='qty'?'1':'',checked:false,open:false,textContent:'',innerHTML:'',offsetHeight:220,offsetWidth:340,appendChild(child){child.parentElement=this},focus:noop,scrollIntoView:noop,scrollBy:noop,scrollLeft:0,clientWidth:500,scrollWidth:500,style:{setProperty:noop},setAttribute:noop,addEventListener:noop,classList:{add:noop,remove:noop,toggle:noop},getBoundingClientRect:()=>({width:600,height:220,left:20,top:100,right:620,bottom:320}),getContext:()=>context,showModal(){this.open=true},close(){this.open=false}});return elements.get(id)}
 const sandbox={console,performance:{now:()=>0},requestAnimationFrame:noop,setTimeout:noop,clearTimeout:noop,setInterval:noop,window:{devicePixelRatio:1,innerWidth:1280,innerHeight:800,scrollY:0,scrollTo:noop,addEventListener:noop,removeEventListener:noop},document:{body:{classList:{toggle:noop}},documentElement:{style:{overflow:''}},hidden:false,getElementById:element,querySelectorAll:selector=>selector==='[data-speed]'?['0.25','1','4','16'].map(speed=>{const b=element('speed'+speed);b.dataset={speed};return b}):[],querySelector:()=>null,addEventListener:noop,activeElement:{tagName:'BODY'}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},assert};
 vm.createContext(sandbox);vm.runInContext(code,sandbox);
 vm.runInContext(`
@@ -340,4 +340,50 @@ reset(1998,true);g.m=83;render();advance();assert(!g.pendingEpoch);assert(office
 g.m=348;render();assert(officeHTML.includes('эпохи 2025:'));
 Object.defineProperty(office,'innerHTML',{configurable:true,writable:true,value:officeHTML});
 console.log('PASS: desktop scene for all 29 start years, every epoch boundary, stable animation during renders/resume, hardcore transitions and final year.');
+`,{...sandbox});
+
+// Browsing previews is separate from opening tabs, including the actual click handlers.
+vm.runInNewContext(code+`
+reset(2010);$('markettab').onclick();assert.equal(centerView,'market');assert(!$('marketview').hidden);assert($('portfoliopanel').hidden);assert.equal($('assetpanel').parentElement,$('marketview'));assert.equal(openTabs.length,0);
+const clickWord=id=>({target:{closest:()=>({dataset:{id:String(id)}})}});
+$('search').value='Пей';$('market').scrollTop=75;
+$('market').onclick(clickWord(1));assert.equal(selected,1);assert.equal(marketSelected,1);assert.equal(openTabs.length,0);assert.equal(centerView,'market');
+$('market').ondblclick(clickWord(1));assert.equal(centerView,'asset');assert.deepEqual(openTabs,[1]);assert.equal($('assetpanel').parentElement,$('assetdock'));
+pick(0);$('markettab').onclick();assert.equal(selected,1);assert.equal($('search').value,'Пей');assert.equal($('market').scrollTop,75);assert.deepEqual(openTabs,[0,1]);
+$('openpreview').onclick();assert.equal(centerView,'asset');assert.equal(selected,1);assert.deepEqual(openTabs,[0,1]);
+$('markettab').onclick();$('qty').value='.125';$('tradeexecute').onclick();assert.equal(centerView,'market');assert.equal(g.hold[1].n,.125);
+$('portfoliohome').onclick();$('holdings').onclick(clickWord(1));assert.equal(centerView,'asset');assert.deepEqual(openTabs,[0,1]);
+$('markettab').onclick();closeTab(1);assert.equal(centerView,'market');assert.equal(selected,1);assert.deepEqual(openTabs,[0]);
+const locked=assets.find(a=>a.born>g.m);previewWord(locked.id);assert.equal(selected,1);assert.equal(marketSelected,1);
+startTutorial();tourIndex=1;renderTutorial();assert.equal(centerView,'market');assert(!$('marketview').hidden);tourIndex=2;renderTutorial();assert.equal(centerView,'market');assert(!$('assetpanel').hidden);finishTutorial();assert.equal(centerView,'market');
+reset();assert.equal(marketSelected,selected);assert.equal(centerView,'portfolio');assert.equal(openTabs.length,0);
+console.log('PASS: market preview without tabs, double-click and explicit opening, portfolio links, retained search/scroll/selection, preview trades and tutorial.');
+`,{...sandbox});
+
+// Capital graph modes use actual historical positions and compare only current holdings.
+vm.runInNewContext(code+`
+reset(1998);setRunning(false);assert.deepEqual(portfolioHistory(),[0]);
+$('showwords').onclick();assert.equal(capitalMode,'words');assert.equal(capitalSeries.length,0);assert(!$('capitalempty').hidden);assert.equal(equityPoints.length,0);
+$('showportfolio').onclick();assert.equal(capitalMode,'portfolio');assert.deepEqual(capitalSeries[0].values,[0]);assert(equityPoints.every(p=>p.every(Number.isFinite)));
+pick(0);$('qty').value='.5';trade(false);pick(1);$('qty').value='.25';trade(false);
+const monthZero=.5*price(0,0)+.25*price(1,0);assert(Math.abs(portfolioHistory()[0]-monthZero)<1e-6);
+advance();pick(0);$('qty').value='.2';trade(true);const monthOne=.3*price(0,1)+.25*price(1,1);
+advance();pick(1);$('qty').value='.25';trade(true);
+const history=portfolioHistory();assert.equal(history.length,3);assert(Math.abs(history[0]-monthZero)<1e-6);assert(Math.abs(history[1]-monthOne)<1e-6);assert(Math.abs(history[2]-.3*price(0,2))<1e-6);
+$('portfoliohome').onclick();$('showportfolio').onclick();assert(Math.abs(capitalSeries[0].values.at(-1)-(worth()-g.cash))<1e-6);showCapitalTip({clientX:620,clientY:100});assert($('equitytip').textContent.includes(fmt(history.at(-1))));
+const cashBeforeGraph=g.cash,tradesBeforeGraph=g.trades.length;
+$('showwords').onclick();assert.equal(capitalSeries.length,1);assert.equal(capitalSeries[0].id,0);assert.equal(capitalSeries[0].values[0],0);assert(Math.abs(capitalSeries[0].values[2]-(price(0,2)/price(0,0)-1)*100)<1e-9);
+assert(capitalSeries[0].points.every(p=>p.every(Number.isFinite)));showCapitalTip({clientX:620,clientY:100});assert($('equitytip').textContent.includes(assets[0].name));assert($('equitytip').textContent.includes('Цена:'));
+pick(2);$('qty').value='.001';trade(false);$('portfoliohome').onclick();assert.equal(capitalMode,'words');const later=capitalSeries.find(s=>s.id===2);assert.deepEqual(later.values,[null,0,(price(2,2)/price(2,1)-1)*100]);
+$('showcapital').onclick();assert.deepEqual(capitalSeries[0].values,g.equity);const after=g.cash;setCapitalMode('invalid');assert.equal(capitalMode,'capital');assert.equal(g.cash,after);
+reset(2010);assert.equal(capitalMode,'capital');assert.deepEqual(portfolioHistory(),[0]);
+// Cash-out records all sales in its final month, preserving earlier position values.
+reset(2000);g.m=35;g.equity=Array(12).fill(INITIAL);pick(0);$('qty').value='.5';trade(false);const preExit=.5*price(0,35);advance();resolveEpoch(true);const exitHistory=portfolioHistory();assert.equal(exitHistory.length,13);assert(Math.abs(exitHistory[11]-preExit)<1e-6);assert.equal(exitHistory[12],0);assert.equal(portfolioWordSeries().length,0);
+// A sold word vanishes from comparison but remains in historical portfolio value.
+reset(1998);pick(0);$('qty').value='.5';trade(false);advance();$('qty').value='.5';trade(true);assert.equal(portfolioWordSeries().length,0);assert(portfolioHistory()[0]>0);assert.equal(portfolioHistory()[1],0);
+save();console.log('PASS: portfolio value excludes cash, reconstructs fractional buys/sells and cash-out; comparison uses current holdings, shared percent baseline, listing gaps, no future data, empty state and correct tooltip.');
+`,{...sandbox});
+vm.runInNewContext(code+`
+assert.equal(centerView,'portfolio');assert.equal(capitalMode,'capital');assert(portfolioHistory()[0]>0);assert.equal(portfolioHistory().at(-1),0);assert.equal(portfolioWordSeries().length,0);
+console.log('PASS: portfolio history restores from existing saves without a new save format.');
 `,{...sandbox});
