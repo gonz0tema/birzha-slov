@@ -1,0 +1,117 @@
+<?php
+// Personal results: no accounts, client-claimed scores, immutable public links.
+declare(strict_types=1);
+const GAME_URL = 'https://roschupka.ru/ya-u-mami-investor/';
+const SHARE_URL = GAME_URL . 'share.php';
+function invalid(): never { throw new InvalidArgumentException('Некорректный результат'); }
+function num($v, float $min = 0, float $max = 1e18): float {
+    if ((!is_int($v) && !is_float($v)) || !is_finite((float)$v) || $v < $min || $v > $max) invalid();
+    return (float)$v;
+}
+function validate_result(array $p): array {
+    if (($p['done'] ?? null) !== true || !is_int($p['startM'] ?? null) || !is_int($p['m'] ?? null)) invalid();
+    $start=$p['startM']; $end=$p['m']; $reason=$p['endReason'] ?? ''; $hard=$p['hardcore'] ?? false;
+    if ($start<0 || $start>336 || $start%12 || $end<=$start || !is_bool($hard)) invalid();
+    if (!(($reason==='calendar' && $end===348) || ($reason==='cashout' && in_array($end,[36,84,144,204,264,300,324],true)))) invalid();
+    if ($hard && ($start!==0 || $end!==348 || $reason!=='calendar')) invalid();
+    $r=['v'=>1,'done'=>true,'startM'=>$start,'m'=>$end,'endReason'=>$reason,'hardcore'=>$hard,'total'=>num($p['total']??null),'word'=>null,'series'=>[]];
+    $series=$p['series']??[];if(!is_array($series)||!array_is_list($series)||count($series)>70)invalid();
+    foreach($series as $n)$r['series'][]=num($n);
+    if (($p['word']??null)!==null) {
+        $w=$p['word'];if(!is_array($w)||!is_int($w['id']??null))invalid();
+        $words=json_decode(file_get_contents(__DIR__.'/share-assets/words.json'),true,512,JSON_THROW_ON_ERROR);
+        $names=array_column($words,'name','id');if(!isset($names[$w['id']]))invalid();
+        $r['word']=['id'=>$w['id'],'name'=>$names[$w['id']],'profit'=>num($w['profit']??null,-1e18),'realized'=>num($w['realized']??null,-1e18),'unrealized'=>num($w['unrealized']??null,-1e18),'value'=>num($w['value']??null)];
+        if(abs($r['word']['profit']-$r['word']['realized']-$r['word']['unrealized'])>max(0.01,abs($r['word']['profit'])*1e-10))invalid();
+        if($reason==='cashout' && ($r['word']['value']!=0 || $r['word']['unrealized']!=0))invalid();
+    }
+    return $r;
+}
+function amount(float $n): string { return number_format($n,abs($n)<1000000?2:0,',',' '); }
+function signed(float $n): string { return ($n>=0?'+':'-').amount(abs($n)); }
+function result_text(array $r): array {
+    $period=(1998+$r['startM']/12).'–'.(1998+$r['m']/12);
+    $title=$r['word']?'Моё слово — '.$r['word']['name']:'Моя история в «Бирже слов»';
+    $value=$r['word']?signed($r['word']['profit']):'100 000 → '.amount($r['total']);
+    $status=$r['endReason']==='cashout'?'Выход в кэш · партия завершена':'Финал · стоимость слов включена в итог';
+    $desc=$period.'. '.$value.'. '.$status.'. Игровые единицы.'.($r['hardcore']?' HARDCORE.':'');
+    return [$title,$value,$period,$status,$desc];
+}
+function card(?array $r): string {
+    $im=imagecreatetruecolor(1200,630);$dark=$r && $r['hardcore'];
+    $color=fn($hex)=>imagecolorallocate($im,hexdec(substr($hex,0,2)),hexdec(substr($hex,2,2)),hexdec(substr($hex,4,2)));
+    $bg=$color($dark?'101a14':'ffffff');$ink=$color($dark?'e2eddf':'1a1a1a');$muted=$color($dark?'a3b98c':'737373');$accent=$color($dark?'c8ff80':'ffdb4d');$green=$color($dark?'c8ff80':'15804a');$line=$color($dark?'304c3a':'e6e6e6');
+    imagefill($im,0,0,$bg);$font=__DIR__.'/share-assets/yandex-sans.ttf';
+    $text=function($s,$x,$y,$size,$c,$max=1080)use($im,$font){do{$box=imagettfbbox($size,0,$font,$s);$width=$box[2]-$box[0];if($width<=$max||$size<=12)break;$size--;}while(true);imagettftext($im,$size,0,$x,$y,$c,$font,$s);};
+    $text('Поиск Яндекса',60,72,28,$ink);$text('Биржа слов',60,110,21,$muted);imagefilledrectangle($im,60,137,1140,142,$accent);
+    if(!$r){$text('Всё, чем живёт мир,',60,250,48,$ink);$text('становится поиском.',60,320,48,$ink);$text('Покупайте слова. Замечайте тренды.',60,400,27,$muted);$text('1998 — 2027',60,490,30,$green);}
+    else {
+        [$title,$value,$period,$status]=result_text($r);if($dark)$text('HARDCORE',920,75,20,$accent,220);
+        $text($title,60,203,30,$ink);$text($period,60,242,21,$muted);$text($r['word']?$value:amount($r['total']),60,319,48,$ink);
+        $change=$r['word']?$r['word']['profit']:$r['total']-100000;
+        $caption=$r['word']?'Результат по слову':sprintf('Со 100 000 · %+.1f%%',($r['total']/100000-1)*100);
+        $text($caption,60,358,21,$change>=0?$green:$color('d84636'));
+        $vals=$r['series'];$n=count($vals);
+        if($n){$lo=min($vals);$hi=max($vals);$span=max($hi-$lo,1);imagesetthickness($im,2);imageline($im,60,460,1140,460,$line);imagesetthickness($im,4);$last=null;
+          foreach($vals as $i=>$v){$x=(int)(60+$i*1080/max(1,$n-1));$y=(int)(460-($v-$lo)/$span*65);if($last)imageline($im,$last[0],$last[1],$x,$y,$green);else imagefilledellipse($im,$x,$y,7,7,$green);$last=[$x,$y];}
+        }
+        if($r['word'])$text('Продажи: '.signed($r['word']['realized']).' · Непроданные доли: '.signed($r['word']['unrealized']),60,504,18,$muted);
+        else $text('История капитала'.(!$n?' · график не сохранён':''),60,504,18,$muted);
+        $text($status,60,548,20,$muted);
+    }
+    $text('Игровой результат · roschupka.ru',60,598,18,$muted);
+    ob_start();imagepng($im);$png=ob_get_clean();imagedestroy($im);return $png;
+}
+const STORE_GUARD = "<?php http_response_code(404); exit; ?>\n";
+function read_store(string $path): array {
+ $raw=file_get_contents($path);if(!str_starts_with($raw,STORE_GUARD))throw new RuntimeException('guard');return json_decode(substr($raw,strlen(STORE_GUARD)),true,512,JSON_THROW_ON_ERROR);
+}
+function storage(): string {
+    $dir=__DIR__.'/share-store';if(!is_dir($dir)&&!mkdir($dir,0700,true))throw new RuntimeException('storage');return $dir;
+}
+function atomic_file(string $path,string $data): void {
+    $data=STORE_GUARD.$data;$tmp=$path.'.'.bin2hex(random_bytes(6)).'.tmp.php';
+    if(file_put_contents($tmp,$data)!==strlen($data))throw new RuntimeException('write');
+    chmod($tmp,0600);if(!rename($tmp,$path)){unlink($tmp);throw new RuntimeException('rename');}
+}
+function save_result(array $r): string {
+    $dir=storage();$lock=fopen($dir.'/write-lock.php','c');if(!$lock||!flock($lock,LOCK_EX))throw new RuntimeException('lock');
+    try{
+      $indexFile=$dir.'/index.php';$index=is_file($indexFile)?read_store($indexFile):['results'=>[],'limits'=>[]];
+      $payload=json_encode($r,JSON_UNESCAPED_UNICODE|JSON_PRESERVE_ZERO_FRACTION|JSON_THROW_ON_ERROR);$digest=hash('sha256',$payload);
+      if(isset($index['results'][$digest]))return $index['results'][$digest]['id'];
+      $now=time();$hour=(int)floor($now/3600);$client=hash('sha256',($_SERVER['REMOTE_ADDR']??'unknown').'|'.$hour);
+      $daily=count(array_filter($index['results'],fn($row)=>$row['created']>$now-86400));
+      if(($index['limits'][$client]['hits']??0)>=30||count($index['results'])>=10000||$daily>=2000)throw new OverflowException('limit');
+      $id=bin2hex(random_bytes(16));$png=card($r);atomic_file($dir.'/'.$id.'.php',json_encode(['payload'=>$payload,'image'=>base64_encode($png)],JSON_THROW_ON_ERROR));
+      $index['results'][$digest]=['id'=>$id,'created'=>$now];$index['limits']=array_filter($index['limits'],fn($row)=>$row['hour']>=$hour-1);
+      $index['limits'][$client]=['hour'=>$hour,'hits'=>($index['limits'][$client]['hits']??0)+1];
+      atomic_file($indexFile,json_encode($index,JSON_THROW_ON_ERROR));return $id;
+    }finally{flock($lock,LOCK_UN);fclose($lock);}
+}
+function json_response(array $data,int $code=200): never {http_response_code($code);header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store');echo json_encode($data,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);exit;}
+if(defined('SLOVO_SHARE_TEST'))return;
+header('X-Content-Type-Options: nosniff');header('Referrer-Policy: no-referrer');
+$origin=$_SERVER['HTTP_ORIGIN']??'';
+if($origin==='null'||$origin==='https://roschupka.ru'||preg_match('~^http://(localhost|127\.0\.0\.1)(:[0-9]+)?$~D',$origin)){header('Access-Control-Allow-Origin: '.$origin);header('Vary: Origin');header('Access-Control-Allow-Methods: POST, OPTIONS');header('Access-Control-Allow-Headers: Content-Type');}
+$method=$_SERVER['REQUEST_METHOD']??'GET';if($method==='OPTIONS'){http_response_code(204);exit;}
+try {
+ if($method==='POST') {
+    if($origin && !($origin==='null'||$origin==='https://roschupka.ru'||preg_match('~^http://(localhost|127\.0\.0\.1)(:[0-9]+)?$~D',$origin)))json_response(['error'=>'Этот адрес не поддерживается'],403);
+    if(stripos($_SERVER['CONTENT_TYPE']??'','application/json')!==0)json_response(['error'=>'Ожидается JSON'],415);
+    $raw=file_get_contents('php://input',false,null,0,20001);if(strlen($raw)>20000)json_response(['error'=>'Слишком большой результат'],413);
+    $p=json_decode($raw,true,32,JSON_THROW_ON_ERROR);if(!is_array($p))invalid();$r=validate_result($p);$id=save_result($r);json_response(['url'=>SHARE_URL.'?id='.$id,'image'=>SHARE_URL.'?id='.$id.'&image=1']);
+ }
+ if(!in_array($method,['GET','HEAD'],true)){header('Allow: GET, HEAD, POST, OPTIONS');json_response(['error'=>'Метод не поддерживается'],405);}
+ if(isset($_GET['cover'])){header('Content-Type: image/png');header('Cache-Control: public, max-age=86400');if($method!=='HEAD')echo card(null);exit;}
+ $id=$_GET['id']??'';if(!is_string($id)||!preg_match('/^[a-f0-9]{32}$/D',$id)){http_response_code(404);exit('Результат не найден');}
+ $dir=storage();$path=$dir.'/'.$id.'.php';if(!is_file($path)){http_response_code(404);exit('Результат не найден');}$row=read_store($path);
+ header('Cache-Control: public, max-age=86400');
+ if(isset($_GET['image'])){header('Content-Type: image/png');if($method!=='HEAD')echo base64_decode($row['image'],true);exit;}
+ $r=json_decode($row['payload'],true);[$title,$value,$period,$status,$desc]=result_text($r);$url=SHARE_URL.'?id='.$id;$image=$url.'&image=1';$e=fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+ header('Content-Type: text/html; charset=utf-8');header("Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'");
+ if($method==='HEAD')exit;
+?>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $e($title) ?> — Биржа слов</title><meta name="description" content="<?= $e($desc) ?>"><link rel="canonical" href="<?= $e($url) ?>"><meta name="robots" content="noindex,follow"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Биржа слов — Поиск Яндекса"><meta property="og:title" content="<?= $e($title.' · '.$value) ?>"><meta property="og:description" content="<?= $e($desc) ?>"><meta property="og:url" content="<?= $e($url) ?>"><meta property="og:image" content="<?= $e($image) ?>"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="<?= $e($desc) ?>"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="<?= $e($title) ?>"><meta name="twitter:description" content="<?= $e($desc) ?>"><meta name="twitter:image" content="<?= $e($image) ?>"><style>body{margin:0;background:#f5f5f5;color:#1a1a1a;font:18px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:40px auto;padding:24px}img{display:block;width:100%;height:auto;border-radius:20px}a{display:inline-block;background:#ffdb4d;color:#1a1a1a;padding:14px 24px;border-radius:12px;text-decoration:none}p{color:#737373;font-size:14px}</style></head><body><main><h1><?= $e($title) ?></h1><img src="<?= $e($image) ?>" alt="<?= $e($desc) ?>"><p><?= $e($period.' · '.$status) ?>. Результат игрока в художественной симуляции.</p><a href="<?= GAME_URL ?>">Сыграть в «Биржу слов» →</a></main></body></html>
+<?php
+} catch(OverflowException $e){header('Retry-After: 3600');json_response(['error'=>'Слишком много карточек. Попробуйте позже.'],429);} catch(InvalidArgumentException|JsonException $e){json_response(['error'=>'Не удалось прочитать результат партии'],400);}catch(Throwable $e){json_response(['error'=>'Не удалось создать карточку. Попробуйте ещё раз.'],503);}

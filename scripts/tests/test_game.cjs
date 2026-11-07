@@ -72,7 +72,7 @@ vm.runInNewContext(code+`
 $('skiptraining').checked=false;$('startyear').value='2020';launchNewGame();assert(tourActive);assert.equal(tourIndex,0);assert(!running);assert(g.tutorialPending);assert($('tutorial').open);const tourMonth=g.m,tourCash=g.cash;advance();trade(false);setRunning(true);assert.equal(g.m,tourMonth);assert.equal(g.cash,tourCash);assert(!running);assert($('tourback').disabled);$('tournext').onclick();assert.equal(tourIndex,1);$('tourback').onclick();assert.equal(tourIndex,0);$('tourclose').onclick();assert(!tourActive);assert(!g.tutorialPending);assert(running);assert.equal(g.m,tourMonth);finishTutorial();assert(running);
 startTutorial();for(let i=0;i<tourSteps.length;i++)$('tournext').onclick();assert(!tourActive);assert(running);assert.equal(g.m,tourMonth);
 $('skiptraining').checked=true;$('skiptraining').onchange();assert.equal(read('slovo-skip-tutorial',false),true);launchNewGame();assert(!tourActive);assert(!g.tutorialPending);assert(running);
-$('skiptraining').checked=false;$('skiptraining').onchange();launchNewGame();assert(read(KEY,null).tutorialPending);console.log('PASS: 7-step onboarding, paused time and trades, back/next/close, completion and saved skip preference.');
+$('skiptraining').checked=false;$('skiptraining').onchange();launchNewGame();assert(read(KEY,null).tutorialPending);console.log('PASS: 9-step onboarding, paused time and trades, back/next/close, completion and saved skip preference.');
 `,tourSandbox);
 vm.runInNewContext(code+`\nassert(g.tutorialPending);$('continue').onclick();assert(tourActive);assert(!running);finishTutorial();assert(running);assert(!read(KEY,null).tutorialPending);console.log('PASS: interrupted onboarding resumes after reload.');`,{...sandbox});
 
@@ -165,8 +165,8 @@ $('equity').onpointermove({clientX:620});assert($('equitytip').textContent.inclu
 activateTab(0);assert.equal(centerView,'asset');assert.equal(tradeSide,'sell');assert.equal($('qty').value,'.125');assert.equal(g.trades.length,tradesBeforeHome);
 $('tradeexecute').onclick();assert(!g.hold[0]);assert.equal(centerView,'asset');
 $('portfoliohome').onclick();$('holdings').onclick({target:{closest:()=>({dataset:{id:'1'}})}});assert.equal(selected,1);assert.equal(centerView,'asset');
-reset(1998,false);startTutorial();tourIndex=2;renderTutorial();assert(!$('assetpanel').hidden);tourIndex=4;renderTutorial();assert(!$('portfoliopanel').hidden);finishTutorial();assert.equal(centerView,'portfolio');
-pick(0);startTutorial();tourIndex=4;renderTutorial();finishTutorial();assert.equal(centerView,'asset');
+reset(1998,false);startTutorial();tourIndex=tourSteps.findIndex(s=>s.target==='chartpanel');renderTutorial();assert(!$('assetpanel').hidden);tourIndex=tourSteps.findIndex(s=>s.target==='holdingssection');renderTutorial();assert(!$('portfoliopanel').hidden);finishTutorial();assert.equal(centerView,'portfolio');
+pick(0);startTutorial();tourIndex=tourSteps.findIndex(s=>s.target==='holdingssection');renderTutorial();finishTutorial();assert.equal(centerView,'asset');
 console.log('PASS: portfolio home, word navigation, persistent trade form, full-sale view, capital history and tutorial view switching.');
 `,{...sandbox});
 
@@ -355,7 +355,7 @@ $('markettab').onclick();$('qty').value='.125';$('tradeexecute').onclick();asser
 $('portfoliohome').onclick();$('holdings').onclick(clickWord(1));assert.equal(centerView,'asset');assert.deepEqual(openTabs,[0,1]);
 $('markettab').onclick();closeTab(1);assert.equal(centerView,'market');assert.equal(selected,1);assert.deepEqual(openTabs,[0]);
 const locked=assets.find(a=>a.born>g.m);previewWord(locked.id);assert.equal(selected,1);assert.equal(marketSelected,1);
-startTutorial();tourIndex=1;renderTutorial();assert.equal(centerView,'market');assert(!$('marketview').hidden);tourIndex=2;renderTutorial();assert.equal(centerView,'market');assert(!$('assetpanel').hidden);finishTutorial();assert.equal(centerView,'market');
+startTutorial();tourIndex=tourSteps.findIndex(s=>s.target==='marketpanel');renderTutorial();assert.equal(centerView,'market');assert(!$('marketview').hidden);tourIndex=tourSteps.findIndex(s=>s.target==='chartpanel');renderTutorial();assert.equal(centerView,'market');assert(!$('assetpanel').hidden);finishTutorial();assert.equal(centerView,'market');
 reset();assert.equal(marketSelected,selected);assert.equal(centerView,'portfolio');assert.equal(openTabs.length,0);
 console.log('PASS: market preview without tabs, double-click and explicit opening, portfolio links, retained search/scroll/selection, preview trades and tutorial.');
 `,{...sandbox});
@@ -387,3 +387,53 @@ vm.runInNewContext(code+`
 assert.equal(centerView,'portfolio');assert.equal(capitalMode,'capital');assert(portfolioHistory()[0]>0);assert.equal(portfolioHistory().at(-1),0);assert.equal(portfolioWordSeries().length,0);
 console.log('PASS: portfolio history restores from existing saves without a new save format.');
 `,{...sandbox});
+
+// Tutorial targets and card geometry: last-page sections, wide and narrow screens.
+vm.runInNewContext(code+`
+reset();startTutorial();assert.equal(tourSteps.length,9);
+for(const step of tourSteps){tourIndex=tourSteps.indexOf(step);renderTutorial();assert.equal(centerView,step.view);assert(!$('tourspace').hidden)}
+assert(tourSteps.some(s=>s.target==='capitalcontrols'));assert(tourSteps.some(s=>s.target==='holdingssection'));assert(tourSteps.some(s=>s.target==='workspacenav'));
+window.scrollTo=({top})=>{window.scrollY=Math.max(0,top)};
+for(const [w,h,x,width,height] of [[390,844,17,356,320],[1440,900,293,794,320],[1440,900,1108,300,648],[390,640,17,356,210]]){
+ window.innerWidth=w;window.innerHeight=h;window.scrollY=0;
+ tourIndex=tourSteps.findIndex(s=>s.target==='tradepanel');
+ $('tradepanel').getBoundingClientRect=()=>({left:x,width,height,top:1900-window.scrollY});
+ $('tourcard').offsetHeight=300;$('tourcard').offsetWidth=340;
+ positionTutorial(true);
+ const hl=$('tourhighlight').style,cs=$('tourcard').style,L=parseFloat(hl.left),T=parseFloat(hl.top),W=parseFloat(hl.width),H=parseFloat(hl.height),X=parseFloat(cs.left),Y=parseFloat(cs.top);
+ assert(H>0);assert(T>=0);assert(T+H<=h);assert(Y>=0);assert(Y+300<=h);assert(L>=0);assert(L+W<=w);
+ assert(Math.min(L+W,X+340)<=Math.max(L,X)||Math.min(T+H,Y+300)<=Math.max(T,Y),'tutorial card must not overlap the highlight');
+}
+finishTutorial();assert($('tourspace').hidden);assert(!g.tutorialPending);assert(running);
+console.log('PASS: nine tutorial targets; matching tab views; offscreen and final-page targets scroll into view; desktop/mobile cards stay separate from highlights; temporary spacing is removed.');
+`,{...sandbox});
+
+
+// Sharing preserves the period and distinguishes realized gains, holdings value and profit.
+vm.runInNewContext(code+`
+reset(2024);g.tutorialPending=false;selected=0;curves[0][g.m]=10;$('qty').value='100';trade(false);
+g.m++;curves[0][g.m]=20;$('qty').value='50';trade(true);
+let snap=makeShareSnapshot(),word=snap.words.find(w=>w.id===0);
+assert.equal(word.spent,1000);assert.equal(word.received,1000);assert.equal(word.value,1000);assert.equal(word.realized,500);assert.equal(word.unrealized,500);assert.equal(word.profit,1000);
+assert(shareDescription(snap,0).includes('Зафиксированная прибыль: +500'));assert(shareDescription(snap).includes('Партия продолжается'));assert.equal(snap.startM,312);
+curves[0][g.m]=30000000;snap=makeShareSnapshot();word=snap.words[0];assert.equal(word.value,1500000000);assert.equal(word.unrealized,1499999500);assert.notEqual(word.value,word.unrealized);assert.equal(word.profit,word.realized+word.unrealized);
+assert(snap.words[0].series.length<=70);assert.equal(snap.words[0].series.at(-1),price(0));
+g.m=324;g.pendingEpoch=2025;curves[0][g.m]=20;resolveEpoch(true);
+snap=makeShareSnapshot();assert(snap.done);assert.equal(snap.endReason,'cashout');assert.equal(snap.startM,312);assert.equal(snap.m,324);assert.equal(snap.words[0].value,0);assert.equal(snap.words[0].unrealized,0);assert.equal(snap.words[0].realized,1000);assert(shareDescription(snap).includes('Вышел в кэш'));assert(shareDescription(snap).includes('ЯНВ 2024 — ЯНВ 2025'));
+const saved=read(RK,[]).find(r=>r.seed===g.seed);assert(saved.share);const frozen=JSON.stringify(saved.share);reset(2026);assert.equal(JSON.stringify(saved.share),frozen);
+snap=makeShareSnapshot();assert.equal(snap.words.length,0);assert.equal(snap.total,100000);g.cash=50000;assert(shareDescription(makeShareSnapshot()).includes('-50.0%'));g.hardcore=true;assert(shareDescription(makeShareSnapshot()).includes('HARDCORE'));
+g.hardcore=false;reset(2024);g.tutorialPending=false;selected=0;curves[0][g.m]=10;$('qty').value='100';trade(false);curves[0][g.m]=20;$('qty').value='50';trade(true);curves[0][g.m]=30;$('qty').value='50';trade(false);curves[0][g.m]=40;$('qty').value='25';trade(true);snap=makeShareSnapshot();word=snap.words[0];assert.equal(word.spent,2500);assert.equal(word.received,2000);assert.equal(word.realized,1000);assert.equal(word.unrealized,1500);assert.equal(word.profit,2500);assert.equal(word.value,3000);
+console.log('PASS: share snapshots, partial and repeated trades, realized/unrealized profit, billion-value distinction, 2024–2025 cash-out, immutable record, no-trade/loss/hardcore states.');
+`,{...sandbox});
+
+// Only completed games can open sharing; social links carry the actual result.
+assert(!html.includes('id="sharecapital"'));assert(!html.includes('id="shareword"'));assert(!html.includes('id="sharedownload"'));assert(!html.includes('id="sharecopy"'));
+vm.runInNewContext(code+`
+reset(2026);g.tutorialPending=false;$('sharebox').open=false;openShare();assert(!$('sharebox').open);assert.equal(shareLinks(makeShareSnapshot()),null);g.hardcore=true;openShare();assert(!$('sharebox').open);
+const completed={...makeShareSnapshot(),done:true,m:348,total:123456,endReason:'calendar'};
+const resultUrl=SHARE_URL+'share.php?id='+'a'.repeat(32);const links=shareLinks(completed,null,resultUrl);for(const network of ['vk','tg','x']){const url=new URL(links[network]);assert.equal(url.searchParams.get('url'),resultUrl);assert.equal(url.searchParams.get(network==='vk'?'comment':'text'),links.text)}
+assert.equal(new URL(links.vk).searchParams.get('comment'),links.text);assert(!new URL(links.vk).searchParams.has('noparse'));assert(!new URL(links.vk).searchParams.has('title'));assert.equal(shareLinks(completed),null);assert.equal(shareLinks(completed,null,'https://evil.test/'),null);assert(sharePayload(completed).done);assert.equal(sharePayload({...completed,done:false}),null);assert(links.text.includes('2026–2027'));assert(links.text.includes('HARDCORE'));assert(links.text.includes('Дошёл до финала'));assert(links.text.length+24<=280);
+const cashout={...completed,startM:312,m:324,endReason:'cashout',hardcore:false};assert(sharePost(cashout).includes('2024–2025'));assert(sharePost(cashout).includes('Вышел в кэш'));
+assert.equal(shareLinks({...completed,done:false}),null);
+console.log('PASS: unfinished sharing blocked; no in-game/download/copy controls; social URL encoding, final dates, hardcore, cash-out and X length.');
+`,{...sandbox,URL});
