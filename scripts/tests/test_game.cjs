@@ -150,3 +150,22 @@ pick(1);assert.equal(tradeSide,'buy');assert.equal(Number($('qty').value),1);
 console.log('PASS: buy/sell mode selection, maximum fills selected quantity without trading, explicit execution, decimals, validation, budget and full sale.');
 `,{...sandbox});
 assert(html.includes('inputmode="decimal"'));assert(!html.includes('id="sellall"'));
+
+// The portfolio is home; navigation never executes a trade or loses its form.
+vm.runInNewContext(code+`
+assert.equal(centerView,'portfolio');assert(!$('portfoliopanel').hidden);assert($('assetpanel').hidden);
+reset(2010,false);assert.equal(centerView,'portfolio');assert($('assetview').hidden);assert.equal(equityPoints.length,1);
+assert(draw($('equity'),[0,0],'#c8ff80',true,g.startM).every(point=>point.every(Number.isFinite)));
+pick(0);assert.equal(centerView,'asset');assert(!$('assetpanel').hidden);assert($('portfoliopanel').hidden);assert(!$('assetview').hidden);
+$('qty').value='.125';$('tradeexecute').onclick();assert.equal(centerView,'asset');assert(g.hold[0]);
+const tradesBeforeHome=g.trades.length;$('sell').onclick();$('qty').value='.125';$('portfoliohome').onclick();
+assert.equal(centerView,'portfolio');assert.equal($('homecapital').textContent,fmt(worth()));assert($('holdings').innerHTML.includes('data-id="0"'));
+advance();assert.equal(centerView,'portfolio');assert.equal(equityPoints.length,2);assert.equal($('homecapital').textContent,fmt(worth()));
+$('equity').onpointermove({clientX:620});assert($('equitytip').textContent.includes('2010'));assert($('equitytip').textContent.includes(fmt(g.equity.at(-1))));
+$('assetview').onclick();assert.equal(centerView,'asset');assert.equal(tradeSide,'sell');assert.equal($('qty').value,'.125');assert.equal(g.trades.length,tradesBeforeHome);
+$('tradeexecute').onclick();assert(!g.hold[0]);assert.equal(centerView,'asset');
+$('portfoliohome').onclick();$('holdings').onclick({target:{closest:()=>({dataset:{id:'1'}})}});assert.equal(selected,1);assert.equal(centerView,'asset');
+reset(1998,false);startTutorial();tourIndex=2;renderTutorial();assert(!$('assetpanel').hidden);tourIndex=4;renderTutorial();assert(!$('portfoliopanel').hidden);finishTutorial();assert.equal(centerView,'portfolio');
+pick(0);startTutorial();tourIndex=4;renderTutorial();finishTutorial();assert.equal(centerView,'asset');
+console.log('PASS: portfolio home, word navigation, persistent trade form, full-sale view, capital history and tutorial view switching.');
+`,{...sandbox});
