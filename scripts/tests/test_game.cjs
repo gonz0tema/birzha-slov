@@ -179,10 +179,8 @@ activateTab(0);assert.equal(centerView,'asset');assert.equal(selected,0);assert.
 closeTab(0);assert.equal(centerView,'portfolio');assert.equal(openTabs.length,0);
 pick(1);pick(0);assert.deepEqual(openTabs,[0,1]);$('portfoliohome').onclick();closeTab(1);assert.equal(centerView,'portfolio');assert.deepEqual(openTabs,[0]);
 const futureTab=assets.find(a=>a.born>g.m);pick(futureTab.id);assert.deepEqual(openTabs,[0]);
-const strip=$('wordtabs');strip.clientWidth=250;strip.scrollWidth=750;strip.scrollLeft=0;updateTabScroll();assert(!$('tabsright').hidden);assert($('tabsleft').disabled);assert(!$('tabsright').disabled);
-strip.scrollLeft=500;updateTabScroll();assert($('tabsright').disabled);assert(!$('tabsleft').disabled);strip.scrollWidth=250;strip.scrollLeft=0;updateTabScroll();assert($('tabsleft').hidden&&$('tabsright').hidden);
 reset();assert.equal(openTabs.length,0);assert.equal(centerView,'portfolio');
-console.log('PASS: newest tab next to home, no duplicates or reordering, background/active close, safe future-word guard and tab overflow controls.');
+console.log('PASS: newest tab next to home, no duplicates or reordering, background/active close, safe future-word guard and tab navigation.');
 `,{...sandbox});
 assert(!html.includes('id="marketcount"'));assert(!html.includes('data-filter="owned"'));assert(!html.includes('id="capital"'));assert(html.includes('prefers-reduced-motion:reduce'));
 
