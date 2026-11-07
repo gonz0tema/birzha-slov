@@ -130,3 +130,22 @@ assert($('listingnotice').textContent.includes('переведены в день
 assert(!read(KEY,null).hold[target.id]);const once=g.cash;reconcileListings();assert.equal(g.cash,once);
 console.log('PASS: old early positions convert to cash without value loss; valid holdings retained; migration is saved and idempotent.');
 `,{...sandbox});
+
+// One quantity control: manual decimals or action-specific maximum, with no implicit trade.
+vm.runInNewContext(code+`
+reset(1998,false);const initialCash=g.cash,p=price(selected);
+$('qty').value='0,125';$('qty').oninput();assert.equal(tradeQuantity(false),.125);assert(!$('buy').disabled);assert($('sell').disabled);
+$('buy').onclick();assert.equal(g.hold[selected].n,.125);
+const beforeMode=g.cash,tradeCount=g.trades.length;$('maxbuy').onclick();assert(maximumQuantity);assert.equal(g.cash,beforeMode);assert.equal(g.trades.length,tradeCount);
+assert.equal(tradeQuantity(true),.125);assert.equal(tradeQuantity(false),Math.min(1e9,Math.floor(g.cash/p*1000)/1000));
+assert(!$('buy').disabled);assert(!$('sell').disabled);
+$('buy').onclick();assert(g.cash>=0&&g.cash<p*.001);assert($('buy').disabled);assert(!$('sell').disabled);
+$('sell').onclick();assert(!g.hold[selected]);assert(Math.abs(g.cash-initialCash)<1e-6);assert($('sell').disabled);
+$('qty').value='abc';$('qty').oninput();assert(!maximumQuantity);assert($('buy').disabled);assert($('sell').disabled);const beforeInvalid=g.cash;trade(false);assert.equal(g.cash,beforeInvalid);
+$('qty').value='0.001';$('qty').oninput();assert.equal(tradeQuantity(false),.001);assert($('buyinfo').textContent.includes('0,001'));$('buy').onclick();assert.equal(g.hold[selected].n,.001);assert($('sellinfo').textContent.includes('0,001'));
+$('qty').value='1000000001';$('qty').oninput();assert($('buy').disabled);assert($('sell').disabled);
+$('maxbuy').onclick();const beforeTick=tradeQuantity(false);g.m=1;render();assert.equal(tradeQuantity(false),Math.min(1e9,Math.floor(g.cash/price(selected)*1000)/1000));
+pick(1);assert(!maximumQuantity);assert.equal(Number($('qty').value),1);
+console.log('PASS: decimal comma/dot, separate buy/sell maximums, previews, no automatic trade, budget remainder, full liquidation, invalid input and live prices.');
+`,{...sandbox});
+assert(html.includes('inputmode="decimal"'));assert(!html.includes('id="sellall"'));
