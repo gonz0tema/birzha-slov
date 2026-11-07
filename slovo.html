@@ -116,7 +116,7 @@ function renderTrade(){
  $('tradesumlabel').textContent=sell?'Сумма продажи':'Сумма покупки';$('tradepreview').textContent=valid&&p?fmt(q*p):'—';
  $('tradeexecute').disabled=!!reason;$('tradeexecute').textContent=(sell?'Продать':'Купить')+(valid?' '+q.toLocaleString('ru-RU',{maximumFractionDigits:3})+' шт.':'');$('tradestatus').textContent=reason;
 }
-function setTradeSide(side){tradeSide=side;renderTrade()}
+function setTradeSide(side){if(tradeSide!==side){tradeSide=side;$('qty').value=''}renderTrade()}
 function trade(sell){if(g.hardcore)syncHardcore();if(g.tutorialPending||tourActive||g.pendingEpoch)return;if(g.done)return toast('Партия завершена');let p=price(selected),h=g.hold[selected]||{n:0,cost:0},n=tradeQuantity(sell);if(!Number.isFinite(n)||n<0.001||n>1e9)return toast('Введите количество от 0,001 до 1 000 000 000');if(!p)return;if(sell){if(n>h.n)return toast('В портфеле недостаточно единиц');let cost=h.cost/h.n*n;h.n-=n;h.cost-=cost;g.cash+=n*p;if(h.n<1e-9)delete g.hold[selected];else g.hold[selected]=h;g.trades.push({id:selected,n,p,m:g.m,sell:true,profit:n*p-cost})}else{if(n*p>g.cash+1e-7)return toast('Недостаточно денег на покупку');g.cash=Math.max(0,g.cash-n*p);h.n+=n;h.cost+=n*p;g.hold[selected]=h;g.trades.push({id:selected,n,p,m:g.m,sell:false})}g.equity[g.m-(g.startM||0)]=worth();save();render();toast((sell?'Продано: ':'Куплено: ')+assets[selected].name+' × '+units(n))}
 function pick(id){if(!assets[id]||assets[id].born>g.m)return;selected=id;tradeSide='buy';$('qty').value=1;render();}
 function render(){renderMode();let m=g.m,total=worth(),inv=total-g.cash,available=assets.filter(a=>a.born<=m),p=price(selected),a=assets[selected],prev=price(selected,Math.max(a.born,m-1)),change=(p/prev-1)*100;

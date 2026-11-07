@@ -136,10 +136,11 @@ vm.runInNewContext(code+`
 reset(1998,false);const initialCash=g.cash,p=price(selected);
 $('qty').value='0,125';$('qty').oninput();assert.equal(tradeQuantity(),.125);assert(!$('tradeexecute').disabled);
 $('sell').onclick();assert.equal(tradeSide,'sell');assert.equal(g.trades.length,0);assert($('tradeexecute').disabled);assert($('tradestatus').textContent.includes('Нет этого слова'));
-$('buy').onclick();$('tradeexecute').onclick();assert.equal(g.hold[selected].n,.125);
+$('buy').onclick();assert.equal($('qty').value,'');assert($('tradeexecute').disabled);assert.equal($('tradepreview').textContent,'—');
+$('qty').value='0,125';$('qty').oninput();$('buy').onclick();assert.equal($('qty').value,'0,125');$('tradeexecute').onclick();assert.equal(g.hold[selected].n,.125);
 const beforeMax=g.cash,tradeCount=g.trades.length;$('maxbuy').onclick();assert.equal(g.cash,beforeMax);assert.equal(g.trades.length,tradeCount);assert.equal(tradeQuantity(),Math.min(1e9,Math.floor(g.cash/p*1000)/1000));
 $('tradeexecute').onclick();assert(g.cash>=0&&g.cash<p*.001);assert($('tradeexecute').disabled);
-$('sell').onclick();const countBeforeSell=g.trades.length;$('maxbuy').onclick();assert.equal(g.trades.length,countBeforeSell);assert.equal(tradeQuantity(),g.hold[selected].n);assert.equal($('tradesumlabel').textContent,'Сумма продажи');
+$('sell').onclick();assert.equal($('qty').value,'');assert($('tradeexecute').disabled);const countBeforeSell=g.trades.length;$('maxbuy').onclick();assert.equal(g.trades.length,countBeforeSell);assert.equal(tradeQuantity(),g.hold[selected].n);assert.equal($('tradesumlabel').textContent,'Сумма продажи');
 $('tradeexecute').onclick();assert(!g.hold[selected]);assert(Math.abs(g.cash-initialCash)<1e-6);assert($('tradeexecute').disabled);
 $('buy').onclick();$('qty').value='abc';$('qty').oninput();assert($('tradeexecute').disabled);assert.equal($('tradepreview').textContent,'—');
 $('qty').value='0.001';$('qty').oninput();assert.equal(tradeQuantity(),.001);assert($('tradeexecute').textContent.includes('0,001'));$('tradeexecute').onclick();assert.equal(g.hold[selected].n,.001);
