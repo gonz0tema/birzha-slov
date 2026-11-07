@@ -209,6 +209,14 @@ vm.runInNewContext(code+`assert.deepEqual(openTabs,[]);assert(!g.hardcore);`,{..
 console.log('PASS: tab order and closures survive reload; old saves, new games, invalid/future IDs and hardcore remain safe.');
 
 vm.runInNewContext(code+`
+reset(2010);pick(0);pick(1);let rewrites=0;
+for(const id of ['market','feed','ticker','holdings','wordtabs']){const el=$(id);let value=el.innerHTML;Object.defineProperty(el,'innerHTML',{configurable:true,get:()=>value,set:next=>{rewrites++;value=next}})}
+activateTab(0);$('portfoliohome').onclick();activateTab(1);assert.equal(rewrites,0,'tab changes must preserve existing lists and tab buttons');
+advance();assert(rewrites>0,'month changes still refresh market and news');
+console.log('PASS: switching existing tabs preserves market, news, holdings, ticker and tab DOM; month updates still render new data.');
+`,{...sandbox});
+
+vm.runInNewContext(code+`
 reset();let pageScrollRequests=0;const workspace=$('workspace'),originalBounds=workspace.getBoundingClientRect,originalScroll=workspace.scrollIntoView;
 workspace.getBoundingClientRect=()=>({top:-100});workspace.scrollIntoView=()=>pageScrollRequests++;
 window.innerWidth=1280;pick(0);$('portfoliohome').onclick();activateTab(0);assert.equal(pageScrollRequests,0);
