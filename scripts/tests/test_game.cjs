@@ -209,3 +209,15 @@ reset(1998,true);pick(0);assert.deepEqual(read(KEY,null),{hardcoreRestart:true})
 `,{...sandbox});
 vm.runInNewContext(code+`assert.deepEqual(openTabs,[]);assert(!g.hardcore);`,{...sandbox});
 console.log('PASS: tab order and closures survive reload; old saves, new games, invalid/future IDs and hardcore remain safe.');
+
+vm.runInNewContext(code+`
+reset();let prevented=0,stopped=0;const space={code:'Space',preventDefault(){prevented++},stopPropagation(){stopped++}};
+document.activeElement={tagName:'BUTTON'};const initialTrades=g.trades.length;
+handlePauseKey(space);assert(!running);handlePauseKey({...space,repeat:true});assert(!running);handlePauseKey(space);assert(running);assert.equal(g.trades.length,initialTrades);assert.equal(prevented,3);assert.equal(stopped,3);
+for(const tagName of ['INPUT','TEXTAREA','SELECT']){document.activeElement={tagName};handlePauseKey(space);assert(running)}
+document.activeElement={tagName:'DIV',isContentEditable:true};handlePauseKey(space);assert(running);
+document.activeElement={tagName:'BODY'};handlePauseKey({...space,ctrlKey:true});assert(running);
+const originalQuery=document.querySelector;document.querySelector=()=>({});handlePauseKey(space);assert(running);document.querySelector=originalQuery;
+reset(1998,true);handlePauseKey(space);assert(running);reset();g.done=true;setRunning(false);handlePauseKey(space);assert(!running);
+console.log('PASS: Space toggles pause from buttons without trading, ignores key repeat, typing, dialogs and modified keys, respects hardcore and finish.');
+`,{...sandbox});
