@@ -701,8 +701,8 @@
   },
   {
     "name": "Евро-2020",
-    "listed": "2021-06",
-    "precision": "event-month"
+    "listed": "2012-03",
+    "precision": "month"
   },
   {
     "name": "Хагги Вагги",
@@ -891,8 +891,8 @@
   },
   {
     "name": "Милан — Кортина",
-    "listed": "2025-10",
-    "precision": "legacy-month"
+    "listed": "2018-10",
+    "precision": "month"
   },
   {
     "name": "Бангаранга",

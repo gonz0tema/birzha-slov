@@ -60,6 +60,8 @@ for i,a in enumerate(atlas['assets']):
  if early:
   end=month(early['before']);assert born<end<=347
   assert early['google_zero_index']==.5 and isinstance(early['pre_google_flat'],bool)
+  if 'wordstat_zero_price' in early:
+   assert math.isfinite(early['wordstat_zero_price']) and early['wordstat_zero_price']>3
   if early['pre_google_flat']:assert born<72<end and gt['2004-01']==0
   estimate_gt=gt.copy()
   # If the estimate reaches Wordstat, calibrate its zero to the same 0.5
@@ -72,6 +74,8 @@ for i,a in enumerate(atlas['assets']):
    d=atlas['months'][j];old=values[j]
    if j<72 and early['pre_google_flat']:
     values[j]=google_price(.5,72,estimate_gt,ws,scale);kind='pre-google-flat-model'
+   elif d in ws and ws[d]==0 and 'wordstat_zero_price' in early:
+    values[j]=early['wordstat_zero_price'];kind='wordstat-zero-estimate'
    elif d not in ws and gt.get(d)==0:
     values[j]=google_price(.5,j,estimate_gt,ws,scale);kind='google-zero-estimate'
    else:continue

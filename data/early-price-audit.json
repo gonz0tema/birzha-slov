@@ -4518,5 +4518,573 @@
         "kind": "google-zero-estimate"
       }
     ]
+  },
+  {
+    "name": "Евро-2020",
+    "start": "2012-03",
+    "before": "2018-01",
+    "google_index": 0.5,
+    "corrections": [
+      {
+        "month": "2012-03",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2012-04",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2012-05",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2012-06",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2012-07",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2012-08",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2012-09",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2012-10",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2012-11",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2012-12",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2013-01",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2013-02",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2013-03",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2013-04",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2013-05",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2013-06",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2013-07",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2013-08",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2013-09",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2013-10",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2013-11",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2013-12",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2014-01",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2014-02",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2014-03",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2014-04",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2014-05",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2014-06",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2014-07",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2014-08",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2014-09",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2014-11",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2014-12",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2015-01",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2015-02",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2015-03",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2015-04",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2015-05",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2015-06",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2015-07",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2015-08",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2015-09",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2015-10",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2015-11",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2015-12",
+        "previous": 3,
+        "price": 64248.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2016-01",
+        "previous": 3.92,
+        "price": 55402.59,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2016-02",
+        "previous": 5.12,
+        "price": 47774.61,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2016-03",
+        "previous": 6.69,
+        "price": 41196.87,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2016-04",
+        "previous": 8.74,
+        "price": 35524.77,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2016-05",
+        "previous": 11.42,
+        "price": 30633.62,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2016-06",
+        "previous": 14.92,
+        "price": 26415.9,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2016-07",
+        "previous": 19.5,
+        "price": 22778.89,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2016-08",
+        "previous": 25.47,
+        "price": 19642.63,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2016-09",
+        "previous": 33.28,
+        "price": 16938.18,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2016-10",
+        "previous": 43.48,
+        "price": 14606.08,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2016-11",
+        "previous": 56.8,
+        "price": 12595.08,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2016-12",
+        "previous": 74.22,
+        "price": 10860.95,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2017-01",
+        "previous": 96.96,
+        "price": 9365.58,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2017-02",
+        "previous": 126.69,
+        "price": 8076.11,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2017-03",
+        "previous": 165.52,
+        "price": 6964.16,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2017-04",
+        "previous": 216.25,
+        "price": 6005.32,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2017-05",
+        "previous": 282.53,
+        "price": 5178.49,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2017-06",
+        "previous": 369.13,
+        "price": 4465.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2017-07",
+        "previous": 482.28,
+        "price": 3850.68,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2017-08",
+        "previous": 630.11,
+        "price": 3320.51,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2017-09",
+        "previous": 823.24,
+        "price": 2863.33,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2017-10",
+        "previous": 1075.58,
+        "price": 2469.1,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2017-11",
+        "previous": 1405.26,
+        "price": 2129.15,
+        "kind": "google-zero-estimate"
+      }
+    ]
+  },
+  {
+    "name": "Милан — Кортина",
+    "start": "2018-10",
+    "before": "2025-10",
+    "google_index": 0.5,
+    "corrections": [
+      {
+        "month": "2018-10",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2018-11",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2018-12",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2019-01",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2019-02",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2019-03",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2019-04",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2019-05",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2020-03",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2020-04",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2020-05",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2020-06",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2020-07",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2020-08",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2020-09",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2020-10",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2020-11",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2020-12",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2021-01",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2021-02",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2021-03",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2021-04",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2021-05",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2021-06",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      }
+    ]
   }
 ]

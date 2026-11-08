@@ -1574,19 +1574,19 @@
     {
       "name": "Евро-2020",
       "previous_listed": "2021-01",
-      "context": "Чемпионат Европы прошёл с переносом; год названия не равен году события.",
-      "evidence_date": "2021-06-11",
+      "context": "Подготовка и проведение того же футбольного турнира, включая перенос на 2021 год.",
+      "evidence_date": "2012-03-21",
       "evidence_precision": "day",
-      "event_kind": "wave-event",
-      "listed": "2021-06",
-      "precision": "event-month",
-      "basis": "Начало перенесённого турнира в июне 2021-го; название с 2020 не является датой проведения.",
+      "event_kind": "announcement",
+      "listed": "2012-03",
+      "precision": "month",
+      "basis": "УЕФА 21 марта 2012 года утвердила процедуру выбора хозяев UEFA EURO 2020 и объявила о приглашении национальных ассоциаций. Это подтверждённая ранняя публичная история того же турнира, до определения многостранового формата и задолго до проведения в июне 2021-го. Не утверждение о первом употреблении названия.",
       "sources": [
-        "https://www.uefa.com/uefaeuro/history/news/0257-0e1aacb02802-5bcf2514fb6c-1000--where-is-euro-2020-taking-place/"
+        "https://www.uefa.com/news-media/news/0253-0d7dcd2ea999-cb28ab918136-1000--bidding-process-for-uefa-euro-2020-decided/"
       ],
-      "evidence_month": "2021-06",
+      "evidence_month": "2012-03",
       "review_status": "confirmed-event-month",
-      "checked_on": "2026-11-06"
+      "checked_on": "2026-11-08"
     },
     {
       "name": "Хагги Вагги",
