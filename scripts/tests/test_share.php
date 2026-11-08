@@ -5,8 +5,15 @@ require $argv[1];
 function check($ok,$name){if(!$ok)throw new RuntimeException($name);}
 $p=['done'=>true,'startM'=>312,'m'=>324,'endReason'=>'cashout','hardcore'=>false,'total'=>127527.92,'series'=>[100000,110000,127527.92]];
 $r=validate_result($p);check($r['total']===127527.92,'total');check(str_contains(result_text($r)[2],'2024–2025'),'period');
+check(poster_copy($r)[1]==='27 528 ₽','profit excludes initial capital');
+check(poster_copy(validate_result(array_replace($p,['total'=>50000])))[0]==='Я ПОТЕРЯЛ','loss verb');
+check(poster_copy(validate_result(array_replace($p,['total'=>100000])))[1]==='0 ₽','zero profit');
+check(poster_amount(1e18)==='1 000 квадрлн ₽','large amount');
+check(poster_amount(0.25)==='0,25 ₽','fractional ruble');
 foreach([['done'=>false],['startM'=>313],['m'=>325],['hardcore'=>true],['total'=>-1],['total'=>INF],['series'=>array_fill(0,71,1)],['series'=>['1']]] as $bad){$caught=false;try{validate_result(array_replace($p,$bad));}catch(InvalidArgumentException $e){$caught=true;}check($caught,'reject '.json_encode($bad));}
 $word=['id'=>0,'name'=>'<script>alert(1)</script>','profit'=>1000,'realized'=>1000,'unrealized'=>0,'value'=>0];$r=validate_result($p+['word'=>$word]);check(!str_contains($r['word']['name'],'<'),'server name');
+check(poster_copy($r)[0]==='Я ПОДНЯЛ'&&poster_copy($r)[1]==='1 000 ₽','word profit');
+check(str_contains(poster_copy(validate_result(array_replace($p,['startM'=>0,'m'=>348,'endReason'=>'calendar'])))[2],'Дошёл до финала в 2027'),'calendar is not cashout');
 foreach([$p,$p+['word'=>$word],array_replace($p,['startM'=>0,'m'=>348,'endReason'=>'calendar','hardcore'=>true]),array_replace($p,['total'=>0]),array_replace($p,['total'=>1e18]),null] as $case){$png=card($case===null?null:validate_result($case));$size=getimagesizefromstring($png);check($size[0]===1200&&$size[1]===630&&$size['mime']==='image/png','png');}
 file_put_contents($argv[2],card(validate_result($p)));
 $id=str_repeat('a',32);$r=validate_result($p);$html=result_page($r,$id);$image=preview_url($id,'png');

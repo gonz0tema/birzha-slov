@@ -529,6 +529,18 @@ const saved=read(RK,[]).find(r=>r.seed===g.seed);assert(saved.share);const froze
 snap=makeShareSnapshot();assert.equal(snap.words.length,0);assert.equal(snap.total,100000);g.cash=50000;assert(shareDescription(makeShareSnapshot()).includes('-50,0%'));g.hardcore=true;assert(shareDescription(makeShareSnapshot()).includes('HARDCORE'));
 g.hardcore=false;reset(2024);g.tutorialPending=false;selected=0;curves[0][g.m]=10;$('qty').value='100';trade(false);curves[0][g.m]=20;$('qty').value='50';trade(true);curves[0][g.m]=30;$('qty').value='50';trade(false);curves[0][g.m]=40;$('qty').value='25';trade(true);snap=makeShareSnapshot();word=snap.words[0];assert.equal(word.spent,2500);assert.equal(word.received,2000);assert.equal(word.realized,1000);assert.equal(word.unrealized,1500);assert.equal(word.profit,2500);assert.equal(word.value,3000);
 console.log('PASS: share snapshots, partial and repeated trades, realized/unrealized profit, billion-value distinction, 2024–2025 cash-out, immutable record, no-trade/loss/hardcore states.');
+// Poster cards show profit, preserve the overall default, and suggest the best word.
+{
+ const s={done:true,startM:0,m:264,endReason:'cashout',hardcore:false,total:2500000,words:[{id:1,name:'Скуф',profit:840000},{id:2,name:'Поп-ит',profit:-1000}]};
+ assert(sharePost(s).startsWith('Я заработал 2'));assert(sharePost(s).includes('400'));assert(!sharePost(s).includes('500'));
+ assert(sharePost(s,1).startsWith('Я поднял'));assert(sharePost(s,1).includes('«Скуф»'));
+ assert(sharePost(s,2).startsWith('Я потерял'));assert(sharePost({...s,total:100000}).startsWith('Я заработал 0'));
+ assert.equal(shareWordChoices({...s,words:s.words.slice().reverse()})[0].id,1);
+ assert.equal(shareWordChoices({...s,words:[]}).length,0);
+ assert(sharePosterAmount(1e18).includes('квадрлн'));assert(sharePosterAmount(0.25).includes('0,25'));
+}
+console.log('PASS: poster profit, word choice, loss, zero and large amounts.');
+
 `,{...sandbox});
 
 // Only completed games can open sharing; social links carry the actual result.

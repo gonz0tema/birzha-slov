@@ -29,15 +29,29 @@ function validate_result(array $p): array {
 }
 function amount(float $n): string { return number_format($n,abs($n)<1000000?2:0,',',' '); }
 function signed(float $n): string { return ($n>=0?'+':'-').amount(abs($n)); }
+function poster_amount(float $n): string {
+    $n=abs($n);
+    foreach([1e15=>'квадрлн',1e12=>'трлн',1e9=>'млрд'] as $scale=>$unit){
+        if($n>=$scale)return rtrim(rtrim(number_format($n/$scale,2,',',' '),'0'),',').' '.$unit.' ₽';
+    }
+    return number_format($n,$n>0&&$n<1?2:0,',',' ').' ₽';
+}
+function poster_copy(array $r): array {
+    $profit=$r['word']?$r['word']['profit']:$r['total']-100000;
+    $verb=$profit<0?'Я ПОТЕРЯЛ':($r['word']?'Я ПОДНЯЛ':'Я ЗАРАБОТАЛ');
+    $start=1998+(int)($r['startM']/12);$end=1998+(int)($r['m']/12);
+    return [$verb,poster_amount($profit),'Начал в '.$start.'. '.($r['endReason']==='cashout'?'Вышел в кэш':'Дошёл до финала').' в '.$end.'.'];
+}
 function result_text(array $r): array {
     $period=(1998+$r['startM']/12).'–'.(1998+$r['m']/12);
-    $title=$r['word']?'Моё слово — '.$r['word']['name']:'Моя история в «Бирже слов»';
-    $value=$r['word']?signed($r['word']['profit']):'100 000 → '.amount($r['total']);
+    [$verb,$value]=poster_copy($r);
+    $title=('Я '.mb_strtolower(mb_substr($verb,2,null,'UTF-8'),'UTF-8')).($r['word']?' на слове «'.$r['word']['name'].'»':' на словах');
     $status=$r['endReason']==='cashout'?'Выход в кэш · партия завершена':'Финал · стоимость слов включена в итог';
-    $desc=$period.'. '.$value.'. '.$status.'. Игровые единицы.'.($r['hardcore']?' HARDCORE.':'');
+    $desc=$title.' '.$value.'. '.$period.'. '.$status.'. Игровые рубли.'.($r['hardcore']?' HARDCORE.':'');
     return [$title,$value,$period,$status,$desc];
 }
 function card(?array $r): string {
+    if($r!==null)return poster_card($r);
     $im=imagecreatetruecolor(1200,630);$dark=$r && $r['hardcore'];
     $color=fn($hex)=>imagecolorallocate($im,hexdec(substr($hex,0,2)),hexdec(substr($hex,2,2)),hexdec(substr($hex,4,2)));
     $bg=$color($dark?'101a14':'ffffff');$ink=$color($dark?'e2eddf':'1a1a1a');$muted=$color($dark?'a3b98c':'737373');$accent=$color($dark?'c8ff80':'ffdb4d');$green=$color($dark?'c8ff80':'15804a');$line=$color($dark?'304c3a':'e6e6e6');
@@ -45,21 +59,53 @@ function card(?array $r): string {
     $text=function($s,$x,$y,$size,$c,$max=1080)use($im,$font){do{$box=imagettfbbox($size,0,$font,$s);$width=$box[2]-$box[0];if($width<=$max||$size<=12)break;$size--;}while(true);imagettftext($im,$size,0,$x,$y,$c,$font,$s);};
     $text('Поиск Яндекса',60,72,28,$ink);$text('Биржа слов',60,110,21,$muted);imagefilledrectangle($im,60,137,1140,142,$accent);
     if(!$r){$text('Всё, чем живёт мир,',60,250,48,$ink);$text('становится поиском.',60,320,48,$ink);$text('Покупайте слова. Замечайте тренды.',60,400,27,$muted);$text('1998 — 2027',60,490,30,$green);}
-    else {
-        [$title,$value,$period,$status]=result_text($r);if($dark)$text('HARDCORE',920,75,20,$accent,220);
-        $text($title,60,203,30,$ink);$text($period,60,242,21,$muted);$text($r['word']?$value:amount($r['total']),60,319,48,$ink);
-        $change=$r['word']?$r['word']['profit']:$r['total']-100000;
-        $caption=$r['word']?'Результат по слову':sprintf('Со 100 000 · %+.1f%%',($r['total']/100000-1)*100);
-        $text($caption,60,358,21,$change>=0?$green:$color('d84636'));
-        $vals=$r['series'];$n=count($vals);
-        if($n){$lo=min($vals);$hi=max($vals);$span=max($hi-$lo,1);imagesetthickness($im,2);imageline($im,60,460,1140,460,$line);imagesetthickness($im,4);$last=null;
-          foreach($vals as $i=>$v){$x=(int)(60+$i*1080/max(1,$n-1));$y=(int)(460-($v-$lo)/$span*65);if($last)imageline($im,$last[0],$last[1],$x,$y,$green);else imagefilledellipse($im,$x,$y,7,7,$green);$last=[$x,$y];}
-        }
-        if($r['word'])$text('Продажи: '.signed($r['word']['realized']).' · Непроданные доли: '.signed($r['word']['unrealized']),60,504,18,$muted);
-        else $text('История капитала'.(!$n?' · график не сохранён':''),60,504,18,$muted);
-        $text($status,60,548,20,$muted);
-    }
     $text('Игровой результат · roschupka.ru',60,598,18,$muted);
+    ob_start();imagepng($im);$png=ob_get_clean();imagedestroy($im);return $png;
+}
+// Text is fitted to real font bounds, including long names and very large results.
+function poster_text($im,string $s,int $x,int $y,int $width,int $height,int $size,int $color): void {
+    $font=__DIR__.'/share-assets/golos-black.ttf';
+    do{$b=imagettfbbox($size,0,$font,$s);$w=$b[2]-$b[0];$h=$b[1]-$b[7];if($w<=$width&&$h<=$height)break;$size--;}while($size>1);
+    imagettftext($im,$size,0,$x-$b[0],$y+(int)(($height-$h)/2)-$b[7],$color,$font,$s);
+}
+function poster_card(array $r): string {
+    $im=imagecreatetruecolor(1200,630);
+    $ink=imagecolorallocate($im,25,25,25);$yellow=imagecolorallocate($im,255,219,77);$white=imagecolorallocate($im,250,250,246);
+    $word=$r['word'];imagefill($im,0,0,$word?$white:$yellow);
+    [$verb,$value,$period]=poster_copy($r);
+    if($word){
+        poster_text($im,$verb,30,22,1140,62,62,$ink);
+        poster_text($im,$value,25,98,1150,175,174,$ink);
+        poster_text($im,'НА СЛОВЕ',32,284,1100,52,50,$ink);
+        $label='«'.mb_strtoupper($word['name'],'UTF-8').'»';
+        $band=imagecreatetruecolor(1130,180);imagefill($band,0,0,imagecolorallocate($band,255,219,77));
+        $black=imagecolorallocate($band,25,25,25);
+        // A two-line label keeps long multiword names prominent.
+        $parts=explode(' ',$label);$lines=[$label];
+        if(mb_strlen($label,'UTF-8')>22&&count($parts)>1){
+            $best=PHP_INT_MAX;
+            for($i=1;$i<count($parts);$i++){$a=implode(' ',array_slice($parts,0,$i));$b=implode(' ',array_slice($parts,$i));$delta=abs(mb_strlen($a)-mb_strlen($b));if($delta<$best){$best=$delta;$lines=[$a,$b];}}
+        }
+        $height=count($lines)===1?152:72;
+        foreach($lines as $i=>$line)poster_text($band,$line,22,14+$i*78,1086,$height,134,$black);
+        $rotated=imagerotate($band,2,imagecolorallocatealpha($band,0,0,0,127));
+        imagecopy($im,$rotated,(int)((1200-imagesx($rotated))/2),336,0,0,imagesx($rotated),imagesy($rotated));
+        imagedestroy($band);imagedestroy($rotated);
+    }else{
+        poster_text($im,$verb,30,22,1140,72,72,$ink);
+        poster_text($im,'НА СЛОВАХ',30,103,1140,72,72,$ink);
+        poster_text($im,$value,22,198,1156,225,200,$ink);
+        $band=imagecreatetruecolor(1130,76);imagefill($band,0,0,imagecolorallocate($band,25,25,25));
+        poster_text($band,$period,22,8,1086,60,42,imagecolorallocate($band,250,250,246));
+        $rotated=imagerotate($band,2,imagecolorallocatealpha($band,0,0,0,127));
+        imagecopy($im,$rotated,(int)((1200-imagesx($rotated))/2),436,0,0,imagesx($rotated),imagesy($rotated));
+        imagedestroy($band);imagedestroy($rotated);
+    }
+    $note=$r['endReason']==='calendar'?'С учётом стоимости оставшихся слов':'';
+    if($r['hardcore'])$note=trim('HARDCORE · '.$note,' ·');
+    if($note)poster_text($im,$note,32,558,1136,18,14,$ink);
+    poster_text($im,'Поиск Яндекса · Биржа слов',32,590,810,26,24,$ink);
+    poster_text($im,'Игровые рубли',930,590,238,26,22,$ink);
     ob_start();imagepng($im);$png=ob_get_clean();imagedestroy($im);return $png;
 }
 function preview_url(string $id,string $extension='html'): string {return GAME_URL.'share-preview/'.$id.'.'.$extension;}
@@ -97,7 +143,7 @@ function save_result(array $r): string {
     $dir=storage();$lock=fopen($dir.'/write-lock.php','c');if(!$lock||!flock($lock,LOCK_EX))throw new RuntimeException('lock');
     try{
       $indexFile=$dir.'/index.php';$index=is_file($indexFile)?read_store($indexFile):['results'=>[],'limits'=>[]];
-      $payload=json_encode($r,JSON_UNESCAPED_UNICODE|JSON_PRESERVE_ZERO_FRACTION|JSON_THROW_ON_ERROR);$digest=hash('sha256',$payload);
+      $payload=json_encode($r,JSON_UNESCAPED_UNICODE|JSON_PRESERVE_ZERO_FRACTION|JSON_THROW_ON_ERROR);$digest=hash('sha256','poster-v2|'.$payload);
       if(isset($index['results'][$digest])){
         $id=$index['results'][$digest]['id'];$row=read_store($dir.'/'.$id.'.php');publish_preview($r,$id,base64_decode($row['image'],true));return $id;
       }

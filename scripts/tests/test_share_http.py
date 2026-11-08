@@ -46,7 +46,7 @@ meta.feed(html.decode('utf-8'))
 assert meta.tags['og:url'] == result['url']
 assert meta.tags['og:image'] == meta.tags['twitter:image'] == result['image']
 assert meta.tags['twitter:card'] == 'summary_large_image'
-assert '127 527,92' in meta.tags['og:title']
+assert '27 528 ₽' in meta.tags['og:title'] and 'на словах' in meta.tags['og:title']
 for url in [result['image'], base + 'share-preview/cover.png']:
     headers, png = fetch(url)
     assert headers.get_content_type() == 'image/png'
