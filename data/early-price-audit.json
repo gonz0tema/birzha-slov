@@ -4520,6 +4520,206 @@
     ]
   },
   {
+    "name": "Симпл-димпл",
+    "start": "2018-02",
+    "before": "2021-05",
+    "google_index": 0.5,
+    "corrections": [
+      {
+        "month": "2018-02",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2018-03",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2018-04",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2018-05",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2018-06",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2018-07",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2018-08",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2018-09",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2018-10",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2018-11",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2018-12",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2019-01",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2019-02",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2019-03",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2019-04",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2019-05",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2019-06",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2019-07",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2019-08",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2019-09",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2019-10",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2019-11",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2019-12",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2020-01",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2020-02",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2020-03",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2020-04",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2020-05",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2020-06",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2020-07",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2020-08",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      },
+      {
+        "month": "2020-09",
+        "previous": 3,
+        "price": 7.5,
+        "kind": "wordstat-zero-estimate"
+      }
+    ]
+  },
+  {
     "name": "Евро-2020",
     "start": "2012-03",
     "before": "2018-01",
