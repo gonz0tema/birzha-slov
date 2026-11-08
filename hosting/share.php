@@ -62,6 +62,25 @@ function card(?array $r): string {
     $text('Игровой результат · roschupka.ru',60,598,18,$muted);
     ob_start();imagepng($im);$png=ob_get_clean();imagedestroy($im);return $png;
 }
+function preview_url(string $id,string $extension='html'): string {return GAME_URL.'share-preview/'.$id.'.'.$extension;}
+function publish_preview(array $r,string $id,string $png): void {
+    $dir=__DIR__.'/share-preview';if(!is_dir($dir)){if(!mkdir($dir,0755,true)||!chmod($dir,0755))throw new RuntimeException('preview directory');}
+    // Only the already-public card and landing page go here, never the stored payload or index.
+    foreach(['png'=>$png,'html'=>result_page($r,$id)] as $ext=>$data){
+        $path=$dir.'/'.$id.'.'.$ext;if(is_file($path))continue;
+        $tmp=$path.'.'.bin2hex(random_bytes(6)).'.tmp';
+        if(file_put_contents($tmp,$data)!==strlen($data))throw new RuntimeException('preview write');
+        chmod($tmp,0644);if(!rename($tmp,$path)){unlink($tmp);throw new RuntimeException('preview rename');}
+    }
+}
+function result_page(array $r,string $id): string {
+ [$title,$value,$period,$status,$desc]=result_text($r);$url=preview_url($id);$image=preview_url($id,'png');$e=fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+ ob_start();
+?>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $e($title) ?> — Биржа слов</title><meta name="description" content="<?= $e($desc) ?>"><link rel="canonical" href="<?= $e($url) ?>"><meta name="robots" content="noindex,follow"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Биржа слов — Поиск Яндекса"><meta property="og:title" content="<?= $e($title.' · '.$value) ?>"><meta property="og:description" content="<?= $e($desc) ?>"><meta property="og:url" content="<?= $e($url) ?>"><meta property="og:image" content="<?= $e($image) ?>"><meta property="og:image:secure_url" content="<?= $e($image) ?>"><link rel="image_src" href="<?= $e($image) ?>"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="<?= $e($desc) ?>"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="<?= $e($title) ?>"><meta name="twitter:description" content="<?= $e($desc) ?>"><meta name="twitter:image" content="<?= $e($image) ?>"><style>body{margin:0;background:#f5f5f5;color:#1a1a1a;font:18px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:40px auto;padding:24px}img{display:block;width:100%;height:auto;border-radius:20px}a{display:inline-block;background:#ffdb4d;color:#1a1a1a;padding:14px 24px;border-radius:12px;text-decoration:none}p{color:#737373;font-size:14px}</style></head><body><main><h1><?= $e($title) ?></h1><img src="<?= $e($image) ?>" alt="<?= $e($desc) ?>"><p><?= $e($period.' · '.$status) ?>. Результат игрока в художественной симуляции.</p><a href="<?= GAME_URL ?>">Сыграть в «Биржу слов» →</a></main></body></html>
+<?php
+ return ob_get_clean();
+}
 const STORE_GUARD = "<?php http_response_code(404); exit; ?>\n";
 function read_store(string $path): array {
  $raw=file_get_contents($path);if(!str_starts_with($raw,STORE_GUARD))throw new RuntimeException('guard');return json_decode(substr($raw,strlen(STORE_GUARD)),true,512,JSON_THROW_ON_ERROR);
@@ -79,14 +98,16 @@ function save_result(array $r): string {
     try{
       $indexFile=$dir.'/index.php';$index=is_file($indexFile)?read_store($indexFile):['results'=>[],'limits'=>[]];
       $payload=json_encode($r,JSON_UNESCAPED_UNICODE|JSON_PRESERVE_ZERO_FRACTION|JSON_THROW_ON_ERROR);$digest=hash('sha256',$payload);
-      if(isset($index['results'][$digest]))return $index['results'][$digest]['id'];
+      if(isset($index['results'][$digest])){
+        $id=$index['results'][$digest]['id'];$row=read_store($dir.'/'.$id.'.php');publish_preview($r,$id,base64_decode($row['image'],true));return $id;
+      }
       $now=time();$hour=(int)floor($now/3600);$client=hash('sha256',($_SERVER['REMOTE_ADDR']??'unknown').'|'.$hour);
       $daily=count(array_filter($index['results'],fn($row)=>$row['created']>$now-86400));
       if(($index['limits'][$client]['hits']??0)>=30||count($index['results'])>=10000||$daily>=2000)throw new OverflowException('limit');
       $id=bin2hex(random_bytes(16));$png=card($r);atomic_file($dir.'/'.$id.'.php',json_encode(['payload'=>$payload,'image'=>base64_encode($png)],JSON_THROW_ON_ERROR));
       $index['results'][$digest]=['id'=>$id,'created'=>$now];$index['limits']=array_filter($index['limits'],fn($row)=>$row['hour']>=$hour-1);
       $index['limits'][$client]=['hour'=>$hour,'hits'=>($index['limits'][$client]['hits']??0)+1];
-      atomic_file($indexFile,json_encode($index,JSON_THROW_ON_ERROR));return $id;
+      atomic_file($indexFile,json_encode($index,JSON_THROW_ON_ERROR));publish_preview($r,$id,$png);return $id;
     }finally{flock($lock,LOCK_UN);fclose($lock);}
 }
 function json_response(array $data,int $code=200): never {http_response_code($code);header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store');echo json_encode($data,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);exit;}
@@ -100,18 +121,16 @@ try {
     if($origin && !($origin==='null'||$origin==='https://roschupka.ru'||preg_match('~^http://(localhost|127\.0\.0\.1)(:[0-9]+)?$~D',$origin)))json_response(['error'=>'Этот адрес не поддерживается'],403);
     if(stripos($_SERVER['CONTENT_TYPE']??'','application/json')!==0)json_response(['error'=>'Ожидается JSON'],415);
     $raw=file_get_contents('php://input',false,null,0,20001);if(strlen($raw)>20000)json_response(['error'=>'Слишком большой результат'],413);
-    $p=json_decode($raw,true,32,JSON_THROW_ON_ERROR);if(!is_array($p))invalid();$r=validate_result($p);$id=save_result($r);json_response(['url'=>SHARE_URL.'?id='.$id,'image'=>SHARE_URL.'?id='.$id.'&image=1']);
+    $p=json_decode($raw,true,32,JSON_THROW_ON_ERROR);if(!is_array($p))invalid();$r=validate_result($p);$id=save_result($r);json_response(isset($_GET['static'])?['url'=>preview_url($id),'image'=>preview_url($id,'png')]:['url'=>SHARE_URL.'?id='.$id,'image'=>SHARE_URL.'?id='.$id.'&image=1']);
  }
  if(!in_array($method,['GET','HEAD'],true)){header('Allow: GET, HEAD, POST, OPTIONS');json_response(['error'=>'Метод не поддерживается'],405);}
- if(isset($_GET['cover'])){header('Content-Type: image/png');header('Cache-Control: public, max-age=86400');if($method!=='HEAD')echo card(null);exit;}
+ if(isset($_GET['cover'])){$png=card(null);header('Content-Type: image/png');header('Content-Length: '.strlen($png));header('Cache-Control: public, max-age=86400');if($method!=='HEAD')echo $png;exit;}
  $id=$_GET['id']??'';if(!is_string($id)||!preg_match('/^[a-f0-9]{32}$/D',$id)){http_response_code(404);exit('Результат не найден');}
  $dir=storage();$path=$dir.'/'.$id.'.php';if(!is_file($path)){http_response_code(404);exit('Результат не найден');}$row=read_store($path);
  header('Cache-Control: public, max-age=86400');
- if(isset($_GET['image'])){header('Content-Type: image/png');if($method!=='HEAD')echo base64_decode($row['image'],true);exit;}
- $r=json_decode($row['payload'],true);[$title,$value,$period,$status,$desc]=result_text($r);$url=SHARE_URL.'?id='.$id;$image=$url.'&image=1';$e=fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
- header('Content-Type: text/html; charset=utf-8');header("Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'");
- if($method==='HEAD')exit;
-?>
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $e($title) ?> — Биржа слов</title><meta name="description" content="<?= $e($desc) ?>"><link rel="canonical" href="<?= $e($url) ?>"><meta name="robots" content="noindex,follow"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Биржа слов — Поиск Яндекса"><meta property="og:title" content="<?= $e($title.' · '.$value) ?>"><meta property="og:description" content="<?= $e($desc) ?>"><meta property="og:url" content="<?= $e($url) ?>"><meta property="og:image" content="<?= $e($image) ?>"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="<?= $e($desc) ?>"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="<?= $e($title) ?>"><meta name="twitter:description" content="<?= $e($desc) ?>"><meta name="twitter:image" content="<?= $e($image) ?>"><style>body{margin:0;background:#f5f5f5;color:#1a1a1a;font:18px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:40px auto;padding:24px}img{display:block;width:100%;height:auto;border-radius:20px}a{display:inline-block;background:#ffdb4d;color:#1a1a1a;padding:14px 24px;border-radius:12px;text-decoration:none}p{color:#737373;font-size:14px}</style></head><body><main><h1><?= $e($title) ?></h1><img src="<?= $e($image) ?>" alt="<?= $e($desc) ?>"><p><?= $e($period.' · '.$status) ?>. Результат игрока в художественной симуляции.</p><a href="<?= GAME_URL ?>">Сыграть в «Биржу слов» →</a></main></body></html>
-<?php
+ if(isset($_GET['image'])){$png=base64_decode($row['image'],true);header('Content-Type: image/png');header('Content-Length: '.strlen($png));if($method!=='HEAD')echo $png;exit;}
+ $r=json_decode($row['payload'],true);publish_preview($r,$id,base64_decode($row['image'],true));$html=result_page($r,$id);
+ header('Content-Type: text/html; charset=utf-8');header('Content-Length: '.strlen($html));
+ header("Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'");
+ if($method!=='HEAD')echo $html;
 } catch(OverflowException $e){header('Retry-After: 3600');json_response(['error'=>'Слишком много карточек. Попробуйте позже.'],429);} catch(InvalidArgumentException|JsonException $e){json_response(['error'=>'Не удалось прочитать результат партии'],400);}catch(Throwable $e){json_response(['error'=>'Не удалось создать карточку. Попробуйте ещё раз.'],503);}

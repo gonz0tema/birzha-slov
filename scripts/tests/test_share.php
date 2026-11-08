@@ -9,4 +9,12 @@ foreach([['done'=>false],['startM'=>313],['m'=>325],['hardcore'=>true],['total'=
 $word=['id'=>0,'name'=>'<script>alert(1)</script>','profit'=>1000,'realized'=>1000,'unrealized'=>0,'value'=>0];$r=validate_result($p+['word'=>$word]);check(!str_contains($r['word']['name'],'<'),'server name');
 foreach([$p,$p+['word'=>$word],array_replace($p,['startM'=>0,'m'=>348,'endReason'=>'calendar','hardcore'=>true]),array_replace($p,['total'=>0]),array_replace($p,['total'=>1e18]),null] as $case){$png=card($case===null?null:validate_result($case));$size=getimagesizefromstring($png);check($size[0]===1200&&$size[1]===630&&$size['mime']==='image/png','png');}
 file_put_contents($argv[2],card(validate_result($p)));
+$id=str_repeat('a',32);$r=validate_result($p);$html=result_page($r,$id);$image=preview_url($id,'png');
+check(str_contains($html,'property="og:image" content="'.$image.'"'),'static OG image');
+check(str_contains($html,'name="twitter:image" content="'.$image.'"'),'static Twitter image');
+check(str_contains($html,'rel="image_src" href="'.$image.'"'),'legacy image hint');
+check(str_contains($html,'property="og:url" content="'.preview_url($id).'"'),'static canonical');
+check(!str_contains($html,'image=1'),'no query image URL');
+$r['word']=['name'=>'<script>"bad"</script>','profit'=>1,'realized'=>1,'unrealized'=>0,'value'=>0];
+check(!str_contains(result_page($r,$id),'<script>'),'HTML escaping');
 echo "PASS: schema, dates, finish-only, hardcore, bounds, graph limits, authoritative word names, PNG rendering and cover.\n";

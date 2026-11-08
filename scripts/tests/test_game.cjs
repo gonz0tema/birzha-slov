@@ -432,8 +432,18 @@ vm.runInNewContext(code+`
 reset(2026);g.tutorialPending=false;$('sharebox').open=false;openShare();assert(!$('sharebox').open);assert.equal(shareLinks(makeShareSnapshot()),null);g.hardcore=true;openShare();assert(!$('sharebox').open);
 const completed={...makeShareSnapshot(),done:true,m:348,total:123456,endReason:'calendar'};
 const resultUrl=SHARE_URL+'share.php?id='+'a'.repeat(32);const links=shareLinks(completed,null,resultUrl);for(const network of ['vk','tg','x']){const url=new URL(links[network]);assert.equal(url.searchParams.get('url'),resultUrl);assert.equal(url.searchParams.get(network==='vk'?'comment':'text'),links.text)}
-assert.equal(new URL(links.vk).searchParams.get('comment'),links.text);assert(!new URL(links.vk).searchParams.has('noparse'));assert(!new URL(links.vk).searchParams.has('title'));assert.equal(shareLinks(completed),null);assert.equal(shareLinks(completed,null,'https://evil.test/'),null);assert(sharePayload(completed).done);assert.equal(sharePayload({...completed,done:false}),null);assert(links.text.includes('2026–2027'));assert(links.text.includes('HARDCORE'));assert(links.text.includes('Дошёл до финала'));assert(links.text.length+24<=280);
+assert.equal(new URL(links.vk).searchParams.get('comment'),links.text);assert.equal(new URL(links.vk).searchParams.get('noparse'),'1');assert.equal(new URL(links.vk).searchParams.get('title'),links.text.split(String.fromCharCode(10))[0]);assert.equal(new URL(links.vk).searchParams.get('image'),resultUrl+'&image=1');assert.equal(shareLinks(completed),null);assert.equal(shareLinks(completed,null,'https://evil.test/'),null);assert(sharePayload(completed).done);assert.equal(sharePayload({...completed,done:false}),null);assert(links.text.includes('2026–2027'));assert(links.text.includes('HARDCORE'));assert(links.text.includes('Дошёл до финала'));assert(links.text.length+24<=280);
 const cashout={...completed,startM:312,m:324,endReason:'cashout',hardcore:false};assert(sharePost(cashout).includes('2024–2025'));assert(sharePost(cashout).includes('Вышел в кэш'));
 assert.equal(shareLinks({...completed,done:false}),null);
+
+const staticResultUrl=SHARE_URL+'share-preview/'+'b'.repeat(32)+'.html';
+const staticLinks=shareLinks(completed,null,staticResultUrl);
+assert.equal(shareImageUrl(staticResultUrl),staticResultUrl.replace('.html','.png'));
+assert.equal(new URL(staticLinks.vk).searchParams.get('image'),shareImageUrl(staticResultUrl));
+for(const network of ['vk','tg','x'])assert.equal(new URL(staticLinks[network]).searchParams.get('url'),staticResultUrl);
+assert.equal(shareImageUrl(staticResultUrl+'?bad=1'),null);
+assert.equal(shareImageUrl(SHARE_URL+'share-preview/../../evil.html'),null);
+assert.equal(shareLinks({...completed,done:false},null,staticResultUrl),null);
+
 console.log('PASS: unfinished sharing blocked; no in-game/download/copy controls; social URL encoding, final dates, hardcore, cash-out and X length.');
 `,{...sandbox,URL});
