@@ -17,6 +17,10 @@ assert len({key(row['name']) for row in reviewed})==len(reviewed), 'Duplicate li
 assert all(key(row['name']) in {key(a['name']) for a in atlas['assets']} for row in reviewed), 'Unknown listing asset'
 assert all(re.fullmatch(r'(?:19|20)\d{2}-(?:0[1-9]|1[0-2])', row['listed']) and row['basis'] and row['sources'] for row in reviewed)
 reviewed={key(row['name']):row for row in reviewed}
+full_review=json.loads((R/'data/listing-review-180.json').read_text())
+assert len(full_review['assets'])==180 and not full_review['pending_candidates'], 'Incomplete full listing review'
+full_review={key(row['name']):row for row in full_review['assets']}
+assert len(full_review)==180, 'Duplicate full listing review asset'
 # Keep the research record and the actual admission calendar in agreement.
 audit=json.loads((R/'data/listing-audit-116.json').read_text())['assets']
 assert len(audit)==116 and len({key(row['name']) for row in audit})==116, 'Incomplete listing audit'
@@ -39,6 +43,7 @@ assets=[]; seams=[]; early_price_audit=[]
 for i,a in enumerate(atlas['assets']):
  k=key(a['name']); ys=re.findall(r'(?:19|20)\d{2}',a['period']); year=int(ys[0]) if ys else 2000
  date=reviewed[k]['listed'] if k in reviewed else listing.get(k,f'{year}-01')
+ assert full_review[k]['listed']==date and full_review[k]['basis'] and full_review[k]['sources'], ('Full review/calendar mismatch',a['name'])
  born=month(date); assert 0<=born<=347, (a['name'],date)
  gt={d:(.5 if v=='<1' else v) for d,v in a['google']}; ws={d:float(v) for d,v,_ in a['wordstat']}
  ratios=[ws[d]/v for d,v in gt.items() if d in ws and v>0 and ws[d]>0]
@@ -61,12 +66,12 @@ for i,a in enumerate(atlas['assets']):
   end=month(early['before']);assert born<end<=347
   assert early['google_zero_index']==.5 and isinstance(early['pre_google_flat'],bool)
   if 'wordstat_zero_price' in early:
-   assert math.isfinite(early['wordstat_zero_price']) and early['wordstat_zero_price']>3
+   assert math.isfinite(early['wordstat_zero_price']) and early['wordstat_zero_price']>0
   if early['pre_google_flat']:assert born<72<end and gt['2004-01']==0
   estimate_gt=gt.copy()
   # If the estimate reaches Wordstat, calibrate its zero to the same 0.5
   # convention at that boundary. Raw/positive observations keep their old scale.
-  if end==240 and gt['2018-01']==0:
+  if born<240<=end and gt['2018-01']==0:
    assert gt['2017-12']==0
    estimate_gt['2018-01']=.5
   corrections=[]
@@ -87,7 +92,12 @@ for i,a in enumerate(atlas['assets']):
  # Ratios at joins must reflect the adjoining source's own movement, not its scale.
  for j,expected in [(72,max(.01,a['model'][71])/max(.01,a['model'][72])),(240,max(3,gt['2017-12']*scale)/max(3,gt['2018-01']*scale)),(345,max(3,gt['2026-10']*scale)/max(3,gt['2026-09']*scale)),(347,max(.01,a['model'][347])/max(.01,a['model'][346]))]:
   if early and early['pre_google_flat'] and j==72:expected=1
-  if early and end==240 and gt['2018-01']==0 and j==240:expected=1
+  if early and born<=239<end and gt['2017-12']==0 and j==240:
+   expected=max(3,.5*scale)/max(3,estimate_gt['2018-01']*scale)
+  # A Wordstat estimate can start at admission itself. The preceding hidden
+  # Google point still anchors to the original Wordstat zero (the game floor).
+  if early and born==240 and ws['2018-01']==0 and 'wordstat_zero_price' in early and j==240:
+   expected*=3/max(3,early['wordstat_zero_price'])
   actual=(values[j-1]/values[j] if j in (72,240) else values[j]/values[j-1]);seams.append(dict(word=a['name'],month=atlas['months'][j],ratio=actual,reference=expected))
 lookup={key(a['name']):a['id'] for a in assets}
 cards=[]

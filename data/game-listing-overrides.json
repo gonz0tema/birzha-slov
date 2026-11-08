@@ -1,21 +1,21 @@
 [
   {
     "name": "Черемша",
-    "listed": "2026-04",
+    "listed": "2025-01",
     "precision": "month",
-    "basis": "Мемный ИИ-персонаж в роликах про СССР. Картинка с этим именем встречалась в 2025-м, но выбранная самостоятельная волна — апрель 2026-го; растение не основание для раннего допуска.",
+    "basis": "В январе 2025-го распространялась картинка гибрида с подписью Черемша. Это тот же именованный мемный персонаж до оживления в нейророликах 2026-го; растение и безымянный рисунок 2020-го не используются.",
     "sources": [
-      "https://yandex.ru/company/researches/2026/memes",
+      "https://cybersport.metaratings.ru/otkuda-mem/mem-cheremsha-chto-eto-za-zhivotnoe-smysl-foto-i-svyaz-s-sssr/",
       "https://memepedia.world/cheremsha/"
     ]
   },
   {
     "name": "База",
-    "listed": "2021-09",
-    "precision": "documented-by",
-    "basis": "Одобрительная сленговая реплика уже описана в словаре мемов от 17 сентября 2021 года. Это подтверждённое употребление, не доказанная дата рождения. Хранилища и базы данных исключены.",
+    "listed": "2020-01",
+    "precision": "year",
+    "basis": "История одобрительного сетевого Based подтверждена к середине 2020-го; русскоязычная статья о том же меме опубликована 1 июня 2021-го. Месяц ранней волны не установлен: январь 2020 — техническая годовая привязка, не дата русского заимствования. Старые базы данных и наркотический сленг исключены.",
     "sources": [
-      "https://memepedia.world/yazyk-memov-2021-kratkij-slovar-molodezhnogo-slenga/"
+      "https://memepedia.world/baza/"
     ]
   },
   {
@@ -29,11 +29,12 @@
   },
   {
     "name": "Сочи",
-    "listed": "2007-07",
+    "listed": "2005-07",
     "precision": "month",
-    "basis": "Олимпийский контекст: выбор города хозяином Игр 4 июля 2007 года. Само существование курорта не основание для допуска с 1998-го.",
+    "basis": "Олимпийская заявка Сочи на Игры-2014 публично поддержана ОКР в июле 2005-го. Допуск до выбора хозяина в июле 2007-го; существование курорта не является основанием.",
     "sources": [
-      "https://www.olympics.com/ioc/news/sport-and-athletes-experience-key-to-sochi-success"
+      "https://library.olympics.com/digitalCollection/DigitalCollectionAttachmentDownloadHandler.ashx?documentId=159171&parentDocumentId=76792&skipCopyright=true&skipWatermark=true",
+      "https://www.yuga.ru/news/53197/"
     ]
   },
   {
@@ -48,39 +49,38 @@
   },
   {
     "name": "Маска",
-    "listed": "2020-03",
-    "precision": "editorial-month",
-    "basis": "Выбранная волна — медицинские маски и телешоу 2020-го. Март — редакционная привязка к этому контексту, в том числе премьере шоу из N143; бытовые маски и старый фильм исключены.",
+    "listed": "2020-01",
+    "precision": "documented-by",
+    "basis": "ВОЗ выпустила отдельные рекомендации по медицинским маскам в контексте нового коронавируса 29 января 2020-го. Пандемийный смысл уже существовал до мартовского телешоу и массового дефицита; бытовые маски и старый фильм исключены.",
     "sources": [
-      "https://trends.withgoogle.com/year-in-search/2020/ru/",
-      "news-1998-2026.md#n143"
+      "https://www.who.int/docs/default-source/coronaviruse/2020-01-29-advice-on-the-use-of-masks.pdf"
     ]
   },
   {
     "name": "Антисептик",
-    "listed": "2020-03",
-    "precision": "editorial-month",
-    "basis": "Выбранная волна — пандемийный интерес к изготовлению дома. Март — редакционный месяц внутри подтверждённого года, не дата возникновения вещества.",
+    "listed": "2020-01",
+    "precision": "documented-by",
+    "basis": "Рекомендации ВОЗ от 29 января 2020-го в контексте нового коронавируса прямо называют обработку рук спиртовым средством. Допуск по раннему пандемийному применению до мартовского домашнего изготовления; не дата изобретения вещества.",
     "sources": [
-      "https://trends.withgoogle.com/year-in-search/2020/ru/"
+      "https://www.who.int/docs/default-source/coronaviruse/2020-01-29-advice-on-the-use-of-masks.pdf"
     ]
   },
   {
     "name": "Облако",
-    "listed": "2012-04",
+    "listed": "2008-09",
     "precision": "month",
-    "basis": "Потребительское хранение файлов: подтверждённый ранний повод — запуск Яндекс.Диска 5 апреля 2012 года. Погода не основание для раннего допуска.",
+    "basis": "Потребительское хранение файлов в облаке подтверждено публичным запуском Dropbox 11 сентября 2008-го. Яндекс.Диск 2012-го — следующая волна того же значения; погода исключена.",
     "sources": [
-      "https://yandex.ru/company/news/2012-0405"
+      "https://blog.dropbox.com/topics/company/dropbox-launches-to-the-public"
     ]
   },
   {
     "name": "Нейросеть",
-    "listed": "2022-07",
-    "precision": "editorial-month",
-    "basis": "Генеративные пользовательские сервисы: допуск вместе с Миджорни, уже имеющим дату 2022-07. Это игровой выбор раннего контекста перед волной 2023-го, не дата изобретения нейросетей.",
+    "listed": "2015-06",
+    "precision": "month",
+    "basis": "Google публично показала генерацию и преобразование изображений нейросетью (Inceptionism / DeepDream) в июне 2015-го. Это ранний контекст того же генеративного явления, до пользовательских сервисов 2022-го; не история математики или нейрофизиологии.",
     "sources": [
-      "trend-words-1998-2026.md"
+      "https://research.google/blog/inceptionism-going-deeper-into-neural-networks/"
     ]
   },
   {
@@ -141,12 +141,11 @@
   },
   {
     "name": "Титаник",
-    "listed": "1998-02",
-    "precision": "month",
-    "basis": "Выбран российский прокат фильма; пресс-показ также состоялся в феврале. Мировая премьера была раньше.",
+    "listed": "1998-01",
+    "precision": "existing-wave",
+    "basis": "Фильм уже вышел в мировой прокат до начала игры. Январь 1998 — граница партии; российская премьера не закрывает покупку известного фильма заранее.",
     "sources": [
-      "https://www.kinopoisk.ru/film/2213/",
-      "https://www.kommersant.ru/doc/192112"
+      "https://www.20thcenturystudios.com.au/movies/titanic"
     ]
   },
   {
@@ -160,11 +159,12 @@
   },
   {
     "name": "Масяня",
-    "listed": "2001-10",
+    "listed": "2001-09",
     "precision": "month",
-    "basis": "Дата запуска сайта mult.ru и публичный день рождения проекта. Это не доказанная дата самого первого рисунка.",
+    "basis": "Современная история проекта в Коммерсанте (2002) датирует первые мультфильмы сентябрём 2001-го. Октябрьский день рождения сайта не закрывает этот подтверждённый ранний месяц.",
     "sources": [
-      "https://ru.wikipedia.org/wiki/Масяня"
+      "https://www.kommersant.ru/doc/341001",
+      "https://www.kommersant.ru/doc/585692"
     ]
   },
   {
@@ -178,12 +178,17 @@
   },
   {
     "name": "Последний герой",
-    "listed": "2001-11",
-    "precision": "month",
-    "basis": "Первый сезон российского реалити-шоу.",
+    "listed": "2001-09",
+    "precision": "documented-by",
+    "basis": "Корреспондент Новой газеты описывает собственное участие в отборе на шоу уже 6 сентября 2001-го. Допуск по публичному кастингу до ноябрьского эфира.",
     "sources": [
-      "https://ru.wikipedia.org/wiki/Последний_герой_(реалити-шоу)"
-    ]
+      "https://novayagazeta.ru/articles/2001/09/06/10941-vyzhivaet-posledniy"
+    ],
+    "early_prices": {
+      "before": "2008-07",
+      "google_zero_index": 0.5,
+      "pre_google_flat": true
+    }
   },
   {
     "name": "Фабрика звёзд",
@@ -196,30 +201,45 @@
   },
   {
     "name": "Флешмоб",
-    "listed": "2003-08",
+    "listed": "2003-06",
     "precision": "month",
-    "basis": "Первые российские акции в Москве и Петербурге; международная история началась раньше.",
+    "basis": "Публичные флешмобы в Нью-Йорке существовали в июне 2003-го, до первых российских акций в августе. Учитывается то же явление, а не старое значение слова толпа.",
     "sources": [
-      "https://www.kommersant.ru/doc/1014590"
-    ]
+      "https://vestnik.spbgik.ru/vestnic_jurnal/340268---22203044_2017_-_2%2831%29/0079-0082_%D0%92%D0%B5%D1%81%D0%B5%D0%BB%D0%BE%D0%B2%D0%B0.pdf"
+    ],
+    "early_prices": {
+      "before": "2009-02",
+      "google_zero_index": 0.5,
+      "pre_google_flat": true
+    }
   },
   {
     "name": "Морровинд",
-    "listed": "2002-05",
-    "precision": "month",
-    "basis": "Дата выпуска по ретроспективе Bethesda; допуск по релизу.",
+    "listed": "2000-05",
+    "precision": "documented-by",
+    "basis": "Современный материал GameSpot уже описывает показ Morrowind на E3 и планы Bethesda выпустить игру в конце 2001-го. Допуск по публичному показу, не релизу 2002-го; не утверждается самый первый анонс.",
     "sources": [
-      "https://bethesda.net/en-US/news/making-morrowind-20th-anniversary"
-    ]
+      "https://www.gamespot.com/articles/elder-scrolls-iii-morrowind/1100-2567858/"
+    ],
+    "early_prices": {
+      "before": "2009-12",
+      "google_zero_index": 0.5,
+      "pre_google_flat": true
+    }
   },
   {
     "name": "ГТА 3",
-    "listed": "2001-10",
+    "listed": "2001-05",
     "precision": "month",
-    "basis": "Первый выпуск GTA III, а не поздний порт на ПК.",
+    "basis": "Публичный показ и hands-on GTA III на E3 2001 подтверждают тот же продукт до октябрьского выпуска. Выбран майский показ, не дата начала разработки.",
     "sources": [
-      "https://www.rockstargames.com/games/grandtheftauto3?m=wap"
-    ]
+      "https://www.gamespot.com/articles/e3-2001-hands-on-grand-theft-auto-3/1100-2762402/"
+    ],
+    "early_prices": {
+      "before": "2010-08",
+      "google_zero_index": 0.5,
+      "pre_google_flat": true
+    }
   },
   {
     "name": "Ворлд оф Варкрафт",
@@ -238,12 +258,18 @@
   },
   {
     "name": "Халф-Лайф 2",
-    "listed": "2004-11",
+    "listed": "2003-05",
     "precision": "month",
-    "basis": "Первый релиз, подтверждённый юбилейным объявлением Valve.",
+    "basis": "Публичное представление Half-Life 2 на E3 2003. Допуск до выпуска в ноябре 2004-го, без раскрытия будущих графиков.",
     "sources": [
-      "https://steamcommunity.com/app/220/announcements/"
-    ]
+      "https://www.theguardian.com/technology/2003/may/10/comment.shopping",
+      "https://combineoverwiki.net/wiki/Development_of_Half-Life_2"
+    ],
+    "early_prices": {
+      "before": "2018-01",
+      "google_zero_index": 0.5,
+      "pre_google_flat": true
+    }
   },
   {
     "name": "Дом-2",
@@ -256,30 +282,46 @@
   },
   {
     "name": "Ночной дозор",
-    "listed": "2004-07",
-    "precision": "month",
-    "basis": "Кинопремьера экранизации; дата книги не подменяет кино-контекст.",
+    "listed": "2003-04",
+    "precision": "documented-by",
+    "basis": "Датированное сообщение о съёмках фильма Бекмамбетова и планах премьеры уже опубликовано в апреле 2003-го. Книга и прежний незавершённый кинопроект не подменяют эту экранизацию.",
     "sources": [
-      "https://ru.wikipedia.org/wiki/Ночной_Дозор_(роман)"
-    ]
+      "https://www.intermedia.ru/news/151138",
+      "https://mumiytroll.com/news/154"
+    ],
+    "early_prices": {
+      "before": "2006-06",
+      "google_zero_index": 0.5,
+      "pre_google_flat": true
+    }
   },
   {
     "name": "Турецкий гамбит",
-    "listed": "2005-02",
-    "precision": "month",
-    "basis": "Российский кинопрокат.",
+    "listed": "2003-08",
+    "precision": "documented-by",
+    "basis": "Современный репортаж о новом сезоне Первого канала уже анонсирует экранизацию студии Три Тэ в августе 2003-го. Допуск по известному проекту, не прокату 2005-го или дате книги.",
     "sources": [
-      "https://www.kinopoisk.ru/film/40775/dates/"
-    ]
+      "https://vremya.ru/print/78668.html"
+    ],
+    "early_prices": {
+      "before": "2010-08",
+      "google_zero_index": 0.5,
+      "pre_google_flat": true
+    }
   },
   {
     "name": "АДСЛ",
-    "listed": "2004-03",
-    "precision": "documented-by",
-    "basis": "Домашние тарифы «Стрим» уже описаны в современной статье. Это верхняя граница подтверждённого существования массовой услуги, не месяц изобретения ADSL.",
+    "listed": "2000-06",
+    "precision": "month",
+    "basis": "Современный отраслевой обзор датирует коммерческий запуск ADSL-сети Точка Ру июнем 2000-го. Это ранний российский широкополосный доступ до массовых домашних тарифов Стрим.",
     "sources": [
-      "https://www.osp.ru/pcworld/2004/03/167535"
-    ]
+      "https://azure.cnews.ru/reviews/free/telecom/internet/"
+    ],
+    "early_prices": {
+      "before": "2007-08",
+      "google_zero_index": 0.5,
+      "pre_google_flat": true
+    }
   },
   {
     "name": "Превед",
@@ -292,12 +334,17 @@
   },
   {
     "name": "Ктулху",
-    "listed": "2006-06",
-    "precision": "event-month",
-    "basis": "Современная мемная волна вокруг сбора интернет-вопросов описана как июнь 2006-го. Это не дата создания литературного персонажа и не первое употребление мема.",
+    "listed": "2006-03",
+    "precision": "documented-by",
+    "basis": "В марте 2006-го открылось ЖЖ-сообщество ru-unspeakable с переводами юмористических веб-комиксов о Ктулху. Подтверждён мемный контекст до июньской волны; не дата литературного персонажа.",
     "sources": [
-      "https://habr.com/ru/companies/ruvds/articles/741858/"
-    ]
+      "https://habr.com/ru/companies/ruvds/articles/570626/"
+    ],
+    "early_prices": {
+      "before": "2006-07",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
   },
   {
     "name": "Упячка",
@@ -408,12 +455,17 @@
   },
   {
     "name": "Лига легенд",
-    "listed": "2009-10",
+    "listed": "2008-10",
     "precision": "month",
-    "basis": "Официальный релиз; более ранние анонс и бета не выдаются за этот релиз.",
+    "basis": "Публичный анонс League of Legends 7 октября 2008 года, до беты и релиза октября 2009-го.",
     "sources": [
-      "https://wiki.leagueoflegends.com/en-us/League_of_Legends"
-    ]
+      "https://www.neoseeker.com/news/8982-league-of-legends-pc-announced-from-the-makers-of-dota/"
+    ],
+    "early_prices": {
+      "before": "2010-12",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
   },
   {
     "name": "Айпад",
@@ -444,12 +496,18 @@
   },
   {
     "name": "Президент.рф",
-    "listed": "2010-05",
+    "listed": "2009-11",
     "precision": "month",
-    "basis": "Начало работы кириллического сайта в ночь 12–13 мая.",
+    "basis": "Домен президент.рф публично зарегистрирован в ноябре 2009-го, до начала работы сайта в мае 2010-го. Допуск по известному названию проекта, не по его запуску.",
     "sources": [
-      "https://wwhois.ru/news/news-new-zone-2-domain"
-    ]
+      "https://habr.com/ru/articles/96232/",
+      "https://www.bfm.ru/news/202211"
+    ],
+    "early_prices": {
+      "before": "2018-01",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
   },
   {
     "name": "Чатрулетка",
@@ -532,12 +590,18 @@
   },
   {
     "name": "Кончита Вурст",
-    "listed": "2013-09",
+    "listed": "2011-09",
     "precision": "month",
-    "basis": "Объявление участия в Евровидении-2014 предшествовало победе. Ранний публичный контекст уже существовал.",
+    "basis": "Телевизионный дебют образа Conchita Wurst на Die große Chance в сентябре 2011-го. Ранняя публичная история именно этого образа, до выбора на Евровидение-2014.",
     "sources": [
-      "https://eurovision.org.ru/news/avstrija_otpravit_na_evrovidenie_2014_borodatuju_pevicu/2013-09-23-7342"
-    ]
+      "https://conchitawurstarchives.com/blog/die-grosse-chance-2011.html",
+      "https://www.queerty.com/conchita-wurst-first-appearance-on-austrian-tv-singing-celine-dion-die-grosse-chance-20140717/"
+    ],
+    "early_prices": {
+      "before": "2013-09",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
   },
   {
     "name": "Айс бакет челлендж",
@@ -550,57 +614,73 @@
   },
   {
     "name": "Игра престолов",
-    "listed": "2011-04",
+    "listed": "2007-01",
     "precision": "month",
-    "basis": "Первый эфир сериала; год поискового рейтинга 2014 не является его появлением.",
+    "basis": "Джордж Мартин публично сообщил о приобретении HBO прав и планах экранизации в январе 2007-го. Это тот же сериал, не появление книги; выпуск 2011-го не ограничивает раннюю покупку.",
     "sources": [
-      "https://www.imdb.com/title/tt0944947/releaseinfo/"
-    ]
+      "https://georgerrmartin.com/hbo-options-ice-fire/"
+    ],
+    "early_prices": {
+      "before": "2011-04",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
   },
   {
     "name": "Как приручить дракона",
-    "listed": "2010-03",
-    "precision": "month",
-    "basis": "Подтверждённая ранняя самостоятельная волна — российский прокат первой части. Рейтинг 2014-го относился ко второй.",
+    "listed": "2009-03",
+    "precision": "documented-by",
+    "basis": "Датированный публичный материал о первой промокартинке мультфильма DreamWorks и объявленной дате выхода. Подтверждённый ранний кино-контекст, не дата книги.",
     "sources": [
-      "https://www.kinopoisk.ru/film/280172/"
-    ]
+      "https://www.comingsoon.net/movies/news/53963-first-look-at-how-to-train-your-dragon"
+    ],
+    "early_prices": {
+      "before": "2010-03",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
   },
   {
     "name": "Малефисента",
-    "listed": "2014-05",
+    "listed": "2013-11",
     "precision": "month",
-    "basis": "Премьера фильма в СНГ.",
+    "basis": "Первый тизер фильма публично выпущен в ноябре 2013-го, до премьеры мая 2014-го.",
     "sources": [
-      "https://ru.wikipedia.org/wiki/Малефисента_(фильм)"
+      "https://www.etonline.com/movies/140702_Maleficent_Trailer"
     ]
   },
   {
     "name": "Волк с Уолл-стрит",
-    "listed": "2014-02",
+    "listed": "2013-06",
     "precision": "month",
-    "basis": "Российский прокат, выбранный в каталоге; международная премьера состоялась раньше.",
+    "basis": "Первый трейлер фильма опубликован в июне 2013-го, до российского проката февраля 2014-го.",
     "sources": [
-      "https://www.kinopoisk.ru/film/462682/dates/"
+      "https://tribecafilm.com/news/wolf-of-wall-street-leonardo-dicaprio-martin-scorsese"
     ]
   },
   {
     "name": "Карл",
-    "listed": "2013-12",
+    "listed": "2012-11",
     "precision": "documented-by",
-    "basis": "Мем-комикс уже существовал в декабрьской подборке BuzzFeed, описанной Мемепедией. Российская волна 2015-го — более поздняя; точное начало мема не установлено.",
+    "basis": "Пародийный ролик с тем же обращением Rick / Carl опубликован 14 ноября 2012-го. Это самостоятельная мемная переработка до подборки комиксов 2013-го и российской волны 2015-го, не просто дата кадра сериала.",
     "sources": [
-      "https://memepedia.world/mem-karl/"
+      "https://knowyourmeme.com/memes/carl",
+      "https://calendar.fontanka.ru/articles/5729"
     ]
   },
   {
     "name": "Ничоси",
-    "listed": "2015-04",
-    "precision": "event-month",
-    "basis": "Подтверждённое распространение через интерфейс ВКонтакте. Происхождение рисунка спорно, встречался раньше; апрель — дата этой акции, не доказанная дата рождения мема.",
+    "listed": "2013-07",
+    "precision": "documented-by",
+    "basis": "Исследование мемов описывает публикацию рисунка с подписью Ничоси в ВК в июле 2013-го и распространение в 2014-м. Авторство спорно; дата акции ВК апреля 2015-го не считается началом мема.",
     "sources": [
-      "https://memepedia.world/kartinki-nichosi/"
-    ]
+      "https://uptu.me/meme"
+    ],
+    "early_prices": {
+      "before": "2015-04",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
   },
   {
     "name": "Гарольд, скрывающий боль",
@@ -641,13 +721,17 @@
   },
   {
     "name": "Вейп",
-    "listed": "2016-01",
-    "precision": "year",
-    "basis": "Подтверждён год российской поисковой волны. Английское vape было словом года уже в 2014-м, но месяц российской волны не установлен. Январь технический.",
+    "listed": "2014-11",
+    "precision": "documented-by",
+    "basis": "Современная русскоязычная публикация описывает vape и вейпинг при объявлении слова года в ноябре 2014-го. Это подтверждённый ранний контекст той же практики, до российской волны 2016-го; не гипотетическое устройство 1983 года.",
     "sources": [
-      "https://yandex.ru/company/researches/2024/new-words",
-      "https://style.rbc.ru/life/5bfe63ef9a7947b45339dc60"
-    ]
+      "https://meduza.io/news/2014/11/18/oksfordskiy-slovar-vybral-slovo-2014-goda"
+    ],
+    "early_prices": {
+      "before": "2016-01",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
   },
   {
     "name": "Дратути",
@@ -669,13 +753,17 @@
   },
   {
     "name": "Рофл",
-    "listed": "2016-01",
-    "precision": "year",
-    "basis": "Подтверждён год поисковой волны; надёжного месяца русского употребления не найдено. Январь технический. Утверждение другой энциклопедии о первом запросе в ноябре 2014-го не принято без исходных данных.",
+    "listed": "2010-09",
+    "precision": "documented-by",
+    "basis": "В датированном сообщении русскоязычного игрового форума от 3 сентября 2010-го употреблено Рофл в значении смеха. Это первичное свидетельство до поисковой волны 2016-го, не недоказанное первое употребление.",
     "sources": [
-      "https://yandex.ru/company/researches/2024/new-words",
-      "https://ru.ruwiki.ru/wiki/Рофл"
-    ]
+      "https://kovcheg.apeha.ru/forum_tid_14084_pg_0.shtml"
+    ],
+    "early_prices": {
+      "before": "2016-01",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
   },
   {
     "name": "Сергей Лазарев",
@@ -709,11 +797,11 @@
   },
   {
     "name": "Спиннер",
-    "listed": "2017-04",
-    "precision": "event-month",
-    "basis": "Современная статья с данными рынка указывает резкий рост популярности в апреле. Это мода 2017-го, не изобретение игрушки.",
+    "listed": "2016-12",
+    "precision": "documented-by",
+    "basis": "Современная статья Forbes описывает протестированные fidget spinners как продаваемую офисную игрушку в декабре 2016-го. Допуск до российской массовой моды апреля 2017-го; спор о старом патенте не используется.",
     "sources": [
-      "https://vm.ru/news/287724-spros-na-spinnery-v-rossii-za-poslednij-mesyac-vyros-v-tri-raza/amp"
+      "https://tollbit.forbes.com/sites/jplafke/2016/12/23/fidget-spinners-are-the-must-have-office-toy-for-2017/"
     ]
   },
   {
@@ -770,12 +858,18 @@
   },
   {
     "name": "Кубок конфедераций",
-    "listed": "2017-06",
-    "precision": "event-month",
-    "basis": "Начало российского турнира. Предыдущие турниры и анонсы не являются выбранной волной.",
+    "listed": "2010-12",
+    "precision": "month",
+    "basis": "Российский турнир 2017-го стал известен вместе с выбором России хозяином ЧМ-2018 в декабре 2010-го. Допуск по подготовке того же турнира, не по первым матчам июня 2017-го.",
     "sources": [
-      "https://www.rfs.ru/news/202248?mobile=no"
-    ]
+      "https://en.wikipedia.org/wiki/2017_FIFA_Confederations_Cup",
+      "https://www.m24.ru/themes/syuzhet/20042017/555"
+    ],
+    "early_prices": {
+      "before": "2017-06",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
   },
   {
     "name": "Слайм",
@@ -788,12 +882,17 @@
   },
   {
     "name": "Сквиши",
-    "listed": "2018-01",
-    "precision": "year",
-    "basis": "Источник подтверждает российскую поисковую волну 2018-го, не первый месяц. Январь технический; надёжной более ранней помесячной датировки не найдено.",
+    "listed": "2016-05",
+    "precision": "documented-by",
+    "basis": "В пресс-релизе продавца CoolZips от 3 мая 2016-го явно перечислены продаваемые Kawaii Squishies. Допуск по существованию той же игрушки, не по российской моде 2018-го; не дата изобретения.",
     "sources": [
-      "https://yandex.ru/company/researches/2024/new-words"
-    ]
+      "https://www.prweb.com/releases/hannah_altman_takes_the_helm_as_creative_director_for_coolzips/prweb13330157.htm"
+    ],
+    "early_prices": {
+      "before": "2018-01",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
   },
   {
     "name": "Кринж",
@@ -863,21 +962,20 @@
   },
   {
     "name": "Чернобыль",
-    "listed": "2019-05",
+    "listed": "2017-07",
     "precision": "month",
-    "basis": "Премьера сериала HBO. Историческая авария не используется для раннего допуска этой сериальной волны.",
+    "basis": "Официальный анонс совместного сериала Sky и HBO 27 июля 2017 года. Историческая авария не используется для раннего допуска сериала.",
     "sources": [
-      "https://www.afisha.ru/movie/chernobyl-257263/"
+      "https://www.skygroup.sky/en-gb/article/sky-and-hbo-announce-chernobyl-as-first-commission-from-new-global-drama-partnership"
     ]
   },
   {
     "name": "Фонк",
-    "listed": "2019-01",
-    "precision": "period",
-    "basis": "История современной танцевальной формы в интервью датирована 2016–2017 годами без месяца; поисковая волна в России — 2019. Сохранена прежняя техническая привязка 2019-01, не объявленная появлением жанра.",
+    "listed": "2017-01",
+    "precision": "year",
+    "basis": "Музыкант SEAVYSIDE датирует совместное развитие современного украинского и российского фонка 2017 годом. Ранний контекст до поисковой волны 2019-го. Месяц не установлен: январь — техническая годовая привязка, не подтверждённый месяц появления.",
     "sources": [
-      "https://suspilne.media/culture/454938-tiktok-soundcloud-danzel-curry-i-ci-e-zvazok-z-rosieu-poasnuemo-so-take-fonk/",
-      "https://yandex.ru/company/researches/2024/new-words"
+      "https://suspilne.media/culture/490378-forsaz-ta-malorosijstvo-rosiani-so-vidmovlautsa-vid-gromadanstva-ta-akim-e-ukrainske-fonk-komuniti/"
     ]
   },
   {
@@ -919,11 +1017,12 @@
   },
   {
     "name": "Самоизоляция",
-    "listed": "2020-03",
-    "precision": "event-month",
-    "basis": "Введение домашнего режима для всех жителей Москвы — конкретный повод массовой российской волны. Не первое использование термина.",
+    "listed": "2020-01",
+    "precision": "documented-by",
+    "basis": "Рекомендации ВОЗ по домашнему уходу и ведению контактов нового коронавируса опубликованы 20 января 2020-го. Допуск по раннему пандемийному контексту до общегородского режима марта; не старое бытовое значение изоляции.",
     "sources": [
-      "https://www.interfax.ru/moscow/701460"
+      "https://www.who.int/publications/b/53143",
+      "https://extranet.who.int/sph/sites/default/files/document-library/document/20200120-ncov-home-care-infected-patients.pdf"
     ]
   },
   {
@@ -937,11 +1036,11 @@
   },
   {
     "name": "Ход королевы",
-    "listed": "2020-10",
+    "listed": "2019-03",
     "precision": "month",
-    "basis": "Netflix подтверждает выпуск сериала в октябре; день здесь не уточняется.",
+    "basis": "Netflix публично объявила сериал, исполнителей и авторов 20 марта 2019-го. Допуск по анонсу, не октябрьскому выпуску 2020-го.",
     "sources": [
-      "https://about.netflix.com/ru/news/the-queens-gambit-netflix-most-watched-scripted-limited-series"
+      "https://about.netflix.com/en/news/netflix-orders-limited-series-the-queens-gambit-from-scott-frank"
     ]
   },
   {
@@ -995,12 +1094,18 @@
   },
   {
     "name": "Удивлённый Багз Банни",
-    "listed": "2020-12",
-    "precision": "documented-by",
-    "basis": "Датированная статья уже описывает этот мем в декабре 2020-го. Это свидетельство существования, не установленный первый пост.",
+    "listed": "2018-01",
+    "precision": "year",
+    "basis": "Скриншот с той же реакцией уже использовался как мем в 2018-м, до международной волны мая 2020-го и российского Тиктока декабря. Месяц раннего мема не установлен: январь — техническая годовая привязка. Дата старого мультфильма не используется.",
     "sources": [
       "https://memepedia.ru/udivlennyj-bagz-banni/"
-    ]
+    ],
+    "early_prices": {
+      "before": "2020-12",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false,
+      "wordstat_zero_price": 7.5
+    }
   },
   {
     "name": "О, повезло, повезло",
@@ -1073,20 +1178,21 @@
   },
   {
     "name": "Кинн",
-    "listed": "2022-01",
-    "precision": "year",
-    "basis": "Исследование устанавливает год роста интереса, не месяц рождения слова. Январь технический.",
+    "listed": "2019-04",
+    "precision": "documented-by",
+    "basis": "Запись Urban Dictionary от 16 апреля 2019-го фиксирует ассоциацию с персонажем в фандомном смысле; декабрьская запись того же года объясняет идентификацию с вымышленным персонажем подробнее. Это ранний международный контекст, не месяц русского заимствования и не родство.",
     "sources": [
-      "https://yandex.ru/company/researches/2024/new-words"
+      "https://www.urbandictionary.com/define.php?term=kin",
+      "https://memepedia.ru/kin-kinnit/"
     ]
   },
   {
     "name": "Промпт",
-    "listed": "2023-01",
-    "precision": "year",
-    "basis": "Массовая русская генеративная лексика отмечена в итогах 2023-го; соответствующие технологии и английский prompt старше. Месяц русской волны не установлен, прежняя январская привязка остаётся технической.",
+    "listed": "2021-01",
+    "precision": "documented-by",
+    "basis": "Публичное описание DALL·E от 5 января 2021-го содержит text prompts для генерации изображений. Это тот же генеративный смысл до массовой лексики 2023-го; не командная строка. Месяц русского заимствования этим не устанавливается.",
     "sources": [
-      "https://psyjournals.ru/journals/exppsy/archive/2025_n2/exppsy_2025_n2_Shamshev_Selivanov.pdf"
+      "https://openai.com/index/dall-e/"
     ]
   },
   {
@@ -1127,21 +1233,27 @@
   },
   {
     "name": "Пикми",
-    "listed": "2024-01",
-    "precision": "year",
-    "basis": "Подтверждён российский поисковый пик 2024-го. Английский хэштег существовал в 2016-м, но точный месяц русского заимствования не установлен. Сохранён технический январь 2024.",
+    "listed": "2016-03",
+    "precision": "month",
+    "basis": "Самостоятельный ироничный типаж Pick-me girl и хэштег TweetLikeAPickMe датируются мартом 2016-го. Допуск по тому же сетевому типажу до российского пика 2024-го, не по реплике сериала 2005-го; месяц русского заимствования не утверждается.",
     "sources": [
-      "https://yandex.ru/company/researches/2024/new-words",
-      "https://news.zerkalo.io/cellar/86262.html"
-    ]
+      "https://t-j.ru/pick-me-girl/",
+      "https://memepedia.world/pikmi/"
+    ],
+    "early_prices": {
+      "before": "2024-01",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
   },
   {
     "name": "Сигма",
-    "listed": "2021-01",
-    "precision": "year",
-    "basis": "Грамота относит известность сетевого типажа к 2021 году, без месяца. Январь остаётся техническим годовым приближением; греческая буква исключена.",
+    "listed": "2010-05",
+    "precision": "documented-by",
+    "basis": "Первичный пост Explaining sigma. Again. от 26 мая 2010-го описывает сетевой типаж независимого мужчины вне иерархии. Это та же концепция до мемной волны 2021-го; не греческая буква и не дата русского заимствования.",
     "sources": [
-      "https://gramota.ru/journal/stati/zhizn-yazyka/sigma-nezavisimyy-odinochka"
+      "https://voxday.net/2010/05/26/explaining-sigma-again/",
+      "https://knowyourmeme.com/memes/sigma-males/"
     ]
   },
   {
@@ -1320,6 +1432,255 @@
     ],
     "early_prices": {
       "before": "2025-10",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false,
+      "wordstat_zero_price": 7.5
+    }
+  },
+  {
+    "name": "Виндоус 98",
+    "listed": "1998-01",
+    "precision": "existing-wave",
+    "basis": "Microsoft публично объявила название Windows 98 и бета-тестирование в июле 1997-го. Доступен со старта партии, не только с продаж в июне.",
+    "sources": [
+      "https://news.microsoft.com/source/1997/07/23/microsoft-outlines-roadmap-for-windows-for-business-customers/"
+    ],
+    "early_prices": {
+      "before": "2018-01",
+      "google_zero_index": 0.5,
+      "pre_google_flat": true
+    }
+  },
+  {
+    "name": "Матрица",
+    "listed": "1999-01",
+    "precision": "month",
+    "basis": "Рекламный ролик фильма показан на Super Bowl XXXIII в январе 1999-го, до мартовского проката. Выбран подтверждённый публичный повод, не первое упоминание проекта.",
+    "sources": [
+      "https://www.matrix-architekt.de/artikel/super-bowl-trailer.shtml",
+      "https://comicbook.com/movies/feature/one-of-the-most-important-sci-fi-movies-ever-released-27-years-ago-today-and-its-more-relevant-than-ever/"
+    ]
+  },
+  {
+    "name": "Симс",
+    "listed": "1999-05",
+    "precision": "month",
+    "basis": "Публичная демонстрация The Sims на E3 1999, до выпуска в феврале 2000-го. Представитель EA подтверждает показ; месяц E3 — май.",
+    "sources": [
+      "https://news.xbox.com/en-us/2025/02/07/the-sims-at-25/"
+    ],
+    "early_prices": {
+      "before": "2006-06",
+      "google_zero_index": 0.5,
+      "pre_google_flat": true
+    }
+  },
+  {
+    "name": "Плейстейшен 2",
+    "listed": "1999-03",
+    "precision": "month",
+    "basis": "Sony публично представила следующее поколение PlayStation 2 марта 1999 года, до начала продаж в 2000-м.",
+    "sources": [
+      "https://www.edn.com/sony-unveils-next-generation-playstation/"
+    ],
+    "early_prices": {
+      "before": "2010-11",
+      "google_zero_index": 0.5,
+      "pre_google_flat": true
+    }
+  },
+  {
+    "name": "Стим",
+    "listed": "2002-03",
+    "precision": "month",
+    "basis": "Valve анонсировала Steam на GDC в марте 2002-го, до запуска в сентябре 2003-го.",
+    "sources": [
+      "https://www.shacknews.com/article/19379/steam-announced",
+      "https://media.steampowered.com/apps/valve/Valve_Handbook_LowRes.pdf"
+    ],
+    "early_prices": {
+      "before": "2007-12",
+      "google_zero_index": 0.5,
+      "pre_google_flat": true
+    }
+  },
+  {
+    "name": "Дота 2",
+    "listed": "2010-10",
+    "precision": "month",
+    "basis": "Официальный анонс Dota 2 компанией Valve 13 октября 2010 года, до первого The International в августе 2011-го.",
+    "sources": [
+      "https://store.steampowered.com/oldnews/4487"
+    ],
+    "early_prices": {
+      "before": "2011-08",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
+  },
+  {
+    "name": "Плейстейшен 5",
+    "listed": "2019-10",
+    "precision": "month",
+    "basis": "Sony объявила название PlayStation 5 и срок выхода 8 октября 2019 года. Апрельские сведения о неназванной консоли не принимаются за появление названия PS5.",
+    "sources": [
+      "https://blog.playstation.com/archive/2019/10/08/an-update-on-next-gen-playstation-5-launches-holiday-2020"
+    ]
+  },
+  {
+    "name": "Геншин",
+    "listed": "2019-06",
+    "precision": "month",
+    "basis": "Публичный анонс Genshin Impact и запись на первую бету в июне 2019-го, до релиза сентября 2020-го. Начало разработки и ранний комикс не выдаются за анонс самой игры.",
+    "sources": [
+      "https://www.enduins.com/pc-games/genshin-impact-beta-test",
+      "https://www.dualshockers.com/genshin-impact-final-closed-beta-registration-ps4/"
+    ]
+  },
+  {
+    "name": "Дубайский шоколад",
+    "listed": "2023-12",
+    "precision": "month",
+    "basis": "Visit Dubai относит публичный вирусный ролик Марии Вехеры о шоколаде FIX к декабрю 2023-го. Не дата изобретения десерта и не первый русский запрос; ранний повод той же международной волны.",
+    "sources": [
+      "https://www.visitdubai.com/articles/dubai-viral-chocolate-fix"
+    ]
+  },
+  {
+    "name": "Чатгпт",
+    "listed": "2022-11",
+    "precision": "month",
+    "basis": "Официальный публичный выпуск ChatGPT состоялся 30 ноября 2022 года. Месячный шаг допускает покупку с ноября, а не с декабря.",
+    "sources": [
+      "https://openai.com/index/chatgpt/"
+    ],
+    "early_prices": {
+      "before": "2022-12",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false,
+      "wordstat_zero_price": 7.5
+    }
+  },
+  {
+    "name": "Чилл гай",
+    "listed": "2023-10",
+    "precision": "month",
+    "basis": "Филипп Бэнкс публично выложил именно этого персонажа с описанием chill guy в октябре 2023-го. Это именованный образ, а не безымянный предшественник; волна Тиктока сентября 2024-го — позднее событие.",
+    "sources": [
+      "https://trending.knowyourmeme.com/editorials/guides/whats-the-im-just-a-chill-guy-meme-the-dog-who-was-my-new-character-on-tiktok-explained",
+      "https://www.indy100.com/viral/my-new-character-chill-guy-meme-origin"
+    ],
+    "early_prices": {
+      "before": "2024-09",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false,
+      "wordstat_zero_price": 2.5
+    }
+  },
+  {
+    "name": "Сикс-севен",
+    "listed": "2025-01",
+    "precision": "month",
+    "basis": "Уже в январе 2025-го публиковались баскетбольные монтажи и шутки с 6-7; в KYM указан ролик от 7 января и последующие клипы. Допуск по самостоятельному мему, не только по дате песни и не по августовской массовой волне.",
+    "sources": [
+      "https://knowyourmeme.com/memes/67-meme-six-seven",
+      "https://www.dexerto.com/tiktok/what-is-the-6-7-trend-on-tiktok-viral-lamelo-ball-meme-explained-3055007/"
+    ]
+  },
+  {
+    "name": "Зум",
+    "listed": "2012-09",
+    "precision": "month",
+    "basis": "Публичная бета Zoom для видеоконференций появилась в сентябре 2012-го, до официального запуска января 2013-го и домашней волны 2020-го. Создание компании в 2011-м не считается публичным продуктом.",
+    "sources": [
+      "https://technologymagazine.com/digital-transformation/ten-years-zoom-start-global-leaders"
+    ]
+  },
+  {
+    "name": "Клабхаус",
+    "listed": "2020-03",
+    "precision": "month",
+    "basis": "Приложение Clubhouse появилось по приглашениям в марте 2020-го. Это ранний публичный продукт, не основание компании само по себе и не массовая волна февраля 2021-го.",
+    "sources": [
+      "https://www.marketingsociety.com/empower/clubhouse-new-audio-app-driving-hype-back-social",
+      "https://www.forbes.com/sites/abrambrown/2021/07/21/clubouse-app-download-available/"
+    ]
+  },
+  {
+    "name": "Барбенгеймер",
+    "listed": "2022-04",
+    "precision": "documented-by",
+    "basis": "В апреле 2022-го уже опубликована шутка с названием Barbenheimer; два фильма ещё не вышли. Допуск по тому же именованному мему, до массовой кампании лета 2023-го.",
+    "sources": [
+      "https://knowyourmeme.com/memes/barbenheimer",
+      "https://knowyourmeme.com/editorials/guides/where-did-the-term-barbenheimer-originate-the-slang-phrase-and-memes-linking-barbie-and-oppenheimer-explained"
+    ],
+    "early_prices": {
+      "before": "2023-06",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false,
+      "wordstat_zero_price": 7.5
+    }
+  },
+  {
+    "name": "Чушпан",
+    "listed": "2023-08",
+    "precision": "month",
+    "basis": "Wink и START выпустили публичный тизер Слова пацана 23 августа 2023-го. Открываем сериальную волну до премьеры ноября: знающий исходный сленг игрок может сделать прогноз по анонсу. Старое уголовное значение само по себе не открывает выбранную сериальную волну с 1998-го.",
+    "sources": [
+      "https://www.company.rt.ru/press/news_wink/d468077/"
+    ]
+  },
+  {
+    "name": "Бангаранга",
+    "listed": "2026-02",
+    "precision": "month",
+    "basis": "Песня DARA публично представлена и выбрана на национальном финале 28 февраля 2026-го, до мартовского допуска и майской победы. Похожее название старой песни Skrillex не используется.",
+    "sources": [
+      "https://www.eurovision.com/stories/dara-will-bring-bangaranga-to-vienna/",
+      "https://eurovisionworld.com/esc/bulgaria-dara-to-sing-bangaranga-at-eurovision-2026"
+    ]
+  },
+  {
+    "name": "Биткоин",
+    "listed": "2008-10",
+    "precision": "month",
+    "basis": "Сатоси Накамото публично разослал Bitcoin P2P e-cash paper 31 октября 2008-го. Допуск по известному проекту до запуска сети января 2009-го; будущие графики не раскрываются.",
+    "sources": [
+      "https://satoshi.nakamotoinstitute.org/emails/cryptography/1/"
+    ],
+    "early_prices": {
+      "before": "2011-12",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
+  },
+  {
+    "name": "Контр-Страйк",
+    "listed": "1999-03",
+    "precision": "documented-by",
+    "basis": "По воспоминаниям соавтора Jess Cliffe, официальный сайт Counter-Strike открыт 24 марта 1999-го и уже представлял мод Half-Life. Допуск по публичному сайту до первой беты июня, не по частной переписке о названии.",
+    "sources": [
+      "https://web.unbc.ca/~ho/Background/Background.htm"
+    ],
+    "early_prices": {
+      "before": "2018-01",
+      "google_zero_index": 0.5,
+      "pre_google_flat": true
+    }
+  },
+  {
+    "name": "Миджорни",
+    "listed": "2022-03",
+    "precision": "documented-by",
+    "basis": "Публичные посты Midjourney с генерациями по запросам подписчиков и набором в ограниченную бету уже существовали в марте 2022-го. Открытая бета июля — позднее событие, после первой вирусной волны июня. Месяц подтверждён исследованием первичных постов; не дата основания лаборатории.",
+    "sources": [
+      "https://twitter.com/midjourney/status/1505994594646822915",
+      "https://www.adapopowicz.com/readings/MA_Thesis_AP_NewMedia.pdf",
+      "https://knowyourmeme.com/memes/sites/midjourney"
+    ],
+    "early_prices": {
+      "before": "2022-07",
       "google_zero_index": 0.5,
       "pre_google_flat": false,
       "wordstat_zero_price": 7.5

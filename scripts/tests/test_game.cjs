@@ -1,5 +1,10 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const path=require('path');const root=path.resolve(__dirname,'../..');
+const crypto=require('crypto');
+const sha256=value=>crypto.createHash('sha256').update(value).digest('hex');
+const fullReview=JSON.parse(fs.readFileSync(path.join(root,'data/listing-review-180.json'),'utf8'));
+const listingDecisions=JSON.parse(fs.readFileSync(path.join(root,'data/game-listing-overrides.json'),'utf8'));
+const fullEarlyListings=Object.fromEntries(fullReview.assets.filter(a=>a.listed!==a.previous_listed).map(a=>[a.name,a.listed]));
 const html=fs.readFileSync(path.join(root,'slovo.html'),'utf8');
 const audit=JSON.parse(fs.readFileSync(path.join(root,'data/listing-audit-116.json'),'utf8')).assets;
 const calendar=JSON.parse(fs.readFileSync(path.join(root,'data/game-listings.json'),'utf8'));
@@ -10,24 +15,47 @@ for(const a of audit){
  assert(a.sources.length&&a.sources.every(s=>s.startsWith('https://')),a.name+' sources');
  if(a.review_status==='month-unresolved')assert.equal(a.evidence_month,null,a.name+' unknown month');
 }
-assert.equal(audit.filter(a=>a.review_status==='month-unresolved').length,25);
+assert.equal(audit.filter(a=>a.review_status==='month-unresolved').length,19);
 assert.equal(audit.find(a=>a.name==='Бурмалда').evidence_period,'весна 2026; рейтинг за январь–июль');
-console.log('PASS: 116 audit records agree with calendar; 25 unresolved months remain explicitly unknown.');
+console.log('PASS: 116 audit records agree with calendar; 19 unresolved months remain explicitly unknown.');
 const seams=JSON.parse(fs.readFileSync(path.join(root,'data/game-seams.json'),'utf8'));assert.equal(seams.length,720);for(const join of seams)assert(Math.abs(join.ratio-join.reference)<1e-6,join.word+' '+join.month);
 const earlyPrices=JSON.parse(fs.readFileSync(path.join(root,'data/early-price-audit.json'),'utf8'));
 const sourceSeries=JSON.parse(fs.readFileSync(path.join(root,'data/chart-series.json'),'utf8'));
 const builtAssets=JSON.parse(fs.readFileSync(path.join(root,'data/game-data.json'),'utf8')).assets;
-assert.deepEqual(earlyPrices.map(a=>a.name).sort(),['Аршавин','Гус Хиддинк','Литл Биг','Нинтендо Свитч','Покемон Го','Акинфеев','Дзюба','Дима Билан','Сергей Лазарев','Джамала','Бурановские бабушки','Виндоус ХП','Плейстейшен 3','ГТА 4','Ворлд оф Варкрафт','Фортнайт','Евро-2020','Милан — Кортина','Симпл-димпл'].sort());
+assert.deepEqual(earlyPrices.map(a=>a.name).sort(),listingDecisions.filter(a=>a.early_prices).map(a=>a.name).sort());
+assert.equal(fullReview.assets.length,180);assert.equal(new Set(fullReview.assets.map(a=>a.name)).size,180);
+assert.equal(Object.keys(fullEarlyListings).length,61);assert.deepEqual(fullReview.pending_candidates,[]);
+assert.equal(sha256(fs.readFileSync(path.join(root,'data/chart-series.json'))),fullReview.source_series_sha256,'raw observations unchanged');
+const builtData=JSON.parse(fs.readFileSync(path.join(root,'data/game-data.json'),'utf8'));
+assert.equal(sha256(JSON.stringify(builtData.news)),fullReview.news_sha256,'all 210 news unchanged');
+const monthIndex=s=>(Number(s.slice(0,4))-1998)*12+Number(s.slice(5,7))-1;
+for(const row of fullReview.assets){
+ const a=builtAssets[row.id];assert.equal(a.name,row.name);assert.equal(a.listed,row.listed);
+ assert(row.basis&&row.sources.length);assert(['moved-to-early-context','already-early-context','context-origin','at-game-start'].includes(row.review_status));
+ assert(row.listed<=row.previous_listed,'no later admission: '+row.name);
+ const start=row.early_prices?monthIndex(row.listed):0,end=row.early_prices?monthIndex(row.early_prices.before):0;
+ const unaffected=a.prices.map((p,i)=>i>=start&&i<end?null:i+':'+p.toFixed(2)).filter(p=>p!==null).join('\n');
+ assert.equal(sha256(unaffected),row.unchanged_price_sha256,row.name+' prices outside reviewed interval unchanged');
+ // Restore only this review's logged corrections; this must reproduce the
+ // entire pre-review curve, catching any unlogged edits inside the window too.
+ const restored=a.prices.slice();
+ if(row.early_prices){
+  const entry=earlyPrices.find(e=>e.name===row.name);
+  for(const p of entry.corrections)restored[monthIndex(p.month)]=p.previous;
+ }
+ assert.equal(sha256(restored.map((p,i)=>i+':'+p.toFixed(2)).join('\n')),row.baseline_price_sha256,row.name+' every price edit logged');
+}
 for(const entry of earlyPrices){
+ const rule=listingDecisions.find(a=>a.name===entry.name).early_prices;
  const asset=builtAssets.find(a=>a.name===entry.name),source=sourceSeries.assets.find(a=>a.name===entry.name),google=new Map(source.google),wordstat=new Map(source.wordstat.map(a=>[a[0],a[1]]));
  for(const point of entry.corrections){
   assert(point.month>=entry.start&&point.month<entry.before,entry.name+' bounded early correction');
   if(point.kind==='wordstat-zero-estimate'){
-   assert(['Милан — Кортина','Симпл-димпл'].includes(entry.name));assert.strictEqual(wordstat.get(point.month),0);assert.equal(point.previous,3);assert.equal(point.price,7.5);
+   assert.strictEqual(wordstat.get(point.month),0);assert.equal(point.previous,3);assert.equal(point.price,Math.max(3,rule.wordstat_zero_price));
   }else{
    assert(!wordstat.has(point.month),'Wordstat cannot be changed by Google/model estimates');
    if(point.kind==='google-zero-estimate')assert.strictEqual(google.get(point.month),0,'positive and <1 observations must not be changed');
-   else {assert.equal(point.kind,'pre-google-flat-model');assert(['Аршавин','Акинфеев','Дима Билан','Сергей Лазарев','Виндоус ХП','Ворлд оф Варкрафт'].includes(entry.name));assert(point.month<'2004-01');}
+   else {assert.equal(point.kind,'pre-google-flat-model');assert(rule.pre_google_flat);assert(point.month<'2004-01');}
   }
   assert.notEqual(point.previous,point.price,'audit lists actual price changes');
   assert(point.price>3);assert.equal(asset.prices[sourceSeries.months.indexOf(point.month)],point.price);
@@ -69,17 +97,31 @@ const dimplPositive=sourceSeries.assets.find(a=>a.name==='Симпл-димпл'
 assert.equal(Math.min(...dimplPositive.map(p=>p[1]))/2,7.5,'Dimpl game floor is half smallest positive early observation');
 for(const [m,v] of dimplPositive)assert.equal(dimplAsset.prices[sourceSeries.months.indexOf(m)],v,'Dimpl positive Wordstat month preserved');
 assert(!earlyPrices.some(a=>a.name==='Поп-ит'),'Pop It needs no estimated price changes');
-console.log('PASS: nineteen bounded estimates preserve positive observations; only reviewed Milan and Dimpl Wordstat zeros are estimated; six reconstructed seams and two zero/Wordstat joins stay flat.');
+// Preserve every positive Wordstat point, including newly opened intervals.
+for(const a of builtAssets){
+ const source=sourceSeries.assets[a.id];
+ for(const [m,v] of source.wordstat)if(v>0)assert.equal(a.prices[monthIndex(m)],Math.max(3,v),a.name+' positive Wordstat '+m);
+}
+for(const row of listingDecisions.filter(a=>a.early_prices?.pre_google_flat)){
+ const prices=builtAssets.find(a=>a.name===row.name).prices;
+ assert.equal(prices[71],prices[72],row.name+' continuous reconstructed/Google boundary');
+}
+const pikmiPrices=builtAssets.find(a=>a.name==='Пикми').prices;
+assert.equal(pikmiPrices[239],pikmiPrices[240],'Pikmi zero estimate joins positive Wordstat without a scale cliff');
+const chillEstimate=earlyPrices.find(a=>a.name==='Чилл гай');
+assert.equal(chillEstimate.corrections.length,0,'estimate 2.5 stays under game floor 3, rather than inventing demand above first positive 5');
+assert.equal(builtAssets.find(a=>a.name==='Чилл гай').prices[monthIndex('2024-09')],5,'first positive Chill Guy observation retained');
+console.log('PASS: full 180-word review, 61 earlier dates, unchanged raw sources/news, bounded price changes and positive Wordstat observations, reconstructed/source joins.');
 const code=html.split('<script>')[1].split('</script>')[0];
 const elements=new Map(),storage=new Map();
 const noop=()=>{};const context=new Proxy({createLinearGradient:()=>({addColorStop:noop})},{get:(o,k)=>o[k]||noop,set:(o,k,v)=>(o[k]=v,true)});
 function element(id){if(!elements.has(id))elements.set(id,{id,value:id==='qty'?'1':'',checked:false,open:false,textContent:'',innerHTML:'',offsetHeight:220,offsetWidth:340,appendChild(child){child.parentElement=this},focus:noop,scrollIntoView:noop,scrollBy:noop,scrollLeft:0,clientWidth:500,scrollWidth:500,style:{setProperty:noop},setAttribute:noop,addEventListener:noop,classList:{add:noop,remove:noop,toggle:noop},getBoundingClientRect:()=>({width:600,height:220,left:20,top:100,right:620,bottom:320}),getContext:()=>context,showModal(){this.open=true},close(){this.open=false}});return elements.get(id)}
-const sandbox={console,performance:{now:()=>0},requestAnimationFrame:noop,setTimeout:noop,clearTimeout:noop,setInterval:noop,window:{devicePixelRatio:1,innerWidth:1280,innerHeight:800,scrollY:0,scrollTo:noop,addEventListener:noop,removeEventListener:noop},document:{body:{classList:{toggle:noop}},documentElement:{style:{overflow:''}},hidden:false,getElementById:element,querySelectorAll:selector=>selector==='[data-speed]'?['0.25','1','4','16'].map(speed=>{const b=element('speed'+speed);b.dataset={speed};return b}):[],querySelector:()=>null,addEventListener:noop,activeElement:{tagName:'BODY'}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},assert};
+const sandbox={console,fullEarlyListings,performance:{now:()=>0},requestAnimationFrame:noop,setTimeout:noop,clearTimeout:noop,setInterval:noop,window:{devicePixelRatio:1,innerWidth:1280,innerHeight:800,scrollY:0,scrollTo:noop,addEventListener:noop,removeEventListener:noop},document:{body:{classList:{toggle:noop}},documentElement:{style:{overflow:''}},hidden:false,getElementById:element,querySelectorAll:selector=>selector==='[data-speed]'?['0.25','1','4','16'].map(speed=>{const b=element('speed'+speed);b.dataset={speed};return b}):[],querySelector:()=>null,addEventListener:noop,activeElement:{tagName:'BODY'}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},assert};
 vm.createContext(sandbox);vm.runInContext(code,sandbox);
 vm.runInContext(`
 $('startyear').value='2020';$('startyear').oninput();assert.equal(chosenStartYear(),2020);assert.equal($('startyearvalue').textContent,2020);assert.equal($('introyear').textContent,2020);assert.equal($('duration').textContent,'7 лет');assert.equal($('start').textContent,'Начать с 2020-го →');$('startyear').value='1998';$('startyear').oninput();
 assert.equal(assets.length,180);assert.equal(events.length,210);
-assert.equal(assets.filter(a=>a.born===0).length,11);
+assert.equal(assets.filter(a=>a.born===0).length,13);
 assert(events.filter(e=>!e.ids.length).length===38);
 assert(!events.some(e=>e.title.includes('Новая волна интереса:')));
 for(const a of assets){assert.equal(a.prices.length,348);assert(a.prices.every(p=>Number.isFinite(p)&&p>=3));}
@@ -109,7 +151,7 @@ reset(2025);for(let i=0;i<24;i++){advance();if(g.pendingEpoch)resolveEpoch(false
 reset();
 console.log('PASS: 29 start years; epoch pause, holding, multi-position liquidation and early finish, empty-portfolio exit, duplicate action guard, equity offsets and shorter game finish.');
 console.log('PASS: 60 seconds per month; pause, hidden tab and speeds 0.25x, 1x, 4x, 16x.');
-console.log('PASS: 720 source handovers; 180 assets, 210 news, 11 initial listings, locked assets, fractional trades, all 348 ticks, final score, records, saves and restart.');
+console.log('PASS: 720 source handovers; 180 assets, 210 news, 13 initial listings, locked assets, fractional trades, all 348 ticks, final score, records, saves and restart.');
 `,sandbox);
 // Re-open a saved game while an epoch choice is pending.
 vm.runInContext("reset(2000);g.m=35;g.equity=Array(12).fill(INITIAL);advance();assert.equal(g.pendingEpoch,36);",sandbox);
@@ -156,12 +198,12 @@ assert(!code.includes('--pull-offset'));assert(!code.includes("classList.toggle(
 
 // Calendar regression: context-specific dates and every listing boundary.
 vm.runInContext(`
-const expectedListings={'Черемша':'2026-04','База':'2021-09','Сигма':'2021-01','Серебро':'2007-03','Сочи':'2007-07','Третье сентября':'2011-09','Маска':'2020-03','Антисептик':'2020-03','Облако':'2012-04','Нейросеть':'2022-07','Вжух':'2016-11','Челябинский метеорит':'2013-02','Плейстейшен 4':'2013-02','Дюна':'1998-01'};
+const expectedListings={'Черемша':'2025-01','База':'2020-01','Сигма':'2010-05','Серебро':'2007-03','Сочи':'2005-07','Третье сентября':'2011-09','Маска':'2020-01','Антисептик':'2020-01','Облако':'2008-09','Нейросеть':'2015-06','Вжух':'2016-11','Челябинский метеорит':'2013-02','Плейстейшен 4':'2013-02','Дюна':'1998-01'};
 for(const [name,date] of Object.entries(expectedListings))assert.equal(assets.find(a=>a.name===name).listed,date,name);
-const researchedListings={'Титаник':'1998-02','Фабрика звёзд':'2002-10','ГТА 4':'2006-05','Энгри Бёрдс':'2009-12','Игра престолов':'2011-04','Имба':'2010-07','Киси Миси':'2021-10','Бекрумс':'2019-05','Вайбкодинг':'2025-02'};
+const researchedListings={'Титаник':'1998-01','Фабрика звёзд':'2002-10','ГТА 4':'2006-05','Энгри Бёрдс':'2009-12','Игра престолов':'2007-01','Имба':'2010-07','Киси Миси':'2021-10','Бекрумс':'2019-05','Вайбкодинг':'2025-02'};
 for(const [name,date] of Object.entries(researchedListings))assert.equal(assets.find(a=>a.name===name).listed,date,name);
 const earlyListings={'Литл Биг':'2013-04','Аршавин':'2000-08','Гус Хиддинк':'2006-04','ГТА 5':'2011-11','Покемон Го':'2015-09','Нинтендо Свитч':'2016-10','Акинфеев':'2003-03','Дзюба':'2006-07','Головин':'2014-09','Хабиб':'2012-01','Дима Билан':'2002-08','Сергей Лазарев':'2002-08','Джамала':'2009-08','Манижа':'2016-12','Бурановские бабушки':'2010-03','Симс 3':'2008-03','Виндоус ХП':'2001-02','Плейстейшен 3':'2005-05','ГТА 4':'2006-05','Ворлд оф Варкрафт':'2001-09','Фортнайт':'2011-12','Евро-2020':'2012-03','Милан — Кортина':'2018-10','Поп-ит':'2019-08','Симпл-димпл':'2018-02'};
-for(const [name,date] of Object.entries(earlyListings)){
+for(const [name,date] of Object.entries({...earlyListings,...fullEarlyListings})){
  const asset=assets.find(a=>a.name===name);assert.equal(asset.listed,date,name);
  reset(1998,false);g.tutorialPending=false;g.m=asset.born;pick(asset.id);$('qty').value='0.001';
  const beforeBuy=g.cash;trade(false);assert.equal(g.hold[asset.id].n,.001,name+' fractional purchase at early listing');
@@ -178,7 +220,7 @@ for(const asset of assets.filter(a=>a.born>0)){
  assert($('market').innerHTML.includes('data-id="'+asset.id+'"'),asset.name+' at listing');
  assert(price(asset.id)>0);assert.equal(chartPoints.length,1,'chart must start at listing');
 }
-console.log('PASS: all 169 later assets hidden and untradeable before listing; available with one-point history at listing.');
+console.log('PASS: all 167 later assets hidden and untradeable before listing; available with one-point history at listing.');
 // A saved position admitted by the old calendar keeps its value after migration.
 reset(1998,false);const cheremsha=assets.find(a=>a.name==='Черемша');
 g.hold[cheremsha.id]={n:.5,cost:10};g.hold[0]={n:2,cost:20};
@@ -262,7 +304,7 @@ assert.deepEqual(openTabs,[0]);reset();assert.deepEqual(read(KEY,null).openTabs,
 const tabSave=JSON.parse(storage.get('slovo-game-v2'));delete tabSave.openTabs;
 storage.set('slovo-game-v2',JSON.stringify(tabSave));
 vm.runInNewContext(code+`assert.deepEqual(openTabs,[]);assert.equal(g.cash,INITIAL);`,{...sandbox});
-tabSave.openTabs=[1,1,-1,999999,'0',0,null,2]; // Titanic is not available in January 1998.
+tabSave.openTabs=[1,1,-1,999999,'0',0,null,5]; // Matrix is not available in January 1998.
 storage.set('slovo-game-v2',JSON.stringify(tabSave));
 vm.runInNewContext(code+`
 assert.deepEqual(openTabs,[1,0]);save();assert.deepEqual(read(KEY,null).openTabs,[1,0]);
@@ -437,7 +479,7 @@ $('portfoliohome').onclick();$('showportfolio').onclick();assert(Math.abs(capita
 const cashBeforeGraph=g.cash,tradesBeforeGraph=g.trades.length;
 $('showwords').onclick();assert.equal(capitalSeries.length,1);assert.equal(capitalSeries[0].id,0);assert.equal(capitalSeries[0].values[0],0);assert(Math.abs(capitalSeries[0].values[2]-(price(0,2)/price(0,0)-1)*100)<1e-9);
 assert(capitalSeries[0].points.every(p=>p.every(Number.isFinite)));showCapitalTip({clientX:620,clientY:100});assert($('equitytip').textContent.includes(assets[0].name));assert($('equitytip').textContent.includes('Цена:'));
-pick(2);$('qty').value='.001';trade(false);$('portfoliohome').onclick();assert.equal(capitalMode,'words');const later=capitalSeries.find(s=>s.id===2);assert.deepEqual(later.values,[null,0,(price(2,2)/price(2,1)-1)*100]);
+reset(1999);advance();advance();const newWord=assets.find(a=>a.name==='Контр-Страйк');pick(newWord.id);$('qty').value='.001';trade(false);$('portfoliohome').onclick();$('showwords').onclick();const later=capitalSeries.find(s=>s.id===newWord.id);assert.deepEqual(later.values,[null,null,0]);advance();assert(Math.abs(capitalSeries.find(s=>s.id===newWord.id).values[3]-(price(newWord.id,15)/price(newWord.id,14)-1)*100)<1e-9);
 $('showcapital').onclick();assert.deepEqual(capitalSeries[0].values,g.equity);const after=g.cash;setCapitalMode('invalid');assert.equal(capitalMode,'capital');assert.equal(g.cash,after);
 reset(2010);assert.equal(capitalMode,'capital');assert.deepEqual(portfolioHistory(),[0]);
 // Cash-out records all sales in its final month, preserving earlier position values.
