@@ -17,26 +17,40 @@ const seams=JSON.parse(fs.readFileSync(path.join(root,'data/game-seams.json'),'u
 const earlyPrices=JSON.parse(fs.readFileSync(path.join(root,'data/early-price-audit.json'),'utf8'));
 const sourceSeries=JSON.parse(fs.readFileSync(path.join(root,'data/chart-series.json'),'utf8'));
 const builtAssets=JSON.parse(fs.readFileSync(path.join(root,'data/game-data.json'),'utf8')).assets;
-assert.deepEqual(earlyPrices.map(a=>a.name).sort(),['Аршавин','Гус Хиддинк','Литл Биг','Нинтендо Свитч','Покемон Го','Акинфеев','Дзюба','Дима Билан','Сергей Лазарев','Джамала','Бурановские бабушки'].sort());
+assert.deepEqual(earlyPrices.map(a=>a.name).sort(),['Аршавин','Гус Хиддинк','Литл Биг','Нинтендо Свитч','Покемон Го','Акинфеев','Дзюба','Дима Билан','Сергей Лазарев','Джамала','Бурановские бабушки','Виндоус ХП','Плейстейшен 3','ГТА 4','Ворлд оф Варкрафт','Фортнайт'].sort());
 for(const entry of earlyPrices){
  const asset=builtAssets.find(a=>a.name===entry.name),source=sourceSeries.assets.find(a=>a.name===entry.name),google=new Map(source.google),wordstat=new Map(source.wordstat.map(a=>[a[0],a[1]]));
  for(const point of entry.corrections){
   assert(point.month>=entry.start&&point.month<entry.before,entry.name+' bounded early correction');
   assert(!wordstat.has(point.month),'Wordstat observations must not be changed');
   if(point.kind==='google-zero-estimate')assert.strictEqual(google.get(point.month),0,'positive and <1 observations must not be changed');
-  else {assert.equal(point.kind,'pre-google-flat-model');assert(['Аршавин','Акинфеев','Дима Билан','Сергей Лазарев'].includes(entry.name));assert(point.month<'2004-01');}
+  else {assert.equal(point.kind,'pre-google-flat-model');assert(['Аршавин','Акинфеев','Дима Билан','Сергей Лазарев','Виндоус ХП','Ворлд оф Варкрафт'].includes(entry.name));assert(point.month<'2004-01');}
   assert(point.price>3);assert.equal(asset.prices[sourceSeries.months.indexOf(point.month)],point.price);
  }
 }
 assert.equal(earlyPrices.find(a=>a.name==='Литл Биг').corrections.length,1);
 assert.equal(earlyPrices.find(a=>a.name==='Нинтендо Свитч').corrections.length,2);
-for(const name of ['Аршавин','Акинфеев','Дима Билан','Сергей Лазарев']){
+for(const name of ['Аршавин','Акинфеев','Дима Билан','Сергей Лазарев','Виндоус ХП','Ворлд оф Варкрафт']){
  const prices=builtAssets.find(a=>a.name===name).prices;
  assert.equal(prices[71],prices[72],name+' no reconstructed/Google cliff in January 2004');
 }
 const personCorrections={'Акинфеев':58,'Дзюба':45,'Дима Билан':33,'Сергей Лазарев':39,'Джамала':17,'Бурановские бабушки':15};
 for(const [name,count] of Object.entries(personCorrections))assert.equal(earlyPrices.find(a=>a.name===name).corrections.length,count,name);
-console.log('PASS: eleven bounded early estimates preserve positive Google and Wordstat observations; four reconstructed source seams stay flat.');
+const techCorrections={'Виндоус ХП':158,'Плейстейшен 3':58,'ГТА 4':22,'Ворлд оф Варкрафт':107,'Фортнайт':64};
+for(const [name,count] of Object.entries(techCorrections)){
+ const entry=earlyPrices.find(a=>a.name===name),asset=builtAssets.find(a=>a.name===name);
+ assert.equal(entry.corrections.length,count,name);
+ const end=sourceSeries.months.indexOf(entry.before);
+ assert(asset.prices.slice(asset.born,end).every(p=>p>3),name+' no technical floor in reviewed early history');
+}
+for(const name of ['Плейстейшен 3','Ворлд оф Варкрафт']){
+ const entry=earlyPrices.find(a=>a.name===name),google=new Map(sourceSeries.assets.find(a=>a.name===name).google);
+ assert(!sourceSeries.months.filter(m=>m>=entry.before&&m<'2018-01').some(m=>google.get(m)===0),name+' no zero cliff after reviewed window');
+}
+assert.equal(earlyPrices.find(a=>a.name==='Виндоус ХП').before,'2018-01','XP correction stops before Wordstat');
+const xpPrices=builtAssets.find(a=>a.name==='Виндоус ХП').prices;
+assert.equal(xpPrices[239],xpPrices[240],'estimated XP zero joins first Wordstat observation without a scale cliff');
+console.log('PASS: sixteen bounded estimates preserve positive Google and Wordstat observations; six reconstructed source seams stay flat; technical floors repaired through reviewed early periods.');
 const code=html.split('<script>')[1].split('</script>')[0];
 const elements=new Map(),storage=new Map();
 const noop=()=>{};const context=new Proxy({createLinearGradient:()=>({addColorStop:noop})},{get:(o,k)=>o[k]||noop,set:(o,k,v)=>(o[k]=v,true)});
@@ -125,9 +139,9 @@ assert(!code.includes('--pull-offset'));assert(!code.includes("classList.toggle(
 vm.runInContext(`
 const expectedListings={'Черемша':'2026-04','База':'2021-09','Сигма':'2021-01','Серебро':'2007-03','Сочи':'2007-07','Третье сентября':'2011-09','Маска':'2020-03','Антисептик':'2020-03','Облако':'2012-04','Нейросеть':'2022-07','Вжух':'2016-11','Челябинский метеорит':'2013-02','Плейстейшен 4':'2013-02','Дюна':'1998-01'};
 for(const [name,date] of Object.entries(expectedListings))assert.equal(assets.find(a=>a.name===name).listed,date,name);
-const researchedListings={'Титаник':'1998-02','Фабрика звёзд':'2002-10','ГТА 4':'2008-04','Энгри Бёрдс':'2009-12','Игра престолов':'2011-04','Имба':'2010-07','Киси Миси':'2021-10','Бекрумс':'2019-05','Вайбкодинг':'2025-02'};
+const researchedListings={'Титаник':'1998-02','Фабрика звёзд':'2002-10','ГТА 4':'2006-05','Энгри Бёрдс':'2009-12','Игра престолов':'2011-04','Имба':'2010-07','Киси Миси':'2021-10','Бекрумс':'2019-05','Вайбкодинг':'2025-02'};
 for(const [name,date] of Object.entries(researchedListings))assert.equal(assets.find(a=>a.name===name).listed,date,name);
-const earlyListings={'Литл Биг':'2013-04','Аршавин':'2000-08','Гус Хиддинк':'2006-04','ГТА 5':'2011-11','Покемон Го':'2015-09','Нинтендо Свитч':'2016-10','Акинфеев':'2003-03','Дзюба':'2006-07','Головин':'2014-09','Хабиб':'2012-01','Дима Билан':'2002-08','Сергей Лазарев':'2002-08','Джамала':'2009-08','Манижа':'2016-12','Бурановские бабушки':'2010-03'};
+const earlyListings={'Литл Биг':'2013-04','Аршавин':'2000-08','Гус Хиддинк':'2006-04','ГТА 5':'2011-11','Покемон Го':'2015-09','Нинтендо Свитч':'2016-10','Акинфеев':'2003-03','Дзюба':'2006-07','Головин':'2014-09','Хабиб':'2012-01','Дима Билан':'2002-08','Сергей Лазарев':'2002-08','Джамала':'2009-08','Манижа':'2016-12','Бурановские бабушки':'2010-03','Симс 3':'2008-03','Виндоус ХП':'2001-02','Плейстейшен 3':'2005-05','ГТА 4':'2006-05','Ворлд оф Варкрафт':'2001-09','Фортнайт':'2011-12'};
 for(const [name,date] of Object.entries(earlyListings)){
  const asset=assets.find(a=>a.name===name);assert.equal(asset.listed,date,name);
  reset(1998,false);g.tutorialPending=false;g.m=asset.born;pick(asset.id);$('qty').value='0.001';

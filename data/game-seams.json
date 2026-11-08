@@ -362,14 +362,14 @@
   {
     "word": "Виндоус ХП",
     "month": "2004-01",
-    "ratio": 204.0,
-    "reference": 204.0
+    "ratio": 1.0,
+    "reference": 1
   },
   {
     "word": "Виндоус ХП",
     "month": "2018-01",
     "ratio": 1.0,
-    "reference": 1.0
+    "reference": 1
   },
   {
     "word": "Виндоус ХП",
@@ -602,8 +602,8 @@
   {
     "word": "Ворлд оф Варкрафт",
     "month": "2004-01",
-    "ratio": 729.0,
-    "reference": 729.0
+    "ratio": 1.0,
+    "reference": 1
   },
   {
     "word": "Ворлд оф Варкрафт",

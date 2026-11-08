@@ -54,21 +54,28 @@ for i,a in enumerate(atlas['assets']):
  # Model only unavailable years; anchor it at the adjoining measured month.
  for j in range(72): values[j]=max(3,values[72]*max(.01,a['model'][j])/max(.01,a['model'][72]))
  values[347]=max(3,values[346]*max(.01,a['model'][347])/max(.01,a['model'][346]))
- # Scoped game estimates for newly opened history, not edits to source observations.
+ # Scoped game estimates for reviewed early history, not edits to source observations.
  # Trends zero is not a known price of 3. Use the existing <1 convention (0.5).
  early=reviewed.get(k,{}).get('early_prices')
  if early:
   end=month(early['before']);assert born<end<=347
   assert early['google_zero_index']==.5 and isinstance(early['pre_google_flat'],bool)
   if early['pre_google_flat']:assert born<72<end and gt['2004-01']==0
+  estimate_gt=gt.copy()
+  # If the estimate reaches Wordstat, calibrate its zero to the same 0.5
+  # convention at that boundary. Raw/positive observations keep their old scale.
+  if end==240 and gt['2018-01']==0:
+   assert gt['2017-12']==0
+   estimate_gt['2018-01']=.5
   corrections=[]
   for j in range(born,end):
    d=atlas['months'][j];old=values[j]
    if j<72 and early['pre_google_flat']:
-    values[j]=google_price(.5,72,gt,ws,scale);kind='pre-google-flat-model'
+    values[j]=google_price(.5,72,estimate_gt,ws,scale);kind='pre-google-flat-model'
    elif d not in ws and gt.get(d)==0:
-    values[j]=google_price(.5,j,gt,ws,scale);kind='google-zero-estimate'
+    values[j]=google_price(.5,j,estimate_gt,ws,scale);kind='google-zero-estimate'
    else:continue
+   if round(max(3,old),2)==round(max(3,values[j]),2):continue
    corrections.append(dict(month=d,previous=round(max(3,old),2),price=round(max(3,values[j]),2),kind=kind))
   early_price_audit.append(dict(name=a['name'],start=date,before=early['before'],google_index=.5,corrections=corrections))
  assert all(math.isfinite(v) and v>=0 for v in values)
@@ -76,6 +83,7 @@ for i,a in enumerate(atlas['assets']):
  # Ratios at joins must reflect the adjoining source's own movement, not its scale.
  for j,expected in [(72,max(.01,a['model'][71])/max(.01,a['model'][72])),(240,max(3,gt['2017-12']*scale)/max(3,gt['2018-01']*scale)),(345,max(3,gt['2026-10']*scale)/max(3,gt['2026-09']*scale)),(347,max(.01,a['model'][347])/max(.01,a['model'][346]))]:
   if early and early['pre_google_flat'] and j==72:expected=1
+  if early and end==240 and gt['2018-01']==0 and j==240:expected=1
   actual=(values[j-1]/values[j] if j in (72,240) else values[j]/values[j-1]);seams.append(dict(word=a['name'],month=atlas['months'][j],ratio=actual,reference=expected))
 lookup={key(a['name']):a['id'] for a in assets}
 cards=[]

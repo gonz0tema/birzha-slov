@@ -223,12 +223,18 @@
   },
   {
     "name": "Ворлд оф Варкрафт",
-    "listed": "2004-11",
+    "listed": "2001-09",
     "precision": "month",
-    "basis": "Запуск игры в Северной Америке; российская локализация позже.",
+    "basis": "Публичный анонс World of Warcraft на ECTS 2 сентября 2001 года. Датировка подтверждена воспроизведённым пресс-релизом Blizzard и современной публикацией; допуск до запуска игры в ноябре 2004-го.",
     "sources": [
-      "https://www.gamespot.com/articles/world-of-warcraft-sells-more-than-600000-units/1100-6116075/"
-    ]
+      "https://worldofwarcraft.judgehype.com/articles_com1/",
+      "https://www.shacknews.com/article/15778/world-of-warcraft-official"
+    ],
+    "early_prices": {
+      "before": "2010-12",
+      "google_zero_index": 0.5,
+      "pre_google_flat": true
+    }
   },
   {
     "name": "Халф-Лайф 2",
@@ -304,12 +310,17 @@
   },
   {
     "name": "Плейстейшен 3",
-    "listed": "2006-11",
+    "listed": "2005-05",
     "precision": "month",
-    "basis": "Первый запуск консоли в Японии. Источник — анонс Sony с датой выпуска; допуск по выпуску.",
+    "basis": "Официальная презентация PLAYSTATION 3 компанией Sony 16 мая 2005 года перед E3; допуск по представлению консоли, а не началу продаж в ноябре 2006-го.",
     "sources": [
-      "https://sonyinteractive.com/en/press-releases/2006/playstation3-launcheson-november-11-2006-in-japan/"
-    ]
+      "https://sony.mediaroom.com/2005-05-16-Sony-Computer-Entertainment-Inc.-to-Launch-Its-Next-Generation-Computer-Entertainment-System-in-Spring-2006"
+    ],
+    "early_prices": {
+      "before": "2010-09",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
   },
   {
     "name": "Дима Билан",
@@ -356,20 +367,25 @@
   },
   {
     "name": "ГТА 4",
-    "listed": "2008-04",
+    "listed": "2006-05",
     "precision": "month",
-    "basis": "Первый релиз GTA IV. Прежний 2009-й обозначал поисковый рейтинг, не появление игры.",
+    "basis": "Официальный анонс Grand Theft Auto IV от Rockstar / Take-Two 9 мая 2006 года. Допуск по анонсу, не по релизу в апреле 2008-го; заявленная при анонсе дата выхода впоследствии была перенесена.",
     "sources": [
-      "https://www.rockstargames.com/games/IV?mobile-app=true"
-    ]
+      "https://ir.take2games.com/static-files/81548e37-f392-4aec-ad5f-4a1c8798a18c"
+    ],
+    "early_prices": {
+      "before": "2008-04",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
   },
   {
     "name": "Симс 3",
-    "listed": "2009-06",
+    "listed": "2008-03",
     "precision": "month",
-    "basis": "Официальное сообщение EA о начале продаж.",
+    "basis": "Первое подробное публичное представление The Sims 3 компанией EA 19 марта 2008 года, до начала продаж в июне 2009-го. Допуск по анонсу того же продукта, не по дате разработки.",
     "sources": [
-      "https://news.ea.com/press-releases/press-releases-details/2009/EAs-Highly-Anticipated-Launch-of-The-Sims-3-is-Here/default.aspx"
+      "https://s204.q4cdn.com/701424631/files/doc_news/2008/03/1/314219.pdf"
     ]
   },
   {
@@ -1247,6 +1263,35 @@
     ],
     "early_prices": {
       "before": "2016-07",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
+  },
+  {
+    "name": "Виндоус ХП",
+    "listed": "2001-02",
+    "precision": "month",
+    "basis": "Microsoft объявила название Windows XP 5 февраля 2001 года. В шапке архивной страницы стоит 4 февраля, но датировка самого пресс-релиза — 5 февраля. Whistler до объявления названия не открывает XP заранее.",
+    "sources": [
+      "https://news.microsoft.com/source/2001/02/04/microsoft-announces-windows-xp-and-office-xp/"
+    ],
+    "early_prices": {
+      "before": "2018-01",
+      "google_zero_index": 0.5,
+      "pre_google_flat": true
+    }
+  },
+  {
+    "name": "Фортнайт",
+    "listed": "2011-12",
+    "precision": "month",
+    "basis": "Первое представление Fortnite на Spike Video Game Awards 10 декабря 2011 года. Это исходная кооперативная игра той же франшизы; Battle Royale появился позднее. Дата не подменяется публикациями 11–12 декабря или ранним доступом июля 2017-го.",
+    "sources": [
+      "https://www.prnewswire.com/news-releases/spike-tv-announces-2011-video-game-awards-winners-135392198.html",
+      "https://www.gematsu.com/2011/12/epic-games-announces-fortnite"
+    ],
+    "early_prices": {
+      "before": "2017-07",
       "google_zero_index": 0.5,
       "pre_google_flat": false
     }

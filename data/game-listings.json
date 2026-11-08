@@ -76,8 +76,8 @@
   },
   {
     "name": "Виндоус ХП",
-    "listed": "2001-08",
-    "precision": "legacy-month"
+    "listed": "2001-02",
+    "precision": "month"
   },
   {
     "name": "Айпод",
@@ -126,7 +126,7 @@
   },
   {
     "name": "Ворлд оф Варкрафт",
-    "listed": "2004-11",
+    "listed": "2001-09",
     "precision": "month"
   },
   {
@@ -196,7 +196,7 @@
   },
   {
     "name": "Плейстейшен 3",
-    "listed": "2006-11",
+    "listed": "2005-05",
     "precision": "month"
   },
   {
@@ -226,12 +226,12 @@
   },
   {
     "name": "ГТА 4",
-    "listed": "2008-04",
+    "listed": "2006-05",
     "precision": "month"
   },
   {
     "name": "Симс 3",
-    "listed": "2009-06",
+    "listed": "2008-03",
     "precision": "month"
   },
   {
@@ -506,8 +506,8 @@
   },
   {
     "name": "Фортнайт",
-    "listed": "2017-07",
-    "precision": "legacy-month"
+    "listed": "2011-12",
+    "precision": "month"
   },
   {
     "name": "Нинтендо Свитч",
