@@ -26,7 +26,16 @@ for row in audit:
  assert row['evidence_month']==(row['evidence_date'][:7] if len(row['evidence_date'] or '')>=7 else None)
  assert row['evidence_month'] or row['precision'] in ('year','period','existing-wave'), ('Unproven listing month',row['name'])
 def month(d): y,m=map(int,d.split('-')[:2]);return (y-1998)*12+m-1
-assets=[]; seams=[]
+def google_price(value,j,gt,ws,scale):
+ v=max(3,value*scale)
+ if j<240:
+  target=max(3,ws['2018-01']); predicted=max(3,gt['2018-01']*scale)
+  v*=math.exp(math.log(target/predicted)*max(0,1-(239-j)/24))
+ else:
+  target=max(3,ws['2026-09']);predicted=max(3,gt['2026-09']*scale)
+  v*=target/predicted
+ return v
+assets=[]; seams=[]; early_price_audit=[]
 for i,a in enumerate(atlas['assets']):
  k=key(a['name']); ys=re.findall(r'(?:19|20)\d{2}',a['period']); year=int(ys[0]) if ys else 2000
  date=reviewed[k]['listed'] if k in reviewed else listing.get(k,f'{year}-01')
@@ -39,23 +48,34 @@ for i,a in enumerate(atlas['assets']):
  values=[]
  for j,d in enumerate(atlas['months']):
   if d in ws: v=max(3,ws[d])
-  elif d in gt:
-   v=max(3,gt[d]*scale)
-   if j<240:
-    target=max(3,ws['2018-01']); predicted=max(3,gt['2018-01']*scale)
-    v*=math.exp(math.log(target/predicted)*max(0,1-(239-j)/24))
-   else:
-    target=max(3,ws['2026-09']);predicted=max(3,gt['2026-09']*scale)
-    v*=target/predicted
+  elif d in gt: v=google_price(gt[d],j,gt,ws,scale)
   else: v=0
   values.append(v)
  # Model only unavailable years; anchor it at the adjoining measured month.
  for j in range(72): values[j]=max(3,values[72]*max(.01,a['model'][j])/max(.01,a['model'][72]))
  values[347]=max(3,values[346]*max(.01,a['model'][347])/max(.01,a['model'][346]))
+ # Scoped game estimates for newly opened history, not edits to source observations.
+ # Trends zero is not a known price of 3. Use the existing <1 convention (0.5).
+ early=reviewed.get(k,{}).get('early_prices')
+ if early:
+  end=month(early['before']);assert born<end<=347
+  assert early['google_zero_index']==.5 and isinstance(early['pre_google_flat'],bool)
+  if early['pre_google_flat']:assert born<72<end and gt['2004-01']==0
+  corrections=[]
+  for j in range(born,end):
+   d=atlas['months'][j];old=values[j]
+   if j<72 and early['pre_google_flat']:
+    values[j]=google_price(.5,72,gt,ws,scale);kind='pre-google-flat-model'
+   elif d not in ws and gt.get(d)==0:
+    values[j]=google_price(.5,j,gt,ws,scale);kind='google-zero-estimate'
+   else:continue
+   corrections.append(dict(month=d,previous=round(max(3,old),2),price=round(max(3,values[j]),2),kind=kind))
+  early_price_audit.append(dict(name=a['name'],start=date,before=early['before'],google_index=.5,corrections=corrections))
  assert all(math.isfinite(v) and v>=0 for v in values)
  assets.append(dict(id=i,name=a['name'],cat='Поисковый актив',born=born,listed=date,desc='Внимание меняется. Следите за лентой и историей спроса.',prices=[round(max(3,v),2) for v in values],query=a['query']))
  # Ratios at joins must reflect the adjoining source's own movement, not its scale.
  for j,expected in [(72,max(.01,a['model'][71])/max(.01,a['model'][72])),(240,max(3,gt['2017-12']*scale)/max(3,gt['2018-01']*scale)),(345,max(3,gt['2026-10']*scale)/max(3,gt['2026-09']*scale)),(347,max(.01,a['model'][347])/max(.01,a['model'][346]))]:
+  if early and early['pre_google_flat'] and j==72:expected=1
   actual=(values[j-1]/values[j] if j in (72,240) else values[j]/values[j-1]);seams.append(dict(word=a['name'],month=atlas['months'][j],ratio=actual,reference=expected))
 lookup={key(a['name']):a['id'] for a in assets}
 cards=[]
@@ -83,6 +103,7 @@ payload=dict(assets=assets,news=cards)
 (R/'data/game-data.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2))
 (R/'data/game-listings.json').write_text(json.dumps([dict(name=a['name'],listed=a['listed'],precision=reviewed[key(a['name'])]['precision'] if key(a['name']) in reviewed else ('legacy-month' if key(a['name']) in listing else 'year')) for a in assets],ensure_ascii=False,indent=2))
 (R/'data/game-seams.json').write_text(json.dumps(seams,ensure_ascii=False,indent=2))
+(R/'data/early-price-audit.json').write_text(json.dumps(early_price_audit,ensure_ascii=False,indent=2)+'\n')
 template=(R/'scripts/game-template.html').read_text()
 assert template.count('__GAME_DATA__')==1, 'Expected exactly one game data placeholder'
 embedded=json.dumps(payload,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')

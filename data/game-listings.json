@@ -216,13 +216,13 @@
   },
   {
     "name": "Аршавин",
-    "listed": "2008-06",
-    "precision": "event-month"
+    "listed": "2000-08",
+    "precision": "month"
   },
   {
     "name": "Гус Хиддинк",
-    "listed": "2008-06",
-    "precision": "event-month"
+    "listed": "2006-04",
+    "precision": "month"
   },
   {
     "name": "ГТА 4",
@@ -336,7 +336,7 @@
   },
   {
     "name": "ГТА 5",
-    "listed": "2013-09",
+    "listed": "2011-11",
     "precision": "month"
   },
   {
@@ -441,8 +441,8 @@
   },
   {
     "name": "Покемон Го",
-    "listed": "2016-07",
-    "precision": "legacy-month"
+    "listed": "2015-09",
+    "precision": "month"
   },
   {
     "name": "Вейп",
@@ -511,7 +511,7 @@
   },
   {
     "name": "Нинтендо Свитч",
-    "listed": "2017-03",
+    "listed": "2016-10",
     "precision": "month"
   },
   {
@@ -646,7 +646,7 @@
   },
   {
     "name": "Литл Биг",
-    "listed": "2020-03",
+    "listed": "2013-04",
     "precision": "month"
   },
   {

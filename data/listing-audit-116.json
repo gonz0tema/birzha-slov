@@ -382,36 +382,36 @@
     {
       "name": "Аршавин",
       "previous_listed": "2008-01",
-      "context": "Выступление сборной России на чемпионате Европы.",
-      "evidence_date": "2008-06-21",
+      "context": "Дебют за основной состав «Зенита» в матче против «Брэдфорда». Допуск по публичной карьере футболиста, а не по успеху на Евро-2008.",
+      "evidence_date": "2000-08-02",
       "evidence_precision": "day",
-      "event_kind": "wave-event",
-      "listed": "2008-06",
-      "precision": "event-month",
-      "basis": "Подтверждённый повод выбранной волны — четвертьфинал Евро-2008. Месяц события известен; начало карьеры и первый интерес к человеку этим не датируются.",
+      "event_kind": "debut",
+      "listed": "2000-08",
+      "precision": "month",
+      "basis": "Дебют за основной состав «Зенита» в матче против «Брэдфорда». Допуск по публичной карьере футболиста, а не по успеху на Евро-2008.",
       "sources": [
-        "https://www.uefa.com/uefaeuro/history/news/0254-0d7bf384e993-4895045e7f8b-1000--classy-russia-squeeze-out-oranje/"
+        "https://www.kommersant.ru/doc/4827766"
       ],
-      "evidence_month": "2008-06",
+      "evidence_month": "2000-08",
       "review_status": "confirmed-event-month",
-      "checked_on": "2026-11-06"
+      "checked_on": "2026-11-08"
     },
     {
       "name": "Гус Хиддинк",
       "previous_listed": "2008-01",
-      "context": "Тренер сборной в её успешном европейском турнире.",
-      "evidence_date": "2008-06-21",
+      "context": "Подписание контракта со сборной России. Российский футбольный контекст существовал до успеха на Евро-2008.",
+      "evidence_date": "2006-04-14",
       "evidence_precision": "day",
-      "event_kind": "wave-event",
-      "listed": "2008-06",
-      "precision": "event-month",
-      "basis": "Подтверждённый повод выбранной волны — четвертьфинал Евро-2008. Месяц события известен; начало карьеры и первый интерес к человеку этим не датируются.",
+      "event_kind": "appointment",
+      "listed": "2006-04",
+      "precision": "month",
+      "basis": "Подписание контракта со сборной России. Российский футбольный контекст существовал до успеха на Евро-2008.",
       "sources": [
-        "https://www.uefa.com/uefaeuro/history/news/0254-0d7bf384e993-4895045e7f8b-1000--classy-russia-squeeze-out-oranje/"
+        "https://www.uefa.com/uefaeuro/history/news/0254-0d7cc075930c-377b125615ed-1000--hiddink-bids-farewell-to-russia/"
       ],
-      "evidence_month": "2008-06",
+      "evidence_month": "2006-04",
       "review_status": "confirmed-event-month",
-      "checked_on": "2026-11-06"
+      "checked_on": "2026-11-08"
     },
     {
       "name": "ГТА 4",
@@ -672,19 +672,19 @@
     {
       "name": "ГТА 5",
       "previous_listed": "2013-01",
-      "context": "Выход следующей большой части серии.",
-      "evidence_date": "2013-09-17",
+      "context": "Официальный анонс Rockstar / Take-Two от 3 ноября 2011 года. Допуск по анонсу, а не по началу продаж; это подтверждённое публичное событие, не заявление о первом упоминании.",
+      "evidence_date": "2011-11-03",
       "evidence_precision": "day",
-      "event_kind": "release",
-      "listed": "2013-09",
+      "event_kind": "announcement",
+      "listed": "2011-11",
       "precision": "month",
-      "basis": "Первый релиз игры по сообщению Rockstar.",
+      "basis": "Официальный анонс Rockstar / Take-Two от 3 ноября 2011 года. Допуск по анонсу, а не по началу продаж; это подтверждённое публичное событие, не заявление о первом упоминании.",
       "sources": [
-        "https://www.rockstargames.com/de/newswire/article/o349k552518949/grand-theft-auto-v-now-available.html"
+        "https://ir.take2games.com/static-files/58e18635-1fb2-48ae-a223-6cfb6b1f1660"
       ],
-      "evidence_month": "2013-09",
+      "evidence_month": "2011-11",
       "review_status": "confirmed-event-month",
-      "checked_on": "2026-11-06"
+      "checked_on": "2026-11-08"
     },
     {
       "name": "Гарлем шейк",
@@ -1103,19 +1103,19 @@
     {
       "name": "Нинтендо Свитч",
       "previous_listed": "2017-01",
-      "context": "Появление гибридной консоли.",
-      "evidence_date": "2017-03-03",
+      "context": "Первое публичное представление консоли под названием Nintendo Switch. Допуск по анонсу, а не по мартовскому началу продаж.",
+      "evidence_date": "2016-10-20",
       "evidence_precision": "day",
-      "event_kind": "release",
-      "listed": "2017-03",
+      "event_kind": "announcement",
+      "listed": "2016-10",
       "precision": "month",
-      "basis": "Выпуск консоли по истории Nintendo; допуск по релизу, не по предшествующему анонсу.",
+      "basis": "Первое публичное представление консоли под названием Nintendo Switch. Допуск по анонсу, а не по мартовскому началу продаж.",
       "sources": [
-        "https://press.nintendo.com/CompanyHistory"
+        "https://www.nintendo.com/en-gb/News/2016/October/Nintendo-Switch-world-premiere-demonstrates-new-entertainment-experiences-from-a-home-gaming-system-1148687.html"
       ],
-      "evidence_month": "2017-03",
+      "evidence_month": "2016-10",
       "review_status": "confirmed-event-month",
-      "checked_on": "2026-11-06"
+      "checked_on": "2026-11-08"
     },
     {
       "name": "Кубок конфедераций",
@@ -1432,19 +1432,19 @@
     {
       "name": "Литл Биг",
       "previous_listed": "2020-01",
-      "context": "Группа в годовой поисковой подборке.",
-      "evidence_date": "2020-03-02",
+      "context": "Первый опубликованный клип Everyday I’m Drinking. Допуск по началу публичной истории группы, а не по участию в Евровидении-2020.",
+      "evidence_date": "2013-04-01",
       "evidence_precision": "day",
-      "event_kind": "announcement",
-      "listed": "2020-03",
+      "event_kind": "debut",
+      "listed": "2013-04",
       "precision": "month",
-      "basis": "Объявление участия в Евровидении; выбран этот каталоговый контекст, не создание группы в 2013-м.",
+      "basis": "Первый опубликованный клип Everyday I’m Drinking. Допуск по началу публичной истории группы, а не по участию в Евровидении-2020.",
       "sources": [
-        "https://www.interfax.ru/culture/697467"
+        "https://www.5-tv.ru/news/little-big/?page=1"
       ],
-      "evidence_month": "2020-03",
+      "evidence_month": "2013-04",
       "review_status": "confirmed-event-month",
-      "checked_on": "2026-11-06"
+      "checked_on": "2026-11-08"
     },
     {
       "name": "Поп-ит",

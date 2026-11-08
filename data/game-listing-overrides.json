@@ -322,21 +322,31 @@
   },
   {
     "name": "Аршавин",
-    "listed": "2008-06",
-    "precision": "event-month",
-    "basis": "Подтверждённый повод выбранной волны — четвертьфинал Евро-2008. Месяц события известен; начало карьеры и первый интерес к человеку этим не датируются.",
+    "listed": "2000-08",
+    "precision": "month",
+    "basis": "Дебют за основной состав «Зенита» в матче против «Брэдфорда». Допуск по публичной карьере футболиста, а не по успеху на Евро-2008.",
     "sources": [
-      "https://www.uefa.com/uefaeuro/history/news/0254-0d7bf384e993-4895045e7f8b-1000--classy-russia-squeeze-out-oranje/"
-    ]
+      "https://www.kommersant.ru/doc/4827766"
+    ],
+    "early_prices": {
+      "before": "2008-06",
+      "google_zero_index": 0.5,
+      "pre_google_flat": true
+    }
   },
   {
     "name": "Гус Хиддинк",
-    "listed": "2008-06",
-    "precision": "event-month",
-    "basis": "Подтверждённый повод выбранной волны — четвертьфинал Евро-2008. Месяц события известен; начало карьеры и первый интерес к человеку этим не датируются.",
+    "listed": "2006-04",
+    "precision": "month",
+    "basis": "Подписание контракта со сборной России. Российский футбольный контекст существовал до успеха на Евро-2008.",
     "sources": [
-      "https://www.uefa.com/uefaeuro/history/news/0254-0d7bf384e993-4895045e7f8b-1000--classy-russia-squeeze-out-oranje/"
-    ]
+      "https://www.uefa.com/uefaeuro/history/news/0254-0d7cc075930c-377b125615ed-1000--hiddink-bids-farewell-to-russia/"
+    ],
+    "early_prices": {
+      "before": "2008-06",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
   },
   {
     "name": "ГТА 4",
@@ -476,11 +486,11 @@
   },
   {
     "name": "ГТА 5",
-    "listed": "2013-09",
+    "listed": "2011-11",
     "precision": "month",
-    "basis": "Первый релиз игры по сообщению Rockstar.",
+    "basis": "Официальный анонс Rockstar / Take-Two от 3 ноября 2011 года. Допуск по анонсу, а не по началу продаж; это подтверждённое публичное событие, не заявление о первом упоминании.",
     "sources": [
-      "https://www.rockstargames.com/de/newswire/article/o349k552518949/grand-theft-auto-v-now-available.html"
+      "https://ir.take2games.com/static-files/58e18635-1fb2-48ae-a223-6cfb6b1f1660"
     ]
   },
   {
@@ -707,12 +717,17 @@
   },
   {
     "name": "Нинтендо Свитч",
-    "listed": "2017-03",
+    "listed": "2016-10",
     "precision": "month",
-    "basis": "Выпуск консоли по истории Nintendo; допуск по релизу, не по предшествующему анонсу.",
+    "basis": "Первое публичное представление консоли под названием Nintendo Switch. Допуск по анонсу, а не по мартовскому началу продаж.",
     "sources": [
-      "https://press.nintendo.com/CompanyHistory"
-    ]
+      "https://www.nintendo.com/en-gb/News/2016/October/Nintendo-Switch-world-premiere-demonstrates-new-entertainment-experiences-from-a-home-gaming-system-1148687.html"
+    ],
+    "early_prices": {
+      "before": "2017-03",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
   },
   {
     "name": "Кубок конфедераций",
@@ -880,12 +895,17 @@
   },
   {
     "name": "Литл Биг",
-    "listed": "2020-03",
+    "listed": "2013-04",
     "precision": "month",
-    "basis": "Объявление участия в Евровидении; выбран этот каталоговый контекст, не создание группы в 2013-м.",
+    "basis": "Первый опубликованный клип Everyday I’m Drinking. Допуск по началу публичной истории группы, а не по участию в Евровидении-2020.",
     "sources": [
-      "https://www.interfax.ru/culture/697467"
-    ]
+      "https://www.5-tv.ru/news/little-big/?page=1"
+    ],
+    "early_prices": {
+      "before": "2020-03",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
   },
   {
     "name": "Поп-ит",
@@ -1181,5 +1201,19 @@
     "sources": [
       "https://knowyourmeme.com/memes/the-backrooms"
     ]
+  },
+  {
+    "name": "Покемон Го",
+    "listed": "2015-09",
+    "precision": "month",
+    "basis": "Публичный анонс Pokémon GO от The Pokémon Company, Niantic и Nintendo. Название известно до релиза и массовой волны июля 2016-го.",
+    "sources": [
+      "https://corporate.pokemon.co.jp/PostImages/83ceb9659ffa8600ddd23859c17f37555357cd16.pdf"
+    ],
+    "early_prices": {
+      "before": "2016-07",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
   }
 ]
