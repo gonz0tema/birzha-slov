@@ -3,6 +3,7 @@ import json
 import struct
 import sys
 from html.parser import HTMLParser
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 base = sys.argv[1].rstrip('/') + '/'
@@ -62,5 +63,11 @@ assert old_meta.tags['og:image'] == result['image'], 'legacy links point to stat
 _, legacy_png = fetch(old['image'])
 head, empty = fetch(old['image'], 'HEAD')
 assert not empty and int(head['Content-Length']) == len(legacy_png)
+for name in ['index.php', result['url'].rsplit('/', 1)[1].replace('.html', '.php')]:
+    try:
+        fetch(base + 'share-store/' + name)
+        raise AssertionError('private storage is publicly readable')
+    except HTTPError as error:
+        assert error.code in (403, 404)
 print('PASS: public static OG/Twitter, PNG 1200x630, GET/HEAD, deduplication, legacy API and URLs.')
 print(result['url'])
