@@ -313,12 +313,18 @@
   },
   {
     "name": "Дима Билан",
-    "listed": "2006-03",
+    "listed": "2002-08",
     "precision": "month",
-    "basis": "Выбор участником Евровидения-2006. Не начало музыкальной карьеры; майское второе место — последующее событие этой волны.",
+    "basis": "Участие и четвёртое место на «Новой волне — 2002». Допуск по итогам конкурса в августе; сам конкурс проходил с 31 июля по 4 августа. Это подтверждённая ранняя публичная точка, не первое выступление певца и не Евровидение-2006.",
     "sources": [
-      "https://eurovision.org.ru/publ/evrovidenie_2008/10-1-0-161"
-    ]
+      "https://newwavefest.ru/artists/dmitrij-bilan",
+      "https://www.meeting.lv/v-novoy-volne-opredelilis-pobediteli-n4393"
+    ],
+    "early_prices": {
+      "before": "2006-03",
+      "google_zero_index": 0.5,
+      "pre_google_flat": true
+    }
   },
   {
     "name": "Аршавин",
@@ -477,12 +483,18 @@
   },
   {
     "name": "Бурановские бабушки",
-    "listed": "2012-03",
+    "listed": "2010-03",
     "precision": "month",
-    "basis": "Победа в российском отборе Евровидения в марте. Не дата возникновения коллектива.",
+    "basis": "Участие и третье место в российском отборе Евровидения 7 марта 2010 года, до участия в конкурсе 2012-го. Коллектив был известен по телерепортажу ещё в 2008-м, но его месяц здесь не подтверждён; выбрано раннее событие с точной датой.",
     "sources": [
-      "https://www.interfax.ru/culture/234952"
-    ]
+      "https://eurovision.org.ru/news/petr_nalich_my_na_evrovidenii_budem_vpolne_umestny/2010-03-08-4188",
+      "https://www.eurovision.com/eurovision-song-contest/baku-2012/participants/buranovskiye-babushki/"
+    ],
+    "early_prices": {
+      "before": "2012-03",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
   },
   {
     "name": "ГТА 5",
@@ -651,22 +663,33 @@
   },
   {
     "name": "Сергей Лазарев",
-    "listed": "2015-12",
+    "listed": "2002-08",
     "precision": "month",
-    "basis": "Объявлен представителем России на Евровидении-2016 в декабре 2015-го. Не начало сольной карьеры.",
+    "basis": "Победа дуэта Smash!! на «Новой волне — 2002». Учитываем публичную карьеру того же певца в составе группы, не ограничиваем её сольным дебютом или Евровидением-2016. Допуск по итогам конкурса в августе, не дата образования дуэта.",
     "sources": [
-      "https://www.interfax.ru/culture/484367",
-      "https://www.vokrug.tv/person/show/sergei_lazarev/"
-    ]
+      "https://www.eurovision.de/news/ESC-2016-Sergey-Lazarev-aus-Russland-im-Interview,interview2998.html",
+      "https://www.meeting.lv/v-novoy-volne-opredelilis-pobediteli-n4393"
+    ],
+    "early_prices": {
+      "before": "2015-12",
+      "google_zero_index": 0.5,
+      "pre_google_flat": true
+    }
   },
   {
     "name": "Джамала",
-    "listed": "2016-02",
+    "listed": "2009-08",
     "precision": "month",
-    "basis": "Победа в национальном отборе Евровидения. Майская победа — продолжение этой волны.",
+    "basis": "Победа Джамалы на «Новой волне — 2009», итоги объявлены 2 августа. Это подтверждённая публичная карьера до Евровидения-2016, не утверждение о первом выступлении.",
     "sources": [
-      "https://ru.wikipedia.org/wiki/Украина_на_«Евровидении-2016»"
-    ]
+      "https://afisha.tochka.net/390-novaya-volna-2009-razdaet-trofei/",
+      "https://mediateka.suspilne.media/en/media/4040"
+    ],
+    "early_prices": {
+      "before": "2016-02",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
   },
   {
     "name": "Спиннер",
@@ -767,38 +790,50 @@
   },
   {
     "name": "Акинфеев",
-    "listed": "2018-06",
-    "precision": "event-month",
-    "basis": "Участие в первом матче сборной на ЧМ-2018 — подтверждённый повод выбранной волны. Это не дебют игрока в профессии.",
+    "listed": "2003-03",
+    "precision": "month",
+    "basis": "Публичная карьера футболиста: дебют за основной состав ЦСКА 29 марта 2003 года в Кубке премьер-лиги против «Зенита». Допуск до волны ЧМ-2018, не по первому матчу чемпионата России.",
     "sources": [
-      "https://ru.wikipedia.org/wiki/Матчи_сборной_России_по_футболу_2018"
-    ]
+      "https://pfc-cska.com/ru/novosti/vse-novosti/31969-igor-akinfeev-first-game/"
+    ],
+    "early_prices": {
+      "before": "2018-06",
+      "google_zero_index": 0.5,
+      "pre_google_flat": true
+    }
   },
   {
     "name": "Дзюба",
-    "listed": "2018-06",
-    "precision": "event-month",
-    "basis": "Участие в первом матче сборной на ЧМ-2018 — подтверждённый повод выбранной волны. Это не дебют игрока в профессии.",
+    "listed": "2006-07",
+    "precision": "month",
+    "basis": "Дебют за основной состав «Спартака» 2 июля 2006 года в первом кубковом матче против «Урала». Сентябрьская встреча была ответной, не дебютной. Допуск по карьере, а не по ЧМ-2018.",
     "sources": [
-      "https://ru.wikipedia.org/wiki/Матчи_сборной_России_по_футболу_2018"
-    ]
+      "https://spartakmoskva.ru/match/2424-ural-ekaterinburg-spartak-moskva-kubok-rossii-2006-07-02",
+      "https://www.championat.com/football/_russiacup/tournament/7/match/878/"
+    ],
+    "early_prices": {
+      "before": "2018-06",
+      "google_zero_index": 0.5,
+      "pre_google_flat": false
+    }
   },
   {
     "name": "Головин",
-    "listed": "2018-06",
-    "precision": "event-month",
-    "basis": "Участие в первом матче сборной на ЧМ-2018 — подтверждённый повод выбранной волны. Это не дебют игрока в профессии.",
+    "listed": "2014-09",
+    "precision": "month",
+    "basis": "Дебют за основной состав ЦСКА 24 сентября 2014 года в Кубке России против «Химика». Допуск по публичной карьере футболиста, а не по ЧМ-2018.",
     "sources": [
-      "https://ru.wikipedia.org/wiki/Матчи_сборной_России_по_футболу_2018"
+      "https://pfc-cska.com/ru/komanda/osnovnoj-sostav/golovin-aleksandr-sergeevich/"
     ]
   },
   {
     "name": "Хабиб",
-    "listed": "2018-04",
-    "precision": "event-month",
-    "basis": "Первый чемпионский титул UFC — подтверждённое самостоятельное событие до осеннего боя с Макгрегором. Не начало карьеры.",
+    "listed": "2012-01",
+    "precision": "month",
+    "basis": "Дебют Хабиба Нурмагомедова в UFC 21 января 2012 года. Это выбранная ранняя публичная точка перед чемпионством 2018-го, не начало профессиональной карьеры в 2008-м и не певец с тем же именем.",
     "sources": [
-      "https://www.ufc.com/event/ufc-223"
+      "https://www.ufc.com/athlete/khabib-nurmagomedov?id=&page=1",
+      "https://api.mmajunkie.com/news/2012/01/ufc-on-fx-1-results-newcomer-nurmagomedov-shocks-shalorus-earns-third-round-tap"
     ]
   },
   {
@@ -954,11 +989,11 @@
   },
   {
     "name": "Манижа",
-    "listed": "2021-03",
+    "listed": "2016-12",
     "precision": "month",
-    "basis": "Победа в национальном отборе Евровидения.",
+    "basis": "Презентация дебютного альбома Manuscript в Музее русского импрессионизма 25 декабря 2016 года. Подтверждённая самостоятельная публичная история Манижи до Евровидения-2021. Дата презентации не объявляется первым музыкальным опытом или точной датой цифрового релиза.",
     "sources": [
-      "https://ru.wikipedia.org/wiki/Россия_на_«Евровидении-2021»"
+      "https://rusimp.org/ru/news/34"
     ]
   },
   {

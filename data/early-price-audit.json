@@ -1,5 +1,211 @@
 [
   {
+    "name": "Дима Билан",
+    "start": "2002-08",
+    "before": "2006-03",
+    "google_index": 0.5,
+    "corrections": [
+      {
+        "month": "2002-08",
+        "previous": 603.0,
+        "price": 21736.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2002-09",
+        "previous": 567.0,
+        "price": 21736.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2002-10",
+        "previous": 546.0,
+        "price": 21736.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2002-11",
+        "previous": 576.0,
+        "price": 21736.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2002-12",
+        "previous": 576.0,
+        "price": 21736.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-01",
+        "previous": 540.0,
+        "price": 21736.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-02",
+        "previous": 552.0,
+        "price": 21736.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-03",
+        "previous": 591.0,
+        "price": 21736.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-04",
+        "previous": 579.0,
+        "price": 21736.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-05",
+        "previous": 561.0,
+        "price": 21736.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-06",
+        "previous": 591.0,
+        "price": 21736.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-07",
+        "previous": 609.0,
+        "price": 21736.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-08",
+        "previous": 573.0,
+        "price": 21736.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-09",
+        "previous": 561.0,
+        "price": 21736.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-10",
+        "previous": 588.0,
+        "price": 21736.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-11",
+        "previous": 579.0,
+        "price": 21736.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-12",
+        "previous": 540.0,
+        "price": 21736.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2004-01",
+        "previous": 3,
+        "price": 21736.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-02",
+        "previous": 3,
+        "price": 21736.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-03",
+        "previous": 3,
+        "price": 21736.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-04",
+        "previous": 3,
+        "price": 21736.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-05",
+        "previous": 3,
+        "price": 21736.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-06",
+        "previous": 3,
+        "price": 21736.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-07",
+        "previous": 3,
+        "price": 21736.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-08",
+        "previous": 3,
+        "price": 21736.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-09",
+        "previous": 3,
+        "price": 21736.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-10",
+        "previous": 3,
+        "price": 21736.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-11",
+        "previous": 3,
+        "price": 21736.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-12",
+        "previous": 3,
+        "price": 21736.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-01",
+        "previous": 3,
+        "price": 21736.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-02",
+        "previous": 3,
+        "price": 21736.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-08",
+        "previous": 3,
+        "price": 21736.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-12",
+        "previous": 3,
+        "price": 21736.5,
+        "kind": "google-zero-estimate"
+      }
+    ]
+  },
+  {
     "name": "Аршавин",
     "start": "2000-08",
     "before": "2008-06",
@@ -634,6 +840,104 @@
     ]
   },
   {
+    "name": "Бурановские бабушки",
+    "start": "2010-03",
+    "before": "2012-03",
+    "google_index": 0.5,
+    "corrections": [
+      {
+        "month": "2010-04",
+        "previous": 3,
+        "price": 21050.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-05",
+        "previous": 3,
+        "price": 21050.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-06",
+        "previous": 3,
+        "price": 21050.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-07",
+        "previous": 3,
+        "price": 21050.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-08",
+        "previous": 3,
+        "price": 21050.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-09",
+        "previous": 3,
+        "price": 21050.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-10",
+        "previous": 3,
+        "price": 21050.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-11",
+        "previous": 3,
+        "price": 21050.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-12",
+        "previous": 3,
+        "price": 21050.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2011-01",
+        "previous": 3,
+        "price": 21050.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2011-04",
+        "previous": 3,
+        "price": 21050.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2011-07",
+        "previous": 3,
+        "price": 21050.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2011-08",
+        "previous": 3,
+        "price": 21050.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2011-09",
+        "previous": 3,
+        "price": 21050.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2011-11",
+        "previous": 3,
+        "price": 21050.0,
+        "kind": "google-zero-estimate"
+      }
+    ]
+  },
+  {
     "name": "Покемон Го",
     "start": "2015-09",
     "before": "2016-07",
@@ -702,6 +1006,358 @@
     ]
   },
   {
+    "name": "Сергей Лазарев",
+    "start": "2002-08",
+    "before": "2015-12",
+    "google_index": 0.5,
+    "corrections": [
+      {
+        "month": "2002-08",
+        "previous": 603.0,
+        "price": 25045.3,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2002-09",
+        "previous": 642.0,
+        "price": 25045.3,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2002-10",
+        "previous": 621.0,
+        "price": 25045.3,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2002-11",
+        "previous": 594.0,
+        "price": 25045.3,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2002-12",
+        "previous": 618.0,
+        "price": 25045.3,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-01",
+        "previous": 627.0,
+        "price": 25045.3,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-02",
+        "previous": 585.0,
+        "price": 25045.3,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-03",
+        "previous": 576.0,
+        "price": 25045.3,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-04",
+        "previous": 609.0,
+        "price": 25045.3,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-05",
+        "previous": 600.0,
+        "price": 25045.3,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-06",
+        "previous": 570.0,
+        "price": 25045.3,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-07",
+        "previous": 594.0,
+        "price": 25045.3,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-08",
+        "previous": 630.0,
+        "price": 25045.3,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-09",
+        "previous": 609.0,
+        "price": 25045.3,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-10",
+        "previous": 594.0,
+        "price": 25045.3,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-11",
+        "previous": 630.0,
+        "price": 25045.3,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-12",
+        "previous": 636.0,
+        "price": 25045.3,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2004-01",
+        "previous": 3,
+        "price": 25045.3,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-02",
+        "previous": 3,
+        "price": 25045.3,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-03",
+        "previous": 3,
+        "price": 25045.3,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-04",
+        "previous": 3,
+        "price": 25045.3,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-05",
+        "previous": 3,
+        "price": 25045.3,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-06",
+        "previous": 3,
+        "price": 25045.3,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-08",
+        "previous": 3,
+        "price": 25045.3,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-09",
+        "previous": 3,
+        "price": 25045.3,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-10",
+        "previous": 3,
+        "price": 25045.3,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-11",
+        "previous": 3,
+        "price": 25045.3,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-12",
+        "previous": 3,
+        "price": 25045.3,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-01",
+        "previous": 3,
+        "price": 25045.3,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-02",
+        "previous": 3,
+        "price": 25045.3,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-03",
+        "previous": 3,
+        "price": 25045.3,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-04",
+        "previous": 3,
+        "price": 25045.3,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-05",
+        "previous": 3,
+        "price": 25045.3,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-06",
+        "previous": 3,
+        "price": 25045.3,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-07",
+        "previous": 3,
+        "price": 25045.3,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-08",
+        "previous": 3,
+        "price": 25045.3,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-09",
+        "previous": 3,
+        "price": 25045.3,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-11",
+        "previous": 3,
+        "price": 25045.3,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2006-02",
+        "previous": 3,
+        "price": 25045.3,
+        "kind": "google-zero-estimate"
+      }
+    ]
+  },
+  {
+    "name": "Джамала",
+    "start": "2009-08",
+    "before": "2016-02",
+    "google_index": 0.5,
+    "corrections": [
+      {
+        "month": "2009-09",
+        "previous": 3,
+        "price": 40629.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2009-10",
+        "previous": 3,
+        "price": 40629.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2009-11",
+        "previous": 3,
+        "price": 40629.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2009-12",
+        "previous": 3,
+        "price": 40629.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-01",
+        "previous": 3,
+        "price": 40629.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-02",
+        "previous": 3,
+        "price": 40629.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-03",
+        "previous": 3,
+        "price": 40629.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-04",
+        "previous": 3,
+        "price": 40629.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-05",
+        "previous": 3,
+        "price": 40629.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-06",
+        "previous": 3,
+        "price": 40629.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-07",
+        "previous": 3,
+        "price": 40629.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-08",
+        "previous": 3,
+        "price": 40629.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-09",
+        "previous": 3,
+        "price": 40629.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-10",
+        "previous": 3,
+        "price": 40629.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-11",
+        "previous": 3,
+        "price": 40629.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2011-05",
+        "previous": 3,
+        "price": 40629.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2011-06",
+        "previous": 3,
+        "price": 40629.0,
+        "kind": "google-zero-estimate"
+      }
+    ]
+  },
+  {
     "name": "Нинтендо Свитч",
     "start": "2016-10",
     "before": "2017-03",
@@ -717,6 +1373,640 @@
         "month": "2016-12",
         "previous": 3,
         "price": 1493.07,
+        "kind": "google-zero-estimate"
+      }
+    ]
+  },
+  {
+    "name": "Акинфеев",
+    "start": "2003-03",
+    "before": "2018-06",
+    "google_index": 0.5,
+    "corrections": [
+      {
+        "month": "2003-03",
+        "previous": 567.0,
+        "price": 15197.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-04",
+        "previous": 585.0,
+        "price": 15197.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-05",
+        "previous": 555.0,
+        "price": 15197.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-06",
+        "previous": 564.0,
+        "price": 15197.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-07",
+        "previous": 603.0,
+        "price": 15197.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-08",
+        "previous": 594.0,
+        "price": 15197.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-09",
+        "previous": 564.0,
+        "price": 15197.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-10",
+        "previous": 582.0,
+        "price": 15197.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-11",
+        "previous": 600.0,
+        "price": 15197.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2003-12",
+        "previous": 564.0,
+        "price": 15197.5,
+        "kind": "pre-google-flat-model"
+      },
+      {
+        "month": "2004-01",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-02",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-03",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-04",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-05",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-06",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-07",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-08",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-09",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-10",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2004-12",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-01",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-02",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-03",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-04",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-05",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-06",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-07",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-08",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-09",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-10",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-11",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2005-12",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2006-01",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2006-02",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2006-03",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2006-04",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2006-05",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2006-06",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2006-07",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2006-08",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2006-09",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2006-10",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2006-11",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2006-12",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2007-01",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2007-02",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2007-03",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2007-04",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2007-06",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2007-07",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2007-08",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2007-09",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2007-10",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2007-12",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2008-01",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2008-02",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2008-03",
+        "previous": 3,
+        "price": 15197.5,
+        "kind": "google-zero-estimate"
+      }
+    ]
+  },
+  {
+    "name": "Дзюба",
+    "start": "2006-07",
+    "before": "2018-06",
+    "google_index": 0.5,
+    "corrections": [
+      {
+        "month": "2006-07",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2006-08",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2006-09",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2006-10",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2006-11",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2006-12",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2007-01",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2007-02",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2007-03",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2007-04",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2007-05",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2007-06",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2007-07",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2007-08",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2007-09",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2007-10",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2007-11",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2007-12",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2008-01",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2008-02",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2008-03",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2008-04",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2008-05",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2008-06",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2008-07",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2008-08",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2008-09",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2008-10",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2008-11",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2009-01",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2009-02",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2009-03",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2009-04",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2009-05",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2009-06",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2009-12",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-01",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-02",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-06",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-07",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-08",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-09",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-10",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-11",
+        "previous": 3,
+        "price": 55514.0,
+        "kind": "google-zero-estimate"
+      },
+      {
+        "month": "2010-12",
+        "previous": 3,
+        "price": 55514.0,
         "kind": "google-zero-estimate"
       }
     ]
