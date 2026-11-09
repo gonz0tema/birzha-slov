@@ -1,0 +1,93 @@
+{
+  "scope": "Published only four explicitly authorized static test files; game, PHP, settings and previous test unchanged.",
+  "baseline": {
+    "index.html": "fe046c25faf0c82f6e15eb010af2d0a7248d4e172f31c908fbb0b424df7ec05e",
+    "share.php": "c50cd73c99980c2f30ab0abb8d91f32d993fa1f1546b6d019fd9f4b01a06aafd",
+    ".htaccess": "b15b9c0c8543cb206e654bcd19d77cef33840bb60084080c7a26cf4f27db8fd7",
+    "share-preview/39d2bcd1f1dc571a8fad6e9dd4b0cf7f.html": "242c4ccf41da2e46542a175c95989e8bf9b526b8c65d4b7928b2f9d510ee38f8",
+    "share-preview/39d2bcd1f1dc571a8fad6e9dd4b0cf7f.png": "684f3815ab9872e6f0067c1602acbe834d62a0039e39f396f555538926e9fc9b"
+  },
+  "cards": [
+    {
+      "id": "355a8f11a9b6029285185e38be46c8ca",
+      "label": "Общий результат",
+      "url": "https://roschupka.ru/ya-u-mami-investor/share-preview/355a8f11a9b6029285185e38be46c8ca.html",
+      "image": "https://roschupka.ru/ya-u-mami-investor/share-preview/355a8f11a9b6029285185e38be46c8ca.png",
+      "files": [
+        {
+          "name": "355a8f11a9b6029285185e38be46c8ca.png",
+          "sha256": "a7b8897aae86cc5837005212248c5789de9aa0267e14d6de882ce02d164345cf",
+          "bytes": 72716
+        },
+        {
+          "name": "355a8f11a9b6029285185e38be46c8ca.html",
+          "sha256": "21d19bea55bf6de50148227859863044f0d384c730e86381fff7c74b599f2fe0",
+          "bytes": 3277
+        }
+      ]
+    },
+    {
+      "id": "845723c0897b53e94adcf92eb1cdf452",
+      "label": "Результат на слове «Алсу»",
+      "url": "https://roschupka.ru/ya-u-mami-investor/share-preview/845723c0897b53e94adcf92eb1cdf452.html",
+      "image": "https://roschupka.ru/ya-u-mami-investor/share-preview/845723c0897b53e94adcf92eb1cdf452.png",
+      "files": [
+        {
+          "name": "845723c0897b53e94adcf92eb1cdf452.png",
+          "sha256": "716571951a751e5d89f783768c9d60cf5f0ea4152c1d05d3384b99782bc38763",
+          "bytes": 63022
+        },
+        {
+          "name": "845723c0897b53e94adcf92eb1cdf452.html",
+          "sha256": "f397d1db0ebac9ab9485228495b75664db34f1bdd10743eca69013c7953c7421",
+          "bytes": 3322
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "existing_game_php_settings_and_previous_test_unchanged": true,
+    "test_file_hashes_and_permissions_verified": true
+  },
+  "http": [
+    {
+      "name": "355a8f11a9b6029285185e38be46c8ca.png",
+      "status": 200,
+      "bytes": 72716,
+      "hash_match": true,
+      "no_redirect": true,
+      "mime": "image/png"
+    },
+    {
+      "name": "355a8f11a9b6029285185e38be46c8ca.html",
+      "status": 200,
+      "bytes": 3277,
+      "hash_match": true,
+      "no_redirect": true,
+      "mime": "text/html"
+    },
+    {
+      "name": "845723c0897b53e94adcf92eb1cdf452.png",
+      "status": 200,
+      "bytes": 63022,
+      "hash_match": true,
+      "no_redirect": true,
+      "mime": "image/png"
+    },
+    {
+      "name": "845723c0897b53e94adcf92eb1cdf452.html",
+      "status": 200,
+      "bytes": 3322,
+      "hash_match": true,
+      "no_redirect": true,
+      "mime": "text/html"
+    }
+  ],
+  "telegram_first_previews": {
+    "user_report": "Топ, заработало",
+    "both_test_cards_worked": true,
+    "loading_seconds": null,
+    "first_attempt_explicitly_reconfirmed": false,
+    "context": "Response to request to test each fresh URL once. No separate timings supplied."
+  }
+}

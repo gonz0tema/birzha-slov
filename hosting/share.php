@@ -3,6 +3,8 @@
 declare(strict_types=1);
 const GAME_URL = 'https://roschupka.ru/ya-u-mami-investor/';
 const SHARE_URL = GAME_URL . 'share.php';
+// A new identity creates fresh HTML and PNG URLs, without touching previous cards.
+const RESULT_CACHE_VERSION = 'poster-v2|preview-v3';
 function invalid(): never { throw new InvalidArgumentException('Некорректный результат'); }
 function num($v, float $min = 0, float $max = 1e18): float {
     if ((!is_int($v) && !is_float($v)) || !is_finite((float)$v) || $v < $min || $v > $max) invalid();
@@ -143,7 +145,7 @@ function save_result(array $r): string {
     $dir=storage();$lock=fopen($dir.'/write-lock.php','c');if(!$lock||!flock($lock,LOCK_EX))throw new RuntimeException('lock');
     try{
       $indexFile=$dir.'/index.php';$index=is_file($indexFile)?read_store($indexFile):['results'=>[],'limits'=>[]];
-      $payload=json_encode($r,JSON_UNESCAPED_UNICODE|JSON_PRESERVE_ZERO_FRACTION|JSON_THROW_ON_ERROR);$digest=hash('sha256','poster-v2|'.$payload);
+      $payload=json_encode($r,JSON_UNESCAPED_UNICODE|JSON_PRESERVE_ZERO_FRACTION|JSON_THROW_ON_ERROR);$digest=hash('sha256',RESULT_CACHE_VERSION.'|'.$payload);
       if(isset($index['results'][$digest])){
         $id=$index['results'][$digest]['id'];$row=read_store($dir.'/'.$id.'.php');publish_preview($r,$id,base64_decode($row['image'],true));return $id;
       }

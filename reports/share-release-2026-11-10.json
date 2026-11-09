@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-10",
+  "scope": "Only versioned share.php result identity deployed. No frontend/game update. Other local PHP changes excluded.",
+  "php_before": "c50cd73c99980c2f30ab0abb8d91f32d993fa1f1546b6d019fd9f4b01a06aafd",
+  "php_after": "af913d29745a75a68ed630e20de6efee882ada9019eb4bb4b0125f6b940127ec",
+  "game_sha256_unchanged": "fe046c25faf0c82f6e15eb010af2d0a7248d4e172f31c908fbb0b424df7ec05e",
+  "backup": "backups/slovo/share-preview-v3-20261110-f89e63/share-before.php",
+  "native_checks": [
+    "PHP syntax",
+    "card schema and rendering with GD/FreeType",
+    "new HTML/PNG addresses, stable repeat and preserved old files/limits"
+  ],
+  "public_checks": {
+    "php_sha256": "af913d29745a75a68ed630e20de6efee882ada9019eb4bb4b0125f6b940127ec",
+    "index_sha256": "fe046c25faf0c82f6e15eb010af2d0a7248d4e172f31c908fbb0b424df7ec05e",
+    "all_existing_previews_unchanged": 37,
+    "settings_unchanged": true,
+    "public_game_200_and_identical": true,
+    "old_result_get_head_checks": [
+      {
+        "path": "share.php?id=b86604abb79bf69a380f2c56bf923eb5",
+        "status": 200,
+        "bytes": 3451
+      },
+      {
+        "path": "share-preview/b86604abb79bf69a380f2c56bf923eb5.html",
+        "status": 200,
+        "bytes": 3451
+      },
+      {
+        "path": "share-preview/b86604abb79bf69a380f2c56bf923eb5.png",
+        "status": 200,
+        "bytes": 75864
+      }
+    ],
+    "production_post_test": "Not run: automatic approval review rejected creating another synthetic public result; GET/HEAD checks used instead."
+  },
+  "prior_telegram_user_tests": "All three separately authorized fresh cards reported working; not a reliability guarantee."
+}
