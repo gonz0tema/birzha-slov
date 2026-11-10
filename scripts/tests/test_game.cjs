@@ -611,6 +611,28 @@ assert.equal(fmt(230019387214836.47),'230,02 трлн');
 console.log('PASS: capped trades with large cash, year skip, epoch stop, hardcore exclusion, recent/owned filters and large-number formatting.');
 `,{...sandbox});
 const actualAssets=builtData.assets;
+// A zero first Google observation must not erase the reconstructed market.
+const reconstructedNames=['Тамагочи','Пейджер','Проблема 2000','Алсу','Евровидение','Мп3','ЖЖ (Живой журнал)','Айпод','За стеклом','Фабрика звёзд','Чемпионат мира по хоккею','Чемпионат мира по футболу (ЧМ)','Дюна'];
+for(const name of reconstructedNames){
+ const a=actualAssets.find(a=>a.name===name),model=sourceSeries.assets[a.id].model;
+ const prices=a.prices.slice(a.born,72);
+ assert(new Set(prices).size>10,name+' retains monthly reconstruction instead of a flat price');
+ assert.equal(a.prices[71],a.prices[72],name+' joins the estimated January 2004 price without a scale jump');
+ for(let m=a.born+1;m<72;m++){
+  const change=model[m]-model[m-1];
+  if(Math.abs(change)>.01)assert.equal(Math.sign(a.prices[m]-a.prices[m-1]),Math.sign(change),name+' preserves modeled rise/fall at '+m);
+ }
+}
+vm.runInNewContext(code+`
+document.hidden=false;document.querySelector=()=>null;reset(1998);g.seed=42;buildEvents();$('autopause').checked=false;
+selected=assets.find(a=>a.name==='Проблема 2000').id;const entryPrice=price(selected);$('qty').value='10';trade(false);const afterBuy=g.cash;
+for(let i=0;i<23;i++)advance();
+assert(price(selected)>entryPrice*2,'reconstructed event produces price growth');
+assert(worth()>INITIAL,'held words gain value');assert.equal($('assetprice').textContent,fmt(price(selected)));
+const salePrice=price(selected);trade(true);assert.equal(g.cash,afterBuy+10*salePrice);assert(g.cash>INITIAL);assert(!g.hold[selected]);
+advance();advance();assert(price(selected)<salePrice,'price also falls after the event');
+console.log('PASS: reconstructed monthly growth, portfolio valuation, displayed quote, profitable sale and post-event fall.');
+`,{...sandbox});
 for(const a of actualAssets)for(const [m,v] of sourceSeries.assets[a.id].wordstat)if(v>0)assert.equal(a.prices[monthIndex(m)],Math.max(3,v));
 const dom=actualAssets.find(a=>a.name==='Дом-2');assert(dom.prices[monthIndex('2004-08')]/dom.prices[monthIndex('2004-07')]<200);
 const pcr=actualAssets.find(a=>a.name==='ПЦР-тест');assert.equal(pcr.prices[monthIndex('2026-10')],pcr.prices[monthIndex('2026-09')]);assert(Math.max(...pcr.prices.slice(pcr.born))<1e7);

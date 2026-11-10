@@ -227,434 +227,434 @@
       {
         "month": "1998-01",
         "previous": 28701.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 41162.77,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-02",
         "previous": 30000.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 43025.79,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-03",
         "previous": 28605.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 41025.09,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-04",
         "previous": 28662.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 41106.84,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-05",
         "previous": 29931.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 42926.83,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-06",
         "previous": 28575.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 40982.06,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-07",
         "previous": 26361.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 37806.76,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-08",
         "previous": 26631.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 38193.99,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-09",
         "previous": 26784.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 38413.42,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-10",
         "previous": 24603.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 35285.45,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-11",
         "previous": 23349.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 33486.97,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-12",
         "previous": 24078.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 34532.5,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-01",
         "previous": 23349.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 33486.97,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-02",
         "previous": 21168.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 30359.0,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-03",
         "previous": 20568.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 29498.48,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-04",
         "previous": 20523.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 29433.94,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-05",
         "previous": 18594.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 26667.38,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-06",
         "previous": 16494.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 23655.58,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-07",
         "previous": 15930.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 22846.69,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-08",
         "previous": 15000.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 21512.89,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-09",
         "previous": 12927.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 18539.81,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-10",
         "previous": 11670.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 16737.03,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-11",
         "previous": 11361.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 16293.87,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-12",
         "previous": 10320.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 14800.87,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-01",
         "previous": 8910.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 12778.66,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-02",
         "previous": 8379.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 12017.1,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-03",
         "previous": 8001.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 11474.98,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-04",
         "previous": 6936.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 9947.56,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-05",
         "previous": 5994.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 8596.55,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-06",
         "previous": 5616.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 8054.43,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-07",
         "previous": 5040.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 7228.33,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-08",
         "previous": 4161.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 5967.68,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-09",
         "previous": 3639.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 5219.03,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-10",
         "previous": 3384.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 4853.31,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-11",
         "previous": 2919.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 4186.41,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-12",
         "previous": 2439.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 3498.0,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-01",
         "previous": 2253.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 3231.24,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-02",
         "previous": 2100.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 3011.81,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-03",
         "previous": 1794.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 2572.94,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-04",
         "previous": 1569.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 2250.25,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-05",
         "previous": 1494.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 2142.68,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-06",
         "previous": 1353.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 1940.46,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-07",
         "previous": 1146.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 1643.59,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-08",
         "previous": 1041.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 1492.99,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-09",
         "previous": 999.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 1432.76,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-10",
         "previous": 885.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 1269.26,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-11",
         "previous": 777.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 1114.37,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-12",
         "previous": 762.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 1092.86,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-01",
         "previous": 747.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 1071.34,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-02",
         "previous": 681.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 976.69,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-03",
         "previous": 651.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 933.66,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-04",
         "previous": 678.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 972.38,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-05",
         "previous": 666.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 955.17,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-06",
         "previous": 618.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 886.33,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-07",
         "previous": 624.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 894.94,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-08",
         "previous": 651.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 933.66,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-09",
         "previous": 621.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 890.63,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-10",
         "previous": 594.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 851.91,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-11",
         "previous": 627.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 899.24,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-12",
         "previous": 651.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 933.66,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-01",
         "previous": 633.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 907.84,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-02",
         "previous": 657.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 942.26,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-03",
         "previous": 744.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 1067.04,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-04",
         "previous": 792.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 1135.88,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-05",
         "previous": 816.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 1170.3,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-06",
         "previous": 924.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 1325.19,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-07",
         "previous": 1068.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 1531.72,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-08",
         "previous": 1134.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 1626.37,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-09",
         "previous": 1221.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 1751.15,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-10",
         "previous": 1437.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 2060.94,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-11",
         "previous": 1623.0,
-        "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "price": 2327.7,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-12",
         "previous": 1710.0,
         "price": 2452.47,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2026-12",
@@ -988,434 +988,434 @@
       {
         "month": "1998-01",
         "previous": 28932.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 9182.98,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-02",
         "previous": 27510.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 8731.64,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-03",
         "previous": 28674.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 9101.1,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-04",
         "previous": 29547.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 9378.18,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-05",
         "previous": 27897.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 8854.48,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-06",
         "previous": 27507.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 8730.69,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-07",
         "previous": 29445.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 9345.81,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-08",
         "previous": 29580.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 9388.66,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-09",
         "previous": 28023.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 8894.47,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-10",
         "previous": 28668.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 9099.19,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-11",
         "previous": 30000.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 9521.97,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-12",
         "previous": 28560.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 9064.91,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-01",
         "previous": 26898.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 8537.4,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-02",
         "previous": 27648.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 8775.44,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-03",
         "previous": 27603.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 8761.16,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-04",
         "previous": 25368.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 8051.77,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-05",
         "previous": 24663.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 7828.01,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-06",
         "previous": 25797.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 8187.94,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-07",
         "previous": 25128.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 7975.6,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-08",
         "previous": 23493.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 7456.65,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-09",
         "previous": 24048.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 7632.81,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-10",
         "previous": 24876.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 7895.61,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-11",
         "previous": 23409.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 7429.99,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-12",
         "previous": 22176.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 7038.64,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-01",
         "previous": 22767.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 7226.22,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-02",
         "previous": 22287.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 7073.87,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-03",
         "previous": 20184.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 6406.38,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-04",
         "previous": 19488.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 6185.47,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-05",
         "previous": 19908.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 6318.78,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-06",
         "previous": 18786.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 5962.66,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-07",
         "previous": 17298.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 5490.37,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-08",
         "previous": 17619.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 5592.25,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-09",
         "previous": 17934.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 5692.23,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-10",
         "previous": 16701.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 5300.88,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-11",
         "previous": 15993.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 5076.16,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-12",
         "previous": 16536.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 5248.51,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-01",
         "previous": 16083.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 5104.73,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-02",
         "previous": 14616.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 4639.1,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-03",
         "previous": 14259.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 4525.79,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-04",
         "previous": 14427.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 4579.11,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-05",
         "previous": 13383.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 4247.75,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-06",
         "previous": 12288.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 3900.2,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-07",
         "previous": 12492.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 3964.95,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-08",
         "previous": 12534.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 3978.28,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-09",
         "previous": 11592.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 3679.29,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-10",
         "previous": 11271.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 3577.4,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-11",
         "previous": 11802.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 3745.94,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-12",
         "previous": 11523.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 3657.39,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-01",
         "previous": 10665.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 3385.06,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-02",
         "previous": 10677.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 3388.87,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-03",
         "previous": 10872.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 3450.76,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-04",
         "previous": 10086.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 3201.29,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-05",
         "previous": 9369.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 2973.71,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-06",
         "previous": 9549.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 3030.84,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-07",
         "previous": 9429.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 2992.75,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-08",
         "previous": 8628.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 2738.52,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-09",
         "previous": 8436.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 2677.58,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-10",
         "previous": 8811.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 2796.6,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-11",
         "previous": 8517.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 2703.29,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-12",
         "previous": 7932.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 2517.61,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-01",
         "previous": 8058.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 2557.6,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-02",
         "previous": 8187.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 2598.54,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-03",
         "previous": 7569.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 2402.39,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-04",
         "previous": 7098.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 2252.9,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-05",
         "previous": 7224.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 2292.89,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-06",
         "previous": 6990.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 2218.62,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-07",
         "previous": 6312.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 2003.42,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-08",
         "previous": 6150.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 1952.0,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-09",
         "previous": 6321.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 2006.28,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-10",
         "previous": 5988.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 1900.58,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-11",
         "previous": 5580.0,
-        "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "price": 1771.09,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-12",
         "previous": 5736.0,
         "price": 1820.6,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2026-12",
@@ -2449,434 +2449,434 @@
       {
         "month": "1998-01",
         "previous": 591.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 232.2,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-02",
         "previous": 558.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 219.24,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-03",
         "previous": 579.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 227.49,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-04",
         "previous": 594.0,
         "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-05",
         "previous": 561.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 220.41,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-06",
         "previous": 558.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 219.24,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-07",
         "previous": 600.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 235.74,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-08",
         "previous": 603.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 236.92,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-09",
         "previous": 573.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 225.13,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-10",
         "previous": 594.0,
         "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-11",
         "previous": 624.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 245.17,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-12",
         "previous": 597.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 234.56,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-01",
         "previous": 570.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 223.95,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-02",
         "previous": 597.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 234.56,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-03",
         "previous": 600.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 235.74,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-04",
         "previous": 567.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 222.77,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-05",
         "previous": 618.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 242.81,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-06",
         "previous": 924.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 363.04,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-07",
         "previous": 1872.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 735.5,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-08",
         "previous": 4353.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 1710.27,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-09",
         "previous": 10158.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 3991.03,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-10",
         "previous": 19422.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 7630.82,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-11",
         "previous": 26811.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 10533.92,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-12",
         "previous": 29556.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 11612.42,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-01",
         "previous": 30000.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 11786.87,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-02",
         "previous": 26724.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 10499.74,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-03",
         "previous": 20592.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 8090.51,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-04",
         "previous": 15864.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 6232.9,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-05",
         "previous": 11949.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 4694.71,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-06",
         "previous": 7758.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 3048.08,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-07",
         "previous": 4701.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 1847.0,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-08",
         "previous": 3042.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 1195.19,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-09",
         "previous": 1941.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 762.61,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-10",
         "previous": 1194.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 469.12,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-11",
         "previous": 849.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 333.57,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-12",
         "previous": 735.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 288.78,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-01",
         "previous": 660.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 259.31,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-02",
         "previous": 591.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 232.2,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-03",
         "previous": 588.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 231.02,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-04",
         "previous": 609.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 239.27,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-05",
         "previous": 579.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 227.49,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-06",
         "previous": 549.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 215.7,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-07",
         "previous": 579.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 227.49,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-08",
         "previous": 594.0,
         "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-09",
         "previous": 564.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 221.59,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-10",
         "previous": 570.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 223.95,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-11",
         "previous": 612.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 240.45,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-12",
         "previous": 609.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 239.27,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-01",
         "previous": 579.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 227.49,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-02",
         "previous": 597.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 234.56,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-03",
         "previous": 621.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 243.99,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-04",
         "previous": 585.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 229.84,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-05",
         "previous": 561.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 220.41,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-06",
         "previous": 588.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 231.02,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-07",
         "previous": 591.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 232.2,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-08",
         "previous": 555.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 218.06,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-09",
         "previous": 561.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 220.41,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-10",
         "previous": 600.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 235.74,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-11",
         "previous": 594.0,
         "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-12",
         "previous": 570.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 223.95,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-01",
         "previous": 600.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 235.74,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-02",
         "previous": 624.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 245.17,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-03",
         "previous": 591.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 232.2,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-04",
         "previous": 576.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 226.31,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-05",
         "previous": 603.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 236.92,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-06",
         "previous": 597.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 234.56,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-07",
         "previous": 555.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 218.06,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-08",
         "previous": 564.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 221.59,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-09",
         "previous": 594.0,
         "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-10",
         "previous": 579.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 227.49,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-11",
         "previous": 558.0,
-        "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "price": 219.24,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-12",
         "previous": 594.0,
         "price": 233.38,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2026-12",
@@ -3061,386 +3061,386 @@
       {
         "month": "1998-09",
         "previous": 603.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12191.44,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-10",
         "previous": 639.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12919.29,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-11",
         "previous": 642.0,
         "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-12",
         "previous": 600.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12130.79,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-01",
         "previous": 594.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12009.48,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-02",
         "previous": 624.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12616.02,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-03",
         "previous": 606.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12252.09,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-04",
         "previous": 573.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 11584.9,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-05",
         "previous": 600.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12130.79,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-06",
         "previous": 630.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12737.32,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-07",
         "previous": 606.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12252.09,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-08",
         "previous": 609.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12312.75,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-09",
         "previous": 690.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 13950.4,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-10",
         "previous": 837.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 16922.45,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-11",
         "previous": 1206.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 24382.88,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-12",
         "previous": 2328.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 47067.45,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-01",
         "previous": 4959.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 100260.94,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-02",
         "previous": 9102.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 184024.01,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-03",
         "previous": 14616.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 295505.92,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-04",
         "previous": 22470.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 454297.9,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-05",
         "previous": 29241.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 591193.81,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-06",
         "previous": 30000.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 606539.25,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-07",
         "previous": 29223.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 590829.89,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-08",
         "previous": 29244.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 591254.46,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-09",
         "previous": 26016.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 525990.84,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-10",
         "previous": 20922.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 423000.47,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-11",
         "previous": 17373.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 351246.88,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-12",
         "previous": 14013.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 283314.48,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-01",
         "previous": 9855.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 199248.14,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-02",
         "previous": 6663.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 134712.37,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-03",
         "previous": 4779.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 96621.7,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-04",
         "previous": 3252.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 65748.85,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-05",
         "previous": 2046.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 41365.98,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-06",
         "previous": 1413.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 28568.0,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-07",
         "previous": 1101.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 22259.99,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-08",
         "previous": 861.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 17407.68,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-09",
         "previous": 705.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 14253.67,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-10",
         "previous": 675.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 13647.13,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-11",
         "previous": 675.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 13647.13,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-12",
         "previous": 633.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12797.98,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-01",
         "previous": 606.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12252.09,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-02",
         "previous": 633.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12797.98,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-03",
         "previous": 633.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12797.98,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-04",
         "previous": 588.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 11888.17,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-05",
         "previous": 588.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 11888.17,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-06",
         "previous": 621.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12555.36,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-07",
         "previous": 603.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12191.44,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-08",
         "previous": 579.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 11706.21,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-09",
         "previous": 612.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12373.4,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-10",
         "previous": 639.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12919.29,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-11",
         "previous": 612.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12373.4,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-12",
         "previous": 606.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12252.09,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-01",
         "previous": 645.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 13040.59,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-02",
         "previous": 639.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12919.29,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-03",
         "previous": 597.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12070.13,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-04",
         "previous": 603.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12191.44,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-05",
         "previous": 627.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12676.67,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-06",
         "previous": 600.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12130.79,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-07",
         "previous": 573.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 11584.9,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-08",
         "previous": 606.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12252.09,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-09",
         "previous": 624.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12616.02,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-10",
         "previous": 597.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12070.13,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-11",
         "previous": 600.0,
-        "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "price": 12130.79,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-12",
         "previous": 642.0,
         "price": 12979.94,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2026-12",
@@ -3612,434 +3612,434 @@
       {
         "month": "1998-01",
         "previous": 543.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 121833.01,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-02",
         "previous": 540.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 121159.9,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-03",
         "previous": 645.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 144718.77,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-04",
         "previous": 5139.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 1153038.38,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-05",
         "previous": 18030.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 4045394.42,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-06",
         "previous": 12513.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 2807544.12,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-07",
         "previous": 4083.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 916103.46,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-08",
         "previous": 966.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 216741.6,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-09",
         "previous": 579.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 129910.34,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-10",
         "previous": 591.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 132602.78,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-11",
         "previous": 594.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 133275.89,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-12",
         "previous": 552.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 123852.34,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-01",
         "previous": 552.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 123852.34,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-02",
         "previous": 579.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 129910.34,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-03",
         "previous": 630.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 141353.22,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-04",
         "previous": 4830.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 1083707.99,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-05",
         "previous": 18678.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 4190786.3,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-06",
         "previous": 12930.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 2901106.48,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-07",
         "previous": 3831.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 859562.18,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-08",
         "previous": 936.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 210010.49,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-09",
         "previous": 615.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 137987.66,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-10",
         "previous": 597.0,
         "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-11",
         "previous": 561.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 125871.67,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-12",
         "previous": 567.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 127217.89,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-01",
         "previous": 591.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 132602.78,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-02",
         "previous": 564.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 126544.78,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-03",
         "previous": 600.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 134622.11,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-04",
         "previous": 5088.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 1141595.5,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-05",
         "previous": 19230.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 4314638.64,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-06",
         "previous": 12066.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 2707250.64,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-07",
         "previous": 3738.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 838695.75,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-08",
         "previous": 990.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 222126.48,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-09",
         "previous": 606.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 135968.33,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-10",
         "previous": 558.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 125198.56,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-11",
         "previous": 576.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 129237.23,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-12",
         "previous": 603.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 135295.22,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-01",
         "previous": 573.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 128564.12,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-02",
         "previous": 546.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 122506.12,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-03",
         "previous": 642.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 144045.66,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-04",
         "previous": 5229.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 1173231.69,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-05",
         "previous": 18006.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 4040009.54,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-06",
         "previous": 11970.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 2685711.11,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-07",
         "previous": 3957.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 887832.82,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-08",
         "previous": 963.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 216068.49,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-09",
         "previous": 567.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 127217.89,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-10",
         "previous": 576.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 129237.23,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-11",
         "previous": 603.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 135295.22,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-12",
         "previous": 573.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 128564.12,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-01",
         "previous": 558.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 125198.56,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-02",
         "previous": 585.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 131256.56,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-03",
         "previous": 657.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 147411.21,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-04",
         "previous": 4932.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 1106593.75,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-05",
         "previous": 18243.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 4093185.27,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-06",
         "previous": 12735.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 2857354.3,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-07",
         "previous": 3819.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 856869.73,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-08",
         "previous": 903.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 202606.28,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-09",
         "previous": 588.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 131929.67,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-10",
         "previous": 594.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 133275.89,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-11",
         "previous": 567.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 127217.89,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-12",
         "previous": 564.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 126544.78,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-01",
         "previous": 597.0,
         "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-02",
         "previous": 591.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 132602.78,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-03",
         "previous": 621.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 139333.88,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-04",
         "previous": 5085.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 1140922.39,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-05",
         "previous": 19476.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 4369833.71,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-06",
         "previous": 12279.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 2755041.49,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-07",
         "previous": 3636.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 815809.99,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-08",
         "previous": 948.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 212702.93,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-09",
         "previous": 600.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 134622.11,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-10",
         "previous": 552.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 123852.34,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-11",
         "previous": 558.0,
-        "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 125198.56,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-12",
         "previous": 597.0,
         "price": 133949.0,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2026-12",
@@ -4127,434 +4127,434 @@
       {
         "month": "1998-01",
         "previous": 645.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 21938.62,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-02",
         "previous": 600.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 20408.02,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-03",
         "previous": 609.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 20714.14,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-04",
         "previous": 633.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 21530.46,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-05",
         "previous": 606.0,
         "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-06",
         "previous": 582.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 19795.78,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-07",
         "previous": 618.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 21020.26,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-08",
         "previous": 636.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 21632.5,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-09",
         "previous": 609.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 20714.14,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-10",
         "previous": 612.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 20816.18,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-11",
         "previous": 654.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 22244.74,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-12",
         "previous": 645.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 21938.62,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-01",
         "previous": 609.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 20714.14,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-02",
         "previous": 627.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 21326.38,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-03",
         "previous": 645.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 21938.62,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-04",
         "previous": 609.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 20714.14,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-05",
         "previous": 585.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 19897.82,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-06",
         "previous": 618.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 21020.26,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-07",
         "previous": 624.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 21224.34,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-08",
         "previous": 591.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 20101.9,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-09",
         "previous": 603.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 20510.06,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-10",
         "previous": 648.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 22040.66,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-11",
         "previous": 636.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 21632.5,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-12",
         "previous": 609.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 20714.14,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-01",
         "previous": 639.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 21734.54,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-02",
         "previous": 657.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 22346.78,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-03",
         "previous": 618.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 21020.26,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-04",
         "previous": 600.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 20408.02,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-05",
         "previous": 630.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 21428.42,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-06",
         "previous": 624.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 21224.34,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-07",
         "previous": 585.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 19897.82,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-08",
         "previous": 606.0,
         "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-09",
         "previous": 684.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 23265.14,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-10",
         "previous": 804.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 27346.75,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-11",
         "previous": 1197.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 40714.0,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-12",
         "previous": 2430.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 82652.48,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-01",
         "previous": 5112.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 173876.33,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-02",
         "previous": 9273.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 315405.95,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-03",
         "previous": 15546.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 528771.79,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-04",
         "previous": 24066.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 818565.67,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-05",
         "previous": 29748.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 1011829.62,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-06",
         "previous": 30000.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 1020400.99,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-07",
         "previous": 29940.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 1018360.19,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-08",
         "previous": 29160.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 991829.76,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-09",
         "previous": 24804.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 843667.54,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-10",
         "previous": 20409.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 694178.79,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-11",
         "previous": 17619.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 599281.5,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-12",
         "previous": 13959.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 474792.58,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-01",
         "previous": 9801.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 333365.0,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-02",
         "previous": 7011.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 238467.71,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-03",
         "previous": 5103.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 173570.21,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-04",
         "previous": 3348.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 113876.75,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-05",
         "previous": 2112.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 71836.23,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-06",
         "previous": 1497.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 50918.01,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-07",
         "previous": 1125.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 38265.04,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-08",
         "previous": 837.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 28469.19,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-09",
         "previous": 696.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 23673.3,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-10",
         "previous": 678.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 23061.06,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-11",
         "previous": 657.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 22346.78,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-12",
         "previous": 612.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 20816.18,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-01",
         "previous": 621.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 21122.3,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-02",
         "previous": 660.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 22448.82,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-03",
         "previous": 642.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 21836.58,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-04",
         "previous": 609.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 20714.14,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-05",
         "previous": 633.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 21530.46,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-06",
         "previous": 648.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 22040.66,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-07",
         "previous": 603.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 20510.06,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-08",
         "previous": 588.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 19999.86,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-09",
         "previous": 624.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 21224.34,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-10",
         "previous": 621.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 21122.3,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-11",
         "previous": 585.0,
-        "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "price": 19897.82,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-12",
         "previous": 606.0,
         "price": 20612.1,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2026-12",
@@ -4653,350 +4653,350 @@
       {
         "month": "1999-03",
         "previous": 612.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 25901.22,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-04",
         "previous": 570.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 24123.69,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-05",
         "previous": 561.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 23742.79,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-06",
         "previous": 597.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 25266.39,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-07",
         "previous": 597.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 25266.39,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-08",
         "previous": 576.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 24377.62,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-09",
         "previous": 636.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 26916.95,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-10",
         "previous": 813.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 34407.99,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-11",
         "previous": 1206.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 51040.64,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-12",
         "previous": 2232.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 94463.28,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-01",
         "previous": 4788.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 202638.96,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-02",
         "previous": 9276.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 392581.25,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-03",
         "previous": 14694.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 621883.23,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-04",
         "previous": 21393.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 905400.02,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-05",
         "previous": 28446.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 1203898.89,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-06",
         "previous": 30000.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 1269667.68,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-07",
         "previous": 27711.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 1172792.03,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-08",
         "previous": 26961.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 1141050.34,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-09",
         "previous": 25170.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 1065251.18,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-10",
         "previous": 20487.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 867056.06,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-11",
         "previous": 16275.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 688794.71,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-12",
         "previous": 13386.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 566525.72,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-01",
         "previous": 9969.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 421910.57,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-02",
         "previous": 6642.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 281104.42,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-03",
         "previous": 4581.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 193878.25,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-04",
         "previous": 3228.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 136616.24,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-05",
         "previous": 2085.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 88241.9,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-06",
         "previous": 1356.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 57388.98,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-07",
         "previous": 1032.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 43676.57,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-08",
         "previous": 843.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 35677.66,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-09",
         "previous": 684.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 28948.42,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-10",
         "previous": 624.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 26409.09,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-11",
         "previous": 639.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 27043.92,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-12",
         "previous": 630.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 26663.02,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-01",
         "previous": 591.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 25012.45,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-02",
         "previous": 603.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 25520.32,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-03",
         "previous": 630.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 26663.02,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-04",
         "previous": 600.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 25393.35,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-05",
         "previous": 570.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 24123.69,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-06",
         "previous": 594.0,
         "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-07",
         "previous": 603.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 25520.32,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-08",
         "previous": 564.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 23869.75,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-09",
         "previous": 564.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 23869.75,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-10",
         "previous": 606.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 25647.29,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-11",
         "previous": 603.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 25520.32,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-12",
         "previous": 576.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 24377.62,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-01",
         "previous": 603.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 25520.32,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-02",
         "previous": 633.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 26789.99,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-03",
         "previous": 603.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 25520.32,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-04",
         "previous": 582.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 24631.55,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-05",
         "previous": 609.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 25774.25,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-06",
         "previous": 612.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 25901.22,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-07",
         "previous": 567.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 23996.72,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-08",
         "previous": 567.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 23996.72,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-09",
         "previous": 600.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 25393.35,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-10",
         "previous": 588.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 24885.49,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-11",
         "previous": 564.0,
-        "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "price": 23869.75,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-12",
         "previous": 594.0,
         "price": 25139.42,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2026-12",
@@ -5371,164 +5371,164 @@
       {
         "month": "2001-10",
         "previous": 19164.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 66939.89,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-11",
         "previous": 15429.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 53893.53,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-12",
         "previous": 12732.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 44472.9,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-01",
         "previous": 9342.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 32631.62,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-02",
         "previous": 6351.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 22184.05,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-03",
         "previous": 4569.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 15959.53,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-04",
         "previous": 3234.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 11296.37,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-05",
         "previous": 2079.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 7261.95,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-06",
         "previous": 1386.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 4841.3,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-07",
         "previous": 1062.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 3709.57,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-08",
         "previous": 837.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 2923.64,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-09",
         "previous": 663.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 2315.86,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-10",
         "previous": 606.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 2116.76,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-11",
         "previous": 612.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 2137.72,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-12",
         "previous": 582.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 2032.93,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-01",
         "previous": 552.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 1928.14,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-02",
         "previous": 582.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 2032.93,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-03",
         "previous": 609.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 2127.24,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-04",
         "previous": 582.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 2032.93,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-05",
         "previous": 576.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 2011.97,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-06",
         "previous": 609.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 2127.24,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-07",
         "previous": 606.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 2116.76,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-08",
         "previous": 567.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 1980.53,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-09",
         "previous": 570.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 1991.01,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-10",
         "previous": 597.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 2085.32,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-11",
         "previous": 570.0,
-        "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "price": 1991.01,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-12",
         "previous": 543.0,
         "price": 1896.7,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2026-12",
@@ -5922,164 +5922,164 @@
       {
         "month": "2001-10",
         "previous": 20898.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 120986.02,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-11",
         "previous": 17532.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 101499.04,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-12",
         "previous": 12816.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 74196.42,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-01",
         "previous": 9237.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 53476.31,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-02",
         "previous": 6894.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 39911.84,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-03",
         "previous": 4680.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 27094.2,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-04",
         "previous": 2934.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 16985.98,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-05",
         "previous": 1998.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 11567.14,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-06",
         "previous": 1452.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 8406.15,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-07",
         "previous": 1023.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 5922.51,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-08",
         "previous": 780.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 4515.7,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-09",
         "previous": 711.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 4116.23,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-10",
         "previous": 672.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 3890.45,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-11",
         "previous": 612.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 3543.09,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-12",
         "previous": 597.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 3456.25,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-01",
         "previous": 627.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 3629.93,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-02",
         "previous": 612.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 3543.09,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-03",
         "previous": 573.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 3317.3,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-04",
         "previous": 582.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 3369.41,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-05",
         "previous": 603.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 3490.98,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-06",
         "previous": 573.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 3317.3,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-07",
         "previous": 552.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 3195.73,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-08",
         "previous": 588.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 3404.14,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-09",
         "previous": 603.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 3490.98,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-10",
         "previous": 573.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 3317.3,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-11",
         "previous": 582.0,
-        "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "price": 3369.41,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-12",
         "previous": 624.0,
         "price": 3612.56,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2026-12",
@@ -6394,92 +6394,92 @@
       {
         "month": "2002-10",
         "previous": 20571.0,
-        "price": 67905.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 2260313.52,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-11",
         "previous": 15939.0,
-        "price": 67905.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 1751355.66,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-12",
         "previous": 12849.0,
-        "price": 67905.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 1411830.66,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-01",
         "previous": 9555.0,
-        "price": 67905.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 1049890.41,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-02",
         "previous": 6312.0,
-        "price": 67905.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 693553.98,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-03",
         "previous": 4299.0,
-        "price": 67905.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 472368.28,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-04",
         "previous": 3066.0,
-        "price": 67905.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 336887.91,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-05",
         "previous": 2025.0,
-        "price": 67905.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 222504.25,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-06",
         "previous": 1332.0,
-        "price": 67905.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 146358.35,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-07",
         "previous": 1017.0,
-        "price": 67905.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 111746.58,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-08",
         "previous": 846.0,
-        "price": 67905.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 92957.33,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-09",
         "previous": 696.0,
-        "price": 67905.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 76475.53,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-10",
         "previous": 624.0,
-        "price": 67905.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 68564.27,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-11",
         "previous": 630.0,
-        "price": 67905.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 69223.54,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-12",
         "previous": 618.0,
         "price": 67905.0,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2026-12",
@@ -10240,434 +10240,434 @@
       {
         "month": "1998-01",
         "previous": 813.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 33600.76,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-02",
         "previous": 834.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 34468.68,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-03",
         "previous": 1251.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 51703.02,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-04",
         "previous": 10758.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 444621.14,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-05",
         "previous": 29892.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 1235416.91,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-06",
         "previous": 21261.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 878703.29,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-07",
         "previous": 8217.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 339603.26,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-08",
         "previous": 2373.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 98074.55,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-09",
         "previous": 984.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 40668.08,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-10",
         "previous": 768.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 31740.94,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-11",
         "previous": 747.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 30873.02,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-12",
         "previous": 801.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 33104.81,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-01",
         "previous": 813.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 33600.76,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-02",
         "previous": 777.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 32112.9,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-03",
         "previous": 1263.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 52198.97,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-04",
         "previous": 11433.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 472518.45,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-05",
         "previous": 29133.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 1204047.93,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-06",
         "previous": 20403.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 843242.71,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-07",
         "previous": 8727.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 360681.23,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-08",
         "previous": 2478.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 102414.13,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-09",
         "previous": 930.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 38436.29,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-10",
         "previous": 756.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 31244.99,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-11",
         "previous": 795.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 32856.83,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-12",
         "previous": 792.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 32732.84,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-01",
         "previous": 753.0,
         "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-02",
         "previous": 789.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 32608.86,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-03",
         "previous": 1326.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 54802.72,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-04",
         "previous": 10953.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 452680.36,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-05",
         "previous": 28023.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 1158172.35,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-06",
         "previous": 21726.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 897921.44,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-07",
         "previous": 9018.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 372708.07,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-08",
         "previous": 2349.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 97082.64,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-09",
         "previous": 933.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 38560.28,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-10",
         "previous": 810.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 33476.77,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-11",
         "previous": 780.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 32236.89,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-12",
         "previous": 741.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 30625.05,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-01",
         "previous": 774.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 31988.92,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-02",
         "previous": 819.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 33848.74,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-03",
         "previous": 1251.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 51703.02,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-04",
         "previous": 10545.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 435817.99,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-05",
         "previous": 29730.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 1228721.55,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-06",
         "previous": 22077.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 912428.04,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-07",
         "previous": 8523.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 352250.04,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-08",
         "previous": 2391.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 98818.47,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-09",
         "previous": 1002.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 41412.01,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-10",
         "previous": 795.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 32856.83,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-11",
         "previous": 741.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 30625.05,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-12",
         "previous": 774.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 31988.92,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-01",
         "previous": 801.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 33104.81,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-02",
         "previous": 768.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 31740.94,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-03",
         "previous": 1212.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 50091.17,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-04",
         "previous": 11145.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 460615.6,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-05",
         "previous": 29625.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 1224381.97,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-06",
         "previous": 20718.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 856261.46,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-07",
         "previous": 8727.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 360681.23,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-08",
         "previous": 2550.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 105389.84,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-09",
         "previous": 975.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 40296.12,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-10",
         "previous": 765.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 31616.95,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-11",
         "previous": 789.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 32608.86,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-12",
         "previous": 798.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 32980.82,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-01",
         "previous": 750.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 30997.01,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-02",
         "previous": 753.0,
         "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-03",
         "previous": 1281.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 52942.9,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-04",
         "previous": 10926.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 451564.47,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-05",
         "previous": 27639.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 1142301.88,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-06",
         "previous": 21264.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 878827.28,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-07",
         "previous": 9186.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 379651.4,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-08",
         "previous": 2451.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 101298.24,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-09",
         "previous": 948.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 39180.22,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-10",
         "previous": 819.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 33848.74,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-11",
         "previous": 810.0,
-        "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 33476.77,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-12",
         "previous": 753.0,
         "price": 31121.0,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2026-12",
@@ -12282,434 +12282,434 @@
       {
         "month": "1998-01",
         "previous": 552.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 100646.17,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-02",
         "previous": 555.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 101193.16,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-03",
         "previous": 900.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 164097.01,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-04",
         "previous": 4437.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 808998.28,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-05",
         "previous": 17070.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 3112373.38,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-06",
         "previous": 29136.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 5312367.36,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-07",
         "previous": 26463.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 4824999.23,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-08",
         "previous": 16251.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 2963045.1,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-09",
         "previous": 7635.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 1392089.68,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-10",
         "previous": 3135.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 571604.6,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-11",
         "previous": 1236.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 225359.9,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-12",
         "previous": 669.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 121978.78,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-01",
         "previous": 573.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 104475.1,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-02",
         "previous": 588.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 107210.05,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-03",
         "previous": 567.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 103381.12,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-04",
         "previous": 537.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 97911.22,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-05",
         "previous": 564.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 102834.13,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-06",
         "previous": 591.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 107757.04,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-07",
         "previous": 567.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 103381.12,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-08",
         "previous": 561.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 102287.14,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-09",
         "previous": 600.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 109398.01,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-10",
         "previous": 603.0,
         "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-11",
         "previous": 567.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 103381.12,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-12",
         "previous": 573.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 104475.1,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-01",
         "previous": 597.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 108851.02,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-02",
         "previous": 570.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 103928.11,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-03",
         "previous": 540.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 98458.21,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-04",
         "previous": 567.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 103381.12,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-05",
         "previous": 582.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 106116.07,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-06",
         "previous": 552.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 100646.17,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-07",
         "previous": 552.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 100646.17,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-08",
         "previous": 594.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 108304.03,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-09",
         "previous": 594.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 108304.03,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-10",
         "previous": 567.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 103381.12,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-11",
         "previous": 585.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 106663.06,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-12",
         "previous": 609.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 111038.98,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-01",
         "previous": 579.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 105569.08,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-02",
         "previous": 552.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 100646.17,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-03",
         "previous": 579.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 105569.08,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-04",
         "previous": 582.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 106116.07,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-05",
         "previous": 543.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 99005.2,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-06",
         "previous": 546.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 99552.19,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-07",
         "previous": 585.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 106663.06,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-08",
         "previous": 579.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 105569.08,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-09",
         "previous": 555.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 101193.16,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-10",
         "previous": 582.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 106116.07,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-11",
         "previous": 609.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 111038.98,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-12",
         "previous": 582.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 106116.07,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-01",
         "previous": 564.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 102834.13,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-02",
         "previous": 603.0,
         "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-03",
         "previous": 918.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 167378.96,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-04",
         "previous": 4260.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 776725.87,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-05",
         "previous": 17271.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 3149021.72,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-06",
         "previous": 29661.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 5408090.62,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-07",
         "previous": 24762.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 4514855.87,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-08",
         "previous": 15171.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 2766128.68,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-09",
         "previous": 7749.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 1412875.3,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-10",
         "previous": 3141.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 572698.58,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-11",
         "previous": 1179.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 214967.09,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-12",
         "previous": 681.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 124166.74,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-01",
         "previous": 621.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 113226.94,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-02",
         "previous": 600.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 109398.01,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-03",
         "previous": 558.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 101740.15,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-04",
         "previous": 567.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 103381.12,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-05",
         "previous": 588.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 107210.05,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-06",
         "previous": 561.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 102287.14,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-07",
         "previous": 537.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 97911.22,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-08",
         "previous": 570.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 103928.11,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-09",
         "previous": 588.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 107210.05,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-10",
         "previous": 558.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 101740.15,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-11",
         "previous": 564.0,
-        "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "price": 102834.13,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-12",
         "previous": 603.0,
         "price": 109945.0,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2026-12",
@@ -13829,434 +13829,434 @@
       {
         "month": "1998-01",
         "previous": 9585.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 236907.23,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-02",
         "previous": 10137.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 250550.72,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-03",
         "previous": 9756.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 241133.75,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-04",
         "previous": 9597.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 237203.83,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-05",
         "previous": 10173.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 251440.51,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-06",
         "previous": 10152.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 250921.46,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-07",
         "previous": 9456.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 233718.81,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-08",
         "previous": 9474.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 234163.71,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-09",
         "previous": 9897.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 244618.77,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-10",
         "previous": 9495.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 234682.75,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-11",
         "previous": 9018.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 222893.0,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1998-12",
         "previous": 9480.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 234312.01,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-01",
         "previous": 9819.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 242690.88,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-02",
         "previous": 9339.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 230826.99,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-03",
         "previous": 9267.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 229047.4,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-04",
         "previous": 9849.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 243432.38,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-05",
         "previous": 9741.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 240763.0,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-06",
         "previous": 9090.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 224672.59,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-07",
         "previous": 9165.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 226526.32,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-08",
         "previous": 9429.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 233051.47,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-09",
         "previous": 8850.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 218740.64,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-10",
         "previous": 8328.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 205838.65,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-11",
         "previous": 8643.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 213624.33,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "1999-12",
         "previous": 8712.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 215329.77,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-01",
         "previous": 8133.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 201018.94,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-02",
         "previous": 8085.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 199832.55,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-03",
         "previous": 8559.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 211548.15,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-04",
         "previous": 8364.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 206728.44,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-05",
         "previous": 7842.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 193826.45,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-06",
         "previous": 7986.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 197385.62,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-07",
         "previous": 8139.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 201167.24,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-08",
         "previous": 7542.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 186411.51,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-09",
         "previous": 7086.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 175140.81,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-10",
         "previous": 7254.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 179293.17,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-11",
         "previous": 7089.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 175214.96,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2000-12",
         "previous": 6465.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 159791.89,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-01",
         "previous": 6366.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 157344.96,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-02",
         "previous": 6615.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 163499.36,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-03",
         "previous": 6327.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 156381.02,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-04",
         "previous": 5925.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 146445.0,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-05",
         "previous": 6075.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 150152.47,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-06",
         "previous": 6144.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 151857.91,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-07",
         "previous": 5664.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 139994.01,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-08",
         "previous": 5373.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 132801.52,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-09",
         "previous": 5478.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 135396.75,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-10",
         "previous": 5247.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 129687.25,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-11",
         "previous": 4731.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 116933.55,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2001-12",
         "previous": 4641.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 114709.07,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-01",
         "previous": 4731.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 116933.55,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-02",
         "previous": 4425.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 109370.32,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-03",
         "previous": 4137.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 102251.98,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-04",
         "previous": 4266.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 105440.4,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-05",
         "previous": 4284.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 105885.3,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-06",
         "previous": 3954.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 97728.87,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-07",
         "previous": 3819.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 94392.15,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-08",
         "previous": 3921.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 96913.23,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-09",
         "previous": 3732.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 92241.81,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-10",
         "previous": 3375.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 83418.04,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-11",
         "previous": 3327.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 82231.65,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2002-12",
         "previous": 3336.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 82454.1,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-01",
         "previous": 3060.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 75632.36,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-02",
         "previous": 2850.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 70441.9,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-03",
         "previous": 2931.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 72443.93,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-04",
         "previous": 2904.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 71776.59,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-05",
         "previous": 2673.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 66067.09,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-06",
         "previous": 2625.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 64880.7,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-07",
         "previous": 2715.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 67105.18,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-08",
         "previous": 2583.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 63842.61,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-09",
         "previous": 2370.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 58578.0,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-10",
         "previous": 2367.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 58503.85,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-11",
         "previous": 2355.0,
-        "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "price": 58207.25,
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2003-12",
         "previous": 2139.0,
         "price": 52868.5,
-        "kind": "pre-google-flat-estimate"
+        "kind": "pre-google-model-reanchored"
       },
       {
         "month": "2026-12",

@@ -1,0 +1,100 @@
+{
+  "date": "2026-11-10",
+  "baseline_commit": "98c7e1b567d5562f21c8b0d4292a83908a50b662",
+  "baseline_sha256": "ddf326ae5f8ca62cf52dbe45e4eecfb673721e805524fb6596aa4decb2267df9",
+  "release_sha256": "d48af515c4b68cac238e6dae1528a4598c467e13a51ac669e9a7a9de11fbc43f",
+  "root_cause": "pre-google-flat-estimate replaced monthly modeled prices with a constant for 13 assets",
+  "fix": "Preserve modeled shape; normalize December 2003 to the estimated January 2004 price. Keep explicit older pre_google_flat exceptions.",
+  "changed_assets": [
+    {
+      "name": "Тамагочи",
+      "months": 71,
+      "first": 0,
+      "last": 70
+    },
+    {
+      "name": "Пейджер",
+      "months": 71,
+      "first": 0,
+      "last": 70
+    },
+    {
+      "name": "Проблема 2000",
+      "months": 66,
+      "first": 0,
+      "last": 70
+    },
+    {
+      "name": "Алсу",
+      "months": 62,
+      "first": 8,
+      "last": 70
+    },
+    {
+      "name": "Евровидение",
+      "months": 69,
+      "first": 0,
+      "last": 70
+    },
+    {
+      "name": "Мп3",
+      "months": 69,
+      "first": 0,
+      "last": 70
+    },
+    {
+      "name": "ЖЖ (Живой журнал)",
+      "months": 56,
+      "first": 14,
+      "last": 70
+    },
+    {
+      "name": "Айпод",
+      "months": 26,
+      "first": 45,
+      "last": 70
+    },
+    {
+      "name": "За стеклом",
+      "months": 26,
+      "first": 45,
+      "last": 70
+    },
+    {
+      "name": "Фабрика звёзд",
+      "months": 14,
+      "first": 57,
+      "last": 70
+    },
+    {
+      "name": "Чемпионат мира по хоккею",
+      "months": 69,
+      "first": 0,
+      "last": 70
+    },
+    {
+      "name": "Чемпионат мира по футболу (ЧМ)",
+      "months": 69,
+      "first": 0,
+      "last": 70
+    },
+    {
+      "name": "Дюна",
+      "months": 71,
+      "first": 0,
+      "last": 70
+    }
+  ],
+  "changed_months": 739,
+  "unchanged": "All months from January 2004; other assets; raw observations; listings; news; published interface and game logic",
+  "regression_before": "FAIL: Tamagotchi retains monthly reconstruction instead of a flat price",
+  "regression_after": "PASS: full local and release suites, including reconstructed rise/fall and buy/hold/sell profit",
+  "browser": "Local release: buy 10 Problem 2000 at 232.2 in January 1998, sell at 12089.38 in January 2000; cash 218571.8. Monthly market moves visible.",
+  "balance": {
+    "runs": 125,
+    "quadrillion_runs": 0,
+    "maximum": 433493360333.7817,
+    "rejections": 0,
+    "limitation": "Finite sample, not proof against every strategy"
+  }
+}

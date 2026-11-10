@@ -133,7 +133,12 @@ for asset,source in zip(assets,atlas['assets']):
   rule=reviewed.get(key(asset['name']),{}).get('early_prices')
   if not (rule and rule['pre_google_flat']):
    anchor=asset['prices'][72]
-   for j in range(asset['born'],72):repair(j,anchor,'pre-google-flat-estimate')
+   # Model[72] is the missing Google observation, not a modeled baseline.
+   # Keep the reconstructed monthly shape and join its last month to the
+   # estimated January price; a constant anchor erases six years of trading.
+   baseline=max(.01,source['model'][71])
+   for j in range(asset['born'],72):
+    repair(j,anchor*max(.01,source['model'][j])/baseline,'pre-google-model-reanchored')
  # A zero denominator cannot define a source conversion ratio. Treat the
  # unmeasured index as 0.5 on BOTH sides, consistent with the <1 convention.
  if gt['2026-09']==0:
