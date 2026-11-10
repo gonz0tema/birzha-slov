@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-10",
+  "status": "published-and-verified",
+  "commit": "fceaa112d556ff91e81a9570f91fd3c7c34f7ce2",
+  "url": "https://roschupka.ru/ya-u-mami-investor/",
+  "fresh_browser_url": "https://roschupka.ru/ya-u-mami-investor/?v=fceaa11",
+  "public_http_status": 200,
+  "published_sha256": "62f6baec77bf20b9a56ed8cebe9f172847d7519d190eaad30b3eb8d3f9ce7b04",
+  "previous_sha256": "d48af515c4b68cac238e6dae1528a4598c467e13a51ac669e9a7a9de11fbc43f",
+  "backup": "backups/slovo/price-history-20261110-fceaa11/index-before.html",
+  "atomic_replace": true,
+  "same_filesystem_verified": true,
+  "file_mode": "0644",
+  "editor": {
+    "github": false,
+    "site": false,
+    "local": true
+  },
+  "local_html_sha256_unchanged": "09f8a289056d214762cd022b1be0512c59882134f0a6bd2eff5b61e216973d00",
+  "unchanged_server_files": {
+    "share.php": "d32ab87109046595b5cfb440d1ff579e9371e7812a73f5e6cb9ba78ac0271186",
+    ".htaccess": "b15b9c0c8543cb206e654bcd19d77cef33840bb60084080c7a26cf4f27db8fd7"
+  },
+  "checks": {
+    "release_game_tests": "passed",
+    "price_regressions": 11,
+    "runtime_seeds": 5,
+    "balance_games": 125,
+    "local_release_game_data_equal": true,
+    "browser_intro_and_method": "passed",
+    "browser_double_click_editing": "disabled",
+    "existing_save_reset": false,
+    "result_shared": false
+  }
+}
