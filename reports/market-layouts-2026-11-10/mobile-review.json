@@ -1,0 +1,26 @@
+{
+  "scope": "Local interaction prototype only; desktop A + mobile list/detail/portfolio/news",
+  "checks": [
+    "390px visual review",
+    "360px no horizontal overflow",
+    "desktop1440 split list/detail/news visible",
+    "filter survives return",
+    "search survives return",
+    "scroll return 951px -> 951px",
+    "separate news and portfolio tabs"
+  ],
+  "limits": "Browser viewport only, not physical phone/keyboard testing. No actual trades or running clock.",
+  "game_template_sha256": "0b28561268f4b1c52d033e4e632fa698fb6c776761a699ae6fcefd5434fb584c",
+  "time_controls": {
+    "status": "local prototype",
+    "checks": [
+      "speed selection persists on reopen",
+      "all four speed descriptions verified",
+      "skip without autopause: July2016 -> July2017 (12 months)",
+      "skip with autopause: July2017 -> October2017 (3 months)",
+      "Escape closes and aria-expanded resets",
+      "360px dialog fits screen"
+    ],
+    "automatic_clock": false
+  }
+}

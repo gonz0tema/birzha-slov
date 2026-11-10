@@ -1,0 +1,16 @@
+{
+  "purpose": "Two local market layout mockups; no gameplay source edits or publication",
+  "date": "2026-11-10",
+  "snapshot": "July 2016, seed 123, illustrative holdings",
+  "layout_a": "Wider list alongside asset detail",
+  "layout_b": "Full workspace list; click opens asset tab; back returns to market",
+  "checks": [
+    "desktop 1440px",
+    "mobile 390px no horizontal overflow in B",
+    "search and owned filter in A",
+    "asset selection in A",
+    "new filter and empty search in B",
+    "detail/back in B"
+  ],
+  "game_template_sha256": "0b28561268f4b1c52d033e4e632fa698fb6c776761a699ae6fcefd5434fb584c"
+}

@@ -62,7 +62,7 @@ function card(?array $r): string {
     $text('Поиск Яндекса',60,72,28,$ink);$text('Биржа слов',60,110,21,$muted);imagefilledrectangle($im,60,137,1140,142,$accent);
     if(!$r){$text('Всё, чем живёт мир,',60,250,48,$ink);$text('становится поиском.',60,320,48,$ink);$text('Покупайте слова. Замечайте тренды.',60,400,27,$muted);$text('1998 — 2027',60,490,30,$green);}
     $text('Игровой результат · roschupka.ru',60,598,18,$muted);
-    ob_start();imagepng($im);$png=ob_get_clean();imagedestroy($im);return $png;
+    ob_start();imagepng($im,null,6);$png=ob_get_clean();imagedestroy($im);return $png;
 }
 // Text is fitted to real font bounds, including long names and very large results.
 function poster_text($im,string $s,int $x,int $y,int $width,int $height,int $size,int $color): void {
@@ -108,24 +108,56 @@ function poster_card(array $r): string {
     if($note)poster_text($im,$note,32,558,1136,18,14,$ink);
     poster_text($im,'Поиск Яндекса · Биржа слов',32,590,810,26,24,$ink);
     poster_text($im,'Игровые рубли',930,590,238,26,22,$ink);
-    ob_start();imagepng($im);$png=ob_get_clean();imagedestroy($im);return $png;
+    ob_start();imagepng($im,null,6);$png=ob_get_clean();imagedestroy($im);return $png;
 }
-function preview_url(string $id,string $extension='html'): string {return GAME_URL.'share-preview/'.$id.'.'.$extension;}
+function vk_card(string $png): string {
+    // VK's wide link preview must contain the full poster, including its footer.
+    $source=imagecreatefromstring($png);$im=imagecreatetruecolor(1200,536);
+    imagefill($im,0,0,imagecolorat($source,0,0));
+    $scale=min(1168/imagesx($source),504/imagesy($source));$w=(int)round(imagesx($source)*$scale);$h=(int)round(imagesy($source)*$scale);
+    imagecopyresampled($im,$source,(int)((1200-$w)/2),(int)((536-$h)/2),0,0,$w,$h,imagesx($source),imagesy($source));
+    ob_start();imagepng($im,null,6);$png=ob_get_clean();imagedestroy($source);imagedestroy($im);return $png;
+}
+function story_card(array $r): string {
+    $im=imagecreatetruecolor(1080,1920);$ink=imagecolorallocate($im,25,25,25);$yellow=imagecolorallocate($im,255,219,77);$white=imagecolorallocate($im,250,250,246);
+    imagefill($im,0,0,$r['word']?$white:$yellow);[$verb,$value,$period]=poster_copy($r);
+    // Keep essential content away from the story editor's top and bottom controls.
+    poster_text($im,'Поиск Яндекса · Биржа слов',64,250,952,64,44,$ink);
+    poster_text($im,$verb,64,420,952,90,90,$ink);
+    if($r['word']){
+        poster_text($im,$value,48,580,984,210,170,$ink);poster_text($im,'НА СЛОВЕ',64,830,952,70,66,$ink);
+        $label='«'.mb_strtoupper($r['word']['name'],'UTF-8').'»';$parts=explode(' ',$label);$lines=[$label];
+        if(mb_strlen($label,'UTF-8')>22&&count($parts)>1){$best=PHP_INT_MAX;for($i=1;$i<count($parts);$i++){$a=implode(' ',array_slice($parts,0,$i));$b=implode(' ',array_slice($parts,$i));$delta=abs(mb_strlen($a)-mb_strlen($b));if($delta<$best){$best=$delta;$lines=[$a,$b];}}}
+        $band=imagecreatetruecolor(1010,230);imagefill($band,0,0,imagecolorallocate($band,255,219,77));$black=imagecolorallocate($band,25,25,25);
+        foreach($lines as $i=>$line)poster_text($band,$line,28,16+$i*100,954,count($lines)===1?198:94,160,$black);
+        $rotated=imagerotate($band,2,imagecolorallocatealpha($band,0,0,0,127));imagecopy($im,$rotated,(int)((1080-imagesx($rotated))/2),930,0,0,imagesx($rotated),imagesy($rotated));imagedestroy($band);imagedestroy($rotated);
+    }else{
+        poster_text($im,'НА СЛОВАХ',64,540,952,90,90,$ink);poster_text($im,$value,48,760,984,260,180,$ink);
+    }
+    poster_text($im,$period,64,1230,952,72,38,$ink);
+    $note=$r['endReason']==='calendar'?'С учётом стоимости оставшихся слов':'';if($r['hardcore'])$note=trim('HARDCORE · '.$note,' ·');
+    if($note)poster_text($im,$note,64,1330,952,50,28,$ink);
+    poster_text($im,'Сыграешь?',64,1430,952,80,64,$ink);
+    poster_text($im,'roschupka.ru/ya-u-mami-investor/',64,1540,952,44,30,$ink);poster_text($im,'Игровые рубли',64,1610,952,38,28,$ink);
+    ob_start();imagepng($im,null,6);$png=ob_get_clean();imagedestroy($im);return $png;
+}
+function preview_url(string $id,string $extension='html',string $variant='post'): string {return GAME_URL.'share-preview/'.$id.($variant==='post'?'':'-'.$variant).'.'.$extension;}
 function publish_preview(array $r,string $id,string $png): void {
     $dir=__DIR__.'/share-preview';if(!is_dir($dir)){if(!mkdir($dir,0755,true)||!chmod($dir,0755))throw new RuntimeException('preview directory');}
+    if(strlen($png)<24||substr($png,0,8)!=="\x89PNG\r\n\x1a\n")throw new RuntimeException('invalid preview image');
     // Only the already-public card and landing page go here, never the stored payload or index.
-    foreach(['png'=>$png,'html'=>result_page($r,$id)] as $ext=>$data){
-        $path=$dir.'/'.$id.'.'.$ext;if(is_file($path))continue;
+    foreach([$id.'.png'=>$png,$id.'.html'=>result_page($r,$id),$id.'-vk.png'=>vk_card($png),$id.'-vk.html'=>result_page($r,$id,'vk'),$id.'-story.png'=>story_card($r)] as $name=>$data){
+        $path=$dir.'/'.$name;if(is_file($path)&&filesize($path)>0&&(str_ends_with($name,'.html')||@getimagesize($path)!==false))continue;
         $tmp=$path.'.'.bin2hex(random_bytes(6)).'.tmp';
         if(file_put_contents($tmp,$data)!==strlen($data))throw new RuntimeException('preview write');
         chmod($tmp,0644);if(!rename($tmp,$path)){unlink($tmp);throw new RuntimeException('preview rename');}
     }
 }
-function result_page(array $r,string $id): string {
- [$title,$value,$period,$status,$desc]=result_text($r);$url=preview_url($id);$image=preview_url($id,'png');$e=fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
+function result_page(array $r,string $id,string $variant='post'): string {
+ [$title,$value,$period,$status,$desc]=result_text($r);$url=preview_url($id,'html',$variant);$image=preview_url($id,'png',$variant);$height=$variant==='vk'?536:630;$e=fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
  ob_start();
 ?>
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $e($title) ?> — Биржа слов</title><meta name="description" content="<?= $e($desc) ?>"><link rel="canonical" href="<?= $e($url) ?>"><meta name="robots" content="noindex,follow"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Биржа слов — Поиск Яндекса"><meta property="og:title" content="<?= $e($title.' · '.$value) ?>"><meta property="og:description" content="<?= $e($desc) ?>"><meta property="og:url" content="<?= $e($url) ?>"><meta property="og:image" content="<?= $e($image) ?>"><meta property="og:image:secure_url" content="<?= $e($image) ?>"><link rel="image_src" href="<?= $e($image) ?>"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="<?= $e($desc) ?>"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="<?= $e($title) ?>"><meta name="twitter:description" content="<?= $e($desc) ?>"><meta name="twitter:image" content="<?= $e($image) ?>"><style>body{margin:0;background:#f5f5f5;color:#1a1a1a;font:18px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:40px auto;padding:24px}img{display:block;width:100%;height:auto;border-radius:20px}a{display:inline-block;background:#ffdb4d;color:#1a1a1a;padding:14px 24px;border-radius:12px;text-decoration:none}p{color:#737373;font-size:14px}</style></head><body><main><h1><?= $e($title) ?></h1><img src="<?= $e($image) ?>" alt="<?= $e($desc) ?>"><p><?= $e($period.' · '.$status) ?>. Результат игрока в художественной симуляции.</p><a href="<?= GAME_URL ?>">Сыграть в «Биржу слов» →</a></main></body></html>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $e($title) ?> — Биржа слов</title><meta name="description" content="<?= $e($desc) ?>"><link rel="canonical" href="<?= $e($url) ?>"><meta name="robots" content="noindex,follow"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Биржа слов — Поиск Яндекса"><meta property="og:title" content="<?= $e($title.' · '.$value) ?>"><meta property="og:description" content="<?= $e($desc) ?>"><meta property="og:url" content="<?= $e($url) ?>"><meta property="og:image" content="<?= $e($image) ?>"><meta property="og:image:secure_url" content="<?= $e($image) ?>"><link rel="image_src" href="<?= $e($image) ?>"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="<?= $height ?>"><meta property="og:image:alt" content="<?= $e($desc) ?>"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="<?= $e($title) ?>"><meta name="twitter:description" content="<?= $e($desc) ?>"><meta name="twitter:image" content="<?= $e($image) ?>"><style>body{margin:0;background:#f5f5f5;color:#1a1a1a;font:18px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:40px auto;padding:24px}img{display:block;width:100%;height:auto;border-radius:20px}a{display:inline-block;background:#ffdb4d;color:#1a1a1a;padding:14px 24px;border-radius:12px;text-decoration:none}p{color:#737373;font-size:14px}</style></head><body><main><h1><?= $e($title) ?></h1><img src="<?= $e($image) ?>" alt="<?= $e($desc) ?>"><p><?= $e($period.' · '.$status) ?>. Результат игрока в художественной симуляции.</p><a href="<?= GAME_URL ?>">Сыграть в «Биржу слов» →</a></main></body></html>
 <?php
  return ob_get_clean();
 }
@@ -169,14 +201,14 @@ try {
     if($origin && !($origin==='null'||$origin==='https://roschupka.ru'||preg_match('~^http://(localhost|127\.0\.0\.1)(:[0-9]+)?$~D',$origin)))json_response(['error'=>'Этот адрес не поддерживается'],403);
     if(stripos($_SERVER['CONTENT_TYPE']??'','application/json')!==0)json_response(['error'=>'Ожидается JSON'],415);
     $raw=file_get_contents('php://input',false,null,0,20001);if(strlen($raw)>20000)json_response(['error'=>'Слишком большой результат'],413);
-    $p=json_decode($raw,true,32,JSON_THROW_ON_ERROR);if(!is_array($p))invalid();$r=validate_result($p);$id=save_result($r);json_response(isset($_GET['static'])?['url'=>preview_url($id),'image'=>preview_url($id,'png')]:['url'=>SHARE_URL.'?id='.$id,'image'=>SHARE_URL.'?id='.$id.'&image=1']);
+    $p=json_decode($raw,true,32,JSON_THROW_ON_ERROR);if(!is_array($p))invalid();$r=validate_result($p);$id=save_result($r);json_response((isset($_GET['static'])?['url'=>preview_url($id),'image'=>preview_url($id,'png')]:['url'=>SHARE_URL.'?id='.$id,'image'=>SHARE_URL.'?id='.$id.'&image=1'])+['vkUrl'=>preview_url($id,'html','vk'),'storyImage'=>preview_url($id,'png','story')]);
  }
  if(!in_array($method,['GET','HEAD'],true)){header('Allow: GET, HEAD, POST, OPTIONS');json_response(['error'=>'Метод не поддерживается'],405);}
  if(isset($_GET['cover'])){$png=card(null);header('Content-Type: image/png');header('Content-Length: '.strlen($png));header('Cache-Control: public, max-age=86400');if($method!=='HEAD')echo $png;exit;}
  $id=$_GET['id']??'';if(!is_string($id)||!preg_match('/^[a-f0-9]{32}$/D',$id)){http_response_code(404);exit('Результат не найден');}
  $dir=storage();$path=$dir.'/'.$id.'.php';if(!is_file($path)){http_response_code(404);exit('Результат не найден');}$row=read_store($path);
  header('Cache-Control: public, max-age=86400');
- if(isset($_GET['image'])){$png=base64_decode($row['image'],true);header('Content-Type: image/png');header('Content-Length: '.strlen($png));if($method!=='HEAD')echo $png;exit;}
+ if(isset($_GET['image'])){$png=base64_decode($row['image'],true);if($_GET['image']==='vk')$png=vk_card($png);elseif($_GET['image']==='story')$png=story_card(json_decode($row['payload'],true,512,JSON_THROW_ON_ERROR));header('Content-Type: image/png');header('Content-Length: '.strlen($png));if($method!=='HEAD')echo $png;exit;}
  $r=json_decode($row['payload'],true);publish_preview($r,$id,base64_decode($row['image'],true));$html=result_page($r,$id);
  header('Content-Type: text/html; charset=utf-8');header('Content-Length: '.strlen($html));
  header("Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'");

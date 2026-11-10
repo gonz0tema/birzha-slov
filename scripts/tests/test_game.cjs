@@ -6,6 +6,9 @@ const fullReview=JSON.parse(fs.readFileSync(path.join(root,'data/listing-review-
 const listingDecisions=JSON.parse(fs.readFileSync(path.join(root,'data/game-listing-overrides.json'),'utf8'));
 const fullEarlyListings=Object.fromEntries(fullReview.assets.filter(a=>a.listed!==a.previous_listed).map(a=>[a.name,a.listed]));
 const html=fs.readFileSync(path.join(root,'slovo.html'),'utf8');
+const editorEnabled=/INTRO_COPY_EDITOR=true/.test(html);
+assert.equal(/INTRO_COPY_EDITOR=true/.test(fs.readFileSync(path.join(root,'scripts/game-template.html'),'utf8')),editorEnabled,'template and build editor flags match');
+if(process.argv.includes('--release'))assert.equal(editorEnabled,false,'release must disable text editor');
 const audit=JSON.parse(fs.readFileSync(path.join(root,'data/listing-audit-116.json'),'utf8')).assets;
 const calendar=JSON.parse(fs.readFileSync(path.join(root,'data/game-listings.json'),'utf8'));
 assert.equal(audit.length,116);assert.equal(new Set(audit.map(a=>a.name)).size,116);
@@ -22,6 +25,16 @@ const seams=JSON.parse(fs.readFileSync(path.join(root,'data/game-seams.json'),'u
 const earlyPrices=JSON.parse(fs.readFileSync(path.join(root,'data/early-price-audit.json'),'utf8'));
 const sourceSeries=JSON.parse(fs.readFileSync(path.join(root,'data/chart-series.json'),'utf8'));
 const builtAssets=JSON.parse(fs.readFileSync(path.join(root,'data/game-data.json'),'utf8')).assets;
+// Reconstruct the historical listing-review snapshot from the new, explicit
+// trading audit. The old invariants still validate the complete prior review.
+const tradingAudit=JSON.parse(fs.readFileSync(path.join(root,'data/trading-price-audit.json'),'utf8'));
+for(const entry of tradingAudit){const a=builtAssets.find(a=>a.name===entry.name);for(const point of entry.corrections){
+ const m=(Number(point.month.slice(0,4))-1998)*12+Number(point.month.slice(5,7))-1;
+ assert.equal(a.prices[m],point.price,'new trading correction matches build');
+ assert(Number.isFinite(point.price)&&point.price>=3);
+ a.prices[m]=point.previous;
+}}
+
 assert.deepEqual(earlyPrices.map(a=>a.name).sort(),listingDecisions.filter(a=>a.early_prices).map(a=>a.name).sort());
 assert.equal(fullReview.assets.length,180);assert.equal(new Set(fullReview.assets.map(a=>a.name)).size,180);
 assert.equal(Object.keys(fullEarlyListings).length,61);assert.deepEqual(fullReview.pending_candidates,[]);
@@ -115,8 +128,8 @@ console.log('PASS: full 180-word review, 61 earlier dates, unchanged raw sources
 const code=html.split('<script>')[1].split('</script>')[0];
 const elements=new Map(),storage=new Map();
 const noop=()=>{};const context=new Proxy({createLinearGradient:()=>({addColorStop:noop})},{get:(o,k)=>o[k]||noop,set:(o,k,v)=>(o[k]=v,true)});
-function element(id){if(!elements.has(id))elements.set(id,{id,value:id==='qty'?'1':'',checked:false,open:false,textContent:'',innerHTML:'',offsetHeight:220,offsetWidth:340,appendChild(child){child.parentElement=this},focus:noop,scrollIntoView:noop,scrollBy:noop,scrollLeft:0,clientWidth:500,scrollWidth:500,style:{setProperty:noop},setAttribute:noop,addEventListener:noop,classList:{add:noop,remove:noop,toggle:noop},getBoundingClientRect:()=>({width:600,height:220,left:20,top:100,right:620,bottom:320}),getContext:()=>context,showModal(){this.open=true},close(){this.open=false}});return elements.get(id)}
-const sandbox={console,fullEarlyListings,performance:{now:()=>0},requestAnimationFrame:noop,setTimeout:noop,clearTimeout:noop,setInterval:noop,window:{devicePixelRatio:1,innerWidth:1280,innerHeight:800,scrollY:0,scrollTo:noop,addEventListener:noop,removeEventListener:noop},document:{body:{classList:{toggle:noop}},documentElement:{style:{overflow:''}},hidden:false,getElementById:element,querySelectorAll:selector=>selector==='[data-speed]'?['0.25','1','4','16'].map(speed=>{const b=element('speed'+speed);b.dataset={speed};return b}):[],querySelector:()=>null,addEventListener:noop,activeElement:{tagName:'BODY'}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},assert};
+function element(id){if(!elements.has(id))elements.set(id,{id,value:id==='qty'?'1':'',checked:false,open:false,textContent:'',innerHTML:'',offsetHeight:220,offsetWidth:340,appendChild(child){child.parentElement=this},insertBefore(child){child.parentElement=this},focus:noop,scrollIntoView:noop,scrollBy:noop,scrollLeft:0,clientWidth:500,scrollWidth:500,style:{setProperty:noop},setAttribute:noop,removeAttribute(name){delete this[name]},select:noop,addEventListener:noop,classList:{values:new Set(),add(c){this.values.add(c)},remove(c){this.values.delete(c)},contains(c){return this.values.has(c)},toggle(c,force){const on=force===undefined?!this.values.has(c):force;if(on)this.values.add(c);else this.values.delete(c);return on}},getBoundingClientRect:()=>({width:600,height:220,left:20,top:100,right:620,bottom:320}),getContext:()=>context,showModal(){this.open=true},close(){this.open=false}});return elements.get(id)}
+const sandbox={console,fullEarlyListings,performance:{now:()=>0},requestAnimationFrame:noop,setTimeout:noop,clearTimeout:noop,setInterval:noop,window:{devicePixelRatio:1,innerWidth:1280,innerHeight:800,scrollY:0,scrollTo:noop,addEventListener:noop,removeEventListener:noop},document:{body:{classList:{toggle:noop}},documentElement:{style:{overflow:''}},hidden:false,getElementById:element,querySelectorAll:selector=>selector==='[data-speed]'?['0.25','1','4','16'].map(speed=>{const b=element('speed'+speed);b.dataset={speed};return b}):[],querySelector:()=>null,addEventListener:noop,activeElement:{tagName:'BODY'}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},assert};
 vm.createContext(sandbox);vm.runInContext(code,sandbox);
 vm.runInContext(`
 $('startyear').value='2020';$('startyear').oninput();assert.equal(chosenStartYear(),2020);assert.equal($('startyearvalue').textContent,2020);assert.equal($('introyear').textContent,2020);assert.equal($('duration').textContent,'7 лет');assert.equal($('start').textContent,'Начать с 2020-го →');$('startyear').value='1998';$('startyear').oninput();
@@ -131,7 +144,7 @@ $('qty').value='0';trade(false);assert.equal(g.cash,cash);
 assert(!$('feed').innerHTML.includes('chips'));assert(!$('assetmeta').textContent.includes('2024'));
 for(let i=0;i<TOTAL;i++){advance();if(g.pendingEpoch)resolveEpoch(false);assert(Number.isFinite(worth()));assert(g.cash>=0);}
 assert(g.done);assert.equal(g.m,348);assert.equal(assets.filter(a=>a.born<=g.m).length,180);assert(events.every(e=>e.m<=g.m));
-const finalCash=g.cash;trade(false);assert.equal(g.cash,finalCash);assert.equal(read(KEY,null).v,2);assert.equal(read(RK,[]).length,1);
+const finalCash=g.cash;trade(false);assert.equal(g.cash,finalCash);assert.equal(read(KEY,null),null);assert.equal(read(RK,[]).length,1);
 reset();assert.equal(g.m,0);assert.equal(g.cash,INITIAL);assert.equal(Object.keys(g.hold).length,0);
 // Exercise the actual animation loop with a simulated clock, without real waits.
 let clock=0;const frames=n=>{for(let i=0;i<n;i++){clock+=250;loop(clock)}};
@@ -145,7 +158,7 @@ speed=1;reset();
 // Every selected year starts with its own capital and only already-listed words.
 for(let y=1998;y<=2026;y++){reset(y);assert.equal(g.m,(y-1998)*12);assert.equal(g.startM,g.m);assert.equal(g.equity.length,1);assert.equal(g.cash,INITIAL);assert(assets[selected].born<=g.m);assert.equal(g.pendingEpoch,null);$('qty').value='.5';trade(false);assert.equal(g.equity.length,1);trade(true);assert.equal(g.equity.length,1);}
 reset(2000);g.m=35;g.equity=Array(12).fill(INITIAL);$('qty').value='.5';trade(false);const kept=g.hold[0].n;advance();assert.equal(g.m,36);assert.equal(g.pendingEpoch,36);assert(!running);assert.equal(read(KEY,null).pendingEpoch,36);const stoppedMonth=g.m;advance();assert.equal(g.m,stoppedMonth);setRunning(true);assert(!running);resolveEpoch(false);assert.equal(g.hold[0].n,kept);assert(running);assert.equal(g.pendingEpoch,null);const keptCash=g.cash;resolveEpoch(true);assert.equal(g.cash,keptCash);
-reset(2004);g.m=83;g.equity=Array(12).fill(INITIAL);$('qty').value='.5';trade(false);pick(1);$('qty').value='.25';trade(false);advance();assert.equal(g.pendingEpoch,84);const beforeCashout=worth(),soldCount=g.trades.length;resolveEpoch(true);assert.equal(Object.keys(g.hold).length,0);assert(Math.abs(g.cash-beforeCashout)<1e-6);assert.equal(g.trades.length,soldCount+2);assert(g.trades.slice(-2).every(t=>t.sell&&t.epoch));assert.equal(g.equity.length,13);assert.equal(g.equity.at(-1),g.cash);assert(g.done);assert(!running);assert.equal(g.endReason,'cashout');assert.equal(g.pendingEpoch,null);const fixedTotal=worth(),fixedMonth=g.m,fixedTrades=g.trades.length,fixedRecords=read(RK,[]).length;advance();setRunning(true);resolveEpoch(true);trade(false);assert(!running);assert.equal(g.m,fixedMonth);assert.equal(worth(),fixedTotal);assert.equal(g.trades.length,fixedTrades);assert.equal(read(RK,[]).length,fixedRecords);assert.equal(read(KEY,null).done,true);assert($('resultbody').innerHTML.includes('2005 / РЕЗУЛЬТАТ ЗАФИКСИРОВАН'));assert(!$('resultbody').innerHTML.includes('1 ЯНВАРЯ 2027'));assert(read(RK,[]).some(r=>r.seed===g.seed&&r.endYear===2005&&r.endReason==='cashout'));
+reset(2004);g.m=83;g.equity=Array(12).fill(INITIAL);$('qty').value='.5';trade(false);pick(1);$('qty').value='.25';trade(false);advance();assert.equal(g.pendingEpoch,84);const beforeCashout=worth(),soldCount=g.trades.length;resolveEpoch(true);assert.equal(Object.keys(g.hold).length,0);assert(Math.abs(g.cash-beforeCashout)<1e-6);assert.equal(g.trades.length,soldCount+2);assert(g.trades.slice(-2).every(t=>t.sell&&t.epoch));assert.equal(g.equity.length,13);assert.equal(g.equity.at(-1),g.cash);assert(g.done);assert(!running);assert.equal(g.endReason,'cashout');assert.equal(g.pendingEpoch,null);const fixedTotal=worth(),fixedMonth=g.m,fixedTrades=g.trades.length,fixedRecords=read(RK,[]).length;advance();setRunning(true);resolveEpoch(true);trade(false);assert(!running);assert.equal(g.m,fixedMonth);assert.equal(worth(),fixedTotal);assert.equal(g.trades.length,fixedTrades);assert.equal(read(RK,[]).length,fixedRecords);assert.equal(read(KEY,null),null);assert($('resultbody').innerHTML.includes('2005 / РЕЗУЛЬТАТ ЗАФИКСИРОВАН'));assert(!$('resultbody').innerHTML.includes('1 ЯНВАРЯ 2027'));assert(read(RK,[]).some(r=>r.seed===g.seed&&r.endYear===2005&&r.endReason==='cashout'));
 reset(2000);g.m=35;g.equity=Array(12).fill(INITIAL);advance();assert(!$('epochcashout').disabled);resolveEpoch(true);assert(g.done);assert.equal(g.cash,INITIAL);assert.equal(g.trades.length,0);
 reset(2025);for(let i=0;i<24;i++){advance();if(g.pendingEpoch)resolveEpoch(false)}assert(g.done);assert.equal(g.equity.length,25);assert.equal(read(RK,[])[0].startYear!==undefined,true);
 reset();
@@ -160,9 +173,30 @@ vm.runInNewContext(code+`\nassert.equal(g.startM,24);assert.equal(g.pendingEpoch
 const oldSave=JSON.parse(storage.get('slovo-game-v2'));delete oldSave.startM;delete oldSave.pendingEpoch;storage.set('slovo-game-v2',JSON.stringify(oldSave));
 vm.runInNewContext(code+`\nassert.equal(g.startM,0);assert.equal(g.pendingEpoch,null);console.log('PASS: existing saves without start year remain compatible.');`,{...sandbox});
 
-// A cashed-out game stays finished after reloading and opening its result again.
-vm.runInContext("reset(2000);g.m=35;g.equity=Array(12).fill(INITIAL);advance();resolveEpoch(true);",sandbox);
-vm.runInNewContext(code+`\nassert(g.done);assert.equal(g.endReason,'cashout');const endedMonth=g.m,endedTotal=worth();$('continue').onclick();assert($('result').open);advance();setRunning(true);assert(!running);assert.equal(g.m,endedMonth);assert.equal(worth(),endedTotal);assert($('resultbody').innerHTML.includes('2001 / РЕЗУЛЬТАТ ЗАФИКСИРОВАН'));console.log('PASS: cashed-out result remains final after reload.');`,{...sandbox});
+// Finished games are removed from resumable saves, while records survive restart/reload.
+for(const ending of ['cashout','calendar','hardcore']){
+ vm.runInContext(`{
+ reset(${ending==='cashout'?2000:2026},${ending==='hardcore'});
+ g.m=${ending==='cashout'?35:347};g.equity=Array(g.m-g.startM+1).fill(INITIAL);
+ advance();${ending==='cashout'?'resolveEpoch(true);':''}
+ assert(g.done);assert.equal(read(KEY,null),null);
+ assert(!$('resultbody').innerHTML.includes('Посмотреть рынок'));
+ const recordsBefore=JSON.stringify(read(RK,[]));
+ $('again').onclick();assert($('intro').open);assert(!$('result').open);
+ assert($('continue').classList.contains('hide'));assert($('continuesummary').hidden);
+ assert(!$('startpicker').classList.contains('hide'));
+ assert.equal(JSON.stringify(read(RK,[])),recordsBefore);
+ }`,sandbox);
+ const recordsBefore=storage.get('slovo-records-v2');
+ vm.runInNewContext(code+`\nassert(!g.done);assert.equal(g.m,0);assert($('continue').classList.contains('hide'));assert($('continuesummary').hidden);`,{...sandbox});
+ assert.equal(storage.get('slovo-records-v2'),recordsBefore);
+}
+// Legacy completed saves are discarded without changing the separate record list.
+vm.runInContext("reset(2000);g.m=35;g.equity=Array(12).fill(INITIAL);advance();resolveEpoch(true);localStorage.setItem(KEY,JSON.stringify(g));",sandbox);
+const legacyRecords=storage.get('slovo-records-v2');
+vm.runInNewContext(code+`\nassert.equal(read(KEY,null),null);assert($('continue').classList.contains('hide'));assert($('continuesummary').hidden);$('startyear').value='2020';$('skiptraining').checked=true;$('start').onclick();assert.equal(g.startM,264);assert(!g.done);assert(!$('confirm').open);openStartPicker();assert(!$('continue').classList.contains('hide'));assert(!$('continuesummary').hidden);`,{...sandbox});
+assert.equal(storage.get('slovo-records-v2'),legacyRecords);
+console.log('PASS: cashout, calendar and hardcore endings clear resumable saves; new story/reload preserve records; legacy finished saves do not show Continue; unfinished games still resume.');
 
 // Onboarding pauses the game, blocks trades, supports back/close, and resumes.
 const tourSandbox={...sandbox};
@@ -243,13 +277,13 @@ $('qty').value='0,125';$('qty').oninput();assert.equal(tradeQuantity(),.125);ass
 $('sell').onclick();assert.equal(tradeSide,'sell');assert.equal(g.trades.length,0);assert($('tradeexecute').disabled);assert($('tradestatus').textContent.includes('Нет этого слова'));
 $('buy').onclick();assert.equal($('qty').value,'');assert($('tradeexecute').disabled);assert.equal($('tradepreview').textContent,'—');
 $('qty').value='0,125';$('qty').oninput();$('buy').onclick();assert.equal($('qty').value,'0,125');$('tradeexecute').onclick();assert.equal(g.hold[selected].n,.125);
-const beforeMax=g.cash,tradeCount=g.trades.length;$('maxbuy').onclick();assert.equal(g.cash,beforeMax);assert.equal(g.trades.length,tradeCount);assert.equal(tradeQuantity(),Math.min(1e9,Math.floor(g.cash/p*1000)/1000));
+const beforeMax=g.cash,tradeCount=g.trades.length;$('maxbuy').onclick();assert.equal(g.cash,beforeMax);assert.equal(g.trades.length,tradeCount);assert.equal(tradeQuantity(),Math.min(Math.floor((POSITION_LIMIT-g.hold[selected].n+1e-9)*1000)/1000,Math.floor(g.cash/p*1000)/1000));
 $('tradeexecute').onclick();assert(g.cash>=0&&g.cash<p*.001);assert($('tradeexecute').disabled);
 $('sell').onclick();assert.equal($('qty').value,'');assert($('tradeexecute').disabled);const countBeforeSell=g.trades.length;$('maxbuy').onclick();assert.equal(g.trades.length,countBeforeSell);assert.equal(tradeQuantity(),g.hold[selected].n);assert.equal($('tradesumlabel').textContent,'Сумма продажи');
 $('tradeexecute').onclick();assert(!g.hold[selected]);assert(Math.abs(g.cash-initialCash)<1e-6);assert($('tradeexecute').disabled);
 $('buy').onclick();$('qty').value='abc';$('qty').oninput();assert($('tradeexecute').disabled);assert.equal($('tradepreview').textContent,'—');
 $('qty').value='0.001';$('qty').oninput();assert.equal(tradeQuantity(),.001);assert($('tradeexecute').textContent.includes('0,001'));$('tradeexecute').onclick();assert.equal(g.hold[selected].n,.001);
-$('qty').value='1000000001';$('qty').oninput();assert($('tradeexecute').disabled);
+$('qty').value='9007199254740992';$('qty').oninput();assert($('tradeexecute').disabled);
 $('maxbuy').onclick();const fixedQuantity=tradeQuantity();g.m=1;render();assert.equal(tradeQuantity(),fixedQuantity);assert.equal($('tradepreview').textContent,fmt(fixedQuantity*price(selected)));
 pick(1);assert.equal(tradeSide,'buy');assert.equal(Number($('qty').value),1);
 console.log('PASS: buy/sell mode selection, maximum fills selected quantity without trading, explicit execution, decimals, validation, budget and full sale.');
@@ -287,7 +321,7 @@ const futureTab=assets.find(a=>a.born>g.m);pick(futureTab.id);assert.deepEqual(o
 reset();assert.equal(openTabs.length,0);assert.equal(centerView,'portfolio');
 console.log('PASS: newest tab next to home, no duplicates or reordering, background/active close, safe future-word guard and tab navigation.');
 `,{...sandbox});
-assert(!html.includes('id="marketcount"'));assert(!html.includes('data-filter="owned"'));assert(!html.includes('id="capital"'));assert(html.includes('prefers-reduced-motion:reduce'));
+assert(html.includes('id="marketcount"'));assert(html.includes('data-filter="owned"'));assert(html.includes('data-filter="new"'));assert(!html.includes('id="capital"'));assert(html.includes('prefers-reduced-motion:reduce'));
 
 // Reload from the actual serialized party, including changes made while paused.
 vm.runInNewContext(code+`
@@ -325,9 +359,9 @@ vm.runInNewContext(code+`
 reset();let pageScrollRequests=0;const workspace=$('workspace'),originalBounds=workspace.getBoundingClientRect,originalScroll=workspace.scrollIntoView;
 workspace.getBoundingClientRect=()=>({top:-100});workspace.scrollIntoView=()=>pageScrollRequests++;
 window.innerWidth=1280;pick(0);$('portfoliohome').onclick();activateTab(0);assert.equal(pageScrollRequests,0);
-window.innerWidth=600;$('portfoliohome').onclick();assert.equal(pageScrollRequests,1);
+window.innerWidth=900;$('portfoliohome').onclick();assert.equal(pageScrollRequests,1);
 workspace.getBoundingClientRect=originalBounds;workspace.scrollIntoView=originalScroll;window.innerWidth=1280;
-console.log('PASS: desktop tab changes never request vertical page scrolling; narrow-screen navigation still reveals the center.');
+console.log('PASS: desktop tab changes never request vertical page scrolling; tablet navigation still reveals the center.');
 `,{...sandbox});
 
 vm.runInNewContext(code+`
@@ -345,15 +379,15 @@ console.log('PASS: Space toggles pause from buttons without trading, ignores key
 // Invalid trades must remain blocked both in the form and at execution time.
 vm.runInNewContext(code+`
 const rejectionCases=[
- {setup:()=>{$('qty').value='abc'},reason:'Введите число от 0,001 до 1 000 000 000',warning:'Введите количество от 0,001 до 1 000 000 000'},
- {setup:()=>{$('qty').value='0.0009'},reason:'Введите число от 0,001 до 1 000 000 000',warning:'Введите количество от 0,001 до 1 000 000 000'},
- {setup:()=>{$('qty').value='1000000001'},reason:'Введите число от 0,001 до 1 000 000 000',warning:'Введите количество от 0,001 до 1 000 000 000'},
+ {setup:()=>{$('qty').value='abc'},reason:'Введите количество от 0,001 в пределах точности расчётов',warning:'Введите количество от 0,001 в пределах точности расчётов'},
+ {setup:()=>{$('qty').value='0.0009'},reason:'Введите количество от 0,001 в пределах точности расчётов',warning:'Введите количество от 0,001 в пределах точности расчётов'},
+ {setup:()=>{$('qty').value='9007199254740992'},reason:'Введите количество от 0,001 в пределах точности расчётов',warning:'Введите количество от 0,001 в пределах точности расчётов'},
  {setup:()=>{g.cash=0},reason:'Недостаточно денег',warning:'Недостаточно денег на покупку'},
  {setup:()=>{tradeSide='sell'},reason:'Нет этого слова в портфеле',warning:'В портфеле недостаточно единиц'},
- {setup:()=>{tradeSide='sell';$('qty').value='0'},reason:'Нет этого слова в портфеле',warning:'Введите количество от 0,001 до 1 000 000 000'},
+ {setup:()=>{tradeSide='sell';$('qty').value='0'},reason:'Нет этого слова в портфеле',warning:'Введите количество от 0,001 в пределах точности расчётов'},
  {setup:()=>{tradeSide='sell';g.hold[selected]={n:.5,cost:1}},reason:'Недостаточно единиц в портфеле',warning:'В портфеле недостаточно единиц'},
  {setup:()=>{selected=assets.find(a=>a.born>g.m).id},reason:'Слово пока недоступно',warning:null},
- {setup:()=>{selected=assets.find(a=>a.born>g.m).id;$('qty').value='abc'},reason:'Слово пока недоступно',warning:'Введите количество от 0,001 до 1 000 000 000'},
+ {setup:()=>{selected=assets.find(a=>a.born>g.m).id;$('qty').value='abc'},reason:'Слово пока недоступно',warning:'Введите количество от 0,001 в пределах точности расчётов'},
  {setup:()=>{g.tutorialPending=true},reason:'Сделки временно недоступны',warning:null},
  {setup:()=>{tourActive=true},reason:'Сделки временно недоступны',warning:null},
  {setup:()=>{g.pendingEpoch=36},reason:'Сделки временно недоступны',warning:null},
@@ -562,5 +596,112 @@ assert.equal(shareImageUrl(staticResultUrl+'?bad=1'),null);
 assert.equal(shareImageUrl(SHARE_URL+'share-preview/../../evil.html'),null);
 assert.equal(shareLinks({...completed,done:false},null,staticResultUrl),null);
 
-console.log('PASS: unfinished sharing blocked; no in-game/download/copy controls; social URL encoding, final dates, hardcore, cash-out and X length.');
+console.log('PASS: finished-only link sharing, social URL encoding, final dates, hardcore, cash-out and X length.');
 `,{...sandbox,URL});
+
+// Feedback regression checks exercise the actual corrected game.
+vm.runInNewContext(code+`
+document.hidden=false;document.querySelector=()=>null;reset(2001);g.cash=1e15;selected=0;curves[0][g.m]=10;setTradeSide('buy');$('maxbuy').onclick();assert.equal(Number($('qty').value),1000);trade(false);assert.equal(g.cash,1e15-10000);assert.equal(g.hold[0].n,1000);setTradeSide('sell');$('maxbuy').onclick();trade(true);assert.equal(Object.keys(g.hold).length,0);assert.equal(g.cash,1e15);
+reset(2001);$('autopause').checked=false;const start=g.m;$('skipyear').onclick();for(let i=0;i<12;i++)loop(i);assert.equal(g.m,start+12);assert(!running);assert.equal(skipUntil,null);
+reset(2000);g.m=35;$('skipyear').onclick();loop(0);assert.equal(g.m,36);assert.equal(g.pendingEpoch,36);assert.equal(skipUntil,null);assert(!running);
+reset(2001,true);$('skipyear').onclick();assert.equal(skipUntil,null);assert.equal(g.m,0);
+reset(2010);filter='new';render();for(const match of $('market').innerHTML.matchAll(/data-id="(\d+)"/g)){const a=assets[Number(match[1])];assert(a.born<=g.m&&a.born>g.m-12)}
+filter='owned';render();assert(!$('market').innerHTML.includes('data-id='));g.hold[0]={n:1,cost:1};render();assert($('market').innerHTML.includes('data-id="0"'));
+assert.equal(fmt(230019387214836.47),'230,02 трлн');
+console.log('PASS: capped trades with large cash, year skip, epoch stop, hardcore exclusion, recent/owned filters and large-number formatting.');
+`,{...sandbox});
+const actualAssets=builtData.assets;
+for(const a of actualAssets)for(const [m,v] of sourceSeries.assets[a.id].wordstat)if(v>0)assert.equal(a.prices[monthIndex(m)],Math.max(3,v));
+const dom=actualAssets.find(a=>a.name==='Дом-2');assert(dom.prices[monthIndex('2004-08')]/dom.prices[monthIndex('2004-07')]<200);
+const pcr=actualAssets.find(a=>a.name==='ПЦР-тест');assert.equal(pcr.prices[monthIndex('2026-10')],pcr.prices[monthIndex('2026-09')]);assert(Math.max(...pcr.prices.slice(pcr.born))<1e7);
+for(const entry of tradingAudit)for(const point of entry.corrections){const source=sourceSeries.assets.find(a=>a.name===entry.name);if(point.kind==='google-zero-estimate')assert.equal(new Map(source.google).get(point.month),0);if(point.kind==='late-source-zero-anchor')assert.equal(new Map(source.google).get('2026-09'),0)}
+console.log('PASS: trading audit changes source zeros/zero anchors only; positive Wordstat observations preserved; reproduced extreme jumps repaired.');
+// Sharing stays disabled until the image really loads; failures allow retry.
+(async()=>{
+ const img=element('sharecanvas');img.complete=false;img.naturalWidth=0;
+ for(const network of ['vk','tg','x'])element('share'+network).removeAttribute=function(name){delete this[name]};
+ const sharing={...sandbox,AbortController,setImmediate,fetch:async()=>({ok:true,json:async()=>({url:'https://roschupka.ru/ya-u-mami-investor/share-preview/'+ 'a'.repeat(32)+'.html'})})};
+ await vm.runInNewContext(code+`(async()=>{
+ reset(2000);g.m=35;advance();resolveEpoch(true);shareSnapshot=makeShareSnapshot();shareWordId=null;
+ const pending=renderShare();await new Promise(setImmediate);assert(!$('sharetg').href);assert.equal(typeof $('sharecanvas').onload,'function');$('sharecanvas').onload();await pending;assert($('sharetg').href.startsWith('https://t.me/share/url?'));
+ const failed=renderShare();await new Promise(setImmediate);$('sharecanvas').onerror();await failed;assert(!$('sharetg').href);assert(!$('shareretry').hidden);
+ })()`,sharing);
+ console.log('PASS: sharing waits for image load and keeps links disabled with retry on image failure.');
+})().catch(error=>{console.error(error);process.exitCode=1});
+
+// VK gets its own page/image; Stories share a prepared file without losing user activation.
+(async()=>{
+ const shared=[],copied=[],revoked=[];let fetchFails=false,serial=0;
+ class StoryURL extends URL {}
+ StoryURL.createObjectURL=()=>`blob:story-test-${++serial}`;StoryURL.revokeObjectURL=url=>revoked.push(url);
+ const storyNavigator={canShare:data=>data.files.length===1,share:async data=>shared.push(data),clipboard:{writeText:async text=>copied.push(text)}};
+ element('storycanvas').complete=true;element('storycanvas').naturalWidth=1080;
+ const storySandbox={...sandbox,AbortController,File,Blob,URL:StoryURL,navigator:storyNavigator,shared,copied,revoked,setFetchFailure:value=>{fetchFails=value},fetch:async()=>{if(fetchFails)throw new Error('offline');return {ok:true,headers:{get:()=> 'image/png'},blob:async()=>new Blob(['test image'],{type:'image/png'})}}};
+ await vm.runInNewContext(code+`(async()=>{
+ const url=SHARE_URL+'share-preview/'+'a'.repeat(32)+'.html',vkUrl=shareVariantUrl(url,'vk','html');
+ const copyLink=$('storycopy').onclick;
+ const snapshot={done:true,total:328450,startM:312,m:324,endReason:'cashout',hardcore:false,words:[]};
+ const links=shareLinks(snapshot,null,url,vkUrl);
+ assert.equal(new URL(links.vk).searchParams.get('url'),vkUrl);assert.equal(new URL(links.vk).searchParams.get('image'),vkUrl.replace('.html','.png'));
+ assert.equal(new URL(links.tg).searchParams.get('url'),url);assert.equal(new URL(links.x).searchParams.get('url'),url);
+ assert.equal(new URL(shareLinks(snapshot,null,url,'https://evil.test/vk.html').vk).searchParams.get('url'),url);
+ assert.equal(shareVariantUrl('https://evil.test/share-preview/'+'a'.repeat(32)+'.html','story'),null);
+ shareReadyResult={url,storyImage:shareVariantUrl(url,'story')};await openStory();
+ assert(storyFile instanceof File);assert.equal(storyFile.type,'image/png');assert(!$('storydownload').hidden);assert(!$('storysend').hidden);
+ await shareStoryFile();assert.equal(shared.length,1);assert.deepEqual(Object.keys(shared[0]),['files']);assert.equal(shared[0].files[0],storyFile);
+ const download=$('storydownload').href;navigator.share=async()=>{const e=new Error('cancel');e.name='AbortError';throw e};await shareStoryFile();
+ assert($('storystatus').textContent.includes('отменена'));assert.equal($('storydownload').href,download);assert.equal(shared.length,1);
+ navigator.canShare=()=>false;await openStory();assert($('storysend').hidden);assert(!$('storydownload').hidden);assert(revoked.includes(download));
+ await copyLink();assert.equal(copied[0],url);
+ clearStoryAssets();assert.equal(storyFile,null);assert.equal(storyObjectUrl,null);assert($('storydownload').hidden);
+ setFetchFailure(true);await openStory();assert(!$('storyretry').hidden);assert($('storydownload').hidden);assert($('storysend').disabled);
+ clearStoryAssets();
+ })()`,storySandbox);
+ console.log('PASS: separate VK preview, unchanged Telegram/X, prepared story file, cancel, download fallback, link copy, cleanup and retry.');
+})().catch(error=>{console.error(error);process.exitCode=1});
+
+// The position cap is enforced at execution, not merely by the Maximum button.
+vm.runInNewContext(code+`
+tourActive=false;reset(2010);selected=0;curves[0][g.m]=10;g.cash=100000;
+$('qty').value='800';trade(false);assert.equal(g.hold[0].n,800);
+$('maxbuy').onclick();assert.equal(tradeQuantity(),200);
+$('qty').value='200.001';renderTrade();assert($('tradeexecute').disabled);assert($('tradestatus').textContent.includes('Выпуск ограничен'));assert($('tradestatus').textContent.includes('200'));assert($('tradestatus').classList.contains('limit-warning'));
+const before=JSON.stringify(g);trade(false);assert.equal(JSON.stringify(g),before);
+$('qty').value='200';trade(false);assert.equal(g.hold[0].n,1000);renderTrade();assert($('maxbuy').disabled);assert.equal(maximumTradeQuantity(),0);
+$('qty').value='.001';trade(false);assert.equal(g.hold[0].n,1000);
+setTradeSide('sell');$('qty').value='300';trade(true);assert.equal(g.hold[0].n,700);
+setTradeSide('buy');$('maxbuy').onclick();assert.equal(tradeQuantity(),300);trade(false);assert.equal(g.hold[0].n,1000);
+selected=1;curves[1][g.m]=10;$('qty').value='1000';trade(false);assert.equal(g.hold[1].n,1000);assert.equal(g.hold[0].n,1000);
+selected=0;g.hold[0]={n:999.999,cost:9999.99};$('maxbuy').onclick();assert.equal(tradeQuantity(),.001);trade(false);assert(Math.abs(g.hold[0].n-1000)<1e-10);
+g.hold[0]={n:800,cost:8000};g.cash=123.459;$('maxbuy').onclick();assert.equal(tradeQuantity(),12.345);
+// Old saves above the cap retain their holdings and can sell normally.
+g.hold[0]={n:1500,cost:15000};assert.equal(maximumTradeQuantity(),0);$('qty').value='1';const old=JSON.stringify(g);trade(false);assert.equal(JSON.stringify(g),old);setTradeSide('sell');$('maxbuy').onclick();assert.equal(tradeQuantity(),1500);trade(true);assert(!g.hold[0]);
+reset(1998,true);selected=0;g.cash=1e9;g.hold[0]={n:1000,cost:1000};$('qty').value='1';trade(false);assert.equal(g.hold[0].n,1000);
+reset(2010);selected=0;g.cash=1e9;$('qty').value='1000';renderTrade();assert(!$('tradeexecute').disabled);g.hold[0]={n:1,cost:10};trade(false);assert.equal(g.hold[0].n,1);assert.equal(g.trades.length,0);
+assert(tourSteps.find(s=>s.target==='tradepanel').text.includes('1 000'));
+console.log('PASS: 1000-unit aggregate cap, repeat-buy rejection, form warning, cash/holdings-aware Maximum, fractional room, freed room after sale, separate words, legacy oversized holdings and hardcore.');
+`,{...sandbox});
+
+// Responsive navigation uses the real ledger/clock, not the review mockup.
+const mobileWindow={...sandbox.window,innerWidth:390,innerHeight:844,scrollY:0,scrollTo({top}){this.scrollY=top}};
+vm.runInNewContext(code+`
+reset(2016);setRunning(false);showCenter('market');$('search').value='Пей';filter='owned';window.scrollY=951;
+previewWord(1);assert.equal(centerView,'asset');assert.equal(selected,1);assert.equal(window.scrollY,0);assert.equal(mobileReturnView,'market');
+$('qty').value='.125';const before=g.cash;trade(false);assert.equal(g.hold[1].n,.125);assert(g.cash<before);assert.equal($('mobilecash').textContent,fmt(g.cash));
+$('mobileback').onclick();assert.equal(centerView,'market');assert.equal(window.scrollY,951);assert.equal($('search').value,'Пей');assert.equal(filter,'owned');
+showCenter('portfolio');window.scrollY=420;pick(1);assert.equal(mobileReturnView,'portfolio');$('mobileback').onclick();assert.equal(centerView,'portfolio');assert.equal(window.scrollY,420);
+showCenter('news');assert.equal(centerView,'news');assert(!$('newspanel').hidden);assert($('assetpanel').hidden);assert.equal(newsReadMonth,g.m);assert($('mobilenewsdot').hidden);
+showCenter('market');assert($('newspanel').hidden);assert.equal($('chartpanel').parentElement,$('assetpanel'));
+window.innerWidth=1440;showCenter('market');assert(!$('newspanel').hidden);assert(!$('assetpanel').hidden);assert.equal($('assetpanel').parentElement,$('marketview'));window.innerWidth=390;
+reset(1998);setRunning(true);openMobileTime();assert(!running);assert($('mobiletime').open);setGameSpeed(16);assert.equal(speed,16);assert($('mobiledate').textContent.includes('16×'));assert($('mobiletimehint').textContent.includes('3,75'));$('mobiletime').close();finishMobileTime();assert(running);
+setRunning(false);openMobileTime();setGameSpeed(.25);$('mobiletime').close();finishMobileTime();assert(!running);assert.equal(speed,.25);
+reset(1998);$('autopause').checked=false;openMobileTime();$('mobileskipyear').onclick();finishMobileTime();for(let i=1;i<=12;i++)loop(i*250);assert.equal(g.m,12);assert(!running);assert.equal(skipUntil,null);assert($('mobiledate').textContent.includes('1999'));
+reset(2000);openMobileTime();$('mobileskipyear').onclick();finishMobileTime();for(let i=1;i<=12;i++)loop(i*250);assert.equal(g.m,36);assert.equal(g.pendingEpoch,36);assert(!running);assert($('epoch').open);resolveEpoch(false);
+reset(2010);$('autopause').checked=true;const nextNews=events.find(e=>e.major&&e.m>g.m&&e.m<=g.m+12);assert(nextNews);openMobileTime();$('mobileskipyear').onclick();finishMobileTime();for(let i=1;i<=12;i++)loop(i*250);assert.equal(g.m,nextNews.m);assert(!running);$('autopause').checked=false;
+reset(2026);g.m=347;g.equity=Array(12).fill(INITIAL);openMobileTime();$('mobileskipyear').onclick();finishMobileTime();loop(250);assert(g.done);assert.equal(g.m,348);assert(!running);assert($('mobileskipyear').disabled);assert($('mobilepause').textContent==='■');
+reset(1998,true);openMobileTime();assert(running);assert($('mobilepause').disabled);assert($('mobileskipyear').disabled);setGameSpeed(16);assert.equal(speed,1);$('mobileskipyear').onclick();assert.equal(skipUntil,null);g.hardcoreStartedAt=Date.now()-HARDCORE_MONTH_MS-100;syncHardcore();assert.equal(g.m,1);assert($('mobiledate').textContent.includes('HARDCORE'));
+g.m=347;g.hardcoreStartedAt=Date.now()-29*3600000-100;syncHardcore();assert(g.done);assert(!$('mobiletime').open);finishMobileTime();assert(!running);
+reset(2016);showCenter('market');startTutorial();for(let i=0;i<9;i++){tourIndex=i;renderTutorial();const step=currentTourStep();assert.equal(centerView,step.view);if(i===1)assert.equal(step.target,'mobilenav');if(i===3||i===4){assert.equal(centerView,'asset');assert(!$('assetpanel').hidden)}if(i===7){assert.equal(centerView,'news');assert(!$('newspanel').hidden)}if(i===8)assert.equal(step.target,'mobiletop')}
+finishTutorial();assert.equal(centerView,'market');assert(running);assert.equal(INTRO_COPY_EDITOR,${editorEnabled});
+console.log('PASS: mobile search/filter/scroll return, portfolio origin, ledger transactions, news state, desktop transition; real speed/pause/resume and year skipping with news/epoch/final stops; hardcore locks/wall clock; mobile onboarding targets.');
+`,{...sandbox,window:mobileWindow});

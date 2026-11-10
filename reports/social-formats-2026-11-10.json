@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-10",
+  "deployment_performed": false,
+  "instagram_priority": true,
+  "vk_crop_evidence": "User screenshot shows wide crop cutting top headline and footer. Prepared separate 1200x536 contain image and page.",
+  "images": [
+    {
+      "file": "reports/social-previews-2026-11-10/whole-post.png",
+      "dimensions": [
+        1200,
+        630
+      ],
+      "sha256": "867d164c4aa13662b9fb36f645e3c791de5699fd9062e61c0c5a116922dfdcac"
+    },
+    {
+      "file": "reports/social-previews-2026-11-10/whole-story.png",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "sha256": "f70f9e0b6d2e91cdce1e246a4aa6f58ddd3ada1cc99f9b06f2fc0dfd66390267"
+    },
+    {
+      "file": "reports/social-previews-2026-11-10/whole-vk.png",
+      "dimensions": [
+        1200,
+        536
+      ],
+      "sha256": "8cd842af67960832c8bb50e1507d9989059b22ec6f8c9fad8a207e3c4c01f20c"
+    },
+    {
+      "file": "reports/social-previews-2026-11-10/word-post.png",
+      "dimensions": [
+        1200,
+        630
+      ],
+      "sha256": "939896325f3ec045e9d30e806c154ba1df7575bf2316ba22af31c954d7488a0f"
+    },
+    {
+      "file": "reports/social-previews-2026-11-10/word-story.png",
+      "dimensions": [
+        1080,
+        1920
+      ],
+      "sha256": "2b3ea579066c0208de013992eeac89b57149a88434101c2048f64de01486a2a0"
+    },
+    {
+      "file": "reports/social-previews-2026-11-10/word-vk.png",
+      "dimensions": [
+        1200,
+        536
+      ],
+      "sha256": "7c6a4dedb71325173db81ce469718e63a9ec0813224af820131437d40674d286"
+    }
+  ],
+  "checks": [
+    "game build",
+    "full game and new file-share client tests",
+    "native local PHP GD/FreeType and schema tests",
+    "new address/cache regression with all formats",
+    "VK four-corner containment, story dimensions and six result cases",
+    "HTTP contract including VK/story and Origin:null on isolated localhost",
+    "browser: fresh 2026 game -> finish -> sharing -> story preview with download and native-share controls"
+  ],
+  "not_verified": [
+    "new preview inside authenticated VK",
+    "actual Instagram destination and story editor on iOS/Android"
+  ],
+  "remote_render_attempt": "Rejected by automatic approval review; no execution. Used local PHP instead."
+}

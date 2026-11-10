@@ -99,6 +99,56 @@ for i,a in enumerate(atlas['assets']):
   if early and born==240 and ws['2018-01']==0 and 'wordstat_zero_price' in early and j==240:
    expected*=3/max(3,early['wordstat_zero_price'])
   actual=(values[j-1]/values[j] if j in (72,240) else values[j]/values[j-1]);seams.append(dict(word=a['name'],month=atlas['months'][j],ratio=actual,reference=expected))
+# Trading estimates for source zeros and the late-2026 source handover.
+# Historical review journals above remain reproducible; this is a separate stage.
+trading_audit=[]
+for asset,source in zip(assets,atlas['assets']):
+ gt={d:(.5 if v=='<1' else v) for d,v in source['google']}
+ ws={d:float(v) for d,v,_ in source['wordstat']}
+ ratios=[ws[d]/v for d,v in gt.items() if d in ws and v>0 and ws[d]>0]
+ scale=statistics.median(ratios) if ratios else 100
+ estimate_gt={d:(v if v>0 else .5) for d,v in gt.items()}
+ corrections=[]
+ def repair(j,value,reason):
+  value=round(max(3,value),2);previous=asset['prices'][j]
+  if value!=previous:
+   asset['prices'][j]=value
+   existing=next((c for c in corrections if c['month']==atlas['months'][j]),None)
+   if existing:existing.update(price=value,kind=reason)
+   else:corrections.append(dict(month=atlas['months'][j],previous=previous,price=value,kind=reason))
+ for j in range(max(72,asset['born']),240):
+  d=atlas['months'][j]
+  if gt[d]==0:
+   # Already reviewed early estimates are retained verbatim.
+   rule=reviewed.get(key(asset['name']),{}).get('early_prices')
+   if rule and j<month(rule['before']):continue
+   repair(j,google_price(.5,j,estimate_gt,ws,scale),'google-zero-estimate')
+ # Recalibrate positive Google observations too when the handover index
+ # is unmeasured; the measured shape remains intact, only source scale changes.
+ if gt['2018-01']==0:
+  for j in range(max(72,asset['born']),240):
+   d=atlas['months'][j]
+   if gt[d]>0:repair(j,google_price(gt[d],j,estimate_gt,ws,scale),'google-zero-handover-scale')
+ if asset['born']<72 and gt['2004-01']==0:
+  rule=reviewed.get(key(asset['name']),{}).get('early_prices')
+  if not (rule and rule['pre_google_flat']):
+   anchor=asset['prices'][72]
+   for j in range(asset['born'],72):repair(j,anchor,'pre-google-flat-estimate')
+ # A zero denominator cannot define a source conversion ratio. Treat the
+ # unmeasured index as 0.5 on BOTH sides, consistent with the <1 convention.
+ if gt['2026-09']==0:
+  for j in (345,346):
+   repair(j,max(3,ws['2026-09'])*estimate_gt[atlas['months'][j]]/.5,'late-source-zero-anchor')
+  repair(347,asset['prices'][346]*max(.01,source['model'][347])/max(.01,source['model'][346]),'december-from-repaired-anchor')
+ # December is outside the observations: carry the last price forward rather
+ # than amplifying ratios of arbitrary reconstruction indices.
+ repair(347,asset['prices'][346],'december-last-observation')
+ if corrections:trading_audit.append(dict(name=asset['name'],corrections=corrections))
+(R/'data/trading-price-audit.json').write_text(json.dumps(trading_audit,ensure_ascii=False,indent=2)+'\n')
+# Retain the historical handover ratios and expose the actual trading ratios.
+for seam in seams:
+ asset=next(a for a in assets if a['name']==seam['word']);j=month(seam['month'])
+ seam['trading_ratio']=asset['prices'][j-1]/asset['prices'][j] if j in (72,240) else asset['prices'][j]/asset['prices'][j-1]
 lookup={key(a['name']):a['id'] for a in assets}
 cards=[]
 for m in re.finditer(r'### (N\d{3})\. (.*?)\n\n\*\*Дата / окно:\*\* ([^\n]+)\n\n(.*?)\n\n\*Редактору, не в ленту\.\* (.*?)(?=\n<a id=|\n## |\Z)',news,re.S):

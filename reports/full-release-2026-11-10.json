@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-10",
+  "url": "https://roschupka.ru/ya-u-mami-investor/",
+  "game_sha256": "ddf326ae5f8ca62cf52dbe45e4eecfb673721e805524fb6596aa4decb2267df9",
+  "php_sha256": "d32ab87109046595b5cfb440d1ff579e9371e7812a73f5e6cb9ba78ac0271186",
+  "backup": "backups/slovo/release-20261110-all",
+  "editor": {
+    "local": true,
+    "github": false,
+    "site": false
+  },
+  "checks": {
+    "local_game_tests": "pass",
+    "release_game_tests": "pass",
+    "php_local_and_hosting": "pass",
+    "public_http_contract": "pass",
+    "public_html_exact_match": true,
+    "unchanged_previous_assets_and_previews": 41,
+    "browser_no_editing": true,
+    "browser_mobile_time": true,
+    "browser_console_errors": 0,
+    "balance_runs": 125,
+    "balance_quadrillion_runs": 0
+  },
+  "test_preview": "https://roschupka.ru/ya-u-mami-investor/share-preview/e62d0b5d6011cef93d4245361fe662fc.html",
+  "limitations": [
+    "Actual VK composer and Instagram story editor not tested.",
+    "System share availability depends on browser/device."
+  ]
+}

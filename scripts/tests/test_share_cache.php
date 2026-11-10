@@ -22,6 +22,7 @@ try {
     atomic_file($store.'/index.php',json_encode(['results'=>[$oldDigest=>['id'=>$oldId,'created'=>time()]],'limits'=>[]],JSON_THROW_ON_ERROR));
     publish_preview($r,$oldId,$png);
     $oldPaths=[$store.'/'.$oldId.'.php',$fixture.'/share-preview/'.$oldId.'.html',$fixture.'/share-preview/'.$oldId.'.png'];
+    foreach(['-vk.html','-vk.png','-story.png'] as $suffix)$oldPaths[]=$fixture.'/share-preview/'.$oldId.$suffix;
     $oldHashes=array_map(fn($p)=>hash_file('sha256',$p),$oldPaths);
 
     $id=save_result($r);check($id!==$oldId&&preg_match('/^[a-f0-9]{32}$/D',$id),'fresh result identity');
