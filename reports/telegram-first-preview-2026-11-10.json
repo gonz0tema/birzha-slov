@@ -1,0 +1,223 @@
+{
+  "date": "2026-11-10",
+  "purpose": "Diagnose first-paste Telegram Mac previews",
+  "cases": {
+    "case": {
+      "short_url": "https://rschpk.ru/ppiya",
+      "observations": {
+        "events": [
+          {
+            "time_moscow": "2026-11-10T22:10:43+03:00",
+            "file": "shorts/access_log",
+            "resource": "short",
+            "method": "GET",
+            "status": 301,
+            "bytes": null,
+            "client": "other"
+          },
+          {
+            "time_moscow": "2026-11-10T22:10:46+03:00",
+            "file": "access_log",
+            "resource": "page",
+            "method": "GET",
+            "status": 200,
+            "bytes": 3277,
+            "client": "other"
+          },
+          {
+            "time_moscow": "2026-11-10T22:11:54+03:00",
+            "file": "shorts/access_log",
+            "resource": "short",
+            "method": "GET",
+            "status": 301,
+            "bytes": null,
+            "client": "Telegram"
+          },
+          {
+            "time_moscow": "2026-11-10T22:12:54+03:00",
+            "file": "access_log",
+            "resource": "page",
+            "method": "GET",
+            "status": 200,
+            "bytes": 3277,
+            "client": "Telegram"
+          },
+          {
+            "time_moscow": "2026-11-10T22:12:54+03:00",
+            "file": "shorts/access_log",
+            "resource": "short",
+            "method": "GET",
+            "status": 301,
+            "bytes": null,
+            "client": "Telegram"
+          }
+        ],
+        "matching_errors": []
+      },
+      "user_observation": {
+        "first_paste": "No image after 20 seconds",
+        "later_repaste": "Image appeared immediately",
+        "untouched_after_60_seconds": "Not confirmed"
+      }
+    },
+    "timing-case": {
+      "short_url": "https://rschpk.ru/o88ju",
+      "observations": {
+        "events": [
+          {
+            "time_moscow": "2026-11-10T22:22:28+03:00",
+            "file": "shorts/access_log",
+            "resource": "short",
+            "method": "GET",
+            "status": 301,
+            "bytes": null,
+            "client": "other"
+          },
+          {
+            "time_moscow": "2026-11-10T22:22:29+03:00",
+            "file": "access_log",
+            "resource": "page",
+            "method": "GET",
+            "status": 200,
+            "bytes": 3277,
+            "client": "other"
+          },
+          {
+            "time_moscow": "2026-11-10T22:23:25+03:00",
+            "file": "shorts/access_log",
+            "resource": "short",
+            "method": "GET",
+            "status": 301,
+            "bytes": null,
+            "client": "Telegram"
+          },
+          {
+            "time_moscow": "2026-11-10T22:23:28+03:00",
+            "file": "access_log",
+            "resource": "page",
+            "method": "GET",
+            "status": 200,
+            "bytes": 3277,
+            "client": "Telegram"
+          }
+        ],
+        "matching_errors": []
+      },
+      "user_observation": {
+        "first_paste": "Image appeared automatically after approximately 10 seconds"
+      },
+      "server_timings": [
+        {
+          "started_utc": "2026-11-10T19:22:28Z",
+          "slug": "o88ju",
+          "client": "other",
+          "status": 301,
+          "ms": {
+            "plugin_loaded": 967.526,
+            "redirect_shorturl": 972.162,
+            "update_clicks": 976.266,
+            "pre_redirect": 985.157,
+            "shutdown": 985.21
+          }
+        },
+        {
+          "started_utc": "2026-11-10T19:23:25Z",
+          "slug": "o88ju",
+          "client": "Telegram",
+          "status": 301,
+          "ms": {
+            "plugin_loaded": 1848.961,
+            "redirect_shorturl": 1851.009,
+            "update_clicks": 2003.758,
+            "pre_redirect": 2023.285,
+            "shutdown": 2023.343
+          }
+        }
+      ]
+    },
+    "third-case": {
+      "short_url": "https://rschpk.ru/3rexu",
+      "observations": {
+        "events": [
+          {
+            "time_moscow": "2026-11-10T22:28:19+03:00",
+            "file": "shorts/access_log",
+            "resource": "short",
+            "method": "GET",
+            "status": 301,
+            "bytes": null,
+            "client": "other"
+          },
+          {
+            "time_moscow": "2026-11-10T22:28:20+03:00",
+            "file": "access_log",
+            "resource": "page",
+            "method": "GET",
+            "status": 200,
+            "bytes": 3277,
+            "client": "other"
+          },
+          {
+            "time_moscow": "2026-11-10T22:28:24+03:00",
+            "file": "shorts/access_log",
+            "resource": "short",
+            "method": "GET",
+            "status": 301,
+            "bytes": null,
+            "client": "Telegram"
+          },
+          {
+            "time_moscow": "2026-11-10T22:28:25+03:00",
+            "file": "access_log",
+            "resource": "page",
+            "method": "GET",
+            "status": 200,
+            "bytes": 3277,
+            "client": "Telegram"
+          }
+        ],
+        "matching_errors": []
+      },
+      "user_observation": {
+        "result": "User confirmed everything works after being asked to paste once and wait without re-pasting.",
+        "exact_duration_seconds": null
+      },
+      "preview_requests_by_agent": 0
+    }
+  },
+  "confirmed": [
+    "The first case has a 60-second gap between Telegram short-link and destination requests. HTTP responses were 301 and 200.",
+    "The second fresh Telegram preview succeeded without re-pasting in approximately 10 seconds.",
+    "The second Telegram request spent 2023.343 ms inside PHP; the destination page was requested approximately 3 seconds after the short-link request.",
+    "No matching errors were found for these card identifiers.",
+    "A second consecutive fresh-link test succeeded according to the user; exact loading time was not reported.",
+    "The third case has a 1-second gap between Telegram short-link and destination requests. This is not a measurement of full preview display latency."
+  ],
+  "limitations": [
+    "The initial case had no request-duration instrumentation. The 60-second gap does not identify whether the delay occurred at the origin, in transport, or within Telegram.",
+    "Static PNG requests are not visible in the available Apache log, including a successful diagnostic PNG control. No conclusion about Telegram image-request timing can be drawn from missing PNG rows.",
+    "Browser-like requests preceded Telegram requests; these cases were fresh to Telegram but were not untouched origin resources.",
+    "Two consecutive successful fresh-link tests do not establish reliability for all future links or prove the earlier failure fixed."
+  ],
+  "temporary_instrumentation": {
+    "scope": [
+      "p6w4c",
+      "o88ju"
+    ],
+    "collected": [
+      "UTC timestamp",
+      "test slug",
+      "client category",
+      "HTTP status",
+      "processing stage durations"
+    ],
+    "automatic_expiry_seconds": 1800,
+    "restoration": {
+      "restored": true,
+      "sha256": "f5b0a3bfb7bda91237d1066c789359498ec5220225cc7ff1ea7d5bf9478301dc",
+      "verified_utc": "2026-11-10T19:24:25.447874+00:00"
+    }
+  },
+  "production_behavior_changes": false,
+  "game_and_local_editor_changed": false
+}
