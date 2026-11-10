@@ -1,0 +1,4254 @@
+[
+  {
+    "name": "Тамагочи",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.2600001898247461,
+      "damped-trend": 0.27179966813243833,
+      "seasonal": 0.36413652494982435
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 127587.0
+      },
+      {
+        "month": "2026-11",
+        "price": 127587.0
+      },
+      {
+        "month": "2026-12",
+        "price": 127587.0
+      }
+    ]
+  },
+  {
+    "name": "Пейджер",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.4900117965992742,
+      "damped-trend": 0.49904826757029386,
+      "seasonal": 0.518787830685566
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 30013.0
+      },
+      {
+        "month": "2026-11",
+        "price": 30013.0
+      },
+      {
+        "month": "2026-12",
+        "price": 30013.0
+      }
+    ]
+  },
+  {
+    "name": "Титаник",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.2457109876170867,
+      "damped-trend": 0.2502817966974941,
+      "seasonal": 0.2880880120867171
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 620704.0
+      },
+      {
+        "month": "2026-11",
+        "price": 620704.0
+      },
+      {
+        "month": "2026-12",
+        "price": 620704.0
+      }
+    ]
+  },
+  {
+    "name": "Виндоус 98",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.4596995997926932,
+      "damped-trend": 0.4969951406219497,
+      "seasonal": 0.3890728379180857
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 54.26
+      },
+      {
+        "month": "2026-11",
+        "price": 50.87
+      },
+      {
+        "month": "2026-12",
+        "price": 65.0
+      }
+    ]
+  },
+  {
+    "name": "Проблема 2000",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.47843522810759787,
+      "damped-trend": 0.5728714227187988,
+      "seasonal": 0.2193357122755728
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 3503.31
+      },
+      {
+        "month": "2026-11",
+        "price": 4906.51
+      },
+      {
+        "month": "2026-12",
+        "price": 5399.52
+      }
+    ]
+  },
+  {
+    "name": "Матрица",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.23755129483143841,
+      "damped-trend": 0.24155277218550075,
+      "seasonal": 0.15532230635883726
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 3804224.8
+      },
+      {
+        "month": "2026-11",
+        "price": 3589930.27
+      },
+      {
+        "month": "2026-12",
+        "price": 3669351.05
+      }
+    ]
+  },
+  {
+    "name": "Аська",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.15079040634018073,
+      "damped-trend": 0.17689053853710018,
+      "seasonal": 0.10879360624273066
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 31428.53
+      },
+      {
+        "month": "2026-11",
+        "price": 29566.0
+      },
+      {
+        "month": "2026-12",
+        "price": 42580.73
+      }
+    ]
+  },
+  {
+    "name": "Симс",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.12798789412214404,
+      "damped-trend": 0.10726216057969828,
+      "seasonal": 0.06617694494141048
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 3105209.85
+      },
+      {
+        "month": "2026-11",
+        "price": 3096619.16
+      },
+      {
+        "month": "2026-12",
+        "price": 3043612.32
+      }
+    ]
+  },
+  {
+    "name": "Плейстейшен 2",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.3500759040241222,
+      "damped-trend": 0.3566126838257154,
+      "seasonal": 0.10447892364055954
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 34385.84
+      },
+      {
+        "month": "2026-11",
+        "price": 37385.99
+      },
+      {
+        "month": "2026-12",
+        "price": 40769.56
+      }
+    ]
+  },
+  {
+    "name": "Контр-Страйк",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.22236853517091815,
+      "damped-trend": 0.2385183933699455,
+      "seasonal": 0.11148717585770127
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 126706.76
+      },
+      {
+        "month": "2026-11",
+        "price": 128312.27
+      },
+      {
+        "month": "2026-12",
+        "price": 143013.65
+      }
+    ]
+  },
+  {
+    "name": "Алсу",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.22250029919845613,
+      "damped-trend": 0.2269586362770985,
+      "seasonal": 0.12042763886049351
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 458713.37
+      },
+      {
+        "month": "2026-11",
+        "price": 467284.23
+      },
+      {
+        "month": "2026-12",
+        "price": 559241.58
+      }
+    ]
+  },
+  {
+    "name": "Евровидение",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.41450654820590765,
+      "damped-trend": 0.4794807589631326,
+      "seasonal": 0.4115616252185697
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 210014.0
+      },
+      {
+        "month": "2026-11",
+        "price": 210014.0
+      },
+      {
+        "month": "2026-12",
+        "price": 210014.0
+      }
+    ]
+  },
+  {
+    "name": "Мп3",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.06215089979286082,
+      "damped-trend": 0.07063650754095815,
+      "seasonal": 0.05171800953059991
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 1772766.9
+      },
+      {
+        "month": "2026-11",
+        "price": 1723427.84
+      },
+      {
+        "month": "2026-12",
+        "price": 1756207.1
+      }
+    ]
+  },
+  {
+    "name": "Масяня",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.21557855216476074,
+      "damped-trend": 0.23185641098412418,
+      "seasonal": 0.13987781900743645
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 95411.77
+      },
+      {
+        "month": "2026-11",
+        "price": 91821.03
+      },
+      {
+        "month": "2026-12",
+        "price": 102692.38
+      }
+    ]
+  },
+  {
+    "name": "ЖЖ (Живой журнал)",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.0809796145030979,
+      "damped-trend": 0.08517439357799411,
+      "seasonal": 0.09783327043136775
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 322040.0
+      },
+      {
+        "month": "2026-11",
+        "price": 322040.0
+      },
+      {
+        "month": "2026-12",
+        "price": 322040.0
+      }
+    ]
+  },
+  {
+    "name": "Виндоус ХП",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.23240088062989878,
+      "damped-trend": 0.2334372994411091,
+      "seasonal": 0.27735507877380494
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 209.0
+      },
+      {
+        "month": "2026-11",
+        "price": 209.0
+      },
+      {
+        "month": "2026-12",
+        "price": 209.0
+      }
+    ]
+  },
+  {
+    "name": "Айпод",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.13064013637484803,
+      "damped-trend": 0.13309146375802708,
+      "seasonal": 0.0768408834960388
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 20469.42
+      },
+      {
+        "month": "2026-11",
+        "price": 20489.56
+      },
+      {
+        "month": "2026-12",
+        "price": 22784.67
+      }
+    ]
+  },
+  {
+    "name": "За стеклом",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.22034691325121736,
+      "damped-trend": 0.25434277157004376,
+      "seasonal": 0.20792578853845173
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 161070.61
+      },
+      {
+        "month": "2026-11",
+        "price": 177015.19
+      },
+      {
+        "month": "2026-12",
+        "price": 169552.42
+      }
+    ]
+  },
+  {
+    "name": "Последний герой",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.5193764395177134,
+      "damped-trend": 0.5464275952569113,
+      "seasonal": 0.5974936744953567
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 154821.0
+      },
+      {
+        "month": "2026-11",
+        "price": 154821.0
+      },
+      {
+        "month": "2026-12",
+        "price": 154821.0
+      }
+    ]
+  },
+  {
+    "name": "Фабрика звёзд",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.1987435613049419,
+      "damped-trend": 0.24371632728556072,
+      "seasonal": 0.1751289652805626
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 160006.6
+      },
+      {
+        "month": "2026-11",
+        "price": 174731.27
+      },
+      {
+        "month": "2026-12",
+        "price": 191742.32
+      }
+    ]
+  },
+  {
+    "name": "Гарри Поттер",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.4132168466974415,
+      "damped-trend": 0.4098116438652625,
+      "seasonal": 0.20534804203185006
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 4905524.82
+      },
+      {
+        "month": "2026-11",
+        "price": 5820030.4
+      },
+      {
+        "month": "2026-12",
+        "price": 8269817.02
+      }
+    ]
+  },
+  {
+    "name": "Флешмоб",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.2685898244782362,
+      "damped-trend": 0.32274225776405197,
+      "seasonal": 0.09846788575295432
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 246461.76
+      },
+      {
+        "month": "2026-11",
+        "price": 266022.74
+      },
+      {
+        "month": "2026-12",
+        "price": 350221.74
+      }
+    ]
+  },
+  {
+    "name": "Стим",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.19131957477181008,
+      "damped-trend": 0.18339420555947802,
+      "seasonal": 0.10575165839207439
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 7861785.01
+      },
+      {
+        "month": "2026-11",
+        "price": 7124769.0
+      },
+      {
+        "month": "2026-12",
+        "price": 8218922.79
+      }
+    ]
+  },
+  {
+    "name": "Морровинд",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.1435611589237478,
+      "damped-trend": 0.16241830669220064,
+      "seasonal": 0.06583822601375645
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 55115.91
+      },
+      {
+        "month": "2026-11",
+        "price": 56743.6
+      },
+      {
+        "month": "2026-12",
+        "price": 51270.76
+      }
+    ]
+  },
+  {
+    "name": "ГТА 3",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.30945823227186453,
+      "damped-trend": 0.2970174479121229,
+      "seasonal": 0.12305557636993943
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 104809.83
+      },
+      {
+        "month": "2026-11",
+        "price": 117907.68
+      },
+      {
+        "month": "2026-12",
+        "price": 137088.27
+      }
+    ]
+  },
+  {
+    "name": "Ворлд оф Варкрафт",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.14513044350002588,
+      "damped-trend": 0.14683211324805542,
+      "seasonal": 0.10769478317635278
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 23855.53
+      },
+      {
+        "month": "2026-11",
+        "price": 27665.65
+      },
+      {
+        "month": "2026-12",
+        "price": 25140.95
+      }
+    ]
+  },
+  {
+    "name": "Халф-Лайф 2",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.35211881619925584,
+      "damped-trend": 0.35610466607353675,
+      "seasonal": 0.21497232350279824
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 73566.47
+      },
+      {
+        "month": "2026-11",
+        "price": 96167.9
+      },
+      {
+        "month": "2026-12",
+        "price": 106027.22
+      }
+    ]
+  },
+  {
+    "name": "Тату",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.04538109965651329,
+      "damped-trend": 0.044780401885985845,
+      "seasonal": 0.03312686893363523
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 2790732.98
+      },
+      {
+        "month": "2026-11",
+        "price": 2806397.3
+      },
+      {
+        "month": "2026-12",
+        "price": 2568201.97
+      }
+    ]
+  },
+  {
+    "name": "Дом-2",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.1381594358453527,
+      "damped-trend": 0.1335565991437655,
+      "seasonal": 0.1578331783745151
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 5472623.0
+      },
+      {
+        "month": "2026-11",
+        "price": 5472623.0
+      },
+      {
+        "month": "2026-12",
+        "price": 5472623.0
+      }
+    ]
+  },
+  {
+    "name": "Ночной дозор",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.22714427772378662,
+      "damped-trend": 0.22072343954589663,
+      "seasonal": 0.12090911677081416
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 132464.45
+      },
+      {
+        "month": "2026-11",
+        "price": 143520.65
+      },
+      {
+        "month": "2026-12",
+        "price": 145789.49
+      }
+    ]
+  },
+  {
+    "name": "Ютуб",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.11907675640406329,
+      "damped-trend": 0.12555303140675353,
+      "seasonal": 0.10157665339885658
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 17846726.62
+      },
+      {
+        "month": "2026-11",
+        "price": 17862501.64
+      },
+      {
+        "month": "2026-12",
+        "price": 19509103.78
+      }
+    ]
+  },
+  {
+    "name": "Турецкий гамбит",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.19038998439766186,
+      "damped-trend": 0.20151294695157054,
+      "seasonal": 0.14496381642751338
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 34288.88
+      },
+      {
+        "month": "2026-11",
+        "price": 37172.04
+      },
+      {
+        "month": "2026-12",
+        "price": 37805.59
+      }
+    ]
+  },
+  {
+    "name": "АДСЛ",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.0872308175352842,
+      "damped-trend": 0.0850035637287934,
+      "seasonal": 0.08471869206696982
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 4025.0
+      },
+      {
+        "month": "2026-11",
+        "price": 4025.0
+      },
+      {
+        "month": "2026-12",
+        "price": 4025.0
+      }
+    ]
+  },
+  {
+    "name": "Превед",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.15707784839018002,
+      "damped-trend": 0.2037301583701472,
+      "seasonal": 0.1257641483597681
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 9956.11
+      },
+      {
+        "month": "2026-11",
+        "price": 9505.79
+      },
+      {
+        "month": "2026-12",
+        "price": 9742.22
+      }
+    ]
+  },
+  {
+    "name": "Ктулху",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.1802674709557246,
+      "damped-trend": 0.1855880949953836,
+      "seasonal": 0.07820618347397473
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 68432.84
+      },
+      {
+        "month": "2026-11",
+        "price": 69714.23
+      },
+      {
+        "month": "2026-12",
+        "price": 70760.62
+      }
+    ]
+  },
+  {
+    "name": "Упячка",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.11745398125661308,
+      "damped-trend": 0.1369968133582174,
+      "seasonal": 0.10762859769443868
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 3188.03
+      },
+      {
+        "month": "2026-11",
+        "price": 3353.88
+      },
+      {
+        "month": "2026-12",
+        "price": 2997.72
+      }
+    ]
+  },
+  {
+    "name": "ВКонтакте",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.05105767711113164,
+      "damped-trend": 0.05800597740162193,
+      "seasonal": 0.05383063340783003
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 8080347.0
+      },
+      {
+        "month": "2026-11",
+        "price": 8080347.0
+      },
+      {
+        "month": "2026-12",
+        "price": 8080347.0
+      }
+    ]
+  },
+  {
+    "name": "Одноклассники",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.06680809067177941,
+      "damped-trend": 0.07549291449611335,
+      "seasonal": 0.0647842922850932
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 12603282.0
+      },
+      {
+        "month": "2026-11",
+        "price": 12603282.0
+      },
+      {
+        "month": "2026-12",
+        "price": 12603282.0
+      }
+    ]
+  },
+  {
+    "name": "Айфон",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.04680016040144856,
+      "damped-trend": 0.07488013495914976,
+      "seasonal": 0.054190828758978606
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 28824313.0
+      },
+      {
+        "month": "2026-11",
+        "price": 28824313.0
+      },
+      {
+        "month": "2026-12",
+        "price": 28824313.0
+      }
+    ]
+  },
+  {
+    "name": "Плейстейшен 3",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.39890479035520376,
+      "damped-trend": 0.3980522260398989,
+      "seasonal": 0.06867414986853057
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 44306.41
+      },
+      {
+        "month": "2026-11",
+        "price": 51792.69
+      },
+      {
+        "month": "2026-12",
+        "price": 59206.02
+      }
+    ]
+  },
+  {
+    "name": "Роблокс",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.1621096810626486,
+      "damped-trend": 0.1369659677095834,
+      "seasonal": 0.09953878269753291
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 18339344.7
+      },
+      {
+        "month": "2026-11",
+        "price": 18058119.18
+      },
+      {
+        "month": "2026-12",
+        "price": 21037478.49
+      }
+    ]
+  },
+  {
+    "name": "Серебро",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.23377753742809448,
+      "damped-trend": 0.2507273699486109,
+      "seasonal": 0.069187135006846
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 2500727.04
+      },
+      {
+        "month": "2026-11",
+        "price": 2638278.5
+      },
+      {
+        "month": "2026-12",
+        "price": 2895296.29
+      }
+    ]
+  },
+  {
+    "name": "Дима Билан",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {
+      "last-value": 0.17944008251295115,
+      "damped-trend": 0.16316468623337788,
+      "seasonal": 0.213172969679107
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 429610.33
+      },
+      {
+        "month": "2026-11",
+        "price": 439458.03
+      },
+      {
+        "month": "2026-12",
+        "price": 444466.21
+      }
+    ]
+  },
+  {
+    "name": "Аршавин",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.24075438578975036,
+      "damped-trend": 0.2772666176225124,
+      "seasonal": 0.24296603780658743
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 200738.0
+      },
+      {
+        "month": "2026-11",
+        "price": 200738.0
+      },
+      {
+        "month": "2026-12",
+        "price": 200738.0
+      }
+    ]
+  },
+  {
+    "name": "Гус Хиддинк",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.4402985951143814,
+      "damped-trend": 0.47952276525606735,
+      "seasonal": 0.44669225883961433
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 1201.0
+      },
+      {
+        "month": "2026-11",
+        "price": 1201.0
+      },
+      {
+        "month": "2026-12",
+        "price": 1201.0
+      }
+    ]
+  },
+  {
+    "name": "ГТА 4",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.2046445431945778,
+      "damped-trend": 0.20145928846607286,
+      "seasonal": 0.12744532893771687
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 428570.64
+      },
+      {
+        "month": "2026-11",
+        "price": 487406.86
+      },
+      {
+        "month": "2026-12",
+        "price": 501128.98
+      }
+    ]
+  },
+  {
+    "name": "Симс 3",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.10626100535157022,
+      "damped-trend": 0.09559222460855303,
+      "seasonal": 0.06668465208022523
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 221376.67
+      },
+      {
+        "month": "2026-11",
+        "price": 230230.24
+      },
+      {
+        "month": "2026-12",
+        "price": 208376.22
+      }
+    ]
+  },
+  {
+    "name": "ЕГЭ",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.1088216192211989,
+      "damped-trend": 0.255804501646628,
+      "seasonal": 0.06979940660608104
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 14730637.78
+      },
+      {
+        "month": "2026-11",
+        "price": 14223019.7
+      },
+      {
+        "month": "2026-12",
+        "price": 14589015.36
+      }
+    ]
+  },
+  {
+    "name": "Свиной грипп",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.713973182112525,
+      "damped-trend": 0.704927446911566,
+      "seasonal": 0.7186847319359365
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 7769.0
+      },
+      {
+        "month": "2026-11",
+        "price": 7769.0
+      },
+      {
+        "month": "2026-12",
+        "price": 7769.0
+      }
+    ]
+  },
+  {
+    "name": "Лига легенд",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.2611667098712313,
+      "damped-trend": 0.26987155133727164,
+      "seasonal": 0.24214441939129075
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 170286.93
+      },
+      {
+        "month": "2026-11",
+        "price": 191379.56
+      },
+      {
+        "month": "2026-12",
+        "price": 159789.68
+      }
+    ]
+  },
+  {
+    "name": "Айпад",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.12572928529280972,
+      "damped-trend": 0.09567810467098847,
+      "seasonal": 0.07097350705402306
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 1023369.24
+      },
+      {
+        "month": "2026-11",
+        "price": 1070419.43
+      },
+      {
+        "month": "2026-12",
+        "price": 1154866.58
+      }
+    ]
+  },
+  {
+    "name": "Энгри Бёрдс",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.21630393017667607,
+      "damped-trend": 0.23372206624412217,
+      "seasonal": 0.1862339946334884
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 21921.93
+      },
+      {
+        "month": "2026-11",
+        "price": 25363.11
+      },
+      {
+        "month": "2026-12",
+        "price": 26861.0
+      }
+    ]
+  },
+  {
+    "name": "Трололо",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.09118262974737801,
+      "damped-trend": 0.09138434362890083,
+      "seasonal": 0.08954735282891318
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 7051.0
+      },
+      {
+        "month": "2026-11",
+        "price": 7051.0
+      },
+      {
+        "month": "2026-12",
+        "price": 7051.0
+      }
+    ]
+  },
+  {
+    "name": "Президент.рф",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.4125815062149305,
+      "damped-trend": 0.5108592902972209,
+      "seasonal": 0.17417681257595774
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 777595.94
+      },
+      {
+        "month": "2026-11",
+        "price": 1003979.01
+      },
+      {
+        "month": "2026-12",
+        "price": 1367899.09
+      }
+    ]
+  },
+  {
+    "name": "Фейсбук",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.088973937564451,
+      "damped-trend": 0.11143239207564486,
+      "seasonal": 0.06331262859840453
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 203568.98
+      },
+      {
+        "month": "2026-11",
+        "price": 199209.72
+      },
+      {
+        "month": "2026-12",
+        "price": 196274.45
+      }
+    ]
+  },
+  {
+    "name": "Чатрулетка",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {
+      "last-value": 0.13165418546408095,
+      "damped-trend": 0.11962301585887625,
+      "seasonal": 0.14040912796990027
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 6568.62
+      },
+      {
+        "month": "2026-11",
+        "price": 6714.66
+      },
+      {
+        "month": "2026-12",
+        "price": 6788.9
+      }
+    ]
+  },
+  {
+    "name": "Твиттер",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.12836515222802572,
+      "damped-trend": 0.14940500382209743,
+      "seasonal": 0.08775758054082286
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 186311.37
+      },
+      {
+        "month": "2026-11",
+        "price": 197479.93
+      },
+      {
+        "month": "2026-12",
+        "price": 181184.43
+      }
+    ]
+  },
+  {
+    "name": "Авито",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.054879529650027854,
+      "damped-trend": 0.057537367204990565,
+      "seasonal": 0.05299458794520882
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 44213141.0
+      },
+      {
+        "month": "2026-11",
+        "price": 44213141.0
+      },
+      {
+        "month": "2026-12",
+        "price": 44213141.0
+      }
+    ]
+  },
+  {
+    "name": "Олимпиада",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.3599695164243101,
+      "damped-trend": 0.3599180187243845,
+      "seasonal": 0.1674222883768818
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 15567687.7
+      },
+      {
+        "month": "2026-11",
+        "price": 9003773.18
+      },
+      {
+        "month": "2026-12",
+        "price": 5662397.94
+      }
+    ]
+  },
+  {
+    "name": "+100500",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.17198308152501426,
+      "damped-trend": 0.19548143187363934,
+      "seasonal": 0.15369306187547094
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 60368.74
+      },
+      {
+        "month": "2026-11",
+        "price": 66425.26
+      },
+      {
+        "month": "2026-12",
+        "price": 74722.95
+      }
+    ]
+  },
+  {
+    "name": "Биглион",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.1366430804810771,
+      "damped-trend": 0.13421511265171823,
+      "seasonal": 0.11547953472436609
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 157359.54
+      },
+      {
+        "month": "2026-11",
+        "price": 144559.79
+      },
+      {
+        "month": "2026-12",
+        "price": 110830.5
+      }
+    ]
+  },
+  {
+    "name": "Майнкрафт",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.2658377835421993,
+      "damped-trend": 0.25516455594030346,
+      "seasonal": 0.07528093111782277
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 27258588.36
+      },
+      {
+        "month": "2026-11",
+        "price": 29400573.13
+      },
+      {
+        "month": "2026-12",
+        "price": 32733463.27
+      }
+    ]
+  },
+  {
+    "name": "Твич",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.19281475393163572,
+      "damped-trend": 0.1857574929093079,
+      "seasonal": 0.13269205840518697
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 3679420.23
+      },
+      {
+        "month": "2026-11",
+        "price": 4167660.01
+      },
+      {
+        "month": "2026-12",
+        "price": 5025533.77
+      }
+    ]
+  },
+  {
+    "name": "Гангнам стайл",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.18155175052588074,
+      "damped-trend": 0.2022236922670864,
+      "seasonal": 0.09084480249915447
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 5612.92
+      },
+      {
+        "month": "2026-11",
+        "price": 5375.87
+      },
+      {
+        "month": "2026-12",
+        "price": 6897.82
+      }
+    ]
+  },
+  {
+    "name": "Бурановские бабушки",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.25972358967068265,
+      "damped-trend": 0.2799403803822663,
+      "seasonal": 0.23209703200738205
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 36621.84
+      },
+      {
+        "month": "2026-11",
+        "price": 37324.71
+      },
+      {
+        "month": "2026-12",
+        "price": 54620.09
+      }
+    ]
+  },
+  {
+    "name": "Телеграм",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.13622599551972459,
+      "damped-trend": 0.12886016303119982,
+      "seasonal": 0.07621582056766263
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 4665354.76
+      },
+      {
+        "month": "2026-11",
+        "price": 4444237.26
+      },
+      {
+        "month": "2026-12",
+        "price": 5030964.16
+      }
+    ]
+  },
+  {
+    "name": "Дота 2",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.25045207628054594,
+      "damped-trend": 0.261916649851175,
+      "seasonal": 0.3293613489940618
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 1699522.0
+      },
+      {
+        "month": "2026-11",
+        "price": 1699522.0
+      },
+      {
+        "month": "2026-12",
+        "price": 1699522.0
+      }
+    ]
+  },
+  {
+    "name": "ГТА 5",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.20877124023986865,
+      "damped-trend": 0.1932125968715929,
+      "seasonal": 0.06356091016639305
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 3447868.4
+      },
+      {
+        "month": "2026-11",
+        "price": 3722661.85
+      },
+      {
+        "month": "2026-12",
+        "price": 4422107.58
+      }
+    ]
+  },
+  {
+    "name": "Плейстейшен 4",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.3868032576344072,
+      "damped-trend": 0.36915437803236895,
+      "seasonal": 0.0963241150796072
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 163341.75
+      },
+      {
+        "month": "2026-11",
+        "price": 186056.93
+      },
+      {
+        "month": "2026-12",
+        "price": 228549.23
+      }
+    ]
+  },
+  {
+    "name": "Челябинский метеорит",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.16293514116552638,
+      "damped-trend": 0.1836589368106372,
+      "seasonal": 0.1888661896551008
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 10220.0
+      },
+      {
+        "month": "2026-11",
+        "price": 10220.0
+      },
+      {
+        "month": "2026-12",
+        "price": 10220.0
+      }
+    ]
+  },
+  {
+    "name": "Гарлем шейк",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.2102817410491699,
+      "damped-trend": 0.21237655850297113,
+      "seasonal": 0.17072835403171668
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 560.28
+      },
+      {
+        "month": "2026-11",
+        "price": 654.28
+      },
+      {
+        "month": "2026-12",
+        "price": 661.89
+      }
+    ]
+  },
+  {
+    "name": "Биткоин",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.34946369268555383,
+      "damped-trend": 0.39314022232748685,
+      "seasonal": 0.259205187528528
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 1047371.24
+      },
+      {
+        "month": "2026-11",
+        "price": 1239217.1
+      },
+      {
+        "month": "2026-12",
+        "price": 1347463.57
+      }
+    ]
+  },
+  {
+    "name": "Сочи",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.29432424782340194,
+      "damped-trend": 0.33160939573055725,
+      "seasonal": 0.08867177383459338
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 11307245.29
+      },
+      {
+        "month": "2026-11",
+        "price": 9913577.53
+      },
+      {
+        "month": "2026-12",
+        "price": 8293396.42
+      }
+    ]
+  },
+  {
+    "name": "Кончита Вурст",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.22731874297080357,
+      "damped-trend": 0.2808509438923728,
+      "seasonal": 0.15393045848094042
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 9265.99
+      },
+      {
+        "month": "2026-11",
+        "price": 11021.02
+      },
+      {
+        "month": "2026-12",
+        "price": 11302.85
+      }
+    ]
+  },
+  {
+    "name": "Айс бакет челлендж",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.3278571083284752,
+      "damped-trend": 0.35454570553314757,
+      "seasonal": 0.2709862552089828
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 103.71
+      },
+      {
+        "month": "2026-11",
+        "price": 127.54
+      },
+      {
+        "month": "2026-12",
+        "price": 146.14
+      }
+    ]
+  },
+  {
+    "name": "Игра престолов",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.1603251633322093,
+      "damped-trend": 0.22084589046141054,
+      "seasonal": 0.181665299107612
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 2019803.0
+      },
+      {
+        "month": "2026-11",
+        "price": 2019803.0
+      },
+      {
+        "month": "2026-12",
+        "price": 2019803.0
+      }
+    ]
+  },
+  {
+    "name": "Как приручить дракона",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.23759484251486945,
+      "damped-trend": 0.2596345374495969,
+      "seasonal": 0.18874953884947712
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 552295.89
+      },
+      {
+        "month": "2026-11",
+        "price": 520326.88
+      },
+      {
+        "month": "2026-12",
+        "price": 654254.54
+      }
+    ]
+  },
+  {
+    "name": "Малефисента",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.29549491232671377,
+      "damped-trend": 0.3146795096783439,
+      "seasonal": 0.4417240386487869
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 126649.0
+      },
+      {
+        "month": "2026-11",
+        "price": 126649.0
+      },
+      {
+        "month": "2026-12",
+        "price": 126649.0
+      }
+    ]
+  },
+  {
+    "name": "Волк с Уолл-стрит",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.12260143695976063,
+      "damped-trend": 0.13051412700480797,
+      "seasonal": 0.11406236313124297
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 174752.08
+      },
+      {
+        "month": "2026-11",
+        "price": 203295.93
+      },
+      {
+        "month": "2026-12",
+        "price": 179061.57
+      }
+    ]
+  },
+  {
+    "name": "Чемпионат мира по хоккею",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.5554148026497938,
+      "damped-trend": 0.6690034580048978,
+      "seasonal": 0.4430956991641495
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 21700.02
+      },
+      {
+        "month": "2026-11",
+        "price": 22297.04
+      },
+      {
+        "month": "2026-12",
+        "price": 46446.45
+      }
+    ]
+  },
+  {
+    "name": "Карл",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.1437474468979838,
+      "damped-trend": 0.14948209807387905,
+      "seasonal": 0.1368927284966405
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 2623529.0
+      },
+      {
+        "month": "2026-11",
+        "price": 2623529.0
+      },
+      {
+        "month": "2026-12",
+        "price": 2623529.0
+      }
+    ]
+  },
+  {
+    "name": "Ничоси",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.108473434737305,
+      "damped-trend": 0.11902534103809674,
+      "seasonal": 0.12788116327617188
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 3439.0
+      },
+      {
+        "month": "2026-11",
+        "price": 3439.0
+      },
+      {
+        "month": "2026-12",
+        "price": 3439.0
+      }
+    ]
+  },
+  {
+    "name": "Третье сентября",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 1.6614707262418809,
+      "damped-trend": 1.7050781774081798,
+      "seasonal": 0.21763701394703494
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 28555.03
+      },
+      {
+        "month": "2026-11",
+        "price": 19762.25
+      },
+      {
+        "month": "2026-12",
+        "price": 18366.26
+      }
+    ]
+  },
+  {
+    "name": "Гарольд, скрывающий боль",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.13245288926258858,
+      "damped-trend": 0.14941367209451367,
+      "seasonal": 0.15921853170123842
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 1886.0
+      },
+      {
+        "month": "2026-11",
+        "price": 1886.0
+      },
+      {
+        "month": "2026-12",
+        "price": 1886.0
+      }
+    ]
+  },
+  {
+    "name": "Пепе",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.17509235561318576,
+      "damped-trend": 0.18899043717318909,
+      "seasonal": 0.1482496167323558
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 132090.77
+      },
+      {
+        "month": "2026-11",
+        "price": 141388.28
+      },
+      {
+        "month": "2026-12",
+        "price": 156216.56
+      }
+    ]
+  },
+  {
+    "name": "Сине-чёрное платье",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.27697045404135995,
+      "damped-trend": 0.2906961536574883,
+      "seasonal": 0.37206806279110677
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 9076.0
+      },
+      {
+        "month": "2026-11",
+        "price": 9076.0
+      },
+      {
+        "month": "2026-12",
+        "price": 9076.0
+      }
+    ]
+  },
+  {
+    "name": "Дискорд",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.1982425907939186,
+      "damped-trend": 0.18794807624274823,
+      "seasonal": 0.1439759328330133
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 3403193.42
+      },
+      {
+        "month": "2026-11",
+        "price": 2795754.78
+      },
+      {
+        "month": "2026-12",
+        "price": 3470398.91
+      }
+    ]
+  },
+  {
+    "name": "Крафтовый",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.17532231548780702,
+      "damped-trend": 0.17182447592525169,
+      "seasonal": 0.05436416255815929
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 106893.6
+      },
+      {
+        "month": "2026-11",
+        "price": 111611.34
+      },
+      {
+        "month": "2026-12",
+        "price": 135037.12
+      }
+    ]
+  },
+  {
+    "name": "Покемон Го",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.18501085980209409,
+      "damped-trend": 0.21086852019690747,
+      "seasonal": 0.15065779041221003
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 9364.72
+      },
+      {
+        "month": "2026-11",
+        "price": 9963.52
+      },
+      {
+        "month": "2026-12",
+        "price": 8370.24
+      }
+    ]
+  },
+  {
+    "name": "Вейп",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.1015746098746548,
+      "damped-trend": 0.1067033825427852,
+      "seasonal": 0.09129727122660035
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 1040005.91
+      },
+      {
+        "month": "2026-11",
+        "price": 990882.45
+      },
+      {
+        "month": "2026-12",
+        "price": 840423.08
+      }
+    ]
+  },
+  {
+    "name": "Дратути",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.11328752203797418,
+      "damped-trend": 0.12181372977304349,
+      "seasonal": 0.08110575114796334
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 3115.45
+      },
+      {
+        "month": "2026-11",
+        "price": 3031.91
+      },
+      {
+        "month": "2026-12",
+        "price": 3111.36
+      }
+    ]
+  },
+  {
+    "name": "Патимейкер",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.1698977157828869,
+      "damped-trend": 0.21921797794922612,
+      "seasonal": 0.16010142978976438
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 13319.76
+      },
+      {
+        "month": "2026-11",
+        "price": 12698.84
+      },
+      {
+        "month": "2026-12",
+        "price": 13269.47
+      }
+    ]
+  },
+  {
+    "name": "Рофл",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.10262102553873198,
+      "damped-trend": 0.11793729809915023,
+      "seasonal": 0.06919849087568858
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 40599.46
+      },
+      {
+        "month": "2026-11",
+        "price": 40528.01
+      },
+      {
+        "month": "2026-12",
+        "price": 39884.54
+      }
+    ]
+  },
+  {
+    "name": "Сергей Лазарев",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.2350375551647519,
+      "damped-trend": 0.23464446291485194,
+      "seasonal": 0.1786155075998547
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 564337.27
+      },
+      {
+        "month": "2026-11",
+        "price": 622418.07
+      },
+      {
+        "month": "2026-12",
+        "price": 745203.67
+      }
+    ]
+  },
+  {
+    "name": "Джамала",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.15140050436219651,
+      "damped-trend": 0.17053324255769173,
+      "seasonal": 0.14091258918722316
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 43344.26
+      },
+      {
+        "month": "2026-11",
+        "price": 45663.75
+      },
+      {
+        "month": "2026-12",
+        "price": 45586.34
+      }
+    ]
+  },
+  {
+    "name": "Спиннер",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.18577192278519983,
+      "damped-trend": 0.22135874385266327,
+      "seasonal": 0.18347890058776067
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 94728.0
+      },
+      {
+        "month": "2026-11",
+        "price": 94728.0
+      },
+      {
+        "month": "2026-12",
+        "price": 94728.0
+      }
+    ]
+  },
+  {
+    "name": "Ждун",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.1299756296243133,
+      "damped-trend": 0.1641678122908231,
+      "seasonal": 0.0901003744083142
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 113737.64
+      },
+      {
+        "month": "2026-11",
+        "price": 101725.98
+      },
+      {
+        "month": "2026-12",
+        "price": 101180.49
+      }
+    ]
+  },
+  {
+    "name": "Это фиаско, братан",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.1494222630123807,
+      "damped-trend": 0.1607486404504569,
+      "seasonal": 0.10722075853410605
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 2881.3
+      },
+      {
+        "month": "2026-11",
+        "price": 3138.18
+      },
+      {
+        "month": "2026-12",
+        "price": 3449.28
+      }
+    ]
+  },
+  {
+    "name": "На донышке",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.2468256051606413,
+      "damped-trend": 0.2797319656925514,
+      "seasonal": 0.18467847157672573
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 19446.41
+      },
+      {
+        "month": "2026-11",
+        "price": 20623.63
+      },
+      {
+        "month": "2026-12",
+        "price": 19854.15
+      }
+    ]
+  },
+  {
+    "name": "Вжух",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.31983831186208,
+      "damped-trend": 0.3562126317749568,
+      "seasonal": 0.3578754890380798
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 63423.0
+      },
+      {
+        "month": "2026-11",
+        "price": 63423.0
+      },
+      {
+        "month": "2026-12",
+        "price": 63423.0
+      }
+    ]
+  },
+  {
+    "name": "Эщкере",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.3209931692654496,
+      "damped-trend": 0.3261274407901562,
+      "seasonal": 0.3357460794901732
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 7483.0
+      },
+      {
+        "month": "2026-11",
+        "price": 7483.0
+      },
+      {
+        "month": "2026-12",
+        "price": 7483.0
+      }
+    ]
+  },
+  {
+    "name": "Фортнайт",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.44314112354886637,
+      "damped-trend": 0.44812619626309463,
+      "seasonal": 0.34621417806779425
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 842290.09
+      },
+      {
+        "month": "2026-11",
+        "price": 1358756.68
+      },
+      {
+        "month": "2026-12",
+        "price": 1576948.46
+      }
+    ]
+  },
+  {
+    "name": "Нинтендо Свитч",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.33795834385147006,
+      "damped-trend": 0.33243271233905414,
+      "seasonal": 0.1149370208731794
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 402431.17
+      },
+      {
+        "month": "2026-11",
+        "price": 465418.31
+      },
+      {
+        "month": "2026-12",
+        "price": 614791.68
+      }
+    ]
+  },
+  {
+    "name": "Кубок конфедераций",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.2831514774978645,
+      "damped-trend": 0.35318850567192916,
+      "seasonal": 0.32695564530900834
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 3018.0
+      },
+      {
+        "month": "2026-11",
+        "price": 3018.0
+      },
+      {
+        "month": "2026-12",
+        "price": 3018.0
+      }
+    ]
+  },
+  {
+    "name": "Слайм",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.13082702793940765,
+      "damped-trend": 0.1358157603133829,
+      "seasonal": 0.13477691249826879
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 735235.0
+      },
+      {
+        "month": "2026-11",
+        "price": 735235.0
+      },
+      {
+        "month": "2026-12",
+        "price": 735235.0
+      }
+    ]
+  },
+  {
+    "name": "Сквиши",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.3137202159520386,
+      "damped-trend": 0.3022096913806998,
+      "seasonal": 0.2040621658903682
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 1790317.65
+      },
+      {
+        "month": "2026-11",
+        "price": 1847743.88
+      },
+      {
+        "month": "2026-12",
+        "price": 1921141.5
+      }
+    ]
+  },
+  {
+    "name": "Кринж",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.15766483246323706,
+      "damped-trend": 0.1516717284967114,
+      "seasonal": 0.16036921495502884
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 117770.0
+      },
+      {
+        "month": "2026-11",
+        "price": 117770.0
+      },
+      {
+        "month": "2026-12",
+        "price": 117770.0
+      }
+    ]
+  },
+  {
+    "name": "Чемпионат мира по футболу (ЧМ)",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.5563372180205596,
+      "damped-trend": 0.5833252193917838,
+      "seasonal": 0.482389418702408
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 196706.71
+      },
+      {
+        "month": "2026-11",
+        "price": 230235.19
+      },
+      {
+        "month": "2026-12",
+        "price": 196972.63
+      }
+    ]
+  },
+  {
+    "name": "Акинфеев",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.20122496836900486,
+      "damped-trend": 0.23555465799759936,
+      "seasonal": 0.14602056701465438
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 52520.35
+      },
+      {
+        "month": "2026-11",
+        "price": 64055.09
+      },
+      {
+        "month": "2026-12",
+        "price": 45440.41
+      }
+    ]
+  },
+  {
+    "name": "Дзюба",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.2682195477804247,
+      "damped-trend": 0.2681095136339688,
+      "seasonal": 0.3838639582482002
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 133754.0
+      },
+      {
+        "month": "2026-11",
+        "price": 133754.0
+      },
+      {
+        "month": "2026-12",
+        "price": 133754.0
+      }
+    ]
+  },
+  {
+    "name": "Головин",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.1415134607479976,
+      "damped-trend": 0.15686062856620953,
+      "seasonal": 0.08178056053608473
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 385706.72
+      },
+      {
+        "month": "2026-11",
+        "price": 414156.4
+      },
+      {
+        "month": "2026-12",
+        "price": 390354.33
+      }
+    ]
+  },
+  {
+    "name": "Хабиб",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.21756405495944706,
+      "damped-trend": 0.22411078018037722,
+      "seasonal": 0.3474534214768423
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 381475.0
+      },
+      {
+        "month": "2026-11",
+        "price": 381475.0
+      },
+      {
+        "month": "2026-12",
+        "price": 381475.0
+      }
+    ]
+  },
+  {
+    "name": "Сын маминой подруги",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.2999468693661587,
+      "damped-trend": 0.30590869301788354,
+      "seasonal": 0.29750899988056556
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 51263.0
+      },
+      {
+        "month": "2026-11",
+        "price": 51263.0
+      },
+      {
+        "month": "2026-12",
+        "price": 51263.0
+      }
+    ]
+  },
+  {
+    "name": "Чернобыль",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.18709903858574412,
+      "damped-trend": 0.22891403903516705,
+      "seasonal": 0.1685294223570533
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 1478760.41
+      },
+      {
+        "month": "2026-11",
+        "price": 1653943.72
+      },
+      {
+        "month": "2026-12",
+        "price": 1501026.8
+      }
+    ]
+  },
+  {
+    "name": "Фонк",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {
+      "last-value": 0.15624698408965546,
+      "damped-trend": 0.12996995315038257,
+      "seasonal": 0.14793422269688075
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 861507.16
+      },
+      {
+        "month": "2026-11",
+        "price": 855133.18
+      },
+      {
+        "month": "2026-12",
+        "price": 851963.89
+      }
+    ]
+  },
+  {
+    "name": "Глэмпинг",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.2123894292303518,
+      "damped-trend": 0.3170056825878954,
+      "seasonal": 0.09930354147133261
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 302043.41
+      },
+      {
+        "month": "2026-11",
+        "price": 253831.11
+      },
+      {
+        "month": "2026-12",
+        "price": 197319.77
+      }
+    ]
+  },
+  {
+    "name": "Симп",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.15856543235799275,
+      "damped-trend": 0.16768070060548926,
+      "seasonal": 0.13715960435620558
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 38008.16
+      },
+      {
+        "month": "2026-11",
+        "price": 43392.76
+      },
+      {
+        "month": "2026-12",
+        "price": 47548.84
+      }
+    ]
+  },
+  {
+    "name": "Фудпорн",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.29214462162280835,
+      "damped-trend": 0.2970081649718273,
+      "seasonal": 0.32438336577393406
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 118.0
+      },
+      {
+        "month": "2026-11",
+        "price": 118.0
+      },
+      {
+        "month": "2026-12",
+        "price": 118.0
+      }
+    ]
+  },
+  {
+    "name": "Коронавирус",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {
+      "last-value": 0.2930117760887116,
+      "damped-trend": 0.26300371241619375,
+      "seasonal": 0.27163212856546415
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 185668.19
+      },
+      {
+        "month": "2026-11",
+        "price": 182487.43
+      },
+      {
+        "month": "2026-12",
+        "price": 180917.54
+      }
+    ]
+  },
+  {
+    "name": "Самоизоляция",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.5440902628689379,
+      "damped-trend": 0.58130713157404,
+      "seasonal": 0.5521609634660897
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 6789.0
+      },
+      {
+        "month": "2026-11",
+        "price": 6789.0
+      },
+      {
+        "month": "2026-12",
+        "price": 6789.0
+      }
+    ]
+  },
+  {
+    "name": "Локдаун",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.28493686677907465,
+      "damped-trend": 0.3023060410915712,
+      "seasonal": 0.733822677060513
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 15818.0
+      },
+      {
+        "month": "2026-11",
+        "price": 15818.0
+      },
+      {
+        "month": "2026-12",
+        "price": 15818.0
+      }
+    ]
+  },
+  {
+    "name": "Маска",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.1880705957493321,
+      "damped-trend": 0.2408321530051131,
+      "seasonal": 0.08001694611354249
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 5476802.82
+      },
+      {
+        "month": "2026-11",
+        "price": 5297582.97
+      },
+      {
+        "month": "2026-12",
+        "price": 5767950.19
+      }
+    ]
+  },
+  {
+    "name": "Антисептик",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.2465854175524001,
+      "damped-trend": 0.22706695822321066,
+      "seasonal": 0.1862567458725748
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 369941.99
+      },
+      {
+        "month": "2026-11",
+        "price": 311815.49
+      },
+      {
+        "month": "2026-12",
+        "price": 292570.22
+      }
+    ]
+  },
+  {
+    "name": "Зум",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.13459553071639963,
+      "damped-trend": 0.15842798593880386,
+      "seasonal": 0.16544956038210126
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 653038.0
+      },
+      {
+        "month": "2026-11",
+        "price": 653038.0
+      },
+      {
+        "month": "2026-12",
+        "price": 653038.0
+      }
+    ]
+  },
+  {
+    "name": "Облако",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.1461663337049955,
+      "damped-trend": 0.15548273871715484,
+      "seasonal": 0.06071993367385408
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 2818109.95
+      },
+      {
+        "month": "2026-11",
+        "price": 2943248.2
+      },
+      {
+        "month": "2026-12",
+        "price": 2792373.41
+      }
+    ]
+  },
+  {
+    "name": "Амонг Ас",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.201225139071039,
+      "damped-trend": 0.20814794984099255,
+      "seasonal": 0.15693087191578026
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 336264.8
+      },
+      {
+        "month": "2026-11",
+        "price": 313036.11
+      },
+      {
+        "month": "2026-12",
+        "price": 370013.67
+      }
+    ]
+  },
+  {
+    "name": "Геншин",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.10262181024626899,
+      "damped-trend": 0.10749734454352385,
+      "seasonal": 0.11893096091411841
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 6329757.0
+      },
+      {
+        "month": "2026-11",
+        "price": 6329757.0
+      },
+      {
+        "month": "2026-12",
+        "price": 6329757.0
+      }
+    ]
+  },
+  {
+    "name": "Плейстейшен 5",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.47050314518229797,
+      "damped-trend": 0.44455862329787976,
+      "seasonal": 0.12711674847282947
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 342837.9
+      },
+      {
+        "month": "2026-11",
+        "price": 423803.64
+      },
+      {
+        "month": "2026-12",
+        "price": 572043.11
+      }
+    ]
+  },
+  {
+    "name": "Ход королевы",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.21676596894190597,
+      "damped-trend": 0.23599925346152906,
+      "seasonal": 0.23868265632532126
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 77075.0
+      },
+      {
+        "month": "2026-11",
+        "price": 77075.0
+      },
+      {
+        "month": "2026-12",
+        "price": 77075.0
+      }
+    ]
+  },
+  {
+    "name": "Литл Биг",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.2964672566954163,
+      "damped-trend": 0.32231854176119473,
+      "seasonal": 0.3369373547290087
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 89842.0
+      },
+      {
+        "month": "2026-11",
+        "price": 89842.0
+      },
+      {
+        "month": "2026-12",
+        "price": 89842.0
+      }
+    ]
+  },
+  {
+    "name": "Поп-ит",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.11684346206551632,
+      "damped-trend": 0.14711660187423606,
+      "seasonal": 0.11917162575274612
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 26592.0
+      },
+      {
+        "month": "2026-11",
+        "price": 26592.0
+      },
+      {
+        "month": "2026-12",
+        "price": 26592.0
+      }
+    ]
+  },
+  {
+    "name": "Симпл-димпл",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {
+      "last-value": 0.21668810258624005,
+      "damped-trend": 0.19640959370020836,
+      "seasonal": 0.24245597100856525
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 19677.94
+      },
+      {
+        "month": "2026-11",
+        "price": 20110.25
+      },
+      {
+        "month": "2026-12",
+        "price": 20329.95
+      }
+    ]
+  },
+  {
+    "name": "Клабхаус",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.11385350197265313,
+      "damped-trend": 0.13160809108781835,
+      "seasonal": 0.10297350524311492
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 2195.91
+      },
+      {
+        "month": "2026-11",
+        "price": 2338.24
+      },
+      {
+        "month": "2026-12",
+        "price": 2381.57
+      }
+    ]
+  },
+  {
+    "name": "НФТ",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {
+      "last-value": 0.31324439758203193,
+      "damped-trend": 0.28212990262750437,
+      "seasonal": 0.3882750914975243
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 85938.87
+      },
+      {
+        "month": "2026-11",
+        "price": 87484.53
+      },
+      {
+        "month": "2026-12",
+        "price": 88267.75
+      }
+    ]
+  },
+  {
+    "name": "Рыбов",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.21779132936042403,
+      "damped-trend": 0.2086649693520762,
+      "seasonal": 0.33933585410169576
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 13547.0
+      },
+      {
+        "month": "2026-11",
+        "price": 13547.0
+      },
+      {
+        "month": "2026-12",
+        "price": 13547.0
+      }
+    ]
+  },
+  {
+    "name": "Удивлённый Багз Банни",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.35880131988399727,
+      "damped-trend": 0.37816912858793805,
+      "seasonal": 0.44816541028114915
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 37.0
+      },
+      {
+        "month": "2026-11",
+        "price": 37.0
+      },
+      {
+        "month": "2026-12",
+        "price": 37.0
+      }
+    ]
+  },
+  {
+    "name": "О, повезло, повезло",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.5668558481761289,
+      "damped-trend": 0.5658863185777881,
+      "seasonal": 0.40309115960619835
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 13693.24
+      },
+      {
+        "month": "2026-11",
+        "price": 17697.59
+      },
+      {
+        "month": "2026-12",
+        "price": 18511.02
+      }
+    ]
+  },
+  {
+    "name": "Манижа",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.30603480838776337,
+      "damped-trend": 0.35095959892480694,
+      "seasonal": 0.45826919036418934
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 15782.0
+      },
+      {
+        "month": "2026-11",
+        "price": 15782.0
+      },
+      {
+        "month": "2026-12",
+        "price": 15782.0
+      }
+    ]
+  },
+  {
+    "name": "Дюна",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.2736244088581848,
+      "damped-trend": 0.33858142075570435,
+      "seasonal": 0.4102328440040946
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 782121.0
+      },
+      {
+        "month": "2026-11",
+        "price": 782121.0
+      },
+      {
+        "month": "2026-12",
+        "price": 782121.0
+      }
+    ]
+  },
+  {
+    "name": "ПЦР-тест",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.11190325279818397,
+      "damped-trend": 0.17222476392034278,
+      "seasonal": 0.10533618240238458
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 38304.86
+      },
+      {
+        "month": "2026-11",
+        "price": 39321.43
+      },
+      {
+        "month": "2026-12",
+        "price": 42780.29
+      }
+    ]
+  },
+  {
+    "name": "Евро-2020",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.2744986288967793,
+      "damped-trend": 0.3076386483413333,
+      "seasonal": 0.29993753327822426
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 8335.0
+      },
+      {
+        "month": "2026-11",
+        "price": 8335.0
+      },
+      {
+        "month": "2026-12",
+        "price": 8335.0
+      }
+    ]
+  },
+  {
+    "name": "Хагги Вагги",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.28954907604679997,
+      "damped-trend": 0.31044427645398565,
+      "seasonal": 0.2826862404305939
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 23405.0
+      },
+      {
+        "month": "2026-11",
+        "price": 23405.0
+      },
+      {
+        "month": "2026-12",
+        "price": 23405.0
+      }
+    ]
+  },
+  {
+    "name": "Киси Миси",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.185585126908755,
+      "damped-trend": 0.23693629300281377,
+      "seasonal": 0.3471313728054506
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 23119.0
+      },
+      {
+        "month": "2026-11",
+        "price": 23119.0
+      },
+      {
+        "month": "2026-12",
+        "price": 23119.0
+      }
+    ]
+  },
+  {
+    "name": "Вордл",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.36350936257716476,
+      "damped-trend": 0.4412071041795341,
+      "seasonal": 0.30096708606938755
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 3094.86
+      },
+      {
+        "month": "2026-11",
+        "price": 3148.81
+      },
+      {
+        "month": "2026-12",
+        "price": 3632.86
+      }
+    ]
+  },
+  {
+    "name": "Кинн",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.11184226545443525,
+      "damped-trend": 0.12650335410597746,
+      "seasonal": 0.10585751253604067
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 23147.71
+      },
+      {
+        "month": "2026-11",
+        "price": 25234.27
+      },
+      {
+        "month": "2026-12",
+        "price": 23089.66
+      }
+    ]
+  },
+  {
+    "name": "Нейросеть",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.43637923197643536,
+      "damped-trend": 0.45682306686374774,
+      "seasonal": 0.23024485017501434
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 8801835.6
+      },
+      {
+        "month": "2026-11",
+        "price": 8769055.56
+      },
+      {
+        "month": "2026-12",
+        "price": 9554341.3
+      }
+    ]
+  },
+  {
+    "name": "Чатгпт",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {},
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 86415.36
+      },
+      {
+        "month": "2026-11",
+        "price": 86313.72
+      },
+      {
+        "month": "2026-12",
+        "price": 86262.95
+      }
+    ]
+  },
+  {
+    "name": "Миджорни",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.11639079262876899,
+      "damped-trend": 0.1213666149430625,
+      "seasonal": 0.2929725425733097
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 13616.0
+      },
+      {
+        "month": "2026-11",
+        "price": 13616.0
+      },
+      {
+        "month": "2026-12",
+        "price": 13616.0
+      }
+    ]
+  },
+  {
+    "name": "Чушпан",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {},
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 15425.28
+      },
+      {
+        "month": "2026-11",
+        "price": 15463.06
+      },
+      {
+        "month": "2026-12",
+        "price": 15481.99
+      }
+    ]
+  },
+  {
+    "name": "Скибиди-туалет",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {},
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 456349.48
+      },
+      {
+        "month": "2026-11",
+        "price": 463933.15
+      },
+      {
+        "month": "2026-12",
+        "price": 467772.12
+      }
+    ]
+  },
+  {
+    "name": "Барбенгеймер",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.350978770333609,
+      "damped-trend": 0.37470351854866935,
+      "seasonal": 0.5723210106444236
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 53.0
+      },
+      {
+        "month": "2026-11",
+        "price": 53.0
+      },
+      {
+        "month": "2026-12",
+        "price": 53.0
+      }
+    ]
+  },
+  {
+    "name": "Промпт",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.3966818863806483,
+      "damped-trend": 0.367888904303481,
+      "seasonal": 0.291409563931763
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 229592.67
+      },
+      {
+        "month": "2026-11",
+        "price": 201551.59
+      },
+      {
+        "month": "2026-12",
+        "price": 216782.68
+      }
+    ]
+  },
+  {
+    "name": "База",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.07714307815898208,
+      "damped-trend": 0.08485204003796218,
+      "seasonal": 0.07339661798980315
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 6900581.0
+      },
+      {
+        "month": "2026-11",
+        "price": 6900581.0
+      },
+      {
+        "month": "2026-12",
+        "price": 6900581.0
+      }
+    ]
+  },
+  {
+    "name": "Имба",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.13708954028033285,
+      "damped-trend": 0.12058539350696405,
+      "seasonal": 0.08609782523139335
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 101986.23
+      },
+      {
+        "month": "2026-11",
+        "price": 102530.13
+      },
+      {
+        "month": "2026-12",
+        "price": 109018.61
+      }
+    ]
+  },
+  {
+    "name": "Скуф",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {
+      "last-value": 0.25695373607975364,
+      "damped-trend": 0.1757095259690352,
+      "seasonal": 0.24674260691565225
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 201176.92
+      },
+      {
+        "month": "2026-11",
+        "price": 200149.31
+      },
+      {
+        "month": "2026-12",
+        "price": 199637.47
+      }
+    ]
+  },
+  {
+    "name": "Квадробика",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.14635503621374438,
+      "damped-trend": 0.24027342029901105,
+      "seasonal": 0.1132032440705296
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 28713.56
+      },
+      {
+        "month": "2026-11",
+        "price": 28767.97
+      },
+      {
+        "month": "2026-12",
+        "price": 30002.98
+      }
+    ]
+  },
+  {
+    "name": "Тапать хомяка",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {},
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 2660.76
+      },
+      {
+        "month": "2026-11",
+        "price": 2626.8
+      },
+      {
+        "month": "2026-12",
+        "price": 2609.98
+      }
+    ]
+  },
+  {
+    "name": "Альтушка",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {
+      "last-value": 0.20186084681254673,
+      "damped-trend": 0.18008312094031592,
+      "seasonal": 0.2564913495518295
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 1744451.21
+      },
+      {
+        "month": "2026-11",
+        "price": 1813950.47
+      },
+      {
+        "month": "2026-12",
+        "price": 1849731.63
+      }
+    ]
+  },
+  {
+    "name": "Пикми",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.2836099832542087,
+      "damped-trend": 0.33162526625141153,
+      "seasonal": 0.3207352083237007
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 180616.0
+      },
+      {
+        "month": "2026-11",
+        "price": 180616.0
+      },
+      {
+        "month": "2026-12",
+        "price": 180616.0
+      }
+    ]
+  },
+  {
+    "name": "Сигма",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.20041877839617253,
+      "damped-trend": 0.21991482587852393,
+      "seasonal": 0.18376236978071273
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 573776.1
+      },
+      {
+        "month": "2026-11",
+        "price": 629919.69
+      },
+      {
+        "month": "2026-12",
+        "price": 586529.06
+      }
+    ]
+  },
+  {
+    "name": "Хоббихорсинг",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.4994057415867381,
+      "damped-trend": 0.5636549489157967,
+      "seasonal": 0.5403488275812924
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 13568.0
+      },
+      {
+        "month": "2026-11",
+        "price": 13568.0
+      },
+      {
+        "month": "2026-12",
+        "price": 13568.0
+      }
+    ]
+  },
+  {
+    "name": "Вайб",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.19308515201493948,
+      "damped-trend": 0.19616807092558547,
+      "seasonal": 0.11688505370139442
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 552486.79
+      },
+      {
+        "month": "2026-11",
+        "price": 562806.02
+      },
+      {
+        "month": "2026-12",
+        "price": 619800.8
+      }
+    ]
+  },
+  {
+    "name": "Чиназес",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.5736925399737148,
+      "damped-trend": 0.5843234588703928,
+      "seasonal": 0.6167296073377457
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 11927.0
+      },
+      {
+        "month": "2026-11",
+        "price": 11927.0
+      },
+      {
+        "month": "2026-12",
+        "price": 11927.0
+      }
+    ]
+  },
+  {
+    "name": "Чилл гай",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {},
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 353.93
+      },
+      {
+        "month": "2026-11",
+        "price": 352.4
+      },
+      {
+        "month": "2026-12",
+        "price": 351.64
+      }
+    ]
+  },
+  {
+    "name": "Дубайский шоколад",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {},
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 110377.84
+      },
+      {
+        "month": "2026-11",
+        "price": 112777.3
+      },
+      {
+        "month": "2026-12",
+        "price": 113996.51
+      }
+    ]
+  },
+  {
+    "name": "Лабубу",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.8064946927560507,
+      "damped-trend": 0.7925729979487529,
+      "seasonal": 0.8064946927560507
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 220350.0
+      },
+      {
+        "month": "2026-11",
+        "price": 220350.0
+      },
+      {
+        "month": "2026-12",
+        "price": 220350.0
+      }
+    ]
+  },
+  {
+    "name": "Итальянский брейнрот",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {},
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 4002.9
+      },
+      {
+        "month": "2026-11",
+        "price": 3977.59
+      },
+      {
+        "month": "2026-12",
+        "price": 3965.0
+      }
+    ]
+  },
+  {
+    "name": "Нейрослоп",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {},
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 28919.89
+      },
+      {
+        "month": "2026-11",
+        "price": 29820.2
+      },
+      {
+        "month": "2026-12",
+        "price": 30280.81
+      }
+    ]
+  },
+  {
+    "name": "Вайбкодинг",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {},
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 31114.46
+      },
+      {
+        "month": "2026-11",
+        "price": 32224.37
+      },
+      {
+        "month": "2026-12",
+        "price": 32794.09
+      }
+    ]
+  },
+  {
+    "name": "Зумер",
+    "last_observation": "2026-09",
+    "method": "seasonal",
+    "training_smape": {
+      "last-value": 0.26617925911713275,
+      "damped-trend": 0.22609826634005087,
+      "seasonal": 0.13469848051288524
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 429730.72
+      },
+      {
+        "month": "2026-11",
+        "price": 464052.31
+      },
+      {
+        "month": "2026-12",
+        "price": 519416.7
+      }
+    ]
+  },
+  {
+    "name": "Сикс-севен",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {},
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 257250.08
+      },
+      {
+        "month": "2026-11",
+        "price": 254270.69
+      },
+      {
+        "month": "2026-12",
+        "price": 252793.96
+      }
+    ]
+  },
+  {
+    "name": "Черемша",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {},
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 221204.37
+      },
+      {
+        "month": "2026-11",
+        "price": 209202.17
+      },
+      {
+        "month": "2026-12",
+        "price": 203447.54
+      }
+    ]
+  },
+  {
+    "name": "Бурмалда",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {},
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 65910.99
+      },
+      {
+        "month": "2026-11",
+        "price": 64526.38
+      },
+      {
+        "month": "2026-12",
+        "price": 63845.01
+      }
+    ]
+  },
+  {
+    "name": "Котость",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {},
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 32461.45
+      },
+      {
+        "month": "2026-11",
+        "price": 30700.14
+      },
+      {
+        "month": "2026-12",
+        "price": 29855.66
+      }
+    ]
+  },
+  {
+    "name": "Нишевость",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {},
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 2234.28
+      },
+      {
+        "month": "2026-11",
+        "price": 2113.05
+      },
+      {
+        "month": "2026-12",
+        "price": 2054.93
+      }
+    ]
+  },
+  {
+    "name": "Луксмаксинг",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {},
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 104838.05
+      },
+      {
+        "month": "2026-11",
+        "price": 110852.74
+      },
+      {
+        "month": "2026-12",
+        "price": 113988.27
+      }
+    ]
+  },
+  {
+    "name": "Бекрумс",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.2165484488156318,
+      "damped-trend": 0.24483040932385833,
+      "seasonal": 0.2316075991522367
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 119130.0
+      },
+      {
+        "month": "2026-11",
+        "price": 119130.0
+      },
+      {
+        "month": "2026-12",
+        "price": 119130.0
+      }
+    ]
+  },
+  {
+    "name": "Панч",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {},
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 77996.15
+      },
+      {
+        "month": "2026-11",
+        "price": 78159.74
+      },
+      {
+        "month": "2026-12",
+        "price": 78241.66
+      }
+    ]
+  },
+  {
+    "name": "Милан — Кортина",
+    "last_observation": "2026-09",
+    "method": "last-value",
+    "training_smape": {
+      "last-value": 0.5670012614639225,
+      "damped-trend": 0.5497626902886066,
+      "seasonal": 0.7282572493888633
+    },
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 234.0
+      },
+      {
+        "month": "2026-11",
+        "price": 234.0
+      },
+      {
+        "month": "2026-12",
+        "price": 234.0
+      }
+    ]
+  },
+  {
+    "name": "Бангаранга",
+    "last_observation": "2026-09",
+    "method": "damped-trend",
+    "training_smape": {},
+    "estimated": [
+      {
+        "month": "2026-10",
+        "price": 1613.55
+      },
+      {
+        "month": "2026-11",
+        "price": 1526.0
+      },
+      {
+        "month": "2026-12",
+        "price": 1484.02
+      }
+    ]
+  }
+]

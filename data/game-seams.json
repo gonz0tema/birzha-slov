@@ -18,7 +18,7 @@
     "month": "2026-10",
     "ratio": 1.3529411764705883,
     "reference": 1.3529411764705883,
-    "trading_ratio": 1.3529412087438375
+    "trading_ratio": 1.0
   },
   {
     "word": "Тамагочи",
@@ -46,7 +46,7 @@
     "month": "2026-10",
     "ratio": 0.875,
     "reference": 0.875,
-    "trading_ratio": 0.8750001665944758
+    "trading_ratio": 1.0
   },
   {
     "word": "Пейджер",
@@ -60,7 +60,7 @@
     "month": "2004-01",
     "ratio": 0.0773076923076923,
     "reference": 0.0773076923076923,
-    "trading_ratio": 0.07730769054248812
+    "trading_ratio": 1.0123958748579462
   },
   {
     "word": "Титаник",
@@ -74,7 +74,7 @@
     "month": "2026-10",
     "ratio": 1.1428571428571428,
     "reference": 1.1428571428571428,
-    "trading_ratio": 1.1428571428571428
+    "trading_ratio": 1.0
   },
   {
     "word": "Титаник",
@@ -88,7 +88,7 @@
     "month": "2004-01",
     "ratio": 1.0,
     "reference": 1,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0240592227020358
   },
   {
     "word": "Виндоус 98",
@@ -102,14 +102,14 @@
     "month": "2026-10",
     "ratio": 366.6666666666667,
     "reference": 366.6666666666667,
-    "trading_ratio": 22.0
+    "trading_ratio": 1.3912820512820512
   },
   {
     "word": "Виндоус 98",
     "month": "2026-12",
     "ratio": 202.99999999999994,
     "reference": 202.99999999999997,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.2777668566935325
   },
   {
     "word": "Проблема 2000",
@@ -130,21 +130,21 @@
     "month": "2026-10",
     "ratio": 0.14285714285714285,
     "reference": 0.14285714285714285,
-    "trading_ratio": 0.1428562538892346
+    "trading_ratio": 1.0900155569383945
   },
   {
     "word": "Проблема 2000",
     "month": "2026-12",
     "ratio": 0.21666666666666667,
     "reference": 0.21666666666666667,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1004807898078268
   },
   {
     "word": "Матрица",
     "month": "2004-01",
     "ratio": 2.2108108108108104,
     "reference": 2.210810810810811,
-    "trading_ratio": 2.21081081099814
+    "trading_ratio": 1.0997701453142816
   },
   {
     "word": "Матрица",
@@ -158,21 +158,21 @@
     "month": "2026-10",
     "ratio": 0.975609756097561,
     "reference": 0.975609756097561,
-    "trading_ratio": 0.9756097564186228
+    "trading_ratio": 1.2519263355313148
   },
   {
     "word": "Матрица",
     "month": "2026-12",
     "ratio": 0.03837209302325581,
     "reference": 0.03837209302325581,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.022123209652203
   },
   {
     "word": "Аська",
     "month": "2004-01",
     "ratio": 2.4544444444444444,
     "reference": 2.4544444444444444,
-    "trading_ratio": 2.4544444444444444
+    "trading_ratio": 0.9288951910511153
   },
   {
     "word": "Аська",
@@ -186,21 +186,21 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1519033132971706
   },
   {
     "word": "Аська",
     "month": "2026-12",
     "ratio": 3.26,
     "reference": 3.26,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.4401924507880675
   },
   {
     "word": "Симс",
     "month": "2004-01",
     "ratio": 1.0,
     "reference": 1,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.8819870122426686
   },
   {
     "word": "Симс",
@@ -214,21 +214,21 @@
     "month": "2026-10",
     "ratio": 1.074074074074074,
     "reference": 1.0740740740740742,
-    "trading_ratio": 1.0740740755128917
+    "trading_ratio": 1.096649371031978
   },
   {
     "word": "Симс",
     "month": "2026-12",
     "ratio": 0.0603125,
     "reference": 0.0603125,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.982882350957229
   },
   {
     "word": "Плейстейшен 2",
     "month": "2004-01",
     "ratio": 1.0,
     "reference": 1,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9296616270698344
   },
   {
     "word": "Плейстейшен 2",
@@ -242,21 +242,21 @@
     "month": "2026-10",
     "ratio": 1.1578947368421053,
     "reference": 1.1578947368421053,
-    "trading_ratio": 1.1578946577503946
+    "trading_ratio": 1.2918265835149145
   },
   {
     "word": "Плейстейшен 2",
     "month": "2026-12",
     "ratio": 0.09250000000000001,
     "reference": 0.0925,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0905036886812414
   },
   {
     "word": "Контр-Страйк",
     "month": "2004-01",
     "ratio": 1.0,
     "reference": 1,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0215798045602607
   },
   {
     "word": "Контр-Страйк",
@@ -270,14 +270,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.2374190398062423
   },
   {
     "word": "Контр-Страйк",
     "month": "2026-12",
     "ratio": 190.0,
     "reference": 190.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1145750129742074
   },
   {
     "word": "Алсу",
@@ -298,14 +298,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1761851123458658
   },
   {
     "word": "Алсу",
     "month": "2026-12",
     "ratio": 0.2288888888888889,
     "reference": 0.2288888888888889,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.19679104086179
   },
   {
     "word": "Евровидение",
@@ -326,7 +326,7 @@
     "month": "2026-10",
     "ratio": 2.0,
     "reference": 2.0,
-    "trading_ratio": 2.0
+    "trading_ratio": 1.0
   },
   {
     "word": "Евровидение",
@@ -354,21 +354,21 @@
     "month": "2026-10",
     "ratio": 1.1842105263157896,
     "reference": 1.1842105263157894,
-    "trading_ratio": 1.1842105263157894
+    "trading_ratio": 1.0381823154334118
   },
   {
     "word": "Мп3",
     "month": "2026-12",
     "ratio": 0.04456521739130435,
     "reference": 0.04456521739130435,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0190198041595986
   },
   {
     "word": "Масяня",
     "month": "2004-01",
     "ratio": 0.02613333333333333,
     "reference": 0.02613333333333333,
-    "trading_ratio": 0.02613333333333333
+    "trading_ratio": 1.195209836328575
   },
   {
     "word": "Масяня",
@@ -382,14 +382,14 @@
     "month": "2026-10",
     "ratio": 1.5,
     "reference": 1.5,
-    "trading_ratio": 1.5
+    "trading_ratio": 1.1410707280903176
   },
   {
     "word": "Масяня",
     "month": "2026-12",
     "ratio": 1.01,
     "reference": 1.01,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1183971689274232
   },
   {
     "word": "ЖЖ (Живой журнал)",
@@ -410,7 +410,7 @@
     "month": "2026-10",
     "ratio": 1.2,
     "reference": 1.2,
-    "trading_ratio": 1.2
+    "trading_ratio": 1.0
   },
   {
     "word": "ЖЖ (Живой журнал)",
@@ -424,7 +424,7 @@
     "month": "2004-01",
     "ratio": 1.0,
     "reference": 1,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.061128526645768
   },
   {
     "word": "Виндоус ХП",
@@ -438,7 +438,7 @@
     "month": "2026-10",
     "ratio": 17.504273504273506,
     "reference": 17.504273504273502,
-    "trading_ratio": 8.0
+    "trading_ratio": 1.0
   },
   {
     "word": "Виндоус ХП",
@@ -466,14 +466,14 @@
     "month": "2026-10",
     "ratio": 1.25,
     "reference": 1.25,
-    "trading_ratio": 1.25
+    "trading_ratio": 1.0926347816803672
   },
   {
     "word": "Айпод",
     "month": "2026-12",
     "ratio": 0.38199999999999995,
     "reference": 0.382,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.112013630356142
   },
   {
     "word": "За стеклом",
@@ -494,21 +494,21 @@
     "month": "2026-10",
     "ratio": 1.25,
     "reference": 1.25,
-    "trading_ratio": 1.25
+    "trading_ratio": 1.1094392555550963
   },
   {
     "word": "За стеклом",
     "month": "2026-12",
     "ratio": 0.09476190476190476,
     "reference": 0.09476190476190476,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9578410756726584
   },
   {
     "word": "Последний герой",
     "month": "2004-01",
     "ratio": 1.0,
     "reference": 1,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.7978675272814546
   },
   {
     "word": "Последний герой",
@@ -522,7 +522,7 @@
     "month": "2026-10",
     "ratio": 1.5,
     "reference": 1.5,
-    "trading_ratio": 1.5
+    "trading_ratio": 1.0
   },
   {
     "word": "Последний герой",
@@ -550,21 +550,21 @@
     "month": "2026-10",
     "ratio": 2.0,
     "reference": 2.0,
-    "trading_ratio": 2.0
+    "trading_ratio": 1.1168653674335494
   },
   {
     "word": "Фабрика звёзд",
     "month": "2026-12",
     "ratio": 1.96,
     "reference": 1.96,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0973554991044248
   },
   {
     "word": "Гарри Поттер",
     "month": "2004-01",
     "ratio": 0.2642857142857143,
     "reference": 0.2642857142857143,
-    "trading_ratio": 0.2642857142857143
+    "trading_ratio": 0.9497404443314108
   },
   {
     "word": "Гарри Поттер",
@@ -578,21 +578,21 @@
     "month": "2026-10",
     "ratio": 1.2,
     "reference": 1.2,
-    "trading_ratio": 1.2
+    "trading_ratio": 1.2779736398266206
   },
   {
     "word": "Гарри Поттер",
     "month": "2026-12",
     "ratio": 0.13714285714285715,
     "reference": 0.13714285714285715,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.42092333744511
   },
   {
     "word": "Флешмоб",
     "month": "2004-01",
     "ratio": 1.0,
     "reference": 1,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9677208999021845
   },
   {
     "word": "Флешмоб",
@@ -606,21 +606,21 @@
     "month": "2026-10",
     "ratio": 0.888888888888889,
     "reference": 0.888888888888889,
-    "trading_ratio": 0.8888888989304257
+    "trading_ratio": 1.113684676665025
   },
   {
     "word": "Флешмоб",
     "month": "2026-12",
     "ratio": 0.2077777777777778,
     "reference": 0.20777777777777778,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.3165105359038103
   },
   {
     "word": "Стим",
     "month": "2004-01",
     "ratio": 1.0,
     "reference": 1,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.847468652564994
   },
   {
     "word": "Стим",
@@ -634,21 +634,21 @@
     "month": "2026-10",
     "ratio": 1.2195121951219512,
     "reference": 1.2195121951219512,
-    "trading_ratio": 1.2195121952332988
+    "trading_ratio": 1.1963676132513434
   },
   {
     "word": "Стим",
     "month": "2026-12",
     "ratio": 0.6645977011494254,
     "reference": 0.6645977011494253,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1535704231252972
   },
   {
     "word": "Морровинд",
     "month": "2004-01",
     "ratio": 1.0,
     "reference": 1,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.000783545543585
   },
   {
     "word": "Морровинд",
@@ -662,21 +662,21 @@
     "month": "2026-10",
     "ratio": 1.2000000000000002,
     "reference": 1.2,
-    "trading_ratio": 1.2
+    "trading_ratio": 1.121861018950111
   },
   {
     "word": "Морровинд",
     "month": "2026-12",
     "ratio": 0.05909090909090908,
     "reference": 0.05909090909090909,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9035514137277156
   },
   {
     "word": "ГТА 3",
     "month": "2004-01",
     "ratio": 1.0,
     "reference": 1,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9859609182318346
   },
   {
     "word": "ГТА 3",
@@ -690,21 +690,21 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1775194643238325
   },
   {
     "word": "ГТА 3",
     "month": "2026-12",
     "ratio": 0.04133333333333334,
     "reference": 0.04133333333333333,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1626746451121759
   },
   {
     "word": "Ворлд оф Варкрафт",
     "month": "2004-01",
     "ratio": 1.0,
     "reference": 1,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.882600225571619
   },
   {
     "word": "Ворлд оф Варкрафт",
@@ -718,21 +718,21 @@
     "month": "2026-10",
     "ratio": 0.8846153846153845,
     "reference": 0.8846153846153845,
-    "trading_ratio": 0.8846152096788866
+    "trading_ratio": 1.085032748112435
   },
   {
     "word": "Ворлд оф Варкрафт",
     "month": "2026-12",
     "ratio": 0.039999999999999994,
     "reference": 0.04,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9087424296916935
   },
   {
     "word": "Халф-Лайф 2",
     "month": "2004-01",
     "ratio": 1.0,
     "reference": 1,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.020323599052881
   },
   {
     "word": "Халф-Лайф 2",
@@ -746,21 +746,21 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.151743588940727
   },
   {
     "word": "Халф-Лайф 2",
     "month": "2026-12",
     "ratio": 197.0,
     "reference": 197.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1025219433927538
   },
   {
     "word": "Тату",
     "month": "2004-01",
     "ratio": 1.16,
     "reference": 1.16,
-    "trading_ratio": 1.1599999979172069
+    "trading_ratio": 1.2960449714618936
   },
   {
     "word": "Тату",
@@ -774,14 +774,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0279071561117157
   },
   {
     "word": "Тату",
     "month": "2026-12",
     "ratio": 0.062142857142857146,
     "reference": 0.062142857142857146,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9151241593626107
   },
   {
     "word": "Дом-2",
@@ -816,7 +816,7 @@
     "month": "2004-01",
     "ratio": 1.0,
     "reference": 1,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0093969959550622
   },
   {
     "word": "Ночной дозор",
@@ -830,14 +830,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1245146311026597
   },
   {
     "word": "Ночной дозор",
     "month": "2026-12",
     "ratio": 3.68,
     "reference": 3.68,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0158084568318217
   },
   {
     "word": "Ютуб",
@@ -858,21 +858,21 @@
     "month": "2026-10",
     "ratio": 1.6666666666666665,
     "reference": 1.6666666666666667,
-    "trading_ratio": 1.6666666664752436
+    "trading_ratio": 1.0248814864644316
   },
   {
     "word": "Ютуб",
     "month": "2026-12",
     "ratio": 1.3643181818181818,
     "reference": 1.3643181818181818,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0921820567569729
   },
   {
     "word": "Турецкий гамбит",
     "month": "2004-01",
     "ratio": 1.0,
     "reference": 1,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9692606995658393
   },
   {
     "word": "Турецкий гамбит",
@@ -886,21 +886,21 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.147821778863857
   },
   {
     "word": "Турецкий гамбит",
     "month": "2026-12",
     "ratio": 3.8,
     "reference": 3.8,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0170437242615684
   },
   {
     "word": "АДСЛ",
     "month": "2004-01",
     "ratio": 1.0,
     "reference": 1,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9612078888803621
   },
   {
     "word": "АДСЛ",
@@ -914,7 +914,7 @@
     "month": "2026-10",
     "ratio": 670.7333333333335,
     "reference": 670.7333333333333,
-    "trading_ratio": 2.0
+    "trading_ratio": 1.0
   },
   {
     "word": "АДСЛ",
@@ -942,14 +942,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.2774069797279959
   },
   {
     "word": "Превед",
     "month": "2026-12",
     "ratio": 3.7,
     "reference": 3.7,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.024872209463916
   },
   {
     "word": "Ктулху",
@@ -970,14 +970,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1087807644323466
   },
   {
     "word": "Ктулху",
     "month": "2026-12",
     "ratio": 0.6399999999999999,
     "reference": 0.64,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0150097046184114
   },
   {
     "word": "Упячка",
@@ -998,14 +998,14 @@
     "month": "2026-10",
     "ratio": 0.5,
     "reference": 0.5,
-    "trading_ratio": 0.5
+    "trading_ratio": 1.1488396396396396
   },
   {
     "word": "Упячка",
     "month": "2026-12",
     "ratio": 4.02,
     "reference": 4.02,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.8938065762639091
   },
   {
     "word": "ВКонтакте",
@@ -1082,7 +1082,7 @@
     "month": "2026-10",
     "ratio": 0.8620689655172415,
     "reference": 0.8620689655172414,
-    "trading_ratio": 0.8620689655292045
+    "trading_ratio": 1.0
   },
   {
     "word": "Айфон",
@@ -1110,14 +1110,14 @@
     "month": "2026-10",
     "ratio": 1.3333333333333333,
     "reference": 1.3333333333333333,
-    "trading_ratio": 1.3333333333333333
+    "trading_ratio": 1.3032830332980352
   },
   {
     "word": "Плейстейшен 3",
     "month": "2026-12",
     "ratio": 0.3014285714285714,
     "reference": 0.30142857142857143,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1431346778860105
   },
   {
     "word": "Роблокс",
@@ -1138,14 +1138,14 @@
     "month": "2026-10",
     "ratio": 1.2307692307692308,
     "reference": 1.2307692307692308,
-    "trading_ratio": 1.230769230910579
+    "trading_ratio": 1.1233020367590145
   },
   {
     "word": "Роблокс",
     "month": "2026-12",
     "ratio": 0.8138028169014084,
     "reference": 0.8138028169014084,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1649872437047455
   },
   {
     "word": "Серебро",
@@ -1166,21 +1166,21 @@
     "month": "2026-10",
     "ratio": 0.9333333333333333,
     "reference": 0.9333333333333332,
-    "trading_ratio": 0.933333331693971
+    "trading_ratio": 1.2298792658870188
   },
   {
     "word": "Серебро",
     "month": "2026-12",
     "ratio": 0.145,
     "reference": 0.145,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0974187486271825
   },
   {
     "word": "Дима Билан",
     "month": "2004-01",
     "ratio": 1.0,
     "reference": 1,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.7763723685001339
   },
   {
     "word": "Дима Билан",
@@ -1194,21 +1194,21 @@
     "month": "2026-10",
     "ratio": 1.142857142857143,
     "reference": 1.1428571428571428,
-    "trading_ratio": 1.1428571358982103
+    "trading_ratio": 1.0463702590532233
   },
   {
     "word": "Дима Билан",
     "month": "2026-12",
     "ratio": 0.27,
     "reference": 0.26999999999999996,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.011396264621675
   },
   {
     "word": "Аршавин",
     "month": "2004-01",
     "ratio": 1.0,
     "reference": 1,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.8814894253790903
   },
   {
     "word": "Аршавин",
@@ -1250,7 +1250,7 @@
     "month": "2026-10",
     "ratio": 1228.6666666666665,
     "reference": 1228.6666666666667,
-    "trading_ratio": 2.0
+    "trading_ratio": 1.0
   },
   {
     "word": "Гус Хиддинк",
@@ -1278,14 +1278,14 @@
     "month": "2026-10",
     "ratio": 1.1052631578947365,
     "reference": 1.1052631578947367,
-    "trading_ratio": 1.1052631711184562
+    "trading_ratio": 1.196429560478828
   },
   {
     "word": "ГТА 4",
     "month": "2026-12",
     "ratio": 0.08039999999999999,
     "reference": 0.08039999999999999,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0281533173332849
   },
   {
     "word": "Симс 3",
@@ -1306,21 +1306,21 @@
     "month": "2026-10",
     "ratio": 1.1666666666666667,
     "reference": 1.1666666666666665,
-    "trading_ratio": 1.1666666666666667
+    "trading_ratio": 1.0892001849965807
   },
   {
     "word": "Симс 3",
     "month": "2026-12",
     "ratio": 0.23625,
     "reference": 0.23625,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9050775432454051
   },
   {
     "word": "ЕГЭ",
     "month": "2004-01",
     "ratio": 0.87,
     "reference": 0.87,
-    "trading_ratio": 0.8699999960606627
+    "trading_ratio": 1.0498636398374157
   },
   {
     "word": "ЕГЭ",
@@ -1334,14 +1334,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1278042219701296
   },
   {
     "word": "ЕГЭ",
     "month": "2026-12",
     "ratio": 0.11318181818181819,
     "reference": 0.11318181818181819,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0257326269470048
   },
   {
     "word": "Свиной грипп",
@@ -1390,14 +1390,14 @@
     "month": "2026-10",
     "ratio": 1.375,
     "reference": 1.375,
-    "trading_ratio": 1.375
+    "trading_ratio": 1.0873172553827293
   },
   {
     "word": "Лига легенд",
     "month": "2026-12",
     "ratio": 1.43925,
     "reference": 1.43925,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.834935977488923
   },
   {
     "word": "Айпад",
@@ -1418,14 +1418,14 @@
     "month": "2026-10",
     "ratio": 0.9545454545454547,
     "reference": 0.9545454545454546,
-    "trading_ratio": 0.9545454545454546
+    "trading_ratio": 1.0505263979124344
   },
   {
     "word": "Айпад",
     "month": "2026-12",
     "ratio": 0.08681818181818181,
     "reference": 0.08681818181818181,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0788916453058033
   },
   {
     "word": "Энгри Бёрдс",
@@ -1446,14 +1446,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0796321103176558
   },
   {
     "word": "Энгри Бёрдс",
     "month": "2026-12",
     "ratio": 1.94,
     "reference": 1.94,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0590578205906136
   },
   {
     "word": "Трололо",
@@ -1502,14 +1502,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.333664818918381
   },
   {
     "word": "Президент.рф",
     "month": "2026-12",
     "ratio": 189.0,
     "reference": 189.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.3624777772993482
   },
   {
     "word": "Фейсбук",
@@ -1530,14 +1530,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1040789894727707
   },
   {
     "word": "Фейсбук",
     "month": "2026-12",
     "ratio": 0.6433333333333333,
     "reference": 0.6433333333333333,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9852654278114542
   },
   {
     "word": "Чатрулетка",
@@ -1558,14 +1558,14 @@
     "month": "2026-10",
     "ratio": 1.0000000000000002,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0449602290804962
   },
   {
     "word": "Чатрулетка",
     "month": "2026-12",
     "ratio": 0.9900000000000001,
     "reference": 0.99,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0110564049408308
   },
   {
     "word": "Твиттер",
@@ -1586,14 +1586,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.112579019342048
   },
   {
     "word": "Твиттер",
     "month": "2026-12",
     "ratio": 0.6333333333333333,
     "reference": 0.6333333333333333,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9174827538170588
   },
   {
     "word": "Авито",
@@ -1614,7 +1614,7 @@
     "month": "2026-10",
     "ratio": 1.0294117647058822,
     "reference": 1.0294117647058822,
-    "trading_ratio": 1.0294117647058822
+    "trading_ratio": 1.0
   },
   {
     "word": "Авито",
@@ -1628,7 +1628,7 @@
     "month": "2004-01",
     "ratio": 0.7000000000000001,
     "reference": 0.7000000000000001,
-    "trading_ratio": 0.7
+    "trading_ratio": 0.9678379912503052
   },
   {
     "word": "Олимпиада",
@@ -1642,14 +1642,14 @@
     "month": "2026-10",
     "ratio": 1.5,
     "reference": 1.5,
-    "trading_ratio": 1.5
+    "trading_ratio": 1.9684393091357621
   },
   {
     "word": "Олимпиада",
     "month": "2026-12",
     "ratio": 0.4139999999999999,
     "reference": 0.414,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.628891668725933
   },
   {
     "word": "+100500",
@@ -1670,14 +1670,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.102988014324344
   },
   {
     "word": "+100500",
     "month": "2026-12",
     "ratio": 1.93,
     "reference": 1.93,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1249176894452502
   },
   {
     "word": "Биглион",
@@ -1698,14 +1698,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.143111165997138
   },
   {
     "word": "Биглион",
     "month": "2026-12",
     "ratio": 0.63,
     "reference": 0.63,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.766675850871117
   },
   {
     "word": "Майнкрафт",
@@ -1726,14 +1726,14 @@
     "month": "2026-10",
     "ratio": 1.1944444444444444,
     "reference": 1.1944444444444444,
-    "trading_ratio": 1.1944444443949944
+    "trading_ratio": 1.2131452276351704
   },
   {
     "word": "Майнкрафт",
     "month": "2026-12",
     "ratio": 1.2967391304347824,
     "reference": 1.2967391304347826,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1133614003122667
   },
   {
     "word": "Твич",
@@ -1754,14 +1754,14 @@
     "month": "2026-10",
     "ratio": 1.7090909090909094,
     "reference": 1.7090909090909092,
-    "trading_ratio": 1.7090909090909092
+    "trading_ratio": 1.038671552767889
   },
   {
     "word": "Твич",
     "month": "2026-12",
     "ratio": 0.5901000000000001,
     "reference": 0.5901,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.2058406294999098
   },
   {
     "word": "Гангнам стайл",
@@ -1782,14 +1782,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0920077821011673
   },
   {
     "word": "Гангнам стайл",
     "month": "2026-12",
     "ratio": 4.08,
     "reference": 4.08,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.2831076644338497
   },
   {
     "word": "Бурановские бабушки",
@@ -1810,14 +1810,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0524122075981377
   },
   {
     "word": "Бурановские бабушки",
     "month": "2026-12",
     "ratio": 3.8400000000000003,
     "reference": 3.84,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.463376138756336
   },
   {
     "word": "Телеграм",
@@ -1838,14 +1838,14 @@
     "month": "2026-10",
     "ratio": 1.2000000000000002,
     "reference": 1.2,
-    "trading_ratio": 1.2
+    "trading_ratio": 1.0981690241962496
   },
   {
     "word": "Телеграм",
     "month": "2026-12",
     "ratio": 1.9889999999999999,
     "reference": 1.989,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.132019706796662
   },
   {
     "word": "Дота 2",
@@ -1866,7 +1866,7 @@
     "month": "2026-10",
     "ratio": 1.2093023255813953,
     "reference": 1.2093023255813953,
-    "trading_ratio": 1.2093023273602812
+    "trading_ratio": 1.0
   },
   {
     "word": "Дота 2",
@@ -1894,14 +1894,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1607178950614416
   },
   {
     "word": "ГТА 5",
     "month": "2026-12",
     "ratio": 1.545,
     "reference": 1.545,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1878886018078703
   },
   {
     "word": "Плейстейшен 4",
@@ -1922,14 +1922,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.268969468614046
   },
   {
     "word": "Плейстейшен 4",
     "month": "2026-12",
     "ratio": 0.11823529411764704,
     "reference": 0.11823529411764705,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.2283833233193733
   },
   {
     "word": "Челябинский метеорит",
@@ -1950,7 +1950,7 @@
     "month": "2026-10",
     "ratio": 2.0,
     "reference": 2.0,
-    "trading_ratio": 2.0
+    "trading_ratio": 1.0
   },
   {
     "word": "Челябинский метеорит",
@@ -1978,14 +1978,14 @@
     "month": "2026-10",
     "ratio": 242.66666666666669,
     "reference": 242.66666666666666,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0964383561643836
   },
   {
     "word": "Гарлем шейк",
     "month": "2026-12",
     "ratio": 184.0,
     "reference": 184.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0116311059485237
   },
   {
     "word": "Биткоин",
@@ -2006,14 +2006,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.311594594188452
   },
   {
     "word": "Биткоин",
     "month": "2026-12",
     "ratio": 0.17,
     "reference": 0.17,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0873506910128983
   },
   {
     "word": "Сочи",
@@ -2034,14 +2034,14 @@
     "month": "2026-10",
     "ratio": 0.47619047619047616,
     "reference": 0.47619047619047616,
-    "trading_ratio": 0.47619047633748246
+    "trading_ratio": 0.8726738975524524
   },
   {
     "word": "Сочи",
     "month": "2026-12",
     "ratio": 0.181,
     "reference": 0.181,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.8365694820969439
   },
   {
     "word": "Кончита Вурст",
@@ -2062,14 +2062,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0937193106704437
   },
   {
     "word": "Кончита Вурст",
     "month": "2026-12",
     "ratio": 3.86,
     "reference": 3.86,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0255720432410067
   },
   {
     "word": "Айс бакет челлендж",
@@ -2090,14 +2090,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0475757575757576
   },
   {
     "word": "Айс бакет челлендж",
     "month": "2026-12",
     "ratio": 190.0,
     "reference": 190.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1458366002822642
   },
   {
     "word": "Игра престолов",
@@ -2146,14 +2146,14 @@
     "month": "2026-10",
     "ratio": 1.3333333333333333,
     "reference": 1.3333333333333333,
-    "trading_ratio": 1.3333333333333333
+    "trading_ratio": 1.1075134003501237
   },
   {
     "word": "Как приручить дракона",
     "month": "2026-12",
     "ratio": 0.47750000000000004,
     "reference": 0.4775,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.257391392118739
   },
   {
     "word": "Малефисента",
@@ -2202,14 +2202,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0768884917578185
   },
   {
     "word": "Волк с Уолл-стрит",
     "month": "2026-12",
     "ratio": 1.94,
     "reference": 1.94,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.8807926946692932
   },
   {
     "word": "Чемпионат мира по хоккею",
@@ -2230,14 +2230,14 @@
     "month": "2026-10",
     "ratio": 0.9999999999999999,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.338928857900907
   },
   {
     "word": "Чемпионат мира по хоккею",
     "month": "2026-12",
     "ratio": 0.261,
     "reference": 0.261,
-    "trading_ratio": 1.0
+    "trading_ratio": 2.083076946536401
   },
   {
     "word": "Карл",
@@ -2258,7 +2258,7 @@
     "month": "2026-10",
     "ratio": 1.1176470588235294,
     "reference": 1.1176470588235294,
-    "trading_ratio": 1.1176470585993141
+    "trading_ratio": 1.0
   },
   {
     "word": "Карл",
@@ -2314,14 +2314,14 @@
     "month": "2026-10",
     "ratio": 0.06896551724137931,
     "reference": 0.06896551724137931,
-    "trading_ratio": 0.0689655043446823
+    "trading_ratio": 0.11866335049597114
   },
   {
     "word": "Третье сентября",
     "month": "2026-12",
     "ratio": 1.16,
     "reference": 1.16,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9293607762274032
   },
   {
     "word": "Гарольд, скрывающий боль",
@@ -2370,14 +2370,14 @@
     "month": "2026-10",
     "ratio": 1.1538461538461537,
     "reference": 1.1538461538461537,
-    "trading_ratio": 1.1538461728679998
+    "trading_ratio": 1.088797787632503
   },
   {
     "word": "Пепе",
     "month": "2026-12",
     "ratio": 0.11875,
     "reference": 0.11875,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1048763023356674
   },
   {
     "word": "Сине-чёрное платье",
@@ -2426,14 +2426,14 @@
     "month": "2026-10",
     "ratio": 1.275,
     "reference": 1.275,
-    "trading_ratio": 1.275
+    "trading_ratio": 1.2435618073191677
   },
   {
     "word": "Дискорд",
     "month": "2026-12",
     "ratio": 1.0645454545454545,
     "reference": 1.0645454545454545,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.2413101945943916
   },
   {
     "word": "Крафтовый",
@@ -2454,14 +2454,14 @@
     "month": "2026-10",
     "ratio": 1.2068965517241381,
     "reference": 1.2068965517241381,
-    "trading_ratio": 1.2068965587085536
+    "trading_ratio": 1.0825545360636812
   },
   {
     "word": "Крафтовый",
     "month": "2026-12",
     "ratio": 0.034545454545454546,
     "reference": 0.034545454545454546,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.209887095701924
   },
   {
     "word": "Покемон Го",
@@ -2482,14 +2482,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.8711367441860465
   },
   {
     "word": "Покемон Го",
     "month": "2026-12",
     "ratio": 3.76,
     "reference": 3.76,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.8400886433710174
   },
   {
     "word": "Вейп",
@@ -2510,14 +2510,14 @@
     "month": "2026-10",
     "ratio": 0.9500000000000001,
     "reference": 0.9500000000000001,
-    "trading_ratio": 0.9500000000000001
+    "trading_ratio": 1.0716528915400698
   },
   {
     "word": "Вейп",
     "month": "2026-12",
     "ratio": 0.055,
     "reference": 0.055,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.8481561864376547
   },
   {
     "word": "Дратути",
@@ -2538,14 +2538,14 @@
     "month": "2026-10",
     "ratio": 2.0000000000000004,
     "reference": 2.0,
-    "trading_ratio": 2.0
+    "trading_ratio": 1.0935240435240434
   },
   {
     "word": "Дратути",
     "month": "2026-12",
     "ratio": 3.8,
     "reference": 3.8,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0262046036986587
   },
   {
     "word": "Патимейкер",
@@ -2566,14 +2566,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0905321761912559
   },
   {
     "word": "Патимейкер",
     "month": "2026-12",
     "ratio": 3.8,
     "reference": 3.8,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0449356004170458
   },
   {
     "word": "Рофл",
@@ -2594,21 +2594,21 @@
     "month": "2026-10",
     "ratio": 1.0740740740740742,
     "reference": 1.0740740740740742,
-    "trading_ratio": 1.074073954897702
+    "trading_ratio": 1.0886616791354946
   },
   {
     "word": "Рофл",
     "month": "2026-12",
     "ratio": 0.07518518518518517,
     "reference": 0.07518518518518517,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9841228325792458
   },
   {
     "word": "Сергей Лазарев",
     "month": "2004-01",
     "ratio": 1.0,
     "reference": 1,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.7938914561338415
   },
   {
     "word": "Сергей Лазарев",
@@ -2622,14 +2622,14 @@
     "month": "2026-10",
     "ratio": 1.75,
     "reference": 1.75,
-    "trading_ratio": 1.75
+    "trading_ratio": 1.2239598113105243
   },
   {
     "word": "Сергей Лазарев",
     "month": "2026-12",
     "ratio": 0.255,
     "reference": 0.255,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.197271907610266
   },
   {
     "word": "Джамала",
@@ -2650,14 +2650,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0668305889881613
   },
   {
     "word": "Джамала",
     "month": "2026-12",
     "ratio": 3.78,
     "reference": 3.78,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9983047822397415
   },
   {
     "word": "Спиннер",
@@ -2706,14 +2706,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.2416230732282434
   },
   {
     "word": "Ждун",
     "month": "2026-12",
     "ratio": 0.6466666666666667,
     "reference": 0.6466666666666666,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9946376530361272
   },
   {
     "word": "Это фиаско, братан",
@@ -2734,14 +2734,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0398051245037894
   },
   {
     "word": "Это фиаско, братан",
     "month": "2026-12",
     "ratio": 190.0,
     "reference": 190.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0991338928933332
   },
   {
     "word": "На донышке",
@@ -2762,14 +2762,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.3261327059465358
   },
   {
     "word": "На донышке",
     "month": "2026-12",
     "ratio": 0.94,
     "reference": 0.94,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.96268940045957
   },
   {
     "word": "Вжух",
@@ -2790,7 +2790,7 @@
     "month": "2026-10",
     "ratio": 0.875,
     "reference": 0.875,
-    "trading_ratio": 0.8749999211642464
+    "trading_ratio": 1.0
   },
   {
     "word": "Вжух",
@@ -2846,14 +2846,14 @@
     "month": "2026-10",
     "ratio": 1.6818181818181817,
     "reference": 1.6818181818181819,
-    "trading_ratio": 1.6818181803956425
+    "trading_ratio": 1.3180099739931337
   },
   {
     "word": "Фортнайт",
     "month": "2026-12",
     "ratio": 0.5898000000000001,
     "reference": 0.5898,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1605819373046247
   },
   {
     "word": "Нинтендо Свитч",
@@ -2874,14 +2874,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1478519944665497
   },
   {
     "word": "Нинтендо Свитч",
     "month": "2026-12",
     "ratio": 0.02395061728395062,
     "reference": 0.023950617283950617,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.320944335000486
   },
   {
     "word": "Кубок конфедераций",
@@ -2930,7 +2930,7 @@
     "month": "2026-10",
     "ratio": 1.1428571428571428,
     "reference": 1.1428571428571428,
-    "trading_ratio": 1.1428571409141295
+    "trading_ratio": 1.0
   },
   {
     "word": "Слайм",
@@ -2958,14 +2958,14 @@
     "month": "2026-10",
     "ratio": 1.3666666666666667,
     "reference": 1.3666666666666667,
-    "trading_ratio": 1.3666666691431972
+    "trading_ratio": 1.3301329005348563
   },
   {
     "word": "Сквиши",
     "month": "2026-12",
     "ratio": 0.024936708860759493,
     "reference": 0.024936708860759493,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0397228321492262
   },
   {
     "word": "Кринж",
@@ -2986,7 +2986,7 @@
     "month": "2026-10",
     "ratio": 0.8780487804878051,
     "reference": 0.878048780487805,
-    "trading_ratio": 0.8780487390676743
+    "trading_ratio": 1.0
   },
   {
     "word": "Кринж",
@@ -3014,21 +3014,21 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.2149439180759205
   },
   {
     "word": "Чемпионат мира по футболу (ЧМ)",
     "month": "2026-12",
     "ratio": 2.31,
     "reference": 2.31,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.8555279060511992
   },
   {
     "word": "Акинфеев",
     "month": "2004-01",
     "ratio": 1.0,
     "reference": 1,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9099333610995418
   },
   {
     "word": "Акинфеев",
@@ -3042,14 +3042,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1935358149259159
   },
   {
     "word": "Акинфеев",
     "month": "2026-12",
     "ratio": 0.38199999999999995,
     "reference": 0.382,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.7093957716709165
   },
   {
     "word": "Дзюба",
@@ -3098,14 +3098,14 @@
     "month": "2026-10",
     "ratio": 0.6875,
     "reference": 0.6875,
-    "trading_ratio": 0.6875
+    "trading_ratio": 1.1566667466353189
   },
   {
     "word": "Головин",
     "month": "2026-12",
     "ratio": 0.33,
     "reference": 0.33,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9425287886411993
   },
   {
     "word": "Хабиб",
@@ -3182,14 +3182,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1375421339563263
   },
   {
     "word": "Чернобыль",
     "month": "2026-12",
     "ratio": 0.9600000000000001,
     "reference": 0.96,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9075440608100015
   },
   {
     "word": "Фонк",
@@ -3210,14 +3210,14 @@
     "month": "2026-10",
     "ratio": 0.9555555555555555,
     "reference": 0.9555555555555555,
-    "trading_ratio": 0.9555555593677021
+    "trading_ratio": 0.9852574685669455
   },
   {
     "word": "Фонк",
     "month": "2026-12",
     "ratio": 1.3807692307692307,
     "reference": 1.3807692307692307,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9962938053695917
   },
   {
     "word": "Глэмпинг",
@@ -3238,14 +3238,14 @@
     "month": "2026-10",
     "ratio": 0.9473684210526316,
     "reference": 0.9473684210526316,
-    "trading_ratio": 0.9473684356611524
+    "trading_ratio": 0.931508240504299
   },
   {
     "word": "Глэмпинг",
     "month": "2026-12",
     "ratio": 0.1275,
     "reference": 0.1275,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.777366375618812
   },
   {
     "word": "Симп",
@@ -3266,14 +3266,14 @@
     "month": "2026-10",
     "ratio": 1.1666666666666667,
     "reference": 1.1666666666666667,
-    "trading_ratio": 1.1666667567129505
+    "trading_ratio": 1.0267480685072128
   },
   {
     "word": "Симп",
     "month": "2026-12",
     "ratio": 0.129375,
     "reference": 0.129375,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.095778189725659
   },
   {
     "word": "Фудпорн",
@@ -3322,14 +3322,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9660306352336405
   },
   {
     "word": "Коронавирус",
     "month": "2026-12",
     "ratio": 3.7799999999999994,
     "reference": 3.78,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9913972704859727
   },
   {
     "word": "Самоизоляция",
@@ -3406,14 +3406,14 @@
     "month": "2026-10",
     "ratio": 1.1111111111111112,
     "reference": 1.1111111111111112,
-    "trading_ratio": 1.1111111120914023
+    "trading_ratio": 1.207993916802682
   },
   {
     "word": "Маска",
     "month": "2026-12",
     "ratio": 0.1,
     "reference": 0.1,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0887890237233984
   },
   {
     "word": "Антисептик",
@@ -3434,14 +3434,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0292520059650334
   },
   {
     "word": "Антисептик",
     "month": "2026-12",
     "ratio": 0.7,
     "reference": 0.7000000000000001,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9382799424108147
   },
   {
     "word": "Зум",
@@ -3462,7 +3462,7 @@
     "month": "2026-10",
     "ratio": 1.0555555555555556,
     "reference": 1.0555555555555556,
-    "trading_ratio": 1.055555557257005
+    "trading_ratio": 1.0
   },
   {
     "word": "Зум",
@@ -3490,14 +3490,14 @@
     "month": "2026-10",
     "ratio": 1.2499999999999998,
     "reference": 1.25,
-    "trading_ratio": 1.25
+    "trading_ratio": 1.1768545175585858
   },
   {
     "word": "Облако",
     "month": "2026-12",
     "ratio": 0.023146067415730335,
     "reference": 0.02314606741573034,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.948738679259194
   },
   {
     "word": "Амонг Ас",
@@ -3518,14 +3518,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.2612137123996698
   },
   {
     "word": "Амонг Ас",
     "month": "2026-12",
     "ratio": 1.035,
     "reference": 1.035,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1820159342000511
   },
   {
     "word": "Геншин",
@@ -3574,14 +3574,14 @@
     "month": "2026-10",
     "ratio": 1.03125,
     "reference": 1.03125,
-    "trading_ratio": 1.0312500135146336
+    "trading_ratio": 1.2355542981940846
   },
   {
     "word": "Плейстейшен 5",
     "month": "2026-12",
     "ratio": 0.0545945945945946,
     "reference": 0.05459459459459459,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.3497833808128687
   },
   {
     "word": "Ход королевы",
@@ -3686,14 +3686,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0444212090653362
   },
   {
     "word": "Симпл-димпл",
     "month": "2026-12",
     "ratio": 196.99999999999997,
     "reference": 197.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0109247771658731
   },
   {
     "word": "Клабхаус",
@@ -3714,14 +3714,14 @@
     "month": "2026-10",
     "ratio": 744.6666666666667,
     "reference": 744.6666666666666,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0246896873541764
   },
   {
     "word": "Клабхаус",
     "month": "2026-12",
     "ratio": 4.02,
     "reference": 4.02,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0185310318872316
   },
   {
     "word": "НФТ",
@@ -3742,14 +3742,14 @@
     "month": "2026-10",
     "ratio": 1.3571428571428572,
     "reference": 1.3571428571428572,
-    "trading_ratio": 1.3571428571428572
+    "trading_ratio": 1.0362945411134825
   },
   {
     "word": "НФТ",
     "month": "2026-12",
     "ratio": 0.02222222222222222,
     "reference": 0.02222222222222222,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0089526685460848
   },
   {
     "word": "Рыбов",
@@ -3791,7 +3791,7 @@
     "month": "2018-01",
     "ratio": 0.4,
     "reference": 0.4,
-    "trading_ratio": 0.4
+    "trading_ratio": 0.40431266846361186
   },
   {
     "word": "Удивлённый Багз Банни",
@@ -3826,14 +3826,14 @@
     "month": "2026-10",
     "ratio": 2.75,
     "reference": 2.75,
-    "trading_ratio": 2.75
+    "trading_ratio": 1.2674231766012587
   },
   {
     "word": "О, повезло, повезло",
     "month": "2026-12",
     "ratio": 0.08772727272727272,
     "reference": 0.08772727272727272,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0459627553808175
   },
   {
     "word": "Манижа",
@@ -3882,7 +3882,7 @@
     "month": "2026-10",
     "ratio": 1.3333333333333333,
     "reference": 1.3333333333333333,
-    "trading_ratio": 1.3333333333333333
+    "trading_ratio": 1.0
   },
   {
     "word": "Дюна",
@@ -3910,14 +3910,14 @@
     "month": "2026-10",
     "ratio": 50764.333333333336,
     "reference": 50764.333333333336,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0710451851023375
   },
   {
     "word": "ПЦР-тест",
     "month": "2026-12",
     "ratio": 3.9,
     "reference": 3.9,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0879637388569032
   },
   {
     "word": "Евро-2020",
@@ -3966,7 +3966,7 @@
     "month": "2026-10",
     "ratio": 1.7142857142857144,
     "reference": 1.7142857142857142,
-    "trading_ratio": 1.7142858363597522
+    "trading_ratio": 1.0
   },
   {
     "word": "Хагги Вагги",
@@ -3994,7 +3994,7 @@
     "month": "2026-10",
     "ratio": 1.4999999999999998,
     "reference": 1.4999999999999998,
-    "trading_ratio": 1.5
+    "trading_ratio": 1.0
   },
   {
     "word": "Киси Миси",
@@ -4022,14 +4022,14 @@
     "month": "2026-10",
     "ratio": 1.3749999999999998,
     "reference": 1.3749999999999998,
-    "trading_ratio": 1.375
+    "trading_ratio": 1.097468085106383
   },
   {
     "word": "Вордл",
     "month": "2026-12",
     "ratio": 0.022359550561797753,
     "reference": 0.022359550561797753,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1537247404575062
   },
   {
     "word": "Кинн",
@@ -4050,14 +4050,14 @@
     "month": "2026-10",
     "ratio": 0.8999999999999999,
     "reference": 0.8999999999999999,
-    "trading_ratio": 0.9
+    "trading_ratio": 1.0837957673939507
   },
   {
     "word": "Кинн",
     "month": "2026-12",
     "ratio": 0.09789473684210527,
     "reference": 0.09789473684210527,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9150120054988712
   },
   {
     "word": "Нейросеть",
@@ -4078,14 +4078,14 @@
     "month": "2026-10",
     "ratio": 1.1333333333333333,
     "reference": 1.1333333333333333,
-    "trading_ratio": 1.1333333328045625
+    "trading_ratio": 1.3962462134719813
   },
   {
     "word": "Нейросеть",
     "month": "2026-12",
     "ratio": 1.5958,
     "reference": 1.5958,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0895519174929256
   },
   {
     "word": "Чатгпт",
@@ -4106,14 +4106,14 @@
     "month": "2026-10",
     "ratio": 1.1325301204819278,
     "reference": 1.1325301204819276,
-    "trading_ratio": 1.1325301608192198
+    "trading_ratio": 0.9976490146503654
   },
   {
     "word": "Чатгпт",
     "month": "2026-12",
     "ratio": 0.5905,
     "reference": 0.5905,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9994117968730811
   },
   {
     "word": "Миджорни",
@@ -4134,7 +4134,7 @@
     "month": "2026-10",
     "ratio": 1.25,
     "reference": 1.25,
-    "trading_ratio": 1.25
+    "trading_ratio": 1.0
   },
   {
     "word": "Миджорни",
@@ -4162,14 +4162,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0049042345276873
   },
   {
     "word": "Чушпан",
     "month": "2026-12",
     "ratio": 2.07,
     "reference": 2.07,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.001224207886408
   },
   {
     "word": "Скибиди-туалет",
@@ -4190,14 +4190,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0335124288871977
   },
   {
     "word": "Скибиди-туалет",
     "month": "2026-12",
     "ratio": 185.0,
     "reference": 185.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0082748344238819
   },
   {
     "word": "Барбенгеймер",
@@ -4246,14 +4246,14 @@
     "month": "2026-10",
     "ratio": 1.1904761904761905,
     "reference": 1.1904761904761905,
-    "trading_ratio": 1.1904761621048368
+    "trading_ratio": 1.3679095220505
   },
   {
     "word": "Промпт",
     "month": "2026-12",
     "ratio": 0.02,
     "reference": 0.02,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.075569188017817
   },
   {
     "word": "База",
@@ -4274,7 +4274,7 @@
     "month": "2026-10",
     "ratio": 0.9166666666666667,
     "reference": 0.9166666666666666,
-    "trading_ratio": 0.9166666661836156
+    "trading_ratio": 1.0
   },
   {
     "word": "База",
@@ -4302,14 +4302,14 @@
     "month": "2026-10",
     "ratio": 1.2077922077922079,
     "reference": 1.2077922077922076,
-    "trading_ratio": 1.2077922119071005
+    "trading_ratio": 1.0771334875320806
   },
   {
     "word": "Имба",
     "month": "2026-12",
     "ratio": 0.018699999999999998,
     "reference": 0.0187,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0632836415988158
   },
   {
     "word": "Скуф",
@@ -4330,14 +4330,14 @@
     "month": "2026-10",
     "ratio": 1.222222222222222,
     "reference": 1.2222222222222223,
-    "trading_ratio": 1.222222211288672
+    "trading_ratio": 0.9898100842320712
   },
   {
     "word": "Скуф",
     "month": "2026-12",
     "ratio": 0.196,
     "reference": 0.196,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9974427091454875
   },
   {
     "word": "Квадробика",
@@ -4358,14 +4358,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1403772985424363
   },
   {
     "word": "Квадробика",
     "month": "2026-12",
     "ratio": 2.06,
     "reference": 2.06,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0429300364259277
   },
   {
     "word": "Тапать хомяка",
@@ -4386,14 +4386,14 @@
     "month": "2026-10",
     "ratio": 279.6666666666667,
     "reference": 279.6666666666667,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9746373626373627
   },
   {
     "word": "Тапать хомяка",
     "month": "2026-12",
     "ratio": 1.4200000000000002,
     "reference": 1.42,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9935967717374752
   },
   {
     "word": "Альтушка",
@@ -4414,14 +4414,14 @@
     "month": "2026-10",
     "ratio": 0.8333333333333334,
     "reference": 0.8333333333333334,
-    "trading_ratio": 0.8333333353994418
+    "trading_ratio": 1.0812676133162342
   },
   {
     "word": "Альтушка",
     "month": "2026-12",
     "ratio": 0.07791666666666666,
     "reference": 0.07791666666666668,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.019725544104851
   },
   {
     "word": "Пикми",
@@ -4442,7 +4442,7 @@
     "month": "2026-10",
     "ratio": 0.9642857142857142,
     "reference": 0.9642857142857143,
-    "trading_ratio": 0.9642857221951543
+    "trading_ratio": 1.0
   },
   {
     "word": "Пикми",
@@ -4470,14 +4470,14 @@
     "month": "2026-10",
     "ratio": 1.0,
     "reference": 1.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0785528593743832
   },
   {
     "word": "Сигма",
     "month": "2026-12",
     "ratio": 0.13066666666666668,
     "reference": 0.13066666666666665,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9311172032104602
   },
   {
     "word": "Хоббихорсинг",
@@ -4498,7 +4498,7 @@
     "month": "2026-10",
     "ratio": 0.8333333333333334,
     "reference": 0.8333333333333334,
-    "trading_ratio": 0.833333579009434
+    "trading_ratio": 1.0
   },
   {
     "word": "Хоббихорсинг",
@@ -4526,14 +4526,14 @@
     "month": "2026-10",
     "ratio": 1.1764705882352942,
     "reference": 1.1764705882352942,
-    "trading_ratio": 1.1764705858031224
+    "trading_ratio": 1.1421812772889655
   },
   {
     "word": "Вайб",
     "month": "2026-12",
     "ratio": 0.6892307692307692,
     "reference": 0.6892307692307692,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1012689594187355
   },
   {
     "word": "Чиназес",
@@ -4554,7 +4554,7 @@
     "month": "2026-10",
     "ratio": 1.1666666666666667,
     "reference": 1.1666666666666667,
-    "trading_ratio": 1.1666663871887315
+    "trading_ratio": 1.0
   },
   {
     "word": "Чиназес",
@@ -4582,14 +4582,14 @@
     "month": "2026-10",
     "ratio": 33.379870129870135,
     "reference": 33.379870129870135,
-    "trading_ratio": 2.0
+    "trading_ratio": 0.9914005602240896
   },
   {
     "word": "Чилл гай",
     "month": "2026-12",
     "ratio": 195.0,
     "reference": 195.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9978433598183882
   },
   {
     "word": "Дубайский шоколад",
@@ -4610,14 +4610,14 @@
     "month": "2026-10",
     "ratio": 1.3333333333333333,
     "reference": 1.3333333333333333,
-    "trading_ratio": 1.3333333648598804
+    "trading_ratio": 1.0439496457992452
   },
   {
     "word": "Дубайский шоколад",
     "month": "2026-12",
     "ratio": 0.10666666666666667,
     "reference": 0.10666666666666667,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0108107748633812
   },
   {
     "word": "Лабубу",
@@ -4666,14 +4666,14 @@
     "month": "2026-10",
     "ratio": 189.94666666666666,
     "reference": 189.9466666666667,
-    "trading_ratio": 4.0
+    "trading_ratio": 0.9873951652688703
   },
   {
     "word": "Итальянский брейнрот",
     "month": "2026-12",
     "ratio": 0.28571428571428575,
     "reference": 0.2857142857142857,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9968347667808899
   },
   {
     "word": "Нейрослоп",
@@ -4694,14 +4694,14 @@
     "month": "2026-10",
     "ratio": 0.82,
     "reference": 0.82,
-    "trading_ratio": 0.82
+    "trading_ratio": 1.06323125
   },
   {
     "word": "Нейрослоп",
     "month": "2026-12",
     "ratio": 0.02418604651162791,
     "reference": 0.02418604651162791,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0154462411385572
   },
   {
     "word": "Вайбкодинг",
@@ -4722,14 +4722,14 @@
     "month": "2026-10",
     "ratio": 1.630434782608696,
     "reference": 1.6304347826086958,
-    "trading_ratio": 1.6304347076668506
+    "trading_ratio": 1.0726165195808053
   },
   {
     "word": "Вайбкодинг",
     "month": "2026-12",
     "ratio": 0.7878000000000001,
     "reference": 0.7878000000000001,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0176797870679861
   },
   {
     "word": "Зумер",
@@ -4750,14 +4750,14 @@
     "month": "2026-10",
     "ratio": 1.0659340659340661,
     "reference": 1.065934065934066,
-    "trading_ratio": 1.0659340564202597
+    "trading_ratio": 1.1626315746755442
   },
   {
     "word": "Зумер",
     "month": "2026-12",
     "ratio": 0.019,
     "reference": 0.019,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.1193063557856227
   },
   {
     "word": "Сикс-севен",
@@ -4778,14 +4778,14 @@
     "month": "2026-10",
     "ratio": 0.09999999999999999,
     "reference": 0.1,
-    "trading_ratio": 0.1
+    "trading_ratio": 0.9769707649422362
   },
   {
     "word": "Сикс-севен",
     "month": "2026-12",
     "ratio": 2716.0,
     "reference": 2716.0,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9941922916872565
   },
   {
     "word": "Черемша",
@@ -4806,14 +4806,14 @@
     "month": "2026-10",
     "ratio": 0.8,
     "reference": 0.8,
-    "trading_ratio": 0.8
+    "trading_ratio": 0.8944272059001916
   },
   {
     "word": "Черемша",
     "month": "2026-12",
     "ratio": 1.8725,
     "reference": 1.8725,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9724924937442092
   },
   {
     "word": "Бурмалда",
@@ -4834,14 +4834,14 @@
     "month": "2026-10",
     "ratio": 0.7647058823529411,
     "reference": 0.7647058823529411,
-    "trading_ratio": 0.7647058310309728
+    "trading_ratio": 0.9584264941108042
   },
   {
     "word": "Бурмалда",
     "month": "2026-12",
     "ratio": 2.226842105263158,
     "reference": 2.226842105263158,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9894404428080423
   },
   {
     "word": "Котость",
@@ -4862,14 +4862,14 @@
     "month": "2026-10",
     "ratio": 1.2916666666666667,
     "reference": 1.2916666666666667,
-    "trading_ratio": 1.2916667125892045
+    "trading_ratio": 0.8944273000303089
   },
   {
     "word": "Котость",
     "month": "2026-12",
     "ratio": 1.4464285714285714,
     "reference": 1.4464285714285714,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9724926335840813
   },
   {
     "word": "Нишевость",
@@ -4890,14 +4890,14 @@
     "month": "2026-10",
     "ratio": 0.9473684210526316,
     "reference": 0.9473684210526316,
-    "trading_ratio": 0.9473698959167335
+    "trading_ratio": 0.894427542033627
   },
   {
     "word": "Нишевость",
     "month": "2026-12",
     "ratio": 4.575555555555556,
     "reference": 4.575555555555556,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9724947350985541
   },
   {
     "word": "Луксмаксинг",
@@ -4918,14 +4918,14 @@
     "month": "2026-10",
     "ratio": 0.9166666666666666,
     "reference": 0.9166666666666667,
-    "trading_ratio": 0.9166666311186947
+    "trading_ratio": 1.1180340194091927
   },
   {
     "word": "Луксмаксинг",
     "month": "2026-12",
     "ratio": 0.5942253521126761,
     "reference": 0.594225352112676,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.0282855435057356
   },
   {
     "word": "Бекрумс",
@@ -4946,7 +4946,7 @@
     "month": "2026-10",
     "ratio": 1.2,
     "reference": 1.2,
-    "trading_ratio": 1.2
+    "trading_ratio": 1.0
   },
   {
     "word": "Бекрумс",
@@ -4974,14 +4974,14 @@
     "month": "2026-10",
     "ratio": 0.9629629629629629,
     "reference": 0.9629629629629629,
-    "trading_ratio": 0.96296292004635
+    "trading_ratio": 1.0041991760010298
   },
   {
     "word": "Панч",
     "month": "2026-12",
     "ratio": 0.1459259259259259,
     "reference": 0.14592592592592593,
-    "trading_ratio": 1.0
+    "trading_ratio": 1.001048109934859
   },
   {
     "word": "Милан — Кортина",
@@ -5030,13 +5030,13 @@
     "month": "2026-10",
     "ratio": 867.2857142857144,
     "reference": 867.2857142857143,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.8944290465631929
   },
   {
     "word": "Бангаранга",
     "month": "2026-12",
     "ratio": 84.66,
     "reference": 84.66,
-    "trading_ratio": 1.0
+    "trading_ratio": 0.9724901703800787
   }
 ]

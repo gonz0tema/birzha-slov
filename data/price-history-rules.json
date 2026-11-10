@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "as_of": "2026-11-10",
+  "historical": {
+    "Титаник": {
+      "anchors": [
+        {
+          "date": "1998-02",
+          "strength": 100,
+          "width": 2.5
+        }
+      ],
+      "basis": "Исправлен смешанный масштаб на границе модели и Google. Амплитуды и ширины — игровая реконструкция, не наблюдения. Пик привязан к российскому прокату 20 февраля 1998.",
+      "sources": [
+        "https://www.kinopoisk.ru/film/2213/"
+      ]
+    },
+    "Матрица": {
+      "anchors": [
+        {
+          "date": "1999-10",
+          "strength": 100,
+          "width": 4
+        },
+        {
+          "date": "2003-05",
+          "strength": 95,
+          "width": 2
+        },
+        {
+          "date": "2003-11",
+          "strength": 90,
+          "width": 2
+        },
+        {
+          "date": "2021-12",
+          "strength": 80,
+          "width": 2
+        }
+      ],
+      "basis": "Исправлен смешанный масштаб на границе модели и Google. Амплитуды и ширины — игровая реконструкция, не наблюдения.",
+      "sources": [
+        "https://www.afisha.ru/movie/matrica-165650/"
+      ]
+    },
+    "Аська": {
+      "anchors": [
+        {
+          "date": "2003-01",
+          "strength": 30,
+          "width": 25
+        },
+        {
+          "date": "2008-01",
+          "strength": 100,
+          "width": 30
+        },
+        {
+          "date": "2013-01",
+          "strength": 30,
+          "width": 20
+        },
+        {
+          "date": "2024-06",
+          "strength": 30,
+          "width": 1
+        }
+      ],
+      "basis": "Исправлен смешанный масштаб на границе модели и Google. Амплитуды и ширины — игровая реконструкция, не наблюдения.",
+      "sources": [
+        "https://hi-tech.mail.ru/review/110374-icq-perestanet-rabotat/"
+      ]
+    },
+    "Масяня": {
+      "anchors": [
+        {
+          "date": "2001-10",
+          "strength": 25,
+          "width": 1.5
+        },
+        {
+          "date": "2002-09",
+          "strength": 100,
+          "width": 4
+        }
+      ],
+      "basis": "Исправлен смешанный масштаб на границе модели и Google. Амплитуды и ширины — игровая реконструкция, не наблюдения. Осень 2001 — начало публикаций, широкая волна 2002 — распространение и телевидение. Месяц максимума и амплитуда не измерены.",
+      "sources": [
+        "https://multru.com/main/about/history/",
+        "https://www.kommersant.ru/doc/362808"
+      ]
+    },
+    "Гарри Поттер": {
+      "anchors": [
+        {
+          "date": "2000-12",
+          "strength": 25,
+          "width": 5
+        },
+        {
+          "date": "2001-11",
+          "strength": 45,
+          "width": 2
+        },
+        {
+          "date": "2002-03",
+          "strength": 100,
+          "width": 2.5
+        }
+      ],
+      "basis": "Исправлен смешанный масштаб на границе модели и Google. Амплитуды и ширины — игровая реконструкция, не наблюдения. Широкий книжный фон конца 2000-го — оценка, затем мировая премьера ноября 2001 и российская марта 2002.",
+      "sources": [
+        "https://www.kinopoisk.ru/film/689/",
+        "https://www.newsru.com/cinema/21dec2001/potter_russia.html"
+      ]
+    },
+    "Тату": {
+      "anchors": [
+        {
+          "date": "2003-05",
+          "strength": 100,
+          "width": 2.5
+        }
+      ],
+      "basis": "Исправлен смешанный масштаб на границе модели и Google. Амплитуды и ширины — игровая реконструкция, не наблюдения.",
+      "sources": [
+        "https://www.eurovision.com/eurovision-song-contest/riga-2003/riga-2003-final/"
+      ]
+    },
+    "ЕГЭ": {
+      "anchors": [
+        {
+          "date": "2001-05",
+          "strength": 50,
+          "width": 0.8
+        },
+        {
+          "date": "2002-05",
+          "strength": 51,
+          "width": 0.8
+        },
+        {
+          "date": "2003-05",
+          "strength": 52,
+          "width": 0.8
+        },
+        {
+          "date": "2004-05",
+          "strength": 53,
+          "width": 0.8
+        },
+        {
+          "date": "2005-05",
+          "strength": 54,
+          "width": 0.8
+        },
+        {
+          "date": "2006-05",
+          "strength": 55,
+          "width": 0.8
+        },
+        {
+          "date": "2007-05",
+          "strength": 56,
+          "width": 0.8
+        },
+        {
+          "date": "2008-05",
+          "strength": 57,
+          "width": 0.8
+        },
+        {
+          "date": "2009-05",
+          "strength": 58,
+          "width": 0.8
+        },
+        {
+          "date": "2010-05",
+          "strength": 59,
+          "width": 0.8
+        },
+        {
+          "date": "2011-05",
+          "strength": 60,
+          "width": 0.8
+        },
+        {
+          "date": "2012-05",
+          "strength": 61,
+          "width": 0.8
+        },
+        {
+          "date": "2013-05",
+          "strength": 62,
+          "width": 0.8
+        },
+        {
+          "date": "2014-05",
+          "strength": 63,
+          "width": 0.8
+        },
+        {
+          "date": "2015-05",
+          "strength": 64,
+          "width": 0.8
+        },
+        {
+          "date": "2016-05",
+          "strength": 65,
+          "width": 0.8
+        },
+        {
+          "date": "2017-05",
+          "strength": 66,
+          "width": 0.8
+        },
+        {
+          "date": "2018-05",
+          "strength": 67,
+          "width": 0.8
+        },
+        {
+          "date": "2019-05",
+          "strength": 68,
+          "width": 0.8
+        },
+        {
+          "date": "2020-05",
+          "strength": 69,
+          "width": 0.8
+        },
+        {
+          "date": "2021-05",
+          "strength": 70,
+          "width": 0.8
+        },
+        {
+          "date": "2022-05",
+          "strength": 71,
+          "width": 0.8
+        },
+        {
+          "date": "2023-05",
+          "strength": 72,
+          "width": 0.8
+        },
+        {
+          "date": "2024-05",
+          "strength": 73,
+          "width": 0.8
+        },
+        {
+          "date": "2025-05",
+          "strength": 74,
+          "width": 0.8
+        },
+        {
+          "date": "2026-05",
+          "strength": 75,
+          "width": 0.8
+        }
+      ],
+      "basis": "Исправлен смешанный масштаб на границе модели и Google. Амплитуды и ширины — игровая реконструкция, не наблюдения.",
+      "sources": [
+        "https://os.colta.ru/news/details/15621/"
+      ]
+    },
+    "Олимпиада": {
+      "anchors": [
+        {
+          "date": "1998-02",
+          "strength": 80,
+          "width": 1
+        },
+        {
+          "date": "2002-02",
+          "strength": 80,
+          "width": 1
+        },
+        {
+          "date": "2006-02",
+          "strength": 80,
+          "width": 1
+        },
+        {
+          "date": "2010-02",
+          "strength": 80,
+          "width": 1
+        },
+        {
+          "date": "2014-02",
+          "strength": 80,
+          "width": 1
+        },
+        {
+          "date": "2018-02",
+          "strength": 80,
+          "width": 1
+        },
+        {
+          "date": "2022-02",
+          "strength": 80,
+          "width": 1
+        },
+        {
+          "date": "2026-02",
+          "strength": 80,
+          "width": 1
+        },
+        {
+          "date": "2000-09",
+          "strength": 90,
+          "width": 1
+        },
+        {
+          "date": "2004-08",
+          "strength": 90,
+          "width": 1
+        },
+        {
+          "date": "2008-08",
+          "strength": 90,
+          "width": 1
+        },
+        {
+          "date": "2012-08",
+          "strength": 90,
+          "width": 1
+        },
+        {
+          "date": "2016-08",
+          "strength": 90,
+          "width": 1
+        },
+        {
+          "date": "2021-08",
+          "strength": 90,
+          "width": 1
+        },
+        {
+          "date": "2024-08",
+          "strength": 90,
+          "width": 1
+        }
+      ],
+      "basis": "Исправлен смешанный масштаб на границе модели и Google. Амплитуды и ширины — игровая реконструкция, не наблюдения.",
+      "sources": [
+        "https://archive.google/intl/ru/press/zeitgeist2010/regions/ru.html",
+        "https://www.interfax.ru/russia/412068",
+        "https://trends.withgoogle.com/year-in-search/2018/ru/",
+        "https://results.isu.org/results/season2526/owg2026/index.htm",
+        "https://www.olympics.com.au/games/sydney-2000/"
+      ]
+    }
+  },
+  "source_policy": {
+    "1998-2003": "reviewed historical game reconstruction",
+    "2004-2017": "Google observations and explicit censored-value estimates",
+    "2018-onward": "Wordstat observations only; absent final months forecast only from Wordstat"
+  },
+  "live_wordstat_check": {
+    "url": "https://wordstat.yandex.ru/?words=сикс%20севен&view=graph&region=225",
+    "last_visible_month": "2026-09",
+    "last_count": 263314,
+    "note": "При выбранном периоде по октябрь строка октября отсутствует. В интерфейсе предупреждение о временной недоступности части данных. Январь–сентябрь совпали с сохранённой выгрузкой."
+  },
+  "cheremsha": {
+    "listed": "2025-01",
+    "decision": "Сохранить мемный контекст и ранний допуск по первой картинке; пользователь подтвердил 2026-11-10.",
+    "limitation": "Запрос Wordstat общий: содержит и растение. Нельзя выдавать весь сезонный спрос за интерес к мему."
+  },
+  "uncertainty": "Оценки не выдаются за восстановленные точные запросы. Отсутствие исторического объяснения само по себе не удаляет положительный всплеск."
+}

@@ -150,6 +150,13 @@ for asset,source in zip(assets,atlas['assets']):
  repair(347,asset['prices'][346],'december-last-observation')
  if corrections:trading_audit.append(dict(name=asset['name'],corrections=corrections))
 (R/'data/trading-price-audit.json').write_text(json.dumps(trading_audit,ensure_ascii=False,indent=2)+'\n')
+# Reviewed estimates are a separate, reversible layer over earlier audits.
+from price_history import revise_prices
+price_rules=json.loads((R/'data/price-history-rules.json').read_text())
+price_rules['spike_review']=json.loads((R/'data/google-spike-review.json').read_text())['points']
+price_audit,projections=revise_prices(assets,atlas,reviewed,price_rules)
+(R/'data/price-history-audit.json').write_text(json.dumps(price_audit,ensure_ascii=False,indent=2)+'\n')
+(R/'data/price-projections.json').write_text(json.dumps(projections,ensure_ascii=False,indent=2)+'\n')
 # Retain the historical handover ratios and expose the actual trading ratios.
 for seam in seams:
  asset=next(a for a in assets if a['name']==seam['word']);j=month(seam['month'])

@@ -25,6 +25,14 @@ const seams=JSON.parse(fs.readFileSync(path.join(root,'data/game-seams.json'),'u
 const earlyPrices=JSON.parse(fs.readFileSync(path.join(root,'data/early-price-audit.json'),'utf8'));
 const sourceSeries=JSON.parse(fs.readFileSync(path.join(root,'data/chart-series.json'),'utf8'));
 const builtAssets=JSON.parse(fs.readFileSync(path.join(root,'data/game-data.json'),'utf8')).assets;
+// Reverse the new explicit price model before checking earlier review journals.
+const priceHistoryAudit=JSON.parse(fs.readFileSync(path.join(root,'data/price-history-audit.json'),'utf8'));
+assert.equal(priceHistoryAudit.length,180);
+for(const entry of priceHistoryAudit){const a=builtAssets.find(a=>a.name===entry.name);for(const p of entry.corrections){
+ const m=(Number(p.month.slice(0,4))-1998)*12+Number(p.month.slice(5,7))-1;
+ assert.equal(a.prices[m],p.price,'price-history correction matches build');
+ assert(Number.isFinite(p.price)&&p.price>=3);a.prices[m]=p.previous;
+}}
 // Reconstruct the historical listing-review snapshot from the new, explicit
 // trading audit. The old invariants still validate the complete prior review.
 const tradingAudit=JSON.parse(fs.readFileSync(path.join(root,'data/trading-price-audit.json'),'utf8'));
@@ -635,7 +643,7 @@ console.log('PASS: reconstructed monthly growth, portfolio valuation, displayed 
 `,{...sandbox});
 for(const a of actualAssets)for(const [m,v] of sourceSeries.assets[a.id].wordstat)if(v>0)assert.equal(a.prices[monthIndex(m)],Math.max(3,v));
 const dom=actualAssets.find(a=>a.name==='Дом-2');assert(dom.prices[monthIndex('2004-08')]/dom.prices[monthIndex('2004-07')]<200);
-const pcr=actualAssets.find(a=>a.name==='ПЦР-тест');assert.equal(pcr.prices[monthIndex('2026-10')],pcr.prices[monthIndex('2026-09')]);assert(Math.max(...pcr.prices.slice(pcr.born))<1e7);
+const pcr=actualAssets.find(a=>a.name==='ПЦР-тест');assert(pcr.prices.slice(345).every(p=>p>0&&Number.isFinite(p)));assert(Math.max(...pcr.prices.slice(pcr.born))<1e7);
 for(const entry of tradingAudit)for(const point of entry.corrections){const source=sourceSeries.assets.find(a=>a.name===entry.name);if(point.kind==='google-zero-estimate')assert.equal(new Map(source.google).get(point.month),0);if(point.kind==='late-source-zero-anchor')assert.equal(new Map(source.google).get('2026-09'),0)}
 console.log('PASS: trading audit changes source zeros/zero anchors only; positive Wordstat observations preserved; reproduced extreme jumps repaired.');
 // Sharing stays disabled until the image really loads; failures allow retry.
