@@ -608,10 +608,11 @@ function shareImageUrl(resultUrl){
  if(/^https:\/\/roschupka\.ru\/ya-u-mami-investor\/share\.php\?id=[a-f0-9]{32}$/.test(resultUrl))return resultUrl+'&image=1';
  return null;
 }
-function shareLinks(s,id=null,resultUrl=null,vkUrl=null){
- const image=shareImageUrl(resultUrl);if(!s.done||!image)return null;const text=sharePost(s,id),url=encodeURIComponent(resultUrl),encoded=encodeURIComponent(text),title=encodeURIComponent(text.split('\n')[0]);
+function sharePublicUrl(resultUrl,shortUrl){return typeof shortUrl==='string'&&/^https:\/\/rschpk\.ru\/[A-Za-z0-9_-]{1,80}$/.test(shortUrl)?shortUrl:resultUrl}
+function shareLinks(s,id=null,resultUrl=null,vkUrl=null,shortUrl=null,shortVkUrl=null){
+ const image=shareImageUrl(resultUrl);if(!s.done||!image)return null;const text=sharePost(s,id),publicUrl=sharePublicUrl(resultUrl,shortUrl),url=encodeURIComponent(publicUrl),encoded=encodeURIComponent(text),title=encodeURIComponent(text.split('\n')[0]);
  const vkPage=vkUrl&&vkUrl===shareVariantUrl(resultUrl,'vk','html')?vkUrl:resultUrl,vkImage=vkPage===resultUrl?image:vkPage.replace(/\.html$/,'.png');
- return {text,vk:'https://vk.com/share.php?url='+encodeURIComponent(vkPage)+'&comment='+encoded+'&title='+title+'&description='+encoded+'&image='+encodeURIComponent(vkImage)+'&noparse=1',tg:'https://t.me/share/url?url='+url+'&text='+encoded,x:'https://twitter.com/intent/tweet?url='+url+'&text='+encoded};
+ return {text,url:publicUrl,vk:'https://vk.com/share.php?url='+encodeURIComponent(vkPage===resultUrl?publicUrl:sharePublicUrl(vkPage,shortVkUrl))+'&comment='+encoded+'&title='+title+'&description='+encoded+'&image='+encodeURIComponent(vkImage)+'&noparse=1',tg:'https://t.me/share/url?url='+url+'&text='+encoded,x:'https://twitter.com/intent/tweet?url='+url+'&text='+encoded};
 }
 function openShare(snapshot=null,id=null){
  if(tourActive||!(snapshot?snapshot.done:g.done))return;
@@ -632,7 +633,7 @@ async function renderShare(){
   let result=shareCache.get(key);
   if(!result){const response=await fetch(SHARE_URL+'share.php?static=1',{method:'POST',headers:{'Content-Type':'application/json'},body:key,credentials:'omit',signal:controller.signal});const data=await response.json();if(!response.ok)throw new Error(data.error||'Не удалось сохранить результат.');if(!shareLinks(s,id,data.url))throw new Error('Не удалось получить ссылку на результат.');result=data;shareCache.set(key,result)}
   if(version!==shareRenderVersion)return;
-  const links=shareLinks(s,id,result.url,result.vkUrl);await new Promise((resolve,reject)=>{const img=$('sharecanvas');img.onload=resolve;img.onerror=()=>reject(new Error('image'));controller.signal.addEventListener('abort',()=>reject(new Error('timeout')),{once:true});img.src=shareImageUrl(result.url);if(img.complete&&img.naturalWidth)resolve()});if(version!==shareRenderVersion)return;$('sharecanvas').hidden=false;$('sharetext').value=links.text+'\n'+result.url;
+  const links=shareLinks(s,id,result.url,result.vkUrl,result.shortUrl,result.shortVkUrl);await new Promise((resolve,reject)=>{const img=$('sharecanvas');img.onload=resolve;img.onerror=()=>reject(new Error('image'));controller.signal.addEventListener('abort',()=>reject(new Error('timeout')),{once:true});img.src=shareImageUrl(result.url);if(img.complete&&img.naturalWidth)resolve()});if(version!==shareRenderVersion)return;$('sharecanvas').hidden=false;$('sharetext').value=links.text+'\n'+links.url;
   for(const network of ['vk','tg','x']){$('share'+network).href=links[network];$('share'+network).removeAttribute('aria-disabled')}
   shareReadyResult=result;$('sharestory').hidden=result.storyImage!==shareVariantUrl(result.url,'story');$('sharestory').disabled=$('sharestory').hidden;
   $('sharestatus').textContent='Карточка готова. Выберите соцсеть — публикацию подтвердите там.';
@@ -650,7 +651,7 @@ function clearStoryAssets(){
 }
 async function openStory(){
  const result=shareReadyResult;if(!result||result.storyImage!==shareVariantUrl(result.url,'story'))return;
- clearStoryAssets();if(!$('storybox').open)$('storybox').showModal();storyResultUrl=result.url;$('storylinktext').value=result.url;$('storyretry').hidden=true;$('storystatus').textContent='Готовим вертикальную карточку…';
+ clearStoryAssets();if(!$('storybox').open)$('storybox').showModal();storyResultUrl=sharePublicUrl(result.url,result.shortUrl);$('storylinktext').value=storyResultUrl;$('storyretry').hidden=true;$('storystatus').textContent='Готовим вертикальную карточку…';
  const controller=new AbortController();storyRequest=controller;const timeout=setTimeout(()=>controller.abort(),15000);
  try{
   const id=result.url.match(/[a-f0-9]{32}/)[0],response=await fetch(SHARE_URL+'share.php?id='+id+'&image=story',{credentials:'omit',signal:controller.signal});

@@ -190,6 +190,66 @@ function save_result(array $r): string {
       atomic_file($indexFile,json_encode($index,JSON_THROW_ON_ERROR));publish_preview($r,$id,$png);return $id;
     }finally{flock($lock,LOCK_UN);fclose($lock);}
 }
+// Optional YOURLS integration. Credentials stay on the server.
+const SHORT_LINK_HOST = 'https://rschpk.ru';
+function valid_short_link($url): bool {
+    return is_string($url)&&preg_match('~^https://rschpk\.ru/[A-Za-z0-9_-]{1,80}$~D',$url)===1;
+}
+function yourls_response(int $status,string $body): ?array {
+    $data=json_decode($body,true);
+    if(!is_array($data))return null;
+    // YOURLS returns an existing, reusable URL with HTTP 400.
+    return $status===200||($status===400&&($data['code']??null)==='error:url')?$data:null;
+}
+function yourls_request(array $fields): ?array {
+    if(!function_exists('curl_init'))return null;
+    $ch=curl_init(SHORT_LINK_HOST.'/yourls-api.php');$body='';
+    curl_setopt_array($ch,[CURLOPT_POST=>true,CURLOPT_POSTFIELDS=>http_build_query($fields,'','&',PHP_QUERY_RFC3986),CURLOPT_HTTPHEADER=>['Content-Type: application/x-www-form-urlencoded'],CURLOPT_FOLLOWLOCATION=>false,CURLOPT_CONNECTTIMEOUT_MS=>500,CURLOPT_TIMEOUT_MS=>1500,CURLOPT_SSL_VERIFYPEER=>true,CURLOPT_SSL_VERIFYHOST=>2,CURLOPT_WRITEFUNCTION=>function($ch,$chunk)use(&$body){if(strlen($body)+strlen($chunk)>16384)return 0;$body.=$chunk;return strlen($chunk);}]);
+    $ok=curl_exec($ch);$status=curl_getinfo($ch,CURLINFO_HTTP_CODE);curl_close($ch);
+    return $ok===false?null:yourls_response($status,$body);
+}
+function yourls_signature(): ?string {
+    $signature=getenv('SLOVO_YOURLS_SIGNATURE');
+    if(!$signature){
+        // Protected server-only JSON: HTTP access exits before the data; never in Git.
+        $path=__DIR__.'/share-store/server-config.php';
+        try{if(is_file($path)&&is_readable($path))$signature=read_store($path)['yourls_signature']??null;}catch(Throwable $e){return null;}
+    }
+    return is_string($signature)&&preg_match('/^[A-Za-z0-9]{8,128}$/D',$signature)?$signature:null;
+}
+function yourls_short_link(string $url,?callable $request=null): ?string {
+    // Never shorten a user-supplied external destination through our credential.
+    if(!preg_match('~^https://roschupka\.ru/ya-u-mami-investor/share-preview/[a-f0-9]{32}(?:-vk)?\.html$~D',$url))return null;
+    $signature=yourls_signature();if(!$signature)return null;
+    try{
+        $data=($request??'yourls_request')(['signature'=>$signature,'action'=>'shorturl','format'=>'json','url'=>$url,'title'=>'Биржа слов — результат игры']);
+        // YOURLS can return an existing link with a duplicate-URL status.
+        if(!is_array($data)||($data['url']['url']??null)!==$url||!valid_short_link($data['shorturl']??null))return null;
+        return $data['shorturl'];
+    }catch(Throwable $e){return null;}
+}
+function result_short_links(string $id,?callable $shorten=null): array {
+    if(!preg_match('/^[a-f0-9]{32}$/D',$id)||(!$shorten&&!yourls_signature()))return [];
+    $links=[];$lock=null;
+    try{
+        $dir=storage();$path=$dir.'/short-'.$id.'.php';
+        $read=function()use($path){return is_file($path)?read_store($path):[];};
+        $pick=function($row){return array_filter(array_intersect_key($row,array_flip(['shortUrl','shortVkUrl'])),'valid_short_link');};
+        $row=$read();$links=$pick($row);
+        if(count($links)===2||($row['retryAfter']??0)>time())return $links;
+        // Independent, nonblocking lock: no network call holds the result-store lock.
+        $lock=fopen($dir.'/short-'.$id.'-lock.php','c');if(!$lock||!flock($lock,LOCK_EX|LOCK_NB))return $links;
+        $row=$read();$links=$pick($row);
+        if(count($links)===2||($row['retryAfter']??0)>time())return $links;
+        foreach(['shortUrl'=>preview_url($id),'shortVkUrl'=>preview_url($id,'html','vk')] as $key=>$url){
+            if(isset($links[$key]))continue;
+            $short=($shorten??'yourls_short_link')($url);if(valid_short_link($short))$links[$key]=$short;
+        }
+        atomic_file($path,json_encode($links+['retryAfter'=>time()+60],JSON_THROW_ON_ERROR));
+    }catch(Throwable $e){/* A shortener outage must not prevent ordinary sharing. */}
+    finally{if(is_resource($lock)){flock($lock,LOCK_UN);fclose($lock);}}
+    return $links;
+}
 function json_response(array $data,int $code=200): never {http_response_code($code);header('Content-Type: application/json; charset=utf-8');header('Cache-Control: no-store');echo json_encode($data,JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES);exit;}
 if(defined('SLOVO_SHARE_TEST'))return;
 header('X-Content-Type-Options: nosniff');header('Referrer-Policy: no-referrer');
@@ -201,7 +261,7 @@ try {
     if($origin && !($origin==='null'||$origin==='https://roschupka.ru'||preg_match('~^http://(localhost|127\.0\.0\.1)(:[0-9]+)?$~D',$origin)))json_response(['error'=>'Этот адрес не поддерживается'],403);
     if(stripos($_SERVER['CONTENT_TYPE']??'','application/json')!==0)json_response(['error'=>'Ожидается JSON'],415);
     $raw=file_get_contents('php://input',false,null,0,20001);if(strlen($raw)>20000)json_response(['error'=>'Слишком большой результат'],413);
-    $p=json_decode($raw,true,32,JSON_THROW_ON_ERROR);if(!is_array($p))invalid();$r=validate_result($p);$id=save_result($r);json_response((isset($_GET['static'])?['url'=>preview_url($id),'image'=>preview_url($id,'png')]:['url'=>SHARE_URL.'?id='.$id,'image'=>SHARE_URL.'?id='.$id.'&image=1'])+['vkUrl'=>preview_url($id,'html','vk'),'storyImage'=>preview_url($id,'png','story')]);
+    $p=json_decode($raw,true,32,JSON_THROW_ON_ERROR);if(!is_array($p))invalid();$r=validate_result($p);$id=save_result($r);json_response((isset($_GET['static'])?['url'=>preview_url($id),'image'=>preview_url($id,'png')]:['url'=>SHARE_URL.'?id='.$id,'image'=>SHARE_URL.'?id='.$id.'&image=1'])+['vkUrl'=>preview_url($id,'html','vk'),'storyImage'=>preview_url($id,'png','story')]+result_short_links($id));
  }
  if(!in_array($method,['GET','HEAD'],true)){header('Allow: GET, HEAD, POST, OPTIONS');json_response(['error'=>'Метод не поддерживается'],405);}
  if(isset($_GET['cover'])){$png=card(null);header('Content-Type: image/png');header('Content-Length: '.strlen($png));header('Cache-Control: public, max-age=86400');if($method!=='HEAD')echo $png;exit;}

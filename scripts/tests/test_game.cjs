@@ -603,6 +603,12 @@ for(const network of ['vk','tg','x'])assert.equal(new URL(staticLinks[network]).
 assert.equal(shareImageUrl(staticResultUrl+'?bad=1'),null);
 assert.equal(shareImageUrl(SHARE_URL+'share-preview/../../evil.html'),null);
 assert.equal(shareLinks({...completed,done:false},null,staticResultUrl),null);
+const shortUrl='https://rschpk.ru/game123',shortVk='https://rschpk.ru/vk123',canonicalVk=shareVariantUrl(staticResultUrl,'vk','html');
+const shortened=shareLinks(completed,null,staticResultUrl,canonicalVk,shortUrl,shortVk);
+assert.equal(shortened.url,shortUrl);assert.equal(new URL(shortened.tg).searchParams.get('url'),shortUrl);assert.equal(new URL(shortened.x).searchParams.get('url'),shortUrl);assert.equal(new URL(shortened.vk).searchParams.get('url'),shortVk);assert.equal(new URL(shortened.vk).searchParams.get('image'),canonicalVk.replace('.html','.png'));
+assert.equal(new URL(shareLinks(completed,null,staticResultUrl,canonicalVk,shortUrl).vk).searchParams.get('url'),canonicalVk,'missing VK short link preserves VK format');
+for(const bad of ['https://rschpk.ru.evil.test/a','http://rschpk.ru/a','https://rschpk.ru/a?x=1','javascript:alert(1)'])assert.equal(sharePublicUrl(staticResultUrl,bad),staticResultUrl);
+
 
 console.log('PASS: finished-only link sharing, social URL encoding, final dates, hardcore, cash-out and X length.');
 `,{...sandbox,URL});
@@ -650,10 +656,10 @@ console.log('PASS: trading audit changes source zeros/zero anchors only; positiv
 (async()=>{
  const img=element('sharecanvas');img.complete=false;img.naturalWidth=0;
  for(const network of ['vk','tg','x'])element('share'+network).removeAttribute=function(name){delete this[name]};
- const sharing={...sandbox,AbortController,setImmediate,fetch:async()=>({ok:true,json:async()=>({url:'https://roschupka.ru/ya-u-mami-investor/share-preview/'+ 'a'.repeat(32)+'.html'})})};
+ const sharing={...sandbox,URL,AbortController,setImmediate,fetch:async()=>({ok:true,json:async()=>({url:'https://roschupka.ru/ya-u-mami-investor/share-preview/'+ 'a'.repeat(32)+'.html',shortUrl:'https://rschpk.ru/post123'})})};
  await vm.runInNewContext(code+`(async()=>{
  reset(2000);g.m=35;advance();resolveEpoch(true);shareSnapshot=makeShareSnapshot();shareWordId=null;
- const pending=renderShare();await new Promise(setImmediate);assert(!$('sharetg').href);assert.equal(typeof $('sharecanvas').onload,'function');$('sharecanvas').onload();await pending;assert($('sharetg').href.startsWith('https://t.me/share/url?'));
+ const pending=renderShare();await new Promise(setImmediate);assert(!$('sharetg').href);assert.equal(typeof $('sharecanvas').onload,'function');$('sharecanvas').onload();await pending;assert($('sharetg').href.startsWith('https://t.me/share/url?'));assert.equal(new URL($('sharetg').href).searchParams.get('url'),'https://rschpk.ru/post123');assert($('sharetext').value.endsWith('https://rschpk.ru/post123'));assert($('sharecanvas').src.endsWith('.png'));
  const failed=renderShare();await new Promise(setImmediate);$('sharecanvas').onerror();await failed;assert(!$('sharetg').href);assert(!$('shareretry').hidden);
  })()`,sharing);
  console.log('PASS: sharing waits for image load and keeps links disabled with retry on image failure.');
@@ -681,8 +687,8 @@ console.log('PASS: trading audit changes source zeros/zero anchors only; positiv
  await shareStoryFile();assert.equal(shared.length,1);assert.deepEqual(Object.keys(shared[0]),['files']);assert.equal(shared[0].files[0],storyFile);
  const download=$('storydownload').href;navigator.share=async()=>{const e=new Error('cancel');e.name='AbortError';throw e};await shareStoryFile();
  assert($('storystatus').textContent.includes('отменена'));assert.equal($('storydownload').href,download);assert.equal(shared.length,1);
- navigator.canShare=()=>false;await openStory();assert($('storysend').hidden);assert(!$('storydownload').hidden);assert(revoked.includes(download));
- await copyLink();assert.equal(copied[0],url);
+ assert.equal(storyResultUrl,url);shareReadyResult.shortUrl='https://rschpk.ru/story123';navigator.canShare=()=>false;await openStory();assert($('storysend').hidden);assert(!$('storydownload').hidden);assert(revoked.includes(download));
+ await copyLink();assert.equal(copied[0],'https://rschpk.ru/story123');assert.equal($('storylinktext').value,copied[0]);
  clearStoryAssets();assert.equal(storyFile,null);assert.equal(storyObjectUrl,null);assert($('storydownload').hidden);
  setFetchFailure(true);await openStory();assert(!$('storyretry').hidden);assert($('storydownload').hidden);assert($('storysend').disabled);
  clearStoryAssets();

@@ -1,0 +1,154 @@
+{
+  "date": "2026-11-10",
+  "status": "verified; ready for publication",
+  "yourls_version": "1.10.3",
+  "first_attempt": {
+    "http": {
+      "passed": true,
+      "checks": [
+        {
+          "short": "https://rschpk.ru/rziln",
+          "destination": "https://roschupka.ru/ya-u-mami-investor/share-preview/76fa31f5127c270ef99a5f82d709dce7.html",
+          "user_agent": "TelegramBot (like TwitterBot)",
+          "redirects": [
+            301
+          ],
+          "dimensions": [
+            1200,
+            630
+          ],
+          "png_sha256": "5cd589a9891e8abd9e3fa4b09c9f5546be01d18bab97f68fda204bbbd2269780"
+        },
+        {
+          "short": "https://rschpk.ru/rziln",
+          "destination": "https://roschupka.ru/ya-u-mami-investor/share-preview/76fa31f5127c270ef99a5f82d709dce7.html",
+          "user_agent": "vkShare",
+          "redirects": [
+            301
+          ],
+          "dimensions": [
+            1200,
+            630
+          ],
+          "png_sha256": "5cd589a9891e8abd9e3fa4b09c9f5546be01d18bab97f68fda204bbbd2269780"
+        },
+        {
+          "short": "https://rschpk.ru/69kxe",
+          "destination": "https://roschupka.ru/ya-u-mami-investor/share-preview/76fa31f5127c270ef99a5f82d709dce7-vk.html",
+          "user_agent": "TelegramBot (like TwitterBot)",
+          "redirects": [
+            301
+          ],
+          "dimensions": [
+            1200,
+            536
+          ],
+          "png_sha256": "5f62f4b363b8efb2735a00f4457e9f999f6cca4249cb1a71f90890f6809679df"
+        },
+        {
+          "short": "https://rschpk.ru/69kxe",
+          "destination": "https://roschupka.ru/ya-u-mami-investor/share-preview/76fa31f5127c270ef99a5f82d709dce7-vk.html",
+          "user_agent": "vkShare",
+          "redirects": [
+            301
+          ],
+          "dimensions": [
+            1200,
+            536
+          ],
+          "png_sha256": "5f62f4b363b8efb2735a00f4457e9f999f6cca4249cb1a71f90890f6809679df"
+        }
+      ],
+      "limit": "HTTP and metadata checks do not prove rendering inside social apps."
+    },
+    "telegram_user_check": "no image; direct canonical URL has image"
+  },
+  "fix": "Omit YOURLS noindex only for canonical public game-result redirects",
+  "fresh_attempt": {
+    "http": {
+      "passed": true,
+      "checks": [
+        {
+          "short": "https://rschpk.ru/io9bb",
+          "destination": "https://roschupka.ru/ya-u-mami-investor/share-preview/b0b7dd92e50e77f1207a69d712c01163.html",
+          "user_agent": "TelegramBot (like TwitterBot)",
+          "redirects": [
+            301
+          ],
+          "dimensions": [
+            1200,
+            630
+          ],
+          "png_sha256": "a78ff70f7669ab53dcb85499cd5df42a201afd0aa4b0b9ce5e2e10b5f45f6f00"
+        },
+        {
+          "short": "https://rschpk.ru/io9bb",
+          "destination": "https://roschupka.ru/ya-u-mami-investor/share-preview/b0b7dd92e50e77f1207a69d712c01163.html",
+          "user_agent": "vkShare",
+          "redirects": [
+            301
+          ],
+          "dimensions": [
+            1200,
+            630
+          ],
+          "png_sha256": "a78ff70f7669ab53dcb85499cd5df42a201afd0aa4b0b9ce5e2e10b5f45f6f00"
+        },
+        {
+          "short": "https://rschpk.ru/byznq",
+          "destination": "https://roschupka.ru/ya-u-mami-investor/share-preview/b0b7dd92e50e77f1207a69d712c01163-vk.html",
+          "user_agent": "TelegramBot (like TwitterBot)",
+          "redirects": [
+            301
+          ],
+          "dimensions": [
+            1200,
+            536
+          ],
+          "png_sha256": "02a85efb6a9dec19ba940a33eee7874896fde536b6aaed9b1f11a6395507bd15"
+        },
+        {
+          "short": "https://rschpk.ru/byznq",
+          "destination": "https://roschupka.ru/ya-u-mami-investor/share-preview/b0b7dd92e50e77f1207a69d712c01163-vk.html",
+          "user_agent": "vkShare",
+          "redirects": [
+            301
+          ],
+          "dimensions": [
+            1200,
+            536
+          ],
+          "png_sha256": "02a85efb6a9dec19ba940a33eee7874896fde536b6aaed9b1f11a6395507bd15"
+        }
+      ],
+      "limit": "HTTP and metadata checks do not prove rendering inside social apps."
+    },
+    "telegram_user_check": "User confirmed image appears for https://rschpk.ru/io9bb after scoped noindex removal"
+  },
+  "credentials": "User explicitly authorized protected share-store/server-config.php, mode 0600; HTTP access denied; not included in repository; Raycast unchanged",
+  "local_editor": true,
+  "release_editor": false,
+  "tests": [
+    "game suite",
+    "share render/schema",
+    "share cache",
+    "share formats",
+    "short-link contract/cache/outage",
+    "scoped YOURLS hook"
+  ],
+  "release_sha256": {
+    "slovo.html": "4de9a9d3ed622961a32de53e4918aca577e244ec33f5b0ce246fa8e325ee4ecc",
+    "hosting/share.php": "2b8fd48d0beff7ca835ac73c60a92eceebecb8ab5dfb7bcacc87ce2af906a10e",
+    "hosting/yourls/slovo-preview/plugin.php": "f5b0a3bfb7bda91237d1066c789359498ec5220225cc7ff1ea7d5bf9478301dc"
+  },
+  "web_runtime_check": "Passed: web PHP reads guarded configuration, returns both existing short links and identical cached repeat",
+  "public_store_check": {
+    "http_status": 403,
+    "apache_require_all_denied": true,
+    "server_config_absent": false
+  },
+  "provider": "Timeweb",
+  "provider_docs": "https://timeweb.com/ru/docs/virtualnyj-hosting/rabota-s-sajtom/izolyaciya-sajtov/",
+  "approval": "Explicit user approval on 2026-11-10 for protected game storage and publication",
+  "duplicate_contract": "YOURLS returns existing URL with HTTP 400 and code error:url; accepted only with exact destination/host validation"
+}
