@@ -1,0 +1,100 @@
+{
+  "report_scope": "Historical verification of the 2026-11-10 price-history release, not a verification of the current game build.",
+  "release_commit": "fceaa112d556ff91e81a9570f91fd3c7c34f7ce2",
+  "status": "published-and-verified",
+  "base_commit": "b17c0e21f50d36470914fc3f77687be71da1a167",
+  "public_html_sha256_before": "d48af515c4b68cac238e6dae1528a4598c467e13a51ac669e9a7a9de11fbc43f",
+  "local_html_sha256": "09f8a289056d214762cd022b1be0512c59882134f0a6bd2eff5b61e216973d00",
+  "release_html_sha256": "62f6baec77bf20b9a56ed8cebe9f172847d7519d190eaad30b3eb8d3f9ce7b04",
+  "release_directory": "/tmp/slovo-price-release-review",
+  "review_report": "reports/price-history-2026-11-10/index.html",
+  "price_summary": {
+    "assets": 180,
+    "months": 348,
+    "prices": 62640,
+    "tradable_prices": 32568,
+    "changed_points": 6387,
+    "change_kinds": {
+      "pre-google-estimated-anchor": 767,
+      "google-censored-background": 1732,
+      "google-unrepeated-isolated-estimate": 37,
+      "wordstat-only-projection": 449,
+      "google-censored-short-gap": 253,
+      "historical-model-calibration": 471,
+      "pre-google-background": 179,
+      "early-context-low-entry": 1658,
+      "google-below-one-background": 632,
+      "wordstat-zero-game-floor": 209
+    },
+    "old_flats": 175,
+    "remaining_flats": 45,
+    "remaining_flat_words": 25,
+    "new_large_cliffs": [],
+    "spikes_checked": 78,
+    "spikes_repeated": 38,
+    "spikes_unrepeated": 40,
+    "spikes_estimated": 37,
+    "event_exceptions": 3,
+    "positive_wordstat_preserved": 17714,
+    "holdout_assets": 171,
+    "holdout_mean_smape": 0.19909437040647535,
+    "holdout_naive_mean_smape": 0.23754589692819045,
+    "holdout_median_smape": 0.14021222003724532,
+    "holdout_naive_median_smape": 0.16908893548493678
+  },
+  "runtime_seeds": [
+    1,
+    42,
+    1998,
+    2026,
+    999998
+  ],
+  "runtime_flat_segments": [
+    45,
+    45,
+    45,
+    45,
+    45
+  ],
+  "balance_runs": 125,
+  "balance_rejected_trades": 0,
+  "same_month_round_trips": [
+    {
+      "year": 2018,
+      "cycles": 1000,
+      "initial": 100000,
+      "final": 100000
+    },
+    {
+      "year": 2023,
+      "cycles": 1000,
+      "initial": 100000,
+      "final": 100000
+    }
+  ],
+  "balance_maximum": 433683016020.7898,
+  "browser_check": {
+    "year": 2026,
+    "asset": "Сикс-севен",
+    "quantity": 1,
+    "buy_price": 65153,
+    "final_cash_plus_position": 287640.96,
+    "shared": false
+  },
+  "pending_work_preserved": [
+    "hosting/share.php",
+    "DEPLOY.md",
+    "reports/market-layouts-2026-11-10",
+    "short-link tests and template changes"
+  ],
+  "checks": {
+    "price_history_regressions": 11,
+    "local_game_suite": "passed",
+    "release_game_suite": "passed",
+    "local_and_release_price_data": "identical",
+    "source_files_and_news": "unchanged",
+    "public_site_after_review": "unchanged",
+    "github_main_after_review": "unchanged"
+  },
+  "publication_manifest": "release.json"
+}
