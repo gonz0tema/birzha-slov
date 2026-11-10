@@ -1,6 +1,6 @@
 {
   "date": "2026-11-10",
-  "status": "verified; ready for publication",
+  "status": "published and verified",
   "yourls_version": "1.10.3",
   "first_attempt": {
     "http": {
@@ -150,5 +150,82 @@
   "provider": "Timeweb",
   "provider_docs": "https://timeweb.com/ru/docs/virtualnyj-hosting/rabota-s-sajtom/izolyaciya-sajtov/",
   "approval": "Explicit user approval on 2026-11-10 for protected game storage and publication",
-  "duplicate_contract": "YOURLS returns existing URL with HTTP 400 and code error:url; accepted only with exact destination/host validation"
+  "duplicate_contract": "YOURLS returns existing URL with HTTP 400 and code error:url; accepted only with exact destination/host validation",
+  "publication": {
+    "source_commit": "ae4396fb6f0f4a06cd4cf906ce9e7a97c8f1e9fd",
+    "github_main_verified": true,
+    "public_html_http": 200,
+    "public_html_matches_release": true,
+    "new_result": {
+      "url": "https://roschupka.ru/ya-u-mami-investor/share-preview/6cd3175759eb402407f12f4f6373325b.html",
+      "image": "https://roschupka.ru/ya-u-mami-investor/share-preview/6cd3175759eb402407f12f4f6373325b.png",
+      "vkUrl": "https://roschupka.ru/ya-u-mami-investor/share-preview/6cd3175759eb402407f12f4f6373325b-vk.html",
+      "storyImage": "https://roschupka.ru/ya-u-mami-investor/share-preview/6cd3175759eb402407f12f4f6373325b-story.png",
+      "shortUrl": "https://rschpk.ru/p6w4c",
+      "shortVkUrl": "https://rschpk.ru/p6iru"
+    },
+    "new_result_creation_seconds": 1.048,
+    "repeat_identical": true,
+    "public_http_contract": "passed: canonical, legacy, VK, stories, GET/HEAD, storage denied",
+    "short_links": {
+      "passed": true,
+      "checks": [
+        {
+          "short": "https://rschpk.ru/p6w4c",
+          "destination": "https://roschupka.ru/ya-u-mami-investor/share-preview/6cd3175759eb402407f12f4f6373325b.html",
+          "user_agent": "TelegramBot (like TwitterBot)",
+          "redirects": [
+            301
+          ],
+          "dimensions": [
+            1200,
+            630
+          ],
+          "png_sha256": "e0dc5ee006982f50628e71285c7a9cca72c7a34e4448058ad4e8bad23734bb75"
+        },
+        {
+          "short": "https://rschpk.ru/p6w4c",
+          "destination": "https://roschupka.ru/ya-u-mami-investor/share-preview/6cd3175759eb402407f12f4f6373325b.html",
+          "user_agent": "vkShare",
+          "redirects": [
+            301
+          ],
+          "dimensions": [
+            1200,
+            630
+          ],
+          "png_sha256": "e0dc5ee006982f50628e71285c7a9cca72c7a34e4448058ad4e8bad23734bb75"
+        },
+        {
+          "short": "https://rschpk.ru/p6iru",
+          "destination": "https://roschupka.ru/ya-u-mami-investor/share-preview/6cd3175759eb402407f12f4f6373325b-vk.html",
+          "user_agent": "TelegramBot (like TwitterBot)",
+          "redirects": [
+            301
+          ],
+          "dimensions": [
+            1200,
+            536
+          ],
+          "png_sha256": "efae425cdf19ff0aeacbbfd865dcef8d01bdb883dd930e55c36b2d745768ade0"
+        },
+        {
+          "short": "https://rschpk.ru/p6iru",
+          "destination": "https://roschupka.ru/ya-u-mami-investor/share-preview/6cd3175759eb402407f12f4f6373325b-vk.html",
+          "user_agent": "vkShare",
+          "redirects": [
+            301
+          ],
+          "dimensions": [
+            1200,
+            536
+          ],
+          "png_sha256": "efae425cdf19ff0aeacbbfd865dcef8d01bdb883dd930e55c36b2d745768ade0"
+        }
+      ],
+      "limit": "HTTP and metadata checks do not prove rendering inside social apps."
+    },
+    "browser": "start screen intact; existing saved game preserved; double click does not enable editor; zero contenteditable elements",
+    "backup": "backups/slovo/shortlinks-20261110/"
+  }
 }
