@@ -96,5 +96,13 @@
     "maximum": 433493360333.7817,
     "rejections": 0,
     "limitation": "Finite sample, not proof against every strategy"
+  },
+  "deployment": {
+    "commit": "2284b54",
+    "http_status": 200,
+    "public_html_matches_release": true,
+    "backup": "backups/slovo/price-dynamics-20261110-2284b54/index-before.html",
+    "browser_verified_url": "https://roschupka.ru/ya-u-mami-investor/?v=2284b54",
+    "browser_verified": "Saved April 1998 game resumed; Tamagotchi +0.2%, Pager +3.0%, MP3 +3.9%; cached canonical page required versioned URL."
   }
 }
