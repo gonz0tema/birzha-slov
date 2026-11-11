@@ -416,6 +416,35 @@ body.mobile-portfolio .mobile-heading{display:none}#portfoliopanel{border:0;bord
  .mobile-settings-actions button span{color:var(--muted)}
  .hardcore-theme .word-owned{background:#22402d;color:var(--muted)}
 }
+/* Mobile intro: one text axis, two metrics, equal action rows. */
+@media(max-width:680px){
+ #intro{width:100%;max-width:none;height:100dvh;max-height:100dvh;margin:0;border:0;border-radius:0}
+ #intro .modal{padding:24px 20px 20px}
+ #intro .intro-brand{font-size:18px;margin-bottom:16px}
+ #intro .intro-layout{gap:24px}
+ #intro h1{font-size:44px;letter-spacing:-1.5px;margin-bottom:16px}
+ #intro .intro-message{font-size:22px;line-height:1.25;margin-bottom:16px}
+ #intro [data-intro-copy=lead]{font-size:13px;line-height:1.5;margin-bottom:16px}
+ #intro .intro-search{font-size:14px;padding:10px 12px;border-radius:8px}
+ #intro .intro-instruction{font-size:13px;line-height:1.5;margin-top:12px}
+ #intro .intro-setup{padding:20px 0 0;border-top:1px solid var(--line);border-radius:0;background:transparent}
+ #intro .setup-heading{font-size:18px;line-height:1.3}
+ #intro .rules{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+ #intro .rules>div:has([data-intro-copy=move]),#intro [data-intro-copy=start-note]{display:none}
+ #intro .rules b{font-size:18px;line-height:1.3}
+ #intro .rules small{font-size:11px;margin-top:4px}
+ #intro .intro-rules{font-size:12px;line-height:1.5}
+ #intro #startpicker{margin-top:20px;padding-top:16px}
+ #intro #startyearvalue{font-size:40px;margin-top:4px}
+ #intro #playtime{font-size:12px;margin-top:12px}
+ #intro .modalactions{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:20px}
+ #intro .modalactions button{width:100%;min-height:48px;padding:12px;font-size:14px;line-height:22px;border-radius:8px}
+ #intro #continuesummary{text-align:left;font-size:11px;margin-top:6px}
+ #intro .intro-footer{grid-template-columns:1fr;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+ #intro .skip-tutorial{grid-column:1;grid-row:1;min-height:24px;font-size:12px}
+ #intro .intro-footer summary{grid-column:1;grid-row:2;font-size:12px;min-height:24px}
+ #intro .intro-footer details p{grid-row:3}
+}
 </style></head><body>
 
 <div class="mobile-top" id="mobiletop"><div><div class="mobile-brand">Поиск Яндекса</div><button id="mobiledate" class="mobile-date mobile-date-trigger" aria-label="Управление временем" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobiletime"></button></div><div class="mobile-cash"><small>Свободные деньги</small><span id="mobilecash"></span></div><button id="mobilepause" class="mobile-pause" aria-label="Пауза или продолжение">Ⅱ</button></div>
@@ -531,7 +560,7 @@ function updateStartYear(){let y=chosenStartYear();$('startyearvalue').textConte
 function canContinueGame(){const saved=read(KEY,null);return !g.done&&(!!g.hardcore||!!(saved&&!saved.done&&Number.isInteger(saved.m)))}
 function updateContinueSummary(){
  const available=canContinueGame();
- $('continuesummary').hidden=!available;$('continuesummary').textContent=available?chartMonth(g.m).toLowerCase()+' · портфель '+fmt(worth()):'';
+ $('continuesummary').hidden=!available;$('continuesummary').textContent=available?chartMonth(g.m).toLowerCase()+' · портфель '+(isMobile()?'≈ '+worth().toLocaleString('ru-RU',{notation:'compact',maximumFractionDigits:0}):fmt(worth())):'';
 }
 function openStartPicker(){setRunning(false);$('startpicker').classList.remove('hide');$('skiptrainingwrap').classList.remove('hide');$('start').classList.remove('hide');$('continue').classList.toggle('hide',!canContinueGame());$('continue').textContent='Продолжить партию';$('startyear').value=1998+Math.floor((g.startM||0)/12);setHardcorePreview(!!g.hardcore);if(!$('intro').open)$('intro').showModal()}
 function reset(year=1998,hardcore=false){mobileScroll={market:0,portfolio:0,news:0,settings:0};mobileReturnView='market';newsReadMonth=-1;mobileTimeResume=false;skipUntil=null;if(hardcore)year=1998;speed=1;if(!Number.isInteger(year)||year<1998||year>2026)year=1998;const startM=(year-1998)*12;g={v:2,seed:Math.floor(Math.random()*999999),m:startM,startM,hardcore,hardcoreStartedAt:hardcore?Date.now():null,pendingEpoch:null,cash:INITIAL,hold:{},trades:[],equity:[INITIAL],done:false};selected=assets.find(a=>a.born<=startM).id;marketSelected=selected;centerView='portfolio';openTabs=[];capitalMode='capital';tradeSide='buy';filter='all';document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));$('search').value='';$('qty').value=1;acc=0;buildEvents();save();render();setRunning(true)}
@@ -801,7 +830,7 @@ function openMobileTime(){if(tourActive)return;mobileTimeResume=running;if(!g.ha
 function finishMobileTime(){const resume=mobileTimeResume;mobileTimeResume=false;$('mobiledate').setAttribute('aria-expanded','false');if(resume&&!g.done&&!g.pendingEpoch&&!g.tutorialPending)setRunning(true);$('mobiledate').focus({preventScroll:true})}
 $('mobiledate').onclick=openMobileTime;$('mobiletimeclose').onclick=()=>$('mobiletime').close();$('mobiletime').addEventListener('close',finishMobileTime);$('mobiletime').addEventListener('click',e=>{if(e.target!==$('mobiletime'))return;const r=$('mobiletime').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('mobiletime').close()});
 $('mobileskipyear').onclick=()=>{if(g.hardcore||g.done||g.pendingEpoch||g.tutorialPending)return;mobileTimeResume=false;$('mobiletime').close();skipGameYear()};$('mobilepause').onclick=()=>{if(g.hardcore&&!g.done||g.pendingEpoch||g.tutorialPending)return;$('pause').onclick()};$('mobileback').onclick=()=>showCenter(mobileReturnView);$('mobilemarket').onclick=()=>showCenter('market');$('mobileportfolio').onclick=()=>showCenter('portfolio');$('mobilenews').onclick=()=>showCenter('news');$('mobilesettings').onclick=()=>showCenter('settings');$('mobilehelp').onclick=()=>$('help').onclick();$('mobilerecords').onclick=()=>$('records').onclick();$('mobilerestart').onclick=()=>$('restart').onclick();
-window.addEventListener('resize',()=>{if(!isMobile()&&$('mobiletime').open)$('mobiletime').close();if(tourActive)renderTutorial();else{renderCenter();renderMobileControls();drawCharts()}});
+window.addEventListener('resize',()=>{if(!isMobile()&&$('mobiletime').open)$('mobiletime').close();if(tourActive)renderTutorial();else{renderCenter();renderMobileControls();updateContinueSummary();drawCharts()}});
 
 function loop(now){if(g.hardcore){syncHardcore();last=now;requestAnimationFrame(loop);return}let dt=Math.min(now-last,250);last=now;if(running&&!document.hidden&&!document.querySelector('dialog[open]')){if(skipUntil!==null){const target=skipUntil;advance();if(g.m>=target)setRunning(false);requestAnimationFrame(loop);return}acc+=dt*speed;while(acc>=MONTH_MS&&running){acc-=MONTH_MS;advance()}}requestAnimationFrame(loop)}requestAnimationFrame(loop);
 </script></body></html>
