@@ -342,6 +342,7 @@ body.mobile-portfolio .mobile-heading{display:none}#portfoliopanel{border:0;bord
 }
 @media(min-width:1101px){
  body{height:100dvh;display:flex;flex-direction:column}
+ #tourspace{position:absolute;top:100dvh;width:1px}
  body>header,.ticker,.toolbar,.progress,.stats,.foot{flex-shrink:0}
  header{padding:8px 24px;min-height:0}.logo{font-size:21px}.brand-product{font-size:11px}
  .ticker{height:26px;line-height:26px}.toolbar{padding:7px 24px}.date{font-size:21px}
@@ -620,6 +621,7 @@ function positionTutorial(scroll=false){
  }
  // Extra scroll room lets even the last section sit above the tutorial card.
  $('tourspace').hidden=false;$('tourspace').style.height=h+'px';
+ if(scroll)target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
  let rect=target.getBoundingClientRect();const left=Math.max(8,rect.left-5),width=Math.min(rect.width+10,w-left-8),cw=card.offsetWidth;
  const rightFits=w-left-width-gap-16>=cw,leftFits=left-gap-16>=cw,beside=rightFits||leftFits;
  card.style.maxHeight=Math.max(140,beside?h-96:Math.floor((h-96)*.55))+'px';
