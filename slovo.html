@@ -618,9 +618,11 @@ function renderTutorial(){
  if(tourIndex===9)$('tourtext').textContent=$('tourtext').textContent.replace(/(1|4|16)×/g,'x$1');
  tourRenderedIndex=tourIndex;$('tourcopy').scrollTop=0;positionTutorial(true);if(tourIndex===6)$(isMobile()?'mobileportfolio':'portfoliohome').focus({preventScroll:true});else if(tourIndex===5&&!g.tutorialBought)$(tourPracticeStage==='choose'?'search':tourPracticeStage==='open'?'openpreview':tourPracticeStage==='graph'?'tournext':'qty').focus({preventScroll:true});else $('tournext').focus({preventScroll:true})
 }
+// Curated starter examples: modest first-month gains; never expose future prices in tutorial copy.
+const TUTORIAL_WORDS=["Пейджер","Мп3","Контр-Страйк","Морровинд","Последний герой","ГТА 3","ЖЖ (Живой журнал)","Халф-Лайф 2","Ворлд оф Варкрафт","Стим","Аська","Твиттер","Чатрулетка","Айпод","Твич","Крафтовый","Телеграм","Гарольд, скрывающий боль","Фудпорн","Спиннер","НФТ","Фортнайт","Дискорд","Биткоин","Глэмпинг","Пикми","Вайб","Облако","Промпт"];
 function tutorialCandidates(){
  const available=assets.filter(a=>a.born<=g.m&&price(a.id)*.001<=Math.min(g.cash,10000));
- const example=available.find(a=>a.name==='Аршавин')||available.find(a=>a.name==='Тамагочи')||available[0];
+ const example=available.find(a=>a.name===TUTORIAL_WORDS[Math.floor((g.startM||0)/12)])||available[0];
  return example?[example]:[]
 }
 function tutorialQuantity(id){return Math.max(0,Math.min(POSITION_LIMIT,Math.floor(Math.min(g.cash,10000)/price(id)*1000)/1000))}
