@@ -542,15 +542,21 @@ reset();startTutorial();assert.equal(tourSteps.length,9);
 for(const step of tourSteps){tourIndex=tourSteps.indexOf(step);renderTutorial();assert.equal(centerView,step.view);assert(!$('tourspace').hidden)}
 assert(tourSteps.some(s=>s.target==='capitalcontrols'));assert(tourSteps.some(s=>s.target==='holdingssection'));assert(tourSteps.some(s=>s.target==='workspacenav'));
 window.scrollTo=({top})=>{window.scrollY=Math.max(0,top)};
-for(const [w,h,x,width,height] of [[390,844,17,356,320],[1440,900,293,794,320],[1440,900,1108,300,648],[390,640,17,356,210]]){
+for(const [w,h,x,width,height] of [[390,844,17,356,320],[1440,900,293,794,320],[1440,900,1108,300,648],[390,640,17,356,210],[320,568,12,296,230]]){
  window.innerWidth=w;window.innerHeight=h;window.scrollY=0;
  tourIndex=tourSteps.findIndex(s=>s.target==='tradepanel');
  $('tradepanel').getBoundingClientRect=()=>({left:x,width,height,top:1900-window.scrollY});
- $('tourcard').offsetHeight=300;$('tourcard').offsetWidth=340;
+ const cardWidth=w<=680?w-24:340;$('tourcard').offsetHeight=300;$('tourcard').offsetWidth=cardWidth;
  positionTutorial(true);
  const hl=$('tourhighlight').style,cs=$('tourcard').style,L=parseFloat(hl.left),T=parseFloat(hl.top),W=parseFloat(hl.width),H=parseFloat(hl.height),X=parseFloat(cs.left),Y=parseFloat(cs.top);
  assert(H>0);assert(T>=0);assert(T+H<=h);assert(Y>=0);assert(Y+300<=h);assert(L>=0);assert(L+W<=w);
- assert(Math.min(L+W,X+340)<=Math.max(L,X)||Math.min(T+H,Y+300)<=Math.max(T,Y),'tutorial card must not overlap the highlight');
+ assert(Math.min(L+W,X+cardWidth)<=Math.max(L,X)||Math.min(T+H,Y+300)<=Math.max(T,Y),'tutorial card must not overlap the highlight');
+}
+window.innerWidth=320;window.innerHeight=568;$('tourcard').offsetHeight=220;$('tourcard').offsetWidth=296;
+for(const [id,top] of [['mobilenav',504],['mobiletop',0]]){
+ tourIndex=tourSteps.findIndex(s=>s.mobileTarget===id);$(id).getBoundingClientRect=()=>({left:0,top,bottom:top+64,width:320,height:64});
+ positionTutorial(true);const hs=$('tourhighlight').style,cs=$('tourcard').style,T=parseFloat(hs.top),H=parseFloat(hs.height),Y=parseFloat(cs.top);
+ assert(Y>=0&&Y+220<=568);assert(Y+220<=T||T+H<=Y,'mobile fixed controls must remain outside the card');
 }
 finishTutorial();assert($('tourspace').hidden);assert(!g.tutorialPending);assert(running);
 console.log('PASS: nine tutorial targets; matching tab views; offscreen and final-page targets scroll into view; desktop/mobile cards stay separate from highlights; temporary spacing is removed.');
