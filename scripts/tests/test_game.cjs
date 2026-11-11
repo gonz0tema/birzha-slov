@@ -789,10 +789,11 @@ assert.deepEqual(Array.from(GAME_DATA.reviews,r=>r.year),Array.from({length:29},
 for(const review of GAME_DATA.reviews)for(const uid of review.news){const n=GAME_DATA.news.find(n=>n.uid===uid);assert(n&&n.date.startsWith(String(review.year)))}
 for(let year=1998;year<=2026;year++){
  reset(year);g.m=(year-1998)*12+11;g.equity=Array(12).fill(INITIAL);advance();
- assert($('epoch').open);assert.equal(Number($('epochyear').textContent),year);assert($('reviewtext').textContent.length>40);
+ assert($('epoch').open);assert.equal(Number($('epochyear').textContent),year);assert($('reviewtext').textContent.length>40);assert($('reviewtitle').textContent.includes('ваш первый год'));
  if(year<2026){assert.equal(g.pendingEpoch,g.m);const m=g.m;advance();assert.equal(g.m,m);assert(!running);resolveEpoch(false);assert(running)}
  else{assert(g.done);assert($('epochcashout').hidden);const count=read(RK,[]).length;resolveEpoch(false);assert($('result').open);assert.equal(read(RK,[]).length,count);$('result').close()}
 }
+reset(2005);g.m=24+(2005-1998)*12;showEpoch();assert($('reviewtitle').textContent.includes('второй в вашей'));$('epoch').close();
 reset();g.m=5;g.equity=Array(6).fill(INITIAL);pick(0);$('qty').value='.125';trade(false);const total=worth(),trades=g.trades.length;
 setRunning(true);openCashout();assert(!running&&$('cashoutdialog').open);cancelCashout();assert(running&&!g.done);
 setRunning(false);openCashout();cancelCashout();assert(!running);
