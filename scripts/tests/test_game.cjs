@@ -616,9 +616,16 @@ console.log('PASS: finished-only link sharing, social URL encoding, final dates,
 assert(!html.includes('id="autopause"'));
 assert(!html.includes('id="marketcount"'));
 assert(!html.includes('id="marketsort"'));
+assert(!html.includes('id="assetfoot"'));
+assert(!html.includes('id="chartperiod"'));
 // Feedback regression checks exercise the actual corrected game.
 vm.runInNewContext(code+`
 document.hidden=false;document.querySelector=()=>null;reset(2001);g.cash=1e15;selected=0;curves[0][g.m]=10;setTradeSide('buy');$('maxbuy').onclick();assert.equal(Number($('qty').value),1000);trade(false);assert.equal(g.cash,1e15-10000);assert.equal(g.hold[0].n,1000);setTradeSide('sell');$('maxbuy').onclick();trade(true);assert.equal(Object.keys(g.hold).length,0);assert.equal(g.cash,1e15);
+reset(1998);selected=0;renderAsset();assert($('tradelegend').hidden);
+$('qty').value='0.001';trade(false);assert(!$('tradelegend').hidden);
+selected=1;renderAsset();assert($('tradelegend').hidden);
+selected=0;renderAsset();assert(!$('tradelegend').hidden);$('qty').value='0.001';trade(true);assert(!g.hold[0]);assert(!$('tradelegend').hidden);
+reset(1998);renderAsset();assert($('tradelegend').hidden);
 reset(2010);const marked=events.find(e=>e.major&&e.m>g.m&&e.m<g.m+12);assert(marked);g.m=marked.m-1;setRunning(true);advance();assert.equal(g.m,marked.m);assert(running);
 reset(2001);const start=g.m;$('skipyear').onclick();for(let i=0;i<12;i++)loop(i);assert.equal(g.m,start+12);assert(!running);assert.equal(skipUntil,null);
 reset(2000);g.m=35;$('skipyear').onclick();loop(0);assert.equal(g.m,36);assert.equal(g.pendingEpoch,36);assert.equal(skipUntil,null);assert(!running);
