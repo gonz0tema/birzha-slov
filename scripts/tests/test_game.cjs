@@ -511,18 +511,19 @@ console.log('PASS: market preview without tabs, double-click and explicit openin
 vm.runInNewContext(code+`
 reset(1998);setRunning(false);assert.deepEqual(portfolioHistory(),[0]);
 $('showwords').onclick();assert.equal(capitalMode,'words');assert.equal(capitalSeries.length,0);assert(!$('capitalempty').hidden);assert.equal(equityPoints.length,0);
-$('showportfolio').onclick();assert.equal(capitalMode,'portfolio');assert.deepEqual(capitalSeries[0].values,[0]);assert(equityPoints.every(p=>p.every(Number.isFinite)));
+$('showportfolio').onclick();assert.equal(capitalMode,'portfolio');assert.equal($('homecapital').textContent,fmt(0));assert($('homereturn').hidden);assert.deepEqual(capitalSeries[0].values,[0]);assert(equityPoints.every(p=>p.every(Number.isFinite)));
 pick(0);$('qty').value='.5';trade(false);pick(1);$('qty').value='.25';trade(false);
 const monthZero=.5*price(0,0)+.25*price(1,0);assert(Math.abs(portfolioHistory()[0]-monthZero)<1e-6);
 advance();pick(0);$('qty').value='.2';trade(true);const monthOne=.3*price(0,1)+.25*price(1,1);
 advance();pick(1);$('qty').value='.25';trade(true);
 const history=portfolioHistory();assert.equal(history.length,3);assert(Math.abs(history[0]-monthZero)<1e-6);assert(Math.abs(history[1]-monthOne)<1e-6);assert(Math.abs(history[2]-.3*price(0,2))<1e-6);
 $('portfoliohome').onclick();$('showportfolio').onclick();assert(Math.abs(capitalSeries[0].values.at(-1)-(worth()-g.cash))<1e-6);showCapitalTip({clientX:620,clientY:100});assert($('equitytip').textContent.includes(fmt(history.at(-1))));
+assert.equal($('homecapital').textContent,fmt(worth()-g.cash));assert(!$('homereturn').hidden);assert($('homereturn').innerHTML.includes('к цене покупки'));assert($('homereturn').innerHTML.includes(pct(((worth()-g.cash)/Object.values(g.hold).reduce((sum,h)=>sum+h.cost,0)-1)*100)));
 const cashBeforeGraph=g.cash,tradesBeforeGraph=g.trades.length;
-$('showwords').onclick();assert.equal(capitalSeries.length,1);assert.equal(capitalSeries[0].id,0);assert.equal(capitalSeries[0].values[0],0);assert(Math.abs(capitalSeries[0].values[2]-(price(0,2)/price(0,0)-1)*100)<1e-9);
+$('showwords').onclick();assert.equal($('homecapital').textContent,fmt(worth()-g.cash));assert.equal(capitalSeries.length,1);assert.equal(capitalSeries[0].id,0);assert.equal(capitalSeries[0].values[0],0);assert(Math.abs(capitalSeries[0].values[2]-(price(0,2)/price(0,0)-1)*100)<1e-9);
 assert(capitalSeries[0].points.every(p=>p.every(Number.isFinite)));showCapitalTip({clientX:620,clientY:100});assert($('equitytip').textContent.includes(assets[0].name));assert($('equitytip').textContent.includes('Цена:'));
 reset(1999);advance();advance();const newWord=assets.find(a=>a.name==='Контр-Страйк');pick(newWord.id);$('qty').value='.001';trade(false);$('portfoliohome').onclick();$('showwords').onclick();const later=capitalSeries.find(s=>s.id===newWord.id);assert.deepEqual(later.values,[null,null,0]);advance();assert(Math.abs(capitalSeries.find(s=>s.id===newWord.id).values[3]-(price(newWord.id,15)/price(newWord.id,14)-1)*100)<1e-9);
-$('showcapital').onclick();assert.deepEqual(capitalSeries[0].values,g.equity);const after=g.cash;setCapitalMode('invalid');assert.equal(capitalMode,'capital');assert.equal(g.cash,after);
+$('showcapital').onclick();assert.equal($('homecapital').textContent,fmt(worth()));assert($('homereturn').innerHTML.includes('с начала игры'));assert.deepEqual(capitalSeries[0].values,g.equity);const after=g.cash;setCapitalMode('invalid');assert.equal(capitalMode,'capital');assert.equal(g.cash,after);
 reset(2010);assert.equal(capitalMode,'capital');assert.deepEqual(portfolioHistory(),[0]);
 // Cash-out records all sales in its final month, preserving earlier position values.
 reset(2000);g.m=35;g.equity=Array(12).fill(INITIAL);pick(0);$('qty').value='.5';trade(false);const preExit=.5*price(0,35);advance();resolveEpoch(true);const exitHistory=portfolioHistory();assert.equal(exitHistory.length,13);assert(Math.abs(exitHistory[11]-preExit)<1e-6);assert.equal(exitHistory[12],0);assert.equal(portfolioWordSeries().length,0);
