@@ -527,7 +527,7 @@ function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fa
 // Temporary start-screen copy editor. Drafts belong to this browser and origin.
 const INTRO_COPY_EDITOR=false,INTRO_COPY_KEY='slovo-intro-copy-v1';
 const introCopy=read(INTRO_COPY_KEY,{});
-function applyIntroCopy(){if(!INTRO_COPY_EDITOR)return;document.querySelectorAll('[data-intro-copy]').forEach(el=>{const text=introCopy[el.dataset.introCopy];if(typeof text==='string'&&!el.isContentEditable&&el.dataset.introCopy!=='start'&&!el.dataset.introCopy.startsWith('start-note'))el.textContent=text})}
+function applyIntroCopy(){if(!INTRO_COPY_EDITOR)return;document.querySelectorAll('[data-intro-copy]').forEach(el=>{const text=introCopy[el.dataset.introCopy];if(typeof text==='string'&&!el.isContentEditable&&el.dataset.introCopy!=='start'&&!el.dataset.introCopy.startsWith('start-note'))el.textContent=text;if(el.matches('#hardcoreinfo li')&&!el.isContentEditable)el.hidden=!el.textContent.trim()})}
 function setupIntroCopyEditor(){
  if(!INTRO_COPY_EDITOR)return;
  let pendingClick=null,replaying=false;
@@ -548,7 +548,7 @@ function setupIntroCopyEditor(){
   field.setAttribute('contenteditable','plaintext-only');field.focus();
   const selection=window.getSelection();selection.selectAllChildren(field);
   function saveCopy(){introCopy[field.dataset.introCopy]=field.innerText;try{localStorage.setItem(INTRO_COPY_KEY,JSON.stringify(introCopy))}catch(error){toast('Не удалось сохранить текст в браузере. Скопируйте его перед закрытием.')}}
-  function finish(cancel){field.removeEventListener('blur',onBlur);field.removeEventListener('keydown',onKey);field.removeEventListener('keyup',onKeyUp);field.removeEventListener('input',saveCopy);field.removeAttribute('contenteditable');if(cancel){field.innerHTML=before;if(previous===undefined)delete introCopy[field.dataset.introCopy];else introCopy[field.dataset.introCopy]=previous;try{localStorage.setItem(INTRO_COPY_KEY,JSON.stringify(introCopy))}catch(error){}}else saveCopy();selection.removeAllRanges();renderStartNoteSizer()}
+  function finish(cancel){field.removeEventListener('blur',onBlur);field.removeEventListener('keydown',onKey);field.removeEventListener('keyup',onKeyUp);field.removeEventListener('input',saveCopy);field.removeAttribute('contenteditable');if(cancel){field.innerHTML=before;if(previous===undefined)delete introCopy[field.dataset.introCopy];else introCopy[field.dataset.introCopy]=previous;try{localStorage.setItem(INTRO_COPY_KEY,JSON.stringify(introCopy))}catch(error){}}else saveCopy();selection.removeAllRanges();if(field.matches('#hardcoreinfo li'))field.hidden=!field.textContent.trim();renderStartNoteSizer()}
   const previous=introCopy[field.dataset.introCopy];
   function onBlur(){finish(false)}
   function onKeyUp(event){event.stopPropagation();if(field.closest('button')&&[' ','Enter'].includes(event.key))event.preventDefault()}
