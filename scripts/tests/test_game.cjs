@@ -793,6 +793,13 @@ for(let year=1998;year<=2026;year++){
  if(year<2026){assert.equal(g.pendingEpoch,g.m);const m=g.m;advance();assert.equal(g.m,m);assert(!running);resolveEpoch(false);assert(running)}
  else{assert(g.done);assert($('epochcashout').hidden);const count=read(RK,[]).length;resolveEpoch(false);assert($('result').open);assert.equal(read(RK,[]).length,count);$('result').close()}
 }
+// Annual result uses consecutive year boundaries, including the portfolio valuation.
+for(const [end,label,amount] of [[521455,'В этом году вы заработали',221455],[100000,'В этом году вы потеряли',200000],[300000,'В этом году ваш капитал не изменился',0]]){
+ reset(2005);g.m=(2007-1998)*12;g.equity=Array(25).fill(INITIAL);g.equity[12]=300000;g.equity[24]=end;g.cash=999999;
+ showEpoch();assert.equal($('reviewresultlabel').textContent,label);assert.equal($('reviewtotal').textContent,fmt(amount));$('epoch').close();
+}
+reset(2026);g.equity=Array(12).fill(INITIAL);g.cash=INITIAL+123.45;g.m=347;advance();assert(g.done);assert.equal($('reviewtotal').textContent,fmt(123.45));$('epoch').close();
+reset(2005);pick(0);$('qty').value='.1';trade(false);for(let i=0;i<12;i++)advance();const annualGain=Math.round((worth()-INITIAL)*100)/100;assert.equal($('reviewtotal').textContent,fmt(Math.abs(annualGain)));assert.equal(g.trades.length,1,'unsold portfolio change counts in annual result');$('epoch').close();
 reset(2005);g.m=24+(2005-1998)*12;showEpoch();assert($('reviewtitle').textContent.includes('второй в вашей'));$('epoch').close();
 reset();g.m=5;g.equity=Array(6).fill(INITIAL);pick(0);$('qty').value='.125';trade(false);const total=worth(),trades=g.trades.length;
 setRunning(true);openCashout();assert(!running&&$('cashoutdialog').open);cancelCashout();assert(running&&!g.done);
