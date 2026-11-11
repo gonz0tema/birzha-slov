@@ -733,9 +733,16 @@ console.log('PASS: 1000-unit aggregate cap, repeat-buy rejection, form warning, 
 // Responsive navigation uses the real ledger/clock, not the review mockup.
 const mobileWindow={...sandbox.window,innerWidth:390,innerHeight:844,scrollY:0,scrollTo({top}){this.scrollY=top}};
 vm.runInNewContext(code+`
+reset(2016);setRunning(false);showCenter('portfolio');setCapitalMode('words');assert.equal(capitalMode,'capital');
+window.innerWidth=1440;renderCenter();setCapitalMode('words');assert.equal(capitalMode,'words');window.innerWidth=390;renderCenter();assert.equal(capitalMode,'portfolio');
+setRunning(true);$('mobilesettings').onclick();assert.equal(centerView,'settings');assert(!$('settingspanel').hidden);assert($('assetpanel').hidden);assert($('portfoliopanel').hidden);assert($('newspanel').hidden);assert(running);
+$('mobilehelp').onclick();assert($('intro').open);$('intro').close();
+$('mobilerecords').onclick();assert($('result').open);$('result').close();assert.equal(centerView,'settings');
+$('mobilerestart').onclick();assert($('intro').open);$('intro').close();assert.equal(g.startM,216);
+window.innerWidth=1440;renderCenter();assert.equal(centerView,'portfolio');assert($('settingspanel').hidden);window.innerWidth=390;
 reset(2016);setRunning(false);showCenter('market');$('search').value='Пей';filter='owned';window.scrollY=951;
 previewWord(1);assert.equal(centerView,'asset');assert.equal(selected,1);assert.equal(window.scrollY,0);assert.equal(mobileReturnView,'market');
-$('qty').value='.125';const before=g.cash;trade(false);assert.equal(g.hold[1].n,.125);assert(g.cash<before);assert.equal($('mobilecash').textContent,fmt(g.cash));
+$('qty').value='.125';const before=g.cash;trade(false);assert.equal(g.hold[1].n,.125);assert($('market').innerHTML.includes('class="word-owned"'));assert(g.cash<before);assert.equal($('mobilecash').textContent,fmt(g.cash));
 $('mobileback').onclick();assert.equal(centerView,'market');assert.equal(window.scrollY,951);assert.equal($('search').value,'Пей');assert.equal(filter,'owned');
 showCenter('portfolio');window.scrollY=420;pick(1);assert.equal(mobileReturnView,'portfolio');$('mobileback').onclick();assert.equal(centerView,'portfolio');assert.equal(window.scrollY,420);
 showCenter('news');assert.equal(centerView,'news');assert(!$('newspanel').hidden);assert($('assetpanel').hidden);assert.equal(newsReadMonth,g.m);assert($('mobilenewsdot').hidden);
