@@ -187,7 +187,7 @@ reviews=json.loads((R/'data/year-reviews.json').read_text())
 assert [r['year'] for r in reviews]==list(range(1998,2027)), 'One review per playable year'
 news_by_id={c['uid']:c for c in cards}
 for review in reviews:
- assert review['text'] and 1<=len(review['news'])<=3
+ assert review['text'] and review['intro'].strip() and 1<=len(review['news'])<=3
  assert all(uid in news_by_id and news_by_id[uid]['date'].startswith(str(review['year'])) for uid in review['news'])
 payload=dict(assets=assets,news=cards,reviews=reviews)
 (R/'data/game-data.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2))
