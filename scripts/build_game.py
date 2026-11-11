@@ -183,7 +183,13 @@ assert len(cards)==210,len(cards)
 # 1998 background opens the feed; its authored month is an allowed placement window.
 for c in cards:
  if c['fiction'] and not c['ids'] and c['date']=='1998-01': c['m']=0
-payload=dict(assets=assets,news=cards)
+reviews=json.loads((R/'data/year-reviews.json').read_text())
+assert [r['year'] for r in reviews]==list(range(1998,2027)), 'One review per playable year'
+news_by_id={c['uid']:c for c in cards}
+for review in reviews:
+ assert review['text'] and 1<=len(review['news'])<=3
+ assert all(uid in news_by_id and news_by_id[uid]['date'].startswith(str(review['year'])) for uid in review['news'])
+payload=dict(assets=assets,news=cards,reviews=reviews)
 (R/'data/game-data.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2))
 (R/'data/game-listings.json').write_text(json.dumps([dict(name=a['name'],listed=a['listed'],precision=reviewed[key(a['name'])]['precision'] if key(a['name']) in reviewed else ('legacy-month' if key(a['name']) in listing else 'year')) for a in assets],ensure_ascii=False,indent=2))
 (R/'data/game-seams.json').write_text(json.dumps(seams,ensure_ascii=False,indent=2))

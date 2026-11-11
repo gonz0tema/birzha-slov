@@ -658,11 +658,11 @@ for(const name of reconstructedNames){
 vm.runInNewContext(code+`
 document.hidden=false;document.querySelector=()=>null;reset(1998);g.seed=42;buildEvents();
 selected=assets.find(a=>a.name==='Проблема 2000').id;const entryPrice=price(selected);$('qty').value='10';trade(false);const afterBuy=g.cash;
-for(let i=0;i<23;i++)advance();
+for(let i=0;i<23;i++){advance();if(g.pendingEpoch)resolveEpoch(false)}
 assert(price(selected)>entryPrice*2,'reconstructed event produces price growth');
 assert(worth()>INITIAL,'held words gain value');assert.equal($('assetprice').textContent,fmt(price(selected)));
 const salePrice=price(selected);trade(true);assert.equal(g.cash,afterBuy+10*salePrice);assert(g.cash>INITIAL);assert(!g.hold[selected]);
-advance();advance();assert(price(selected)<salePrice,'price also falls after the event');
+advance();if(g.pendingEpoch)resolveEpoch(false);advance();assert(price(selected)<salePrice,'price also falls after the event');
 console.log('PASS: reconstructed monthly growth, portfolio valuation, displayed quote, profitable sale and post-event fall.');
 `,{...sandbox});
 for(const a of actualAssets)for(const [m,v] of sourceSeries.assets[a.id].wordstat)if(v>0)assert.equal(a.prices[monthIndex(m)],Math.max(3,v));
@@ -766,3 +766,26 @@ reset(2016);showCenter('market');startTutorial();for(let i=0;i<9;i++){tourIndex=
 finishTutorial();assert.equal(centerView,'market');assert(running);assert.equal(INTRO_COPY_EDITOR,${editorEnabled});
 console.log('PASS: mobile search/filter/scroll return, portfolio origin, ledger transactions, news state, desktop transition; real speed/pause/resume and year skipping through news, with epoch/final stops; hardcore locks/wall clock; mobile onboarding targets.');
 `,{...sandbox,window:mobileWindow});
+
+// Annual reviews, voluntary settlement and the real onboarding purchase.
+vm.runInNewContext(code+`
+assert.deepEqual(Array.from(GAME_DATA.reviews,r=>r.year),Array.from({length:29},(_,i)=>1998+i));
+for(const review of GAME_DATA.reviews)for(const uid of review.news){const n=GAME_DATA.news.find(n=>n.uid===uid);assert(n&&n.date.startsWith(String(review.year)))}
+for(let year=1998;year<=2026;year++){
+ reset(year);g.m=(year-1998)*12+11;g.equity=Array(12).fill(INITIAL);advance();
+ assert($('epoch').open);assert.equal(Number($('epochyear').textContent),year);assert($('reviewtext').textContent.length>40);
+ if(year<2026){assert.equal(g.pendingEpoch,g.m);const m=g.m;advance();assert.equal(g.m,m);assert(!running);resolveEpoch(false);assert(running)}
+ else{assert(g.done);assert($('epochcashout').hidden);const count=read(RK,[]).length;resolveEpoch(false);assert($('result').open);assert.equal(read(RK,[]).length,count);$('result').close()}
+}
+reset();g.m=5;g.equity=Array(6).fill(INITIAL);pick(0);$('qty').value='.125';trade(false);const total=worth(),trades=g.trades.length;
+setRunning(true);openCashout();assert(!running&&$('cashoutdialog').open);cancelCashout();assert(running&&!g.done);
+setRunning(false);openCashout();cancelCashout();assert(!running);
+openCashout();finishCashout();assert(g.done);assert.equal(g.endReason,'cashout');assert.equal(g.m,5);assert.equal(Object.keys(g.hold).length,0);assert(Math.abs(g.cash-total)<1e-6);assert.equal(g.trades.length,trades+1);const count=read(RK,[]).length;finishCashout();assert.equal(read(RK,[]).length,count);assert.equal(read(KEY,null),null);
+reset();openCashout();finishCashout();assert(g.done&&g.cash===INITIAL&&g.trades.length===0);
+reset(1998,true);openCashout();assert(!$('cashoutdialog').open);assert($('cashout').hidden&&$('mobilecashout').hidden);g.m=11;advance();assert(!g.pendingEpoch&&running);assert($('epoch').open&&$('epochcashout').hidden);resolveEpoch(true);assert(!g.done);g.m=23;advance();assert.equal(Number($('epochyear').textContent),1999);assert(running);resolveEpoch(false);assert(!$('epoch').open&&running);
+for(let year=1998;year<=2026;year++){reset(year);const options=tutorialCandidates();assert(options.length);for(const a of options){assert(a.born<=g.m);assert(tutorialQuantity(a.id)>=.001);assert(tutorialQuantity(a.id)*price(a.id)<=10000+1e-7)}}
+reset();startTutorial();tourIndex=2;renderTutorial();assert(tutorialCandidates().some(a=>a.name==='Тамагочи'));const choice=tutorialCandidates()[1].id;chooseTutorialWord(choice);assert.equal(g.tutorialChoice,choice);const before=g.cash;buyTutorialWord();assert.equal(g.cash,before);
+tourIndex=4;renderTutorial();buyTutorialWord();assert(g.tutorialBought);assert(g.hold[choice].n>=.001);assert.equal(g.trades.length,1);assert(g.cash<before&&g.cash>=before-10000);assert(!running&&g.tutorialPending);assert(Math.abs(worth()-INITIAL)<1e-6);buyTutorialWord();assert.equal(g.trades.length,1);finishTutorial();assert(g.hold[choice]&&running);
+reset(2026);filter='all';render();const ids=Array.from($('market').innerHTML.matchAll(/data-id="(\\d+)"/g),m=>Number(m[1]));const expected=assets.filter(a=>a.born<=g.m).sort((a,b)=>a.name.localeCompare(b.name,'ru',{sensitivity:'base',numeric:true})).map(a=>a.id);assert.deepEqual(ids,expected);assert(!$('pixeloffice').innerHTML.includes('office-caption'));
+console.log('PASS: all 29 annual reviews, last-year result, voluntary fractional/empty settlement and cancel, hardcore continuing reviews, valid tutorial choices in every start year, one real purchase and alphabetic market.');
+`,{...sandbox});
