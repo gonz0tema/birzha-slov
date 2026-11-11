@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>29 новогодних вечеров — Биржа слов</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f1eb;color:#252724;font:16px/1.45 system-ui,sans-serif}main{max-width:1480px;margin:auto;padding:32px}h1{font-size:clamp(28px,4vw,52px);line-height:1.05;margin:0 0 12px;letter-spacing:-.04em}p{margin:0 0 24px;color:#5b6059}.toolbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:24px 0}button,select{font:inherit;color:inherit;background:white;border:1px solid #d4d6cd;border-radius:9px;padding:10px 16px;cursor:pointer}button:hover{background:#fff3a0}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #b38b00;outline-offset:3px}.hero{margin:0 auto;max-width:960px;background:#e9e6dd;border-radius:14px;overflow:hidden}.hero img{display:block;width:100%;height:auto;max-height:62vh;aspect-ratio:3/2;object-fit:contain}.hero figcaption{padding:18px 24px;display:flex;gap:24px;align-items:baseline}.hero strong{font-size:36px;letter-spacing:-.04em}.hero a{margin-left:auto;color:inherit}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}.card{padding:0;text-align:left;overflow:hidden;background:white;border:2px solid transparent;border-radius:10px}.card[aria-pressed=true]{border-color:#b38b00}.card img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.card span{display:block;padding:10px 14px}.card small{display:block;color:#61665d;line-height:1.3;margin-top:4px}.era{margin-left:auto;font-size:14px;color:#60665d}.count{font-variant-numeric:tabular-nums}footer{margin-top:32px;color:#60665d;font-size:13px}@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:16px}.hero figcaption{flex-wrap:wrap;gap:8px 16px}.hero figcaption span{flex:1 1 70%}}@media(max-width:400px){.grid{gap:8px}.card span{padding:8px;font-size:14px}}
+</style><main><h1>29 новогодних вечеров</h1><p>Одна комната с 1998 по 2026 год. Ремонт в 2008-м и 2018-м; каждый год — свои вещи и увлечения.</p>
+<div class="toolbar"><button id="prev" aria-label="Предыдущий год">←</button><label>Год <select id="year"></select></label><button id="next" aria-label="Следующий год">→</button><span class="count" id="count"></span><span class="era" id="era"></span></div>
+<figure class="hero"><img id="large" width="1536" height="1024" alt=""><figcaption><strong id="number"></strong><span id="caption"></span><a id="original" target="_blank" rel="noopener">Открыть оригинал ↗</a></figcaption></figure><div class="grid" id="grid"></div><footer>Иллюстрации подготовлены для экранов итогов года в «Бирже слов». Локальная галерея.</footer></main>
+<script>
+const captions=[
+'Тамагочи и пейджер',
+'«Матрица», аська и дискеты',
+'PlayStation 2 и «Симс»',
+'Айпод и Windows XP',
+'Гарри Поттер и CD-плеер',
+'Телефон-раскладушка и музыка на дисках',
+'Варкрафт и компьютерные игры',
+'Видеокамера и первый ролик YouTube',
+'PlayStation 3 и школьный фотоальбом',
+'Первый айфон и цифровой фотоаппарат',
+'Первый ремонт. Футбол и «Евровидение»',
+'Нетбук, Wi-Fi и «Симс 3»',
+'Айпад, Angry Birds и вувузела',
+'Майнкрафт и игровые трансляции',
+'Gangnam Style и марсоход',
+'PlayStation 4 и игровые миры',
+'Зимняя Олимпиада и Ice Bucket Challenge',
+'Платье-загадка и Плутон',
+'Покемоны и пауэрбанк',
+'Nintendo Switch и спиннер',
+'Второй ремонт. Чемпионат мира по футболу',
+'Чёрная дыра, драконы и путешествия',
+'Шахматы, видеозвонки и PlayStation 5',
+'Поп-ит, марсианский вертолёт и «Дюна»',
+'Wordle, телескоп Уэбба и чат с нейросетью',
+'«Барби» и нейросетевые картинки',
+'Чилл гай, «Дюна» и память об аське',
+'Итальянский брейнрот, «Симс» и вайбкодинг',
+'Лабубу и возвращение электронных питомцев'];
+const $=s=>document.getElementById(s),years=captions.map((_,i)=>1998+i);let selected=1998;
+for(const y of years){const o=document.createElement('option');o.value=y;o.textContent=y;$('year').append(o);const b=document.createElement('button');b.className='card';b.dataset.year=y;b.innerHTML='<img loading="lazy" width="1536" height="1024" src="'+y+'.png" alt="Новогодняя комната, '+y+' год"><span><b>'+y+'</b><small>'+captions[y-1998]+'</small></span>';b.onclick=()=>{show(y);window.scrollTo({top:0,behavior:'smooth'})};$('grid').append(b)}
+function show(y){selected=Math.max(1998,Math.min(2026,Number(y)));$('year').value=selected;$('large').src=selected+'.png';$('large').alt='Новогодняя комната, '+selected+' год. '+captions[selected-1998];$('number').textContent=selected;$('caption').textContent=captions[selected-1998];$('original').href=selected+'.png';$('count').textContent=(selected-1997)+' / 29';$('era').textContent=selected<2008?'1998–2007 · старый интерьер':selected<2018?'2008–2017 · первый ремонт':'2018–2026 · второй ремонт';$('prev').disabled=selected===1998;$('next').disabled=selected===2026;document.querySelectorAll('.card').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.year)===selected)));history.replaceState(null,'','#'+selected)}
+$('year').onchange=e=>show(e.target.value);$('prev').onclick=()=>show(selected-1);$('next').onclick=()=>show(selected+1);document.addEventListener('keydown',e=>{if(['SELECT','INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;if(e.key==='ArrowLeft'){e.preventDefault();show(selected-1)}if(e.key==='ArrowRight'){e.preventDefault();show(selected+1)}});show(years.includes(Number(location.hash.slice(1)))?Number(location.hash.slice(1)):1998);
+</script></html>
