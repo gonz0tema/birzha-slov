@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Assemble the standalone game from the reviewed catalog, observations and news."""
-import json, re, math, statistics, datetime, calendar
+import json, re, math, statistics, datetime, calendar, base64
 from pathlib import Path
 R=Path(__file__).resolve().parents[1]
 atlas=json.loads((R/'data/chart-series.json').read_text())
@@ -196,6 +196,11 @@ payload=dict(assets=assets,news=cards,reviews=reviews)
 (R/'data/early-price-audit.json').write_text(json.dumps(early_price_audit,ensure_ascii=False,indent=2)+'\n')
 template=(R/'scripts/game-template.html').read_text()
 assert template.count('__GAME_DATA__')==1, 'Expected exactly one game data placeholder'
+# Keep annual artwork inside the standalone HTML; JSON data stays text-only.
+for review in reviews:
+ image=(R/'assets/year-review/webp'/f"{review['year']}.webp").read_bytes()
+ assert image[:4]==b'RIFF' and image[8:12]==b'WEBP', 'Expected annual WebP artwork'
+ review['image']='data:image/webp;base64,'+base64.b64encode(image).decode('ascii')
 embedded=json.dumps(payload,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 s=template.replace('__GAME_DATA__',embedded)
 (R/'slovo.html').write_text(s)

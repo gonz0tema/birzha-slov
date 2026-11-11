@@ -790,6 +790,7 @@ for(const review of GAME_DATA.reviews)for(const uid of review.news){const n=GAME
 for(let year=1998;year<=2026;year++){
  reset(year);g.m=(year-1998)*12+11;g.equity=Array(12).fill(INITIAL);advance();
  assert($('epoch').open);assert.equal(Number($('epochyear').textContent),year);assert($('reviewtext').textContent.length>40);assert($('reviewtitle').textContent.includes('ваш первый год'));
+ assert.equal($('reviewimage').src,GAME_DATA.reviews.find(r=>r.year===year).image);assert($('reviewimage').src.startsWith('data:image/webp;base64,UklGR'));assert.equal($('reviewimage').alt,'Новогодняя комната, '+year+' год');
  if(year<2026){assert.equal(g.pendingEpoch,g.m);const m=g.m;advance();assert.equal(g.m,m);assert(!running);resolveEpoch(false);assert(running)}
  else{assert(g.done);assert($('epochcashout').hidden);const count=read(RK,[]).length;resolveEpoch(false);assert($('result').open);assert.equal(read(RK,[]).length,count);$('result').close()}
 }
