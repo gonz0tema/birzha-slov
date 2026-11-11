@@ -222,7 +222,7 @@ class HardcoreDate extends Date{constructor(...args){super(...(args.length?args:
 const hardSandbox={...sandbox,Date:HardcoreDate};
 vm.runInNewContext(code+`\n
 setHardcorePreview(false);pullYear(89,90);assert(!hardcoreSelected);assert(!$('hardcoreinfo').open);pullYear(90,90);assert(hardcoreSelected);assert($('hardcoreinfo').open);cancelHardcore();assert(!hardcoreSelected);assert.equal(Number($('startyear').value),2026);
-setHardcorePreview(true);$('hardcoreinfo').close();$('skiptraining').checked=false;launchNewGame();assert(g.hardcore);assert.equal(g.startM,0);assert.equal(g.m,0);assert(!tourActive);assert(!g.tutorialPending);assert.equal(speed,1);assert(hardcoreUnloadAttached);assert($('pause').disabled);assert($('autopause').disabled);document.querySelectorAll('[data-speed]').forEach(b=>{assert(b.disabled);b.onclick()});assert.equal(speed,1);setRunning(false);assert(running);startTutorial();assert(!tourActive);assert.equal(g.hardcoreStartedAt,Date.now());let prevented=0;const exitEvent={preventDefault(){prevented++},returnValue:''};warnHardcoreExit(exitEvent);assert.equal(prevented,1);assert(exitEvent.returnValue.includes('Придётся начинать заново'));assert(!g.done);console.log('PASS: abrupt slider unlock, cancellation, forced 1998 start, no tutorial and locked controls.');
+setHardcorePreview(true);$('hardcoreinfo').close();$('skiptraining').checked=false;launchNewGame();assert(g.hardcore);assert.equal(g.startM,0);assert.equal(g.m,0);assert(!tourActive);assert(!g.tutorialPending);assert.equal(speed,1);assert(hardcoreUnloadAttached);assert($('pause').disabled);document.querySelectorAll('[data-speed]').forEach(b=>{assert(b.disabled);b.onclick()});assert.equal(speed,1);setRunning(false);assert(running);startTutorial();assert(!tourActive);assert.equal(g.hardcoreStartedAt,Date.now());let prevented=0;const exitEvent={preventDefault(){prevented++},returnValue:''};warnHardcoreExit(exitEvent);assert.equal(prevented,1);assert(exitEvent.returnValue.includes('Придётся начинать заново'));assert(!g.done);console.log('PASS: abrupt slider unlock, cancellation, forced 1998 start, no tutorial and locked controls.');
 `,hardSandbox);
 hardNow+=299999;vm.runInContext('syncHardcore();assert.equal(g.m,0);',hardSandbox);
 hardNow++;vm.runInContext('syncHardcore();assert.equal(g.m,1);',hardSandbox);
@@ -329,7 +329,7 @@ const futureTab=assets.find(a=>a.born>g.m);pick(futureTab.id);assert.deepEqual(o
 reset();assert.equal(openTabs.length,0);assert.equal(centerView,'portfolio');
 console.log('PASS: newest tab next to home, no duplicates or reordering, background/active close, safe future-word guard and tab navigation.');
 `,{...sandbox});
-assert(html.includes('id="marketcount"'));assert(html.includes('data-filter="owned"'));assert(html.includes('data-filter="new"'));assert(!html.includes('id="capital"'));assert(html.includes('prefers-reduced-motion:reduce'));
+assert(html.includes('data-filter="owned"'));assert(html.includes('data-filter="new"'));assert(!html.includes('id="capital"'));assert(html.includes('prefers-reduced-motion:reduce'));
 
 // Reload from the actual serialized party, including changes made while paused.
 vm.runInNewContext(code+`
@@ -613,10 +613,14 @@ for(const bad of ['https://rschpk.ru.evil.test/a','http://rschpk.ru/a','https://
 console.log('PASS: finished-only link sharing, social URL encoding, final dates, hardcore, cash-out and X length.');
 `,{...sandbox,URL});
 
+assert(!html.includes('id="autopause"'));
+assert(!html.includes('id="marketcount"'));
+assert(!html.includes('id="marketsort"'));
 // Feedback regression checks exercise the actual corrected game.
 vm.runInNewContext(code+`
 document.hidden=false;document.querySelector=()=>null;reset(2001);g.cash=1e15;selected=0;curves[0][g.m]=10;setTradeSide('buy');$('maxbuy').onclick();assert.equal(Number($('qty').value),1000);trade(false);assert.equal(g.cash,1e15-10000);assert.equal(g.hold[0].n,1000);setTradeSide('sell');$('maxbuy').onclick();trade(true);assert.equal(Object.keys(g.hold).length,0);assert.equal(g.cash,1e15);
-reset(2001);$('autopause').checked=false;const start=g.m;$('skipyear').onclick();for(let i=0;i<12;i++)loop(i);assert.equal(g.m,start+12);assert(!running);assert.equal(skipUntil,null);
+reset(2010);const marked=events.find(e=>e.major&&e.m>g.m&&e.m<g.m+12);assert(marked);g.m=marked.m-1;setRunning(true);advance();assert.equal(g.m,marked.m);assert(running);
+reset(2001);const start=g.m;$('skipyear').onclick();for(let i=0;i<12;i++)loop(i);assert.equal(g.m,start+12);assert(!running);assert.equal(skipUntil,null);
 reset(2000);g.m=35;$('skipyear').onclick();loop(0);assert.equal(g.m,36);assert.equal(g.pendingEpoch,36);assert.equal(skipUntil,null);assert(!running);
 reset(2001,true);$('skipyear').onclick();assert.equal(skipUntil,null);assert.equal(g.m,0);
 reset(2010);filter='new';render();for(const match of $('market').innerHTML.matchAll(/data-id="(\d+)"/g)){const a=assets[Number(match[1])];assert(a.born<=g.m&&a.born>g.m-12)}
@@ -638,7 +642,7 @@ for(const name of reconstructedNames){
  }
 }
 vm.runInNewContext(code+`
-document.hidden=false;document.querySelector=()=>null;reset(1998);g.seed=42;buildEvents();$('autopause').checked=false;
+document.hidden=false;document.querySelector=()=>null;reset(1998);g.seed=42;buildEvents();
 selected=assets.find(a=>a.name==='Проблема 2000').id;const entryPrice=price(selected);$('qty').value='10';trade(false);const afterBuy=g.cash;
 for(let i=0;i<23;i++)advance();
 assert(price(selected)>entryPrice*2,'reconstructed event produces price growth');
@@ -731,13 +735,13 @@ showCenter('market');assert($('newspanel').hidden);assert.equal($('chartpanel').
 window.innerWidth=1440;showCenter('market');assert(!$('newspanel').hidden);assert(!$('assetpanel').hidden);assert.equal($('assetpanel').parentElement,$('marketview'));window.innerWidth=390;
 reset(1998);setRunning(true);openMobileTime();assert(!running);assert($('mobiletime').open);setGameSpeed(16);assert.equal(speed,16);assert($('mobiledate').textContent.includes('16×'));assert($('mobiletimehint').textContent.includes('3,75'));$('mobiletime').close();finishMobileTime();assert(running);
 setRunning(false);openMobileTime();setGameSpeed(.25);$('mobiletime').close();finishMobileTime();assert(!running);assert.equal(speed,.25);
-reset(1998);$('autopause').checked=false;openMobileTime();$('mobileskipyear').onclick();finishMobileTime();for(let i=1;i<=12;i++)loop(i*250);assert.equal(g.m,12);assert(!running);assert.equal(skipUntil,null);assert($('mobiledate').textContent.includes('1999'));
+reset(1998);openMobileTime();$('mobileskipyear').onclick();finishMobileTime();for(let i=1;i<=12;i++)loop(i*250);assert.equal(g.m,12);assert(!running);assert.equal(skipUntil,null);assert($('mobiledate').textContent.includes('1999'));
 reset(2000);openMobileTime();$('mobileskipyear').onclick();finishMobileTime();for(let i=1;i<=12;i++)loop(i*250);assert.equal(g.m,36);assert.equal(g.pendingEpoch,36);assert(!running);assert($('epoch').open);resolveEpoch(false);
-reset(2010);$('autopause').checked=true;const nextNews=events.find(e=>e.major&&e.m>g.m&&e.m<=g.m+12);assert(nextNews);openMobileTime();$('mobileskipyear').onclick();finishMobileTime();for(let i=1;i<=12;i++)loop(i*250);assert.equal(g.m,nextNews.m);assert(!running);$('autopause').checked=false;
+reset(2010);const nextNews=events.find(e=>e.major&&e.m>g.m&&e.m<=g.m+12);assert(nextNews);openMobileTime();$('mobileskipyear').onclick();finishMobileTime();for(let i=1;i<=12;i++)loop(i*250);assert.equal(g.m,156);assert(g.m>nextNews.m);assert(!running);
 reset(2026);g.m=347;g.equity=Array(12).fill(INITIAL);openMobileTime();$('mobileskipyear').onclick();finishMobileTime();loop(250);assert(g.done);assert.equal(g.m,348);assert(!running);assert($('mobileskipyear').disabled);assert($('mobilepause').textContent==='■');
 reset(1998,true);openMobileTime();assert(running);assert($('mobilepause').disabled);assert($('mobileskipyear').disabled);setGameSpeed(16);assert.equal(speed,1);$('mobileskipyear').onclick();assert.equal(skipUntil,null);g.hardcoreStartedAt=Date.now()-HARDCORE_MONTH_MS-100;syncHardcore();assert.equal(g.m,1);assert($('mobiledate').textContent.includes('HARDCORE'));
 g.m=347;g.hardcoreStartedAt=Date.now()-29*3600000-100;syncHardcore();assert(g.done);assert(!$('mobiletime').open);finishMobileTime();assert(!running);
 reset(2016);showCenter('market');startTutorial();for(let i=0;i<9;i++){tourIndex=i;renderTutorial();const step=currentTourStep();assert.equal(centerView,step.view);if(i===1)assert.equal(step.target,'mobilenav');if(i===3||i===4){assert.equal(centerView,'asset');assert(!$('assetpanel').hidden)}if(i===7){assert.equal(centerView,'news');assert(!$('newspanel').hidden)}if(i===8)assert.equal(step.target,'mobiletop')}
 finishTutorial();assert.equal(centerView,'market');assert(running);assert.equal(INTRO_COPY_EDITOR,${editorEnabled});
-console.log('PASS: mobile search/filter/scroll return, portfolio origin, ledger transactions, news state, desktop transition; real speed/pause/resume and year skipping with news/epoch/final stops; hardcore locks/wall clock; mobile onboarding targets.');
+console.log('PASS: mobile search/filter/scroll return, portfolio origin, ledger transactions, news state, desktop transition; real speed/pause/resume and year skipping through news, with epoch/final stops; hardcore locks/wall clock; mobile onboarding targets.');
 `,{...sandbox,window:mobileWindow});
