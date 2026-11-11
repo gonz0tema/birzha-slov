@@ -136,7 +136,7 @@ console.log('PASS: full 180-word review, 61 earlier dates, unchanged raw sources
 const code=html.split('<script>')[1].split('</script>')[0];
 const elements=new Map(),storage=new Map();
 const noop=()=>{};const context=new Proxy({createLinearGradient:()=>({addColorStop:noop})},{get:(o,k)=>o[k]||noop,set:(o,k,v)=>(o[k]=v,true)});
-function element(id){if(!elements.has(id))elements.set(id,{id,value:id==='qty'?'1':'',checked:false,open:false,textContent:'',innerHTML:'',offsetHeight:220,offsetWidth:340,appendChild(child){child.parentElement=this},insertBefore(child){child.parentElement=this},focus:noop,scrollIntoView:noop,scrollBy:noop,scrollLeft:0,clientWidth:500,scrollWidth:500,style:{setProperty:noop},setAttribute:noop,removeAttribute(name){delete this[name]},select:noop,addEventListener:noop,classList:{values:new Set(),add(c){this.values.add(c)},remove(c){this.values.delete(c)},contains(c){return this.values.has(c)},toggle(c,force){const on=force===undefined?!this.values.has(c):force;if(on)this.values.add(c);else this.values.delete(c);return on}},getBoundingClientRect:()=>({width:600,height:220,left:20,top:100,right:620,bottom:320}),getContext:()=>context,showModal(){this.open=true},close(){this.open=false}});return elements.get(id)}
+function element(id){if(!elements.has(id))elements.set(id,{id,value:id==='qty'?'1':'',checked:false,open:false,textContent:'',innerHTML:'',offsetHeight:220,offsetWidth:340,appendChild(child){child.parentElement=this},insertBefore(child){child.parentElement=this},focus:noop,scrollIntoView:noop,scrollBy:noop,scrollLeft:0,clientWidth:500,scrollWidth:500,style:{setProperty:noop},setAttribute:noop,removeAttribute(name){delete this[name]},select:noop,addEventListener:noop,classList:{values:new Set(),add(c){this.values.add(c)},remove(c){this.values.delete(c)},contains(c){return this.values.has(c)},toggle(c,force){const on=force===undefined?!this.values.has(c):force;if(on)this.values.add(c);else this.values.delete(c);return on}},getBoundingClientRect:()=>({width:600,height:220,left:20,top:100,right:620,bottom:320}),getContext:()=>context,showModal(){this.open=true},show(){this.open=true},close(){this.open=false}});return elements.get(id)}
 const sandbox={console,fullEarlyListings,performance:{now:()=>0},requestAnimationFrame:noop,setTimeout:noop,clearTimeout:noop,setInterval:noop,window:{devicePixelRatio:1,innerWidth:1280,innerHeight:800,scrollY:0,scrollTo:noop,addEventListener:noop,removeEventListener:noop},document:{body:{classList:{toggle:noop}},documentElement:{style:{overflow:''}},hidden:false,getElementById:element,querySelectorAll:selector=>selector==='[data-speed]'?['0.25','1','4','16'].map(speed=>{const b=element('speed'+speed);b.dataset={speed};return b}):[],querySelector:()=>null,addEventListener:noop,activeElement:{tagName:'BODY'}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},assert};
 vm.createContext(sandbox);vm.runInContext(code,sandbox);
 vm.runInContext(`
@@ -216,9 +216,9 @@ console.log('PASS: cashout, calendar and hardcore endings clear resumable saves;
 const tourSandbox={...sandbox};
 vm.runInNewContext(code+`
 $('skiptraining').checked=false;$('startyear').value='2020';launchNewGame();assert(tourActive);assert.equal(tourIndex,0);assert(!running);assert(g.tutorialPending);assert($('tutorial').open);const tourMonth=g.m,tourCash=g.cash;advance();trade(false);setRunning(true);assert.equal(g.m,tourMonth);assert.equal(g.cash,tourCash);assert(!running);assert($('tourback').disabled);$('tournext').onclick();assert.equal(tourIndex,1);$('tourback').onclick();assert.equal(tourIndex,0);$('tourclose').onclick();assert(!tourActive);assert(!g.tutorialPending);assert(running);assert.equal(g.m,tourMonth);finishTutorial();assert(running);
-startTutorial();for(let i=0;i<tourSteps.length;i++)$('tournext').onclick();assert(!tourActive);assert(running);assert.equal(g.m,tourMonth);
+startTutorial();for(let i=0;i<tourSteps.length;i++){if(tourIndex===6)showCenter('portfolio');else $('tournext').onclick()}assert(!tourActive);assert(running);assert.equal(g.m,tourMonth);
 $('skiptraining').checked=true;$('skiptraining').onchange();assert.equal(read('slovo-skip-tutorial',false),true);launchNewGame();assert(!tourActive);assert(!g.tutorialPending);assert(running);
-$('skiptraining').checked=false;$('skiptraining').onchange();launchNewGame();assert(read(KEY,null).tutorialPending);console.log('PASS: 9-step onboarding, paused time and trades, back/next/close, completion and saved skip preference.');
+$('skiptraining').checked=false;$('skiptraining').onchange();launchNewGame();assert(read(KEY,null).tutorialPending);console.log('PASS: 10-step onboarding, paused time and trades, back/next/close, completion and saved skip preference.');
 `,tourSandbox);
 vm.runInNewContext(code+`\nassert(g.tutorialPending);$('continue').onclick();assert(tourActive);assert(!running);finishTutorial();assert(running);assert(!read(KEY,null).tutorialPending);console.log('PASS: interrupted onboarding resumes after reload.');`,{...sandbox});
 
@@ -544,14 +544,14 @@ console.log('PASS: portfolio history restores from existing saves without a new 
 
 // Tutorial targets and card geometry: last-page sections, wide and narrow screens.
 vm.runInNewContext(code+`
-reset();startTutorial();assert.equal(tourSteps.length,9);
-for(const step of tourSteps){tourIndex=tourSteps.indexOf(step);renderTutorial();assert.equal(centerView,step.view);assert(!$('tourspace').hidden)}
-assert(tourSteps.some(s=>s.target==='capitalcontrols'));assert(tourSteps.some(s=>s.target==='holdingssection'));assert(tourSteps.some(s=>s.target==='workspacenav'));
+reset();startTutorial();assert.equal(tourSteps.length,10);
+for(const step of tourSteps){tourIndex=tourSteps.indexOf(step);renderTutorial();assert.equal(centerView,step.view);assert.equal($('tourspace').hidden,window.innerWidth>1100)}
+assert(tourSteps[7].text.includes('весь капитал'));assert(tourSteps.some(s=>s.target==='holdingssection'));assert(tourSteps.some(s=>s.target==='workspacenav'));
 window.scrollTo=({top})=>{window.scrollY=Math.max(0,top)};
 for(const [w,h,x,width,height] of [[390,844,17,356,320],[1440,900,293,794,320],[1440,900,1108,300,648],[390,640,17,356,210],[320,568,12,296,230]]){
  window.innerWidth=w;window.innerHeight=h;window.scrollY=0;
  tourIndex=tourSteps.findIndex(s=>s.target==='tradepanel');
- $('tradepanel').getBoundingClientRect=()=>({left:x,width,height,top:1900-window.scrollY});
+ $('tradepanel').getBoundingClientRect=()=>({left:x,width,height,top:(w>1100?190:1900)-window.scrollY});
  const cardWidth=w<=680?w-24:340;$('tourcard').offsetHeight=300;$('tourcard').offsetWidth=cardWidth;
  positionTutorial(true);
  const hl=$('tourhighlight').style,cs=$('tourcard').style,L=parseFloat(hl.left),T=parseFloat(hl.top),W=parseFloat(hl.width),H=parseFloat(hl.height),X=parseFloat(cs.left),Y=parseFloat(cs.top);
@@ -565,7 +565,7 @@ for(const [id,top] of [['mobilenav',504],['mobiletop',0]]){
  assert(Y>=0&&Y+220<=568);assert(Y+220<=T||T+H<=Y,'mobile fixed controls must remain outside the card');
 }
 finishTutorial();assert($('tourspace').hidden);assert(!g.tutorialPending);assert(running);
-console.log('PASS: nine tutorial targets; matching tab views; offscreen and final-page targets scroll into view; desktop/mobile cards stay separate from highlights; temporary spacing is removed.');
+console.log('PASS: ten tutorial targets; matching tab views; offscreen and final-page targets scroll into view; desktop/mobile cards stay separate from highlights; temporary spacing is removed.');
 `,{...sandbox});
 
 
@@ -768,7 +768,7 @@ reset(2010);const nextNews=events.find(e=>e.major&&e.m>g.m&&e.m<=g.m+12);assert(
 reset(2026);g.m=347;g.equity=Array(12).fill(INITIAL);openMobileTime();$('mobileskipyear').onclick();finishMobileTime();loop(250);assert(g.done);assert.equal(g.m,348);assert(!running);assert($('mobileskipyear').disabled);assert($('mobilepause').textContent==='■');
 reset(1998,true);openMobileTime();assert(running);assert($('mobilepause').disabled);assert($('mobileskipyear').disabled);setGameSpeed(16);assert.equal(speed,1);$('mobileskipyear').onclick();assert.equal(skipUntil,null);g.hardcoreStartedAt=Date.now()-HARDCORE_MONTH_MS-100;syncHardcore();assert.equal(g.m,1);assert($('mobiledate').textContent.includes('HARDCORE'));
 g.m=347;g.hardcoreStartedAt=Date.now()-29*3600000-100;syncHardcore();assert(g.done);assert(!$('mobiletime').open);finishMobileTime();assert(!running);
-reset(2016);showCenter('market');startTutorial();for(let i=0;i<9;i++){tourIndex=i;renderTutorial();const step=currentTourStep();assert.equal(centerView,step.view);if(i===1)assert.equal(step.target,'mobilenav');if(i===3||i===4){assert.equal(centerView,'asset');assert(!$('assetpanel').hidden)}if(i===7){assert.equal(centerView,'news');assert(!$('newspanel').hidden)}if(i===8)assert.equal(step.target,'mobiletop')}
+reset(2016);showCenter('market');startTutorial();for(let i=0;i<tourSteps.length;i++){tourIndex=i;renderTutorial();const step=currentTourStep();assert.equal(centerView,step.view);if(i===1)assert.equal(step.target,'mobilenav');if(i===3||i===4){assert.equal(centerView,'asset');assert(!$('assetpanel').hidden)}if(i===8){assert.equal(centerView,'news');assert(!$('newspanel').hidden)}if(i===9)assert.equal(step.target,'mobiletop')}
 finishTutorial();assert.equal(centerView,'market');assert(running);assert.equal(INTRO_COPY_EDITOR,${editorEnabled});
 console.log('PASS: mobile search/filter/scroll return, portfolio origin, ledger transactions, news state, desktop transition; real speed/pause/resume and year skipping through news, with epoch/final stops; hardcore locks/wall clock; mobile onboarding targets.');
 `,{...sandbox,window:mobileWindow});
@@ -790,8 +790,10 @@ openCashout();finishCashout();assert(g.done);assert.equal(g.endReason,'cashout')
 reset();openCashout();finishCashout();assert(g.done&&g.cash===INITIAL&&g.trades.length===0);
 reset(1998,true);openCashout();assert(!$('cashoutdialog').open);assert($('cashout').hidden&&$('mobilecashout').hidden);g.m=11;advance();assert(!g.pendingEpoch&&running);assert($('epoch').open&&$('epochcashout').hidden);resolveEpoch(true);assert(!g.done);g.m=23;advance();assert.equal(Number($('epochyear').textContent),1999);assert(running);resolveEpoch(false);assert(!$('epoch').open&&running);
 for(let year=1998;year<=2026;year++){reset(year);const options=tutorialCandidates();assert(options.length);for(const a of options){assert(a.born<=g.m);assert(tutorialQuantity(a.id)>=.001);assert(tutorialQuantity(a.id)*price(a.id)<=10000+1e-7)}}
-reset();startTutorial();tourIndex=2;renderTutorial();assert(tutorialCandidates().some(a=>a.name==='Тамагочи'));const choice=tutorialCandidates()[1].id;chooseTutorialWord(choice);assert.equal(g.tutorialChoice,choice);const before=g.cash;buyTutorialWord();assert.equal(g.cash,before);
-tourIndex=4;renderTutorial();buyTutorialWord();assert(g.tutorialBought);assert(g.hold[choice].n>=.001);assert.equal(g.trades.length,1);assert(g.cash<before&&g.cash>=before-10000);assert(!running&&g.tutorialPending);assert(Math.abs(worth()-INITIAL)<1e-6);buyTutorialWord();assert.equal(g.trades.length,1);finishTutorial();assert(g.hold[choice]&&running);
+reset();startTutorial();tourIndex=2;renderTutorial();assert.equal(currentTourStep().title,'Рынок слов');assert(tutorialCandidates().some(a=>a.name==='Тамагочи'));const choice=tutorialCandidates()[1].id,before=g.cash;chooseTutorialWord(choice);assert(!Number.isInteger(g.tutorialChoice));trade(false);assert.equal(g.cash,before);
+tourIndex=5;renderTutorial();assert(tutorialInteractive());assert.equal(tourPracticeStage,'choose');previewWord(choice);assert.equal(tourPracticeStage,'mode');assert.equal(selected,choice);$('qty').value='1';trade(false);assert.equal(g.cash,before);setTradeSide('buy');assert.equal(tourPracticeStage,'quantity');$('qty').value=String(tutorialQuantity(choice));$('qty').oninput();assert(!$('tradeexecute').disabled);$('tradeexecute').onclick();assert(g.tutorialBought);assert(g.hold[choice].n>=.001);assert.equal(g.trades.length,1);assert(g.cash<before&&g.cash>=before-10000);assert(!running&&g.tutorialPending);assert(Math.abs(worth()-INITIAL)<1e-6);$('tradeexecute').onclick();trade(true);assert.equal(g.trades.length,1);
+$('tournext').onclick();assert.equal(tourIndex,6);assert($('tournext').disabled);$('tournext').onclick();assert.equal(tourIndex,6);showCenter('portfolio');assert.equal(tourIndex,7);assert.equal(centerView,'portfolio');assert.equal(currentTourStep().target,'holdingssection');finishTutorial();assert(g.hold[choice]&&running);
+reset(2016);const advice=tutorialRecommendation();for(const prices of curves)for(let m=g.m+1;m<prices.length;m++)prices[m]=1e12;assert.equal(tutorialRecommendation(),advice,'recommendation cannot use future quotes');
 reset(2026);filter='all';render();const ids=Array.from($('market').innerHTML.matchAll(/data-id="(\\d+)"/g),m=>Number(m[1]));const expected=assets.filter(a=>a.born<=g.m).sort((a,b)=>a.name.localeCompare(b.name,'ru',{sensitivity:'base',numeric:true})).map(a=>a.id);assert.deepEqual(ids,expected);assert(!$('pixeloffice').innerHTML.includes('office-caption'));
 console.log('PASS: all 29 annual reviews, last-year result, voluntary fractional/empty settlement and cancel, hardcore continuing reviews, valid tutorial choices in every start year, one real purchase and alphabetic market.');
 `,{...sandbox});
