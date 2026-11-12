@@ -10,11 +10,15 @@ check(poster_copy(validate_result(array_replace($p,['total'=>50000])))[0]==='Я 
 check(poster_copy(validate_result(array_replace($p,['total'=>100000])))[1]==='0 ₽','zero profit');
 check(poster_amount(1e18)==='1 000 квадрлн ₽','large amount');
 check(poster_amount(0.25)==='0,25 ₽','fractional ruble');
-foreach([['done'=>false],['startM'=>313],['m'=>325],['hardcore'=>true],['total'=>-1],['total'=>INF],['series'=>array_fill(0,71,1)],['series'=>['1']]] as $bad){$caught=false;try{validate_result(array_replace($p,$bad));}catch(InvalidArgumentException $e){$caught=true;}check($caught,'reject '.json_encode($bad));}
+foreach([['done'=>false],['startM'=>313],['m'=>311],['m'=>348],['m'=>349],['hardcore'=>true],['total'=>-1],['total'=>INF],['series'=>array_fill(0,71,1)],['series'=>['1']]] as $bad){$caught=false;try{validate_result(array_replace($p,$bad));}catch(InvalidArgumentException $e){$caught=true;}check($caught,'reject '.json_encode($bad));}
+foreach ([312,313,324,325,347] as $end) {
+    $cashout=validate_result(array_replace($p,['m'=>$end]));
+    check(result_text($cashout)[2]==='2024–'.(1998+intdiv($end,12)),'cash-out month and displayed year');
+}
 $word=['id'=>0,'name'=>'<script>alert(1)</script>','profit'=>1000,'realized'=>1000,'unrealized'=>0,'value'=>0];$r=validate_result($p+['word'=>$word]);check(!str_contains($r['word']['name'],'<'),'server name');
 check(poster_copy($r)[0]==='Я ПОДНЯЛ'&&poster_copy($r)[1]==='1 000 ₽','word profit');
 check(str_contains(poster_copy(validate_result(array_replace($p,['startM'=>0,'m'=>348,'endReason'=>'calendar'])))[2],'Дошёл до финала в 2027'),'calendar is not cashout');
-foreach([$p,$p+['word'=>$word],array_replace($p,['startM'=>0,'m'=>348,'endReason'=>'calendar','hardcore'=>true]),array_replace($p,['total'=>0]),array_replace($p,['total'=>1e18]),null] as $case){$png=card($case===null?null:validate_result($case));$size=getimagesizefromstring($png);check($size[0]===1200&&$size[1]===630&&$size['mime']==='image/png','png');}
+foreach([$p,array_replace($p,['m'=>313]),$p+['word'=>$word],array_replace($p,['startM'=>0,'m'=>348,'endReason'=>'calendar','hardcore'=>true]),array_replace($p,['total'=>0]),array_replace($p,['total'=>1e18]),null] as $case){$png=card($case===null?null:validate_result($case));$size=getimagesizefromstring($png);check($size[0]===1200&&$size[1]===630&&$size['mime']==='image/png','png');}
 file_put_contents($argv[2],card(validate_result($p)));
 $id=str_repeat('a',32);$r=validate_result($p);$html=result_page($r,$id);$image=preview_url($id,'png');
 check(str_contains($html,'property="og:image" content="'.$image.'"'),'static OG image');

@@ -13,8 +13,8 @@ function num($v, float $min = 0, float $max = 1e18): float {
 function validate_result(array $p): array {
     if (($p['done'] ?? null) !== true || !is_int($p['startM'] ?? null) || !is_int($p['m'] ?? null)) invalid();
     $start=$p['startM']; $end=$p['m']; $reason=$p['endReason'] ?? ''; $hard=$p['hardcore'] ?? false;
-    if ($start<0 || $start>336 || $start%12 || $end<=$start || !is_bool($hard)) invalid();
-    if (!(($reason==='calendar' && $end===348) || ($reason==='cashout' && in_array($end,[36,84,144,204,264,300,324],true)))) invalid();
+    if ($start<0 || $start>336 || $start%12 || $end<$start || !is_bool($hard)) invalid();
+    if (!(($reason==='calendar' && $end===348) || ($reason==='cashout' && $end<348))) invalid();
     if ($hard && ($start!==0 || $end!==348 || $reason!=='calendar')) invalid();
     $r=['v'=>1,'done'=>true,'startM'=>$start,'m'=>$end,'endReason'=>$reason,'hardcore'=>$hard,'total'=>num($p['total']??null),'word'=>null,'series'=>[]];
     $series=$p['series']??[];if(!is_array($series)||!array_is_list($series)||count($series)>70)invalid();
@@ -45,7 +45,7 @@ function poster_copy(array $r): array {
     return [$verb,poster_amount($profit),'Начал в '.$start.'. '.($r['endReason']==='cashout'?'Вышел в кэш':'Дошёл до финала').' в '.$end.'.'];
 }
 function result_text(array $r): array {
-    $period=(1998+$r['startM']/12).'–'.(1998+$r['m']/12);
+    $period=(1998+intdiv($r['startM'],12)).'–'.(1998+intdiv($r['m'],12));
     [$verb,$value]=poster_copy($r);
     $title=('Я '.mb_strtolower(mb_substr($verb,2,null,'UTF-8'),'UTF-8')).($r['word']?' на слове «'.$r['word']['name'].'»':' на словах');
     $status=$r['endReason']==='cashout'?'Выход в кэш · партия завершена':'Финал · стоимость слов включена в итог';
