@@ -187,6 +187,7 @@ reviews=json.loads((R/'data/year-reviews.json').read_text())
 assert [r['year'] for r in reviews]==list(range(1998,2027)), 'One review per playable year'
 news_by_id={c['uid']:c for c in cards}
 for review in reviews:
+ assert review['lead'].strip() and review['sources'] and all(source['url'].startswith('https://') for source in review['sources'])
  assert review['text'] and review['intro'].strip() and 1<=len(review['news'])<=3
  assert all(uid in news_by_id and news_by_id[uid]['date'].startswith(str(review['year'])) for uid in review['news'])
 payload=dict(assets=assets,news=cards,reviews=reviews)
@@ -195,6 +196,12 @@ payload=dict(assets=assets,news=cards,reviews=reviews)
 (R/'data/game-seams.json').write_text(json.dumps(seams,ensure_ascii=False,indent=2))
 (R/'data/early-price-audit.json').write_text(json.dumps(early_price_audit,ensure_ascii=False,indent=2)+'\n')
 template=(R/'scripts/game-template.html').read_text()
+review_css=(R/'scripts/year-review.css').read_text()
+template=template.replace('__YEAR_REVIEW_CSS__',review_css)
+gallery=(R/'scripts/year-reviews-template.html').read_text()
+gallery=gallery.replace('__REVIEW_FONTS__','\n'.join(re.findall(r'@font-face\{.*?\}',template)))
+gallery=gallery.replace('__YEAR_REVIEW_CSS__',review_css).replace('__YEAR_REVIEWS__',json.dumps(reviews,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
+(R/'year-reviews.html').write_text(gallery)
 assert template.count('__GAME_DATA__')==1, 'Expected exactly one game data placeholder'
 # Keep annual artwork inside the standalone HTML; JSON data stays text-only.
 for review in reviews:

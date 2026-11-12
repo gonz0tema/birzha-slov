@@ -789,7 +789,7 @@ assert.deepEqual(Array.from(GAME_DATA.reviews,r=>r.year),Array.from({length:29},
 for(const review of GAME_DATA.reviews)for(const uid of review.news){const n=GAME_DATA.news.find(n=>n.uid===uid);assert(n&&n.date.startsWith(String(review.year)))}
 for(let year=1998;year<=2026;year++){
  reset(year);g.m=(year-1998)*12+11;g.equity=Array(12).fill(INITIAL);advance();
- assert($('epoch').open);assert.equal(Number($('epochyear').textContent),year);assert($('reviewtext').textContent.length>40);assert($('reviewtitle').textContent.includes('ваш первый год'));
+ assert($('epoch').open);assert.equal(Number($('epochyear').textContent),year);assert($('reviewtext').textContent.length>40);assert.equal($('reviewtitle').textContent,GAME_DATA.reviews.find(r=>r.year===year).lead);assert.equal($('reviewhidewrap').hidden,true);
  assert.equal($('reviewimage').src,GAME_DATA.reviews.find(r=>r.year===year).image);assert($('reviewimage').src.startsWith('data:image/webp;base64,UklGR'));assert.equal($('reviewimage').alt,'Новогодняя комната, '+year+' год');
  if(year<2026){assert.equal(g.pendingEpoch,g.m);const m=g.m;advance();assert.equal(g.m,m);assert(!running);resolveEpoch(false);assert(running)}
  else{assert(g.done);assert($('epochcashout').hidden);const count=read(RK,[]).length;resolveEpoch(false);assert($('result').open);assert.equal(read(RK,[]).length,count);$('result').close()}
@@ -797,11 +797,18 @@ for(let year=1998;year<=2026;year++){
 // Annual result uses consecutive year boundaries, including the portfolio valuation.
 for(const [end,label,amount] of [[521455,'В этом году вы заработали',221455],[100000,'В этом году вы потеряли',200000],[300000,'В этом году ваш капитал не изменился',0]]){
  reset(2005);g.m=(2007-1998)*12;g.equity=Array(25).fill(INITIAL);g.equity[12]=300000;g.equity[24]=end;g.cash=999999;
- showEpoch();assert.equal($('reviewresultlabel').textContent,label);assert.equal($('reviewtotal').textContent,fmt(amount));$('epoch').close();
+ showEpoch();assert.equal($('reviewresultlabel').textContent,label);assert.equal($('reviewtotal').textContent,(end>300000?'+':end<300000?'-':'')+fmt(amount));assert.equal($('reviewtotal').className,end>300000?'gain':end<300000?'loss':'');$('epoch').close();
 }
-reset(2026);g.equity=Array(12).fill(INITIAL);g.cash=INITIAL+123.45;g.m=347;advance();assert(g.done);assert.equal($('reviewtotal').textContent,fmt(123.45));$('epoch').close();
-reset(2005);pick(0);$('qty').value='.1';trade(false);for(let i=0;i<12;i++)advance();const annualGain=Math.round((worth()-INITIAL)*100)/100;assert.equal($('reviewtotal').textContent,fmt(Math.abs(annualGain)));assert.equal(g.trades.length,1,'unsold portfolio change counts in annual result');$('epoch').close();
-reset(2005);g.m=24+(2005-1998)*12;showEpoch();assert($('reviewtitle').textContent.includes('второй в вашей'));$('epoch').close();
+reset(2026);g.equity=Array(12).fill(INITIAL);g.cash=INITIAL+123.45;g.m=347;advance();assert(g.done);assert.equal($('reviewtotal').textContent,'+'+fmt(123.45));$('epoch').close();
+reset(2005);pick(0);$('qty').value='.1';trade(false);for(let i=0;i<12;i++)advance();const annualGain=Math.round((worth()-INITIAL)*100)/100;assert.equal($('reviewtotal').textContent,(annualGain>0?'+':annualGain<0?'-':'')+fmt(Math.abs(annualGain)));assert.equal(g.trades.length,1,'unsold portfolio change counts in annual result');$('epoch').close();
+reset(2005);g.m=24+(2005-1998)*12;showEpoch();assert.equal($('reviewtitle').textContent,GAME_DATA.reviews.find(r=>r.year===2006).lead);assert($('reviewhidewrap').hidden);$('epoch').close();
+// Hide future annual pauses from the third completed year of this party only.
+reset(2010);for(let year=2010;year<=2012;year++){g.m=(year-1998)*12+11;advance();assert.equal($('reviewhidewrap').hidden,year<2012);if(year<2012)resolveEpoch(false)}
+$('reviewhide').checked=true;$('reviewhide').onchange();assert(g.hideYearReviews);assert(read(KEY,{}).hideYearReviews);assert($('epoch').open);resolveEpoch(false);
+g.m=(2014-1998)*12-1;advance();assert(!$('epoch').open);assert(!g.pendingEpoch&&running);const hiddenMonth=g.m;advance();assert.equal(g.m,hiddenMonth+1);
+g.m=TOTAL-1;advance();assert(g.done&&$('result').open&&!$('epoch').open);$('result').close();
+reset(2010);assert(!g.hideYearReviews);g.m=(2013-1998)*12;showEpoch();$('reviewhide').checked=true;$('reviewhide').onchange();$('reviewhide').checked=false;$('reviewhide').onchange();assert(!g.hideYearReviews);$('epoch').close();g.m=(2014-1998)*12-1;advance();assert($('epoch').open);resolveEpoch(false);
+reset(1998,true);g.m=35;advance();assert(!$('reviewhidewrap').hidden&&running);$('reviewhide').checked=true;$('reviewhide').onchange();resolveEpoch(false);g.m=47;advance();assert(running&&!g.pendingEpoch&&!$('epoch').open);g.m=TOTAL-1;advance();assert(g.done&&$('result').open);$('result').close();
 reset();g.m=5;g.equity=Array(6).fill(INITIAL);pick(0);$('qty').value='.125';trade(false);const total=worth(),trades=g.trades.length;
 setRunning(true);openCashout();assert(!running&&$('cashoutdialog').open);cancelCashout();assert(running&&!g.done);
 setRunning(false);openCashout();cancelCashout();assert(!running);

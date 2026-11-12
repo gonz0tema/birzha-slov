@@ -1,0 +1,16 @@
+/* Shared by the in-game dialog and the local editorial gallery. */
+#epoch{width:min(1160px,calc(100% - 32px))}
+.review-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-bottom:24px}
+.review-image{display:block;width:100%;height:auto;aspect-ratio:3/2;border-radius:12px}
+.review-copy{min-width:0}
+.review-year{font-size:clamp(64px,12vw,112px);font-weight:700;line-height:1;letter-spacing:-5px;margin:16px 0;color:var(--ink)}
+.year-review h2{font-size:22px;line-height:1.25;margin:0 0 12px}
+.year-review .review-lead{font-size:18px;line-height:1.45;color:var(--ink);white-space:pre-line;margin:0}
+.review-money{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:16px;align-items:baseline}
+.review-money strong{font-size:26px;white-space:nowrap}
+.review-money .gain{color:var(--green,#13834b)}.review-money .loss{color:var(--red,#e43e32)}
+.review-hide{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:18px 0 0;cursor:pointer}
+.review-hide input{width:16px;height:16px;accent-color:var(--ink)}
+.review-hide[hidden],#epochcashout[hidden],#cashout[hidden],#mobilecashout[hidden]{display:none!important}
+@media(max-width:1200px){.review-layout{grid-template-columns:1fr;gap:20px}#epoch{width:min(760px,calc(100% - 32px))}}
+@media(max-width:680px){#epoch{width:calc(100% - 24px)}#epoch .modal{padding:20px}.year-review .review-lead{font-size:14px;line-height:1.5}.year-review h2{font-size:20px;margin-bottom:12px}.review-year{font-size:64px;letter-spacing:-3px;margin:8px 0 16px}.year-review .modalactions{display:grid;grid-template-columns:1fr}.year-review .modalactions button{min-height:44px}.review-money strong{font-size:23px}.review-money{flex-wrap:wrap;gap:8px}.review-hide{font-size:12px}}
