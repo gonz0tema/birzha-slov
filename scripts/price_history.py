@@ -181,7 +181,41 @@ def google_history(source, born, quarantined):
     return values, reasons, calibration
 
 
-def revise_prices(assets, atlas, listing_rules, rules, refinements=None):
+def reviewed_history(prices, born, name, review):
+    """Apply only explicitly reviewed intervals; knots are game estimates.
+
+    A null knot retains the incoming quote. Relative knots use one fixed
+    endpoint scale, never a yearly multiplier or a Google-to-Yandex conversion.
+    """
+    original = prices.copy()
+    reasons = {}
+    last = born
+    for segment in review['segments']:
+        anchor = month_index(segment['anchor'])
+        knots = [(month_index(date), original[month_index(date)] if value is None
+                  else original[anchor] * value)
+                 for date, value in segment['knots']]
+        assert born <= last <= knots[0][0] < knots[-1][0] < 240, name
+        assert anchor == knots[-1][0] and segment['knots'][-1][1] is None
+        assert all(math.isfinite(v) and v > 0 for _, v in knots), name
+        assert all(a[0] < b[0] for a, b in zip(knots, knots[1:])), name
+        first, last = knots[0][0], knots[-1][0]
+        for (start, left), (end, right) in zip(knots, knots[1:]):
+            for m in range(start, end):
+                t = (m-start)/(end-start)
+                value = math.exp(math.log(left)*(1-t) + math.log(right)*t)
+                # Non-compounding texture fades out at unchanged boundaries.
+                weight = min(1, (last-m)/3)
+                if segment['knots'][0][1] is None:
+                    weight = min(weight, (m-first)/3)
+                value *= 1 + (variation(name, m)-1) * weight
+                prices[m] = round(max(3, value), 2)
+                reasons[m] = 'reviewed-' + segment['kind']
+        assert prices[last] == original[last], name
+    return reasons
+
+
+def revise_prices(assets, atlas, listing_rules, rules, refinements=None, reviews=None):
     journal, projections = [], []
     for asset, source in zip(assets, atlas['assets']):
         prices = asset['prices']
@@ -243,10 +277,15 @@ def revise_prices(assets, atlas, listing_rules, rules, refinements=None):
         forecast = project(eligible_ws, 347, method, asset['name'])
         for j, value in forecast.items():
             put(j, value, 'wordstat-only-projection')
+        review = (reviews or {}).get(asset['name'])
+        if review:
+            reasons.update(reviewed_history(prices, born, asset['name'], review))
         projections.append(dict(name=asset['name'],last_observation=month_name(max(ws)),method=method,
                                 selected_method=selected_method,training_smape=scores,
                                 estimated=[dict(month=month_name(j),price=v) for j,v in forecast.items()]))
         changes = [dict(month=month_name(j),previous=previous[j],price=prices[j],kind=reasons[j])
                    for j in sorted(reasons) if prices[j] != previous[j]]
         journal.append(dict(name=asset['name'],calibration=calibration,corrections=changes))
+        if review:
+            journal[-1]['reviewed_history'] = review
     return journal, projections

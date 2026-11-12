@@ -1,0 +1,47 @@
+PASS: 116 audit records agree with calendar; 19 unresolved months remain explicitly unknown.
+PASS: full 180-word review, 61 earlier dates, unchanged raw sources/news, bounded price changes and positive Wordstat observations, reconstructed/source joins.
+PASS: 29 start years; epoch pause, holding, multi-position liquidation and early finish, empty-portfolio exit, duplicate action guard, equity offsets and shorter game finish.
+PASS: 60 seconds per month; pause, hidden tab and speeds x1, x4, x16; removed x0.25 rejected.
+PASS: 720 historical source handovers; 178 active assets, 210 news, 13 initial listings, locked assets, fractional trades, all 348 ticks, final score, records, saves and restart.
+PASS: pending epoch choice survives reload.
+PASS: existing saves without start year remain compatible.
+PASS: cashout, calendar and hardcore endings clear resumable saves; new story/reload preserve records; legacy finished saves do not show Continue; unfinished games still resume.
+PASS: 10-step onboarding, paused time and trades, back/next/close, completion and saved skip preference.
+PASS: interrupted onboarding resumes after reload.
+PASS: abrupt slider unlock, cancellation, forced 1998 start, no tutorial and locked controls.
+PASS: running hardcore stores no portfolio, trades, clock or replay state.
+PASS: reopening hardcore starts a fresh 1998 game with no catch-up.
+PASS: hardcore ends after exactly 29 wall-clock hours and records its mode.
+PASS: exit warning only during an unfinished hardcore game.
+PASS: all 165 later assets hidden and untradeable before listing; available with one-point history at listing.
+PASS: old early positions convert to cash without value loss; valid holdings retained; migration is saved and idempotent.
+PASS: buy/sell mode selection, maximum fills selected quantity without trading, explicit execution, decimals, validation, budget and full sale.
+PASS: portfolio home, word navigation, persistent trade form, full-sale view, capital history and tutorial view switching.
+PASS: newest tab next to home, no duplicates or reordering, background/active close, safe future-word guard and tab navigation.
+PASS: tab order and closures survive reload; old saves, new games, invalid/future IDs and hardcore remain safe.
+PASS: switching existing tabs preserves market, news, holdings, ticker and tab DOM; month updates still render new data.
+PASS: desktop tab changes never request vertical page scrolling; tablet navigation still reveals the center.
+PASS: Space toggles pause from buttons without trading, ignores key repeat, typing, dialogs and modified keys, respects hardcore and finish.
+PASS: trade rejection messages, priorities, silent blocks, unchanged saves, rounding tolerance and fresh balance/holdings checks.
+PASS: execution rechecks hardcore price and calendar finish after synchronizing wall time.
+PASS: ticker monthly up/down/neutral quotes, identical hidden copy, no future words and stable markup on unchanged renders.
+PASS: classic theme switches only at the hardcore threshold, cancels to light and follows the active game mode.
+PASS: desktop scene for all 29 start years, every epoch boundary, stable animation during renders/resume, hardcore transitions and final year.
+PASS: market preview without tabs, double-click and explicit opening, portfolio links, retained search/scroll/selection, preview trades and tutorial.
+PASS: portfolio value excludes cash, reconstructs fractional buys/sells and cash-out; comparison uses current holdings, shared percent baseline, listing gaps, no future data, empty state and correct tooltip.
+PASS: portfolio history restores from existing saves without a new save format.
+PASS: March history only for untouched January 1998 onboarding; January trading when skipped; one-time resume; unchanged other years and hardcore.
+PASS: ten tutorial targets; matching tab views; offscreen and final-page targets scroll into view; desktop/mobile cards stay separate from highlights; temporary spacing is removed.
+PASS: share snapshots, partial and repeated trades, realized/unrealized profit, billion-value distinction, 2024–2025 cash-out, immutable record, no-trade/loss/hardcore states.
+PASS: poster profit, word choice, loss, zero and large amounts.
+PASS: finished-only link sharing, social URL encoding, final dates, hardcore, cash-out and X length.
+PASS: capped trades with large cash, year skip, epoch stop, hardcore exclusion, recent/owned filters and large-number formatting.
+PASS: reconstructed monthly growth, portfolio valuation, displayed quote, profitable sale and post-event fall.
+PASS: All seven early games and tech assets use rebuilt curves in displayed quotes, held value and executed sales.
+PASS: trading audit changes source zeros/zero anchors only; positive Wordstat observations preserved; reproduced extreme jumps repaired.
+PASS: 1000-unit aggregate cap, repeat-buy rejection, form warning, cash/holdings-aware Maximum, fractional room, freed room after sale, separate words, legacy oversized holdings and hardcore.
+PASS: mobile search/filter/scroll return, portfolio origin, ledger transactions, news state, desktop transition; real speed/pause/resume and year skipping through news, with epoch/final stops; hardcore locks/wall clock; mobile onboarding targets.
+PASS: all 29 annual reviews, last-year result, voluntary fractional/empty settlement and cancel, hardcore continuing reviews, valid tutorial choices in every start year, one real purchase and alphabetic market.
+PASS: moving the purchase and portfolio steps preserves their rules and relative navigation.
+PASS: separate VK preview, unchanged Telegram/X, prepared story file, cancel, download fallback, link copy, cleanup and retry.
+PASS: sharing waits for image load and keeps links disabled with retry on image failure.

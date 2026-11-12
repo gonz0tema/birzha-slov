@@ -35,6 +35,7 @@ class RefinedHistoryTests(unittest.TestCase):
         before = read('reports/history-23-2026-11-12/before-game-data.json')
         later_rebuilds = {a['name'] for a in read('data/early-tech-rules.json')['assets']}
         later_rebuilds.update(a['name'] for a in read('data/early-games-rules.json')['assets'])
+        later_rebuilds.update(a['name'] for a in read('data/history-complete-rules.json')['assets'])
         self.assertEqual(len(self.refinements), 23)
         for a in self.data['assets']:
             b = before['assets'][a['id']]

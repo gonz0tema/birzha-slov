@@ -37,6 +37,7 @@ class EarlyGamesTests(unittest.TestCase):
 
     def test_only_four_authorized_histories_change(self):
         self.assertEqual(self.names, {'ГТА 3','Морровинд','Виндоус 98','Симс'})
+        later_rebuilds = {a['name'] for a in read('data/history-complete-rules.json')['assets']}
         old = {a['id']:a for a in self.before['assets']}
         self.assertEqual(len(old), len(self.assets))
         for a in self.assets.values():
@@ -45,9 +46,9 @@ class EarlyGamesTests(unittest.TestCase):
                              {k:v for k,v in b.items() if k!='prices'})
             self.assertEqual(a['prices'][:a['born']], b['prices'][:a['born']])
             self.assertEqual(a['prices'][240:], b['prices'][240:], a['name'])
-            if a['name'] not in self.names:
+            if a['name'] not in self.names | later_rebuilds:
                 self.assertEqual(a, b, a['name'])
-            else:
+            elif a['name'] in self.names:
                 self.assertNotEqual(a['prices'], b['prices'])
         for key in ['news','reviews','retiredPrices']:
             self.assertEqual(self.data[key], self.before[key])

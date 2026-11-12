@@ -171,7 +171,7 @@ function renderTutorial(){
  $(step.focus||'tournext').focus({preventScroll:true})
 }
 // Curated starter examples: modest first-month gains; never expose future prices in tutorial copy.
-const TUTORIAL_WORDS=["Пейджер","Мп3","Мп3","Аршавин","Евровидение","Пейджер","ЖЖ (Живой журнал)","Стим","Ютуб","Стим","Аська","Твиттер","Чатрулетка","Титаник","Твич","Крафтовый","Телеграм","Масяня","Роблокс","Слайм","НФТ","Фортнайт","Дискорд","Биткоин","Глэмпинг","Пикми","Вайб","Облако","Промпт"];
+const TUTORIAL_WORDS=["Проблема 2000","Виндоус 98","Чемпионат мира по хоккею","Дюна","Евровидение","Контр-Страйк","ЖЖ (Живой журнал)","Флешмоб","Сочи","Одноклассники","Аська","Ютуб","Тату","Титаник","Игра престолов","Крафтовый","Твич","Масяня","Роблокс","Слайм","НФТ","Фортнайт","Дискорд","Биткоин","Глэмпинг","Пикми","Вайб","Облако","Промпт"];
 function tutorialCandidates(){
  const available=assets.filter(a=>a.born<=g.m&&price(a.id)*.001<=Math.min(g.cash,10000));
  const example=available.find(a=>a.name===TUTORIAL_WORDS[Math.floor((g.startM||0)/12)])||available[0];

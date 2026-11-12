@@ -1,0 +1,8 @@
+PASS: 5 seeds × 178 assets × 349 calendar positions, hidden future assets, finite quotes, December price at final.
+[
+  { seed: 1, tradablePoints: 32327, flatSegments: 0 },
+  { seed: 42, tradablePoints: 32327, flatSegments: 0 },
+  { seed: 1998, tradablePoints: 32327, flatSegments: 0 },
+  { seed: 2026, tradablePoints: 32327, flatSegments: 0 },
+  { seed: 999998, tradablePoints: 32327, flatSegments: 0 }
+]

@@ -159,7 +159,7 @@ assert(events.filter(e=>!e.ids.length).length===38);
 assert(!events.some(e=>e.title.includes('Новая волна интереса:')));
 for(const a of assets){assert.equal(a.prices.length,348);assert(a.prices.every(p=>Number.isFinite(p)&&p>=3));}
 const future=assets.find(a=>a.name==='Чатгпт');pick(future.id);assert.equal(selected,0);assert.equal(price(future.id),0);
-$('qty').value='0.5';const cash=g.cash;trade(false);assert.equal(g.hold[0].n,.5);trade(true);assert(Math.abs(g.cash-cash)<1e-6);assert(!g.hold[0]);
+const fraction=Math.min(.5,Math.floor(g.cash/price(0)*1000)/1000);assert(fraction>=.001);$('qty').value=String(fraction);const cash=g.cash;trade(false);assert.equal(g.hold[0].n,fraction);trade(true);assert(Math.abs(g.cash-cash)<1e-6);assert(!g.hold[0]);
 $('qty').value='0';trade(false);assert.equal(g.cash,cash);
 assert(!$('feed').innerHTML.includes('chips'));assert(!$('assetmeta').textContent.includes('2024'));
 for(let i=0;i<TOTAL;i++){advance();if(g.pendingEpoch)resolveEpoch(false);assert(Number.isFinite(worth()));assert(g.cash>=0);}
@@ -426,8 +426,8 @@ for(const test of rejectionCases){
  assert.equal($('toast').textContent,test.warning===null?'unchanged':test.warning);
 }
 tourActive=false;reset();$('qty').value=String((g.cash+5e-8)/price(selected));renderTrade();assert(!$('tradeexecute').disabled);trade(false);assert.equal(g.cash,0);assert.equal(g.trades.length,1);
-reset();renderTrade();assert(!$('tradeexecute').disabled);g.cash=0;trade(false);assert.equal(g.trades.length,0);
-reset();trade(false);setTradeSide('sell');$('qty').value='1';renderTrade();assert(!$('tradeexecute').disabled);g.hold={};trade(true);assert.equal(g.trades.length,1);
+reset();g.cash=price(selected)*2;renderTrade();assert(!$('tradeexecute').disabled);g.cash=0;trade(false);assert.equal(g.trades.length,0);
+reset();g.cash=price(selected)*2;trade(false);setTradeSide('sell');$('qty').value='1';renderTrade();assert(!$('tradeexecute').disabled);g.hold={};trade(true);assert.equal(g.trades.length,1);
 console.log('PASS: trade rejection messages, priorities, silent blocks, unchanged saves, rounding tolerance and fresh balance/holdings checks.');
 `,{...sandbox});
 
@@ -441,7 +441,7 @@ g.cash=price(selected);$('qty').value='1';renderTrade();assert(!$('tradeexecute'
 hardNow+=300000;
 vm.runInContext(`
 const cashBeforeClick=g.cash;trade(false);assert.equal(g.m,1);assert.equal(g.cash,cashBeforeClick);assert.equal(g.trades.length,0);assert.equal($('toast').textContent,'Недостаточно денег на покупку');
-reset(1998,true);renderTrade();assert(!$('tradeexecute').disabled);
+reset(1998,true);$('qty').value='.001';renderTrade();assert(!$('tradeexecute').disabled);
 `,tradeHardSandbox);
 hardNow+=29*3600000;
 vm.runInContext(`
@@ -528,6 +528,8 @@ vm.runInNewContext(code+`
 reset(1998);setRunning(false);assert.deepEqual(portfolioHistory(),[0]);
 $('showwords').onclick();assert.equal(capitalMode,'words');assert.equal(capitalSeries.length,0);assert(!$('capitalempty').hidden);assert.equal(equityPoints.length,0);
 $('showportfolio').onclick();assert.equal(capitalMode,'portfolio');assert.equal($('homecapital').textContent,fmt(0));assert($('homereturn').hidden);assert.deepEqual(capitalSeries[0].values,[0]);assert(equityPoints.every(p=>p.every(Number.isFinite)));
+// Fund the fixed quantities independently of the historical quote scale.
+g.cash=INITIAL+.5*price(0)+.25*price(1);
 pick(0);$('qty').value='.5';trade(false);pick(1);$('qty').value='.25';trade(false);
 const monthZero=.5*price(0,0)+.25*price(1,0);assert(Math.abs(portfolioHistory()[0]-monthZero)<1e-6);
 advance();pick(0);$('qty').value='.2';trade(true);const monthOne=.3*price(0,1)+.25*price(1,1);
@@ -544,7 +546,7 @@ reset(2010);assert.equal(capitalMode,'capital');assert.deepEqual(portfolioHistor
 // Cash-out records all sales in its final month, preserving earlier position values.
 reset(2000);g.m=35;g.equity=Array(12).fill(INITIAL);pick(0);$('qty').value='.5';trade(false);const preExit=.5*price(0,35);advance();resolveEpoch(true);const exitHistory=portfolioHistory();assert.equal(exitHistory.length,13);assert(Math.abs(exitHistory[11]-preExit)<1e-6);assert.equal(exitHistory[12],0);assert.equal(portfolioWordSeries().length,0);
 // A sold word vanishes from comparison but remains in historical portfolio value.
-reset(1998);pick(0);$('qty').value='.5';trade(false);advance();$('qty').value='.5';trade(true);assert.equal(portfolioWordSeries().length,0);assert(portfolioHistory()[0]>0);assert.equal(portfolioHistory()[1],0);
+reset(1998);g.cash=price(0);pick(0);$('qty').value='.5';trade(false);advance();$('qty').value='.5';trade(true);assert.equal(portfolioWordSeries().length,0);assert(portfolioHistory()[0]>0);assert.equal(portfolioHistory()[1],0);
 save();console.log('PASS: portfolio value excludes cash, reconstructs fractional buys/sells and cash-out; comparison uses current holdings, shared percent baseline, listing gaps, no future data, empty state and correct tooltip.');
 `,{...sandbox});
 vm.runInNewContext(code+`
@@ -684,10 +686,18 @@ const actualAssets=builtData.assets;
 // iPod now has a dated reconstruction through September 2004, covered by
 // test_early_tech.py; its obsolete launch-and-decay model no longer applies.
 const reconstructedNames=['Тамагочи','Пейджер','Проблема 2000','Алсу','Евровидение','Мп3','ЖЖ (Живой журнал)','За стеклом','Фабрика звёзд','Чемпионат мира по хоккею','Чемпионат мира по футболу (ЧМ)','Дюна'];
+const completeHistories=JSON.parse(fs.readFileSync(path.join(root,'data/history-complete-rules.json'),'utf8')).assets;
 for(const name of reconstructedNames){
  const a=actualAssets.find(a=>a.name===name),model=sourceSeries.assets[a.id].model;
  const prices=a.prices.slice(a.born,72);
  assert(new Set(prices).size>10,name+' retains monthly reconstruction instead of a flat price');
+ const reviewed=completeHistories.find(a=>a.name===name&&a.segments.some(s=>monthIndex(s.knots[0][0])<72));
+ if(reviewed){
+  // New dated waves replace the old single-wave model; source shapes, scope
+  // and releases are checked independently in test_history_complete.py.
+  assert(Math.max(a.prices[71]/a.prices[72],a.prices[72]/a.prices[71])<2,name+' has a continuous 2004 boundary');
+  continue;
+ }
  assert.equal(a.prices[71],a.prices[72],name+' joins the estimated January 2004 price without a scale jump');
  for(let m=a.born+1;m<72;m++){
   const change=model[m]-model[m-1];
@@ -847,8 +857,8 @@ reset();openCashout();finishCashout();assert(g.done&&g.cash===INITIAL&&g.trades.
 reset(1998,true);openCashout();assert(!$('cashoutdialog').open);assert($('cashout').hidden&&$('mobilecashout').hidden);g.m=11;advance();assert(!g.pendingEpoch&&running);assert($('epoch').open&&$('epochcashout').hidden);resolveEpoch(true);assert(!g.done);g.m=23;advance();assert.equal(Number($('epochyear').textContent),1999);assert(running);resolveEpoch(false);assert(!$('epoch').open&&running);
 for(let year=1998;year<=2026;year++){reset(year);const options=tutorialCandidates();assert(options.length);for(const a of options){assert(a.born<=g.m);assert(price(a.id)*.001<=Math.min(g.cash,10000),'starter example permits a minimum lot')}}
 // Starter examples must reward the first month modestly for every scenario seed.
-for(let year=1998;year<=2026;year++){
- reset(year);startTutorial();const a=tutorialCandidates()[0],m=g.m,change=price(a.id,m+1)/price(a.id,m)-1;
+for(let year=1998;year<=2026;year++)for(const seed of [1,42,1998,2026,999998]){
+ reset(year);g.seed=seed;buildEvents();startTutorial();const a=tutorialCandidates()[0],m=g.m,change=price(a.id,m+1)/price(a.id,m)-1;
  assert.equal(a.name,TUTORIAL_WORDS[year-1998]);assert(a.born<=m);assert(change>=.01&&change<=.06,year+' starter gain must be between 1% and 6%');
  assert(!events.some(e=>e.fiction&&e.ids.includes(a.id)&&m+1-e.m>0&&m-e.m<24),year+' starter gain must not depend on random news');
  assert(price(a.id)*.001<=Math.min(g.cash,10000),'starter example permits a minimum lot');finishTutorial();
@@ -856,7 +866,7 @@ for(let year=1998;year<=2026;year++){
 window.innerWidth=1280;reset();startTutorial();tourIndex=2;renderTutorial();assert.equal(currentTourStep().title,'Рынок слов');assert.equal(tutorialCandidates().length,1);const choice=tutorialCandidates()[0].id,before=g.cash;chooseTutorialWord(choice);assert(!Number.isInteger(g.tutorialChoice));trade(false);assert.equal(g.cash,before);
 tourIndex=5;renderTutorial();assert(tutorialInteractive());assert.equal(tourPracticeStage,'choose');assert($('tournext').disabled);$('tournext').onclick();assert.equal(tourIndex,5);assert.equal(marketSelected,choice);previewWord(assets.find(a=>a.id!==choice&&a.born===0).id);assert.equal(tourPracticeStage,'choose');previewWord(choice);assert.equal(tourPracticeStage,'open');assert($('tournext').disabled);$('tournext').onclick();assert.equal(tourIndex,5);assert.equal(selected,choice);$('qty').value='1';trade(false);assert.equal(g.cash,before);$('openpreview').onclick();assert.equal(tourPracticeStage,'graph');assert(openTabs.includes(choice));assert.equal(centerView,'asset');assert.equal(currentTourStep().target,'chartpanel');trade(false);assert.equal(g.cash,before);$('tournext').onclick();assert.equal(tourPracticeStage,'quantity');assert($('tournext').disabled);$('tournext').onclick();assert.equal(tourIndex,5);assert.equal(tradeSide,'buy');$('qty').value='0.001';$('qty').oninput();assert(!$('tradeexecute').disabled);$('tradeexecute').onclick();assert(g.tutorialBought);assert(g.hold[choice].n>=.001);assert.equal(g.trades.length,1);assert(g.cash<before&&g.cash>=before-10000);assert(!running&&g.tutorialPending);assert(Math.abs(worth()-INITIAL)<1e-6);$('tradeexecute').onclick();trade(true);assert.equal(g.trades.length,1);
 $('tournext').onclick();assert.equal(tourIndex,6);assert($('tournext').disabled);$('tournext').onclick();assert.equal(tourIndex,6);showCenter('portfolio');assert.equal(tourIndex,7);assert.equal(centerView,'portfolio');assert.equal(currentTourStep().target,'holdingssection');finishTutorial();assert(g.hold[choice]&&running);
-reset(2001);startTutorial();tourIndex=5;renderTutorial();assert.equal(assetById[g.tutorialChoice].name,'Аршавин');const example=g.tutorialChoice;previewWord(example);pick(example);assert.equal(tourPracticeStage,'graph');assert.equal(openTabs.filter(id=>id===example).length,1);$('tournext').onclick();$('maxbuy').onclick();const maxq=tradeQuantity();$('tradeexecute').onclick();assert.equal(g.hold[example].n,maxq);assert(g.tutorialBought);$('tourback').onclick();$('tournext').onclick();assert(g.tutorialBought);finishTutorial();
+reset(2001);startTutorial();tourIndex=5;renderTutorial();assert.equal(assetById[g.tutorialChoice].name,'Дюна');const example=g.tutorialChoice;previewWord(example);pick(example);assert.equal(tourPracticeStage,'graph');assert.equal(openTabs.filter(id=>id===example).length,1);$('tournext').onclick();$('maxbuy').onclick();const maxq=tradeQuantity();$('tradeexecute').onclick();assert.equal(g.hold[example].n,maxq);assert(g.tutorialBought);$('tourback').onclick();$('tournext').onclick();assert(g.tutorialBought);finishTutorial();
 reset(2016);const advice=tutorialRecommendation(),candidate=tutorialCandidates()[0].id;for(const prices of Object.values(curves))for(let m=g.m+1;m<prices.length;m++)prices[m]=1e12;assert.equal(tutorialRecommendation(),advice,'recommendation cannot use future quotes');assert.equal(tutorialCandidates()[0].id,candidate);
 reset(2026);filter='all';render();const ids=Array.from($('market').innerHTML.matchAll(/data-id="(\\d+)"/g),m=>Number(m[1]));const expected=assets.filter(a=>a.born<=g.m).sort((a,b)=>a.name.localeCompare(b.name,'ru',{sensitivity:'base',numeric:true})).map(a=>a.id);assert.deepEqual(ids,expected);assert(!$('pixeloffice').innerHTML.includes('office-caption'));
 console.log('PASS: all 29 annual reviews, last-year result, voluntary fractional/empty settlement and cancel, hardcore continuing reviews, valid tutorial choices in every start year, one real purchase and alphabetic market.');

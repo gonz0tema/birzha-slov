@@ -35,6 +35,11 @@ class PriceHistoryTests(unittest.TestCase):
         cls.refinements.update(games)
         cls.rules = read('price-history-rules.json')
         cls.rules['spike_review'] = read('google-spike-review.json')['points']
+        cls.reviews = {r['name']: r for r in read('history-complete-rules.json')['assets']}
+        cls.reviewed_months = {name: {m for s in r['segments']
+                                     for m in range(month_index(s['knots'][0][0]),
+                                                    month_index(s['knots'][-1][0]))}
+                              for name, r in cls.reviews.items()}
         cls.decisions = {a['name'].lower().replace('ё','е').split(' (')[0]:a
                          for a in read('game-listing-overrides.json')}
         cls.previous = copy.deepcopy(cls.assets)
@@ -54,6 +59,8 @@ class PriceHistoryTests(unittest.TestCase):
             gt = dict(source['google'])
             for date, index in source['google']:
                 m = month_index(date)
+                if m in self.reviewed_months.get(asset['name'], set()):
+                    continue  # Explicit replacements have source/shape checks in test_history_complete.
                 if not max(72,asset['born']) <= m < 240 or not isinstance(index,int) or index <= 0:
                     continue
                 excluded = any(p['name']==asset['name'] and p['month']==date and p['decision']=='estimate-unrepeated-isolated-point' for p in self.rules['spike_review'])
@@ -106,6 +113,8 @@ class PriceHistoryTests(unittest.TestCase):
                     # sample. Fresh pairs have their own source-level tests.
                     continue
                 m=month_index(p['month'])
+                if m in self.reviewed_months.get(a['name'], set()):
+                    continue
                 # Removing an unreliable anchor must remove the isolated spike,
                 # not necessarily lower its value below an unreliable sample.
                 self.assertLessEqual(a['prices'][m],max(a['prices'][m-1],a['prices'][m+1])*1.12)
@@ -113,6 +122,9 @@ class PriceHistoryTests(unittest.TestCase):
     def test_eight_seams_follow_pure_model(self):
         for asset, source in zip(self.assets, self.atlas['assets']):
             if asset['name'] not in self.rules['historical']:
+                continue
+            if {71,72} & self.reviewed_months.get(asset['name'], set()):
+                self.assertLess(max(asset['prices'][71]/asset['prices'][72], asset['prices'][72]/asset['prices'][71]), 1.5)
                 continue
             model = pure_model(source, self.rules['historical'][asset['name']]['anchors'])
             expected = asset['prices'][72] * model[71] / model[72]
@@ -133,19 +145,21 @@ class PriceHistoryTests(unittest.TestCase):
             for j in range(asset['born']+1, 348):
                 if asset['name'] in self.refinements and j < 240:
                     continue
+                # A documented launch can legitimately grow faster than 5x.
+                launches = self.reviews.get(asset['name'], {}).get('events', [])
+                if any(month_index(e['month']) == j and e['source'] and e['reason'] for e in launches):
+                    continue
                 before = max(old['prices'][j]/old['prices'][j-1], old['prices'][j-1]/old['prices'][j])
                 after = max(asset['prices'][j]/asset['prices'][j-1], asset['prices'][j-1]/asset['prices'][j])
                 self.assertFalse(after > 5 and after > before*2, (asset['name'],j,before,after))
 
-    def test_low_background_moves_without_compounding(self):
+    def test_counter_strike_has_reviewed_early_development(self):
         cs = next(a for a in self.assets if a['name']=='Контр-Страйк')
-        # Long low-history interval, not fabricated exponential growth.
         values = cs['prices'][cs['born']:72]
         self.assertGreater(len(set(values)), 50)
-        self.assertLess(max(values)/min(values), 1.25)
-        # The pre-Google background meets the first freshly observed month;
-        # later Counter-Strike prices now follow the recovered English query.
-        self.assertLess(abs(sum(values)/len(values)/cs['prices'][72]-1), .06)
+        self.assertGreater(cs['prices'][month_index('2000-11')], values[0]*10)
+        self.assertGreater(cs['prices'][month_index('2002-09')], cs['prices'][month_index('2000-11')])
+        self.assertLess(max(cs['prices'][71:73])/min(cs['prices'][71:73]), 1.5)
 
     def test_no_six_month_plateaus_in_tradable_prices(self):
         for asset in self.assets:
@@ -192,7 +206,7 @@ class PriceHistoryTests(unittest.TestCase):
 
     def test_reproducible_build_and_complete_change_journal(self):
         rebuilt=copy.deepcopy(self.previous)
-        journal, projections=revise_prices(rebuilt,self.atlas,self.decisions,self.rules,self.refinements)
+        journal, projections=revise_prices(rebuilt,self.atlas,self.decisions,self.rules,self.refinements,self.reviews)
         self.assertEqual(rebuilt,self.assets)
         self.assertEqual(journal,read('price-history-audit.json'))
         self.assertEqual(projections,read('price-projections.json'))

@@ -160,7 +160,9 @@ tech_refinements,tech_audit=load_refinements(R,atlas,'data/early-tech-rules.json
 refinements.update(tech_refinements)
 games_refinements,games_audit=load_refinements(R,atlas,'data/early-games-rules.json','data/early-games-sources/manifest.json')
 refinements.update(games_refinements)
-price_audit,projections=revise_prices(assets,atlas,reviewed,price_rules,refinements)
+history_review=json.loads((R/'data/history-complete-rules.json').read_text())
+price_audit,projections=revise_prices(assets,atlas,reviewed,price_rules,refinements,
+                                   {r['name']:r for r in history_review['assets']})
 (R/'data/history-23-audit.json').write_text(json.dumps(refined_audit,ensure_ascii=False,indent=2)+'\n')
 (R/'data/early-tech-audit.json').write_text(json.dumps(tech_audit,ensure_ascii=False,indent=2)+'\n')
 (R/'data/early-games-audit.json').write_text(json.dumps(games_audit,ensure_ascii=False,indent=2)+'\n')

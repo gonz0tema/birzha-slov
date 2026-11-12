@@ -32,6 +32,7 @@ class HistoryFinishTests(unittest.TestCase):
     def test_changes_stay_within_authorized_months_and_words(self):
         later_rebuilds = {a['name'] for a in read('data/early-tech-rules.json')['assets']}
         later_rebuilds.update(a['name'] for a in read('data/early-games-rules.json')['assets'])
+        later_rebuilds.update(a['name'] for a in read('data/history-complete-rules.json')['assets'])
         self.assertEqual(len(self.data['assets']),len(self.before['assets']))
         self.assertEqual(self.data['news'],self.before['news'])
         self.assertEqual(self.data['reviews'],self.before['reviews'])

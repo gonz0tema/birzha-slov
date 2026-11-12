@@ -42,6 +42,7 @@ class EarlyTechTests(unittest.TestCase):
     def test_only_three_early_histories_changed(self):
         self.assertEqual(self.names, {'Плейстейшен 2','Ворлд оф Варкрафт','Айпод'})
         later_rebuilds = {a['name'] for a in read('data/early-games-rules.json')['assets']}
+        later_rebuilds.update(a['name'] for a in read('data/history-complete-rules.json')['assets'])
         old = {a['id']:a for a in self.before['assets']}
         self.assertEqual(len(old),len(self.assets))
         for a in self.assets.values():
