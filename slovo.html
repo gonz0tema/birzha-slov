@@ -488,7 +488,8 @@ body.mobile-portfolio .mobile-heading{display:none}#portfoliopanel{border:0;bord
 .review-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start;margin-bottom:24px}
 .review-image{display:block;width:100%;height:auto;aspect-ratio:3/2;border-radius:12px}
 .review-copy{min-width:0}
-.review-year{font-size:clamp(64px,12vw,112px);font-weight:700;line-height:1;letter-spacing:-5px;margin:16px 0;color:var(--ink);text-decoration-line:line-through;text-decoration-thickness:.055em;text-decoration-color:currentColor}
+.review-year{font-size:clamp(64px,12vw,112px);font-weight:700;line-height:1;letter-spacing:-5px;margin:16px 0;color:var(--ink);position:relative;width:max-content}
+.review-year::after{content:"";position:absolute;left:-.18em;right:-.18em;top:50%;height:.055em;background:currentColor;transform:translateY(-50%);pointer-events:none}
 .year-review h2{font-size:22px;line-height:1.25;margin:0 0 12px}
 .year-review .review-lead{font-size:18px;line-height:1.45;color:var(--ink);white-space:pre-line;margin:0}
 .review-money{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:16px;align-items:baseline}
