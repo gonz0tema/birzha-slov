@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-12",
+  "code_commit": "45f66ab488d50715b6ccddb4e12b879d3126365d",
+  "public_url": "https://roschupka.ru/ya-u-mami-investor/",
+  "http_status": 200,
+  "release_html_sha256": "0018adcad85b5c303ff61c3d37171883cda58b4f6ca6f9883dd91027b985cf41",
+  "local_html_sha256": "c998476bc830e8ad68d1363c77e189b9125db9181a0ed4c42ecacd906b54ea34",
+  "local_editor": true,
+  "release_editor": false,
+  "public_matches_release": true,
+  "clean_commit_rebuild_matches": true,
+  "active_words": 178,
+  "tests": {
+    "local_game_groups": 47,
+    "release_game_groups": 47,
+    "price_model": 48,
+    "wordstat": 4,
+    "retired_assets_scenarios": 6,
+    "share_php": "passed"
+  },
+  "games_200": {
+    "report": "reports/early-games-2026-11-12/games-200.json",
+    "rerun_during_publication": false,
+    "same_local_html": true
+  },
+  "browser_checks": [
+    "local intro editing works and cancel restores text",
+    "published intro and annual review editing disabled",
+    "saved ordinary game continued",
+    "desktop market renders",
+    "390px market and asset chart render"
+  ],
+  "physical_phone": false,
+  "backup_directory": "backups/slovo/local-batch-20261112-45f66ab",
+  "uploaded_files": [
+    "index.html",
+    "share-assets/words.json"
+  ],
+  "unchanged_server_files": [
+    "share.php",
+    ".htaccess"
+  ],
+  "screenshot": "live-desktop.jpg"
+}
