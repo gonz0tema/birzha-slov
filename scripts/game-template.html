@@ -726,9 +726,9 @@ function showEpoch(){
  const elapsed=year-1998-Math.floor((g.startM||0)/12)+1;
  $('epochyear').textContent=year;
  $('reviewimage').src=review.image;$('reviewimage').alt='Новогодняя комната, '+year+' год';
- $('reviewtitle').setAttribute('data-intro-copy','review-v2-lead-'+year);
+ $('reviewtitle').setAttribute('data-intro-copy','review-v3-lead-'+year);
  $('reviewtitle').textContent=review.lead;
- $('reviewtext').setAttribute('data-intro-copy','review-v2-text-'+year);$('reviewtext').textContent=review.text;
+ $('reviewtext').setAttribute('data-intro-copy','review-v3-text-'+year);$('reviewtext').textContent=review.text;
  const endIndex=(year-1998+1)*12-(g.startM||0),startIndex=Math.max(0,endIndex-12);
  const gain=Math.round(((g.equity[endIndex]??worth())-(g.equity[startIndex]??INITIAL))*100)/100;
  $('reviewresultlabel').setAttribute('data-intro-copy',gain>0?'review-gain-label':gain<0?'review-loss-label':'review-zero-label');
