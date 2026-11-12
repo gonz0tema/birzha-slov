@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-12",
+  "status": "published",
+  "code_commit": "f499f82ae8a86cd5fa30aa8c50bfbb7fea319cf6",
+  "code_tree": "302c7c959b7a7071b937584057cbe02628096b60",
+  "previous_commit": "bb1ad7e5d95c26a848007668486ba08ea60ede60",
+  "url": "https://roschupka.ru/ya-u-mami-investor/",
+  "local_editor": true,
+  "github_editor": false,
+  "live_editor": false,
+  "local_sha256": "f499b418d4a0fa6a95fa14555b5e2fbf46ca643f30a8a863e787f93f320819da",
+  "release_sha256": "a873097a2d1d0174bd8f43b5df2e2d7401243f461f35fd0a85da3cf8e974662f",
+  "public_sha256": "a873097a2d1d0174bd8f43b5df2e2d7401243f461f35fd0a85da3cf8e974662f",
+  "bytes": 6262363,
+  "public_http_status": 200,
+  "backup": "backups/slovo/history-audit-20261112-f499f82/index-before.html",
+  "previous_html_sha256": "0018adcad85b5c303ff61c3d37171883cda58b4f6ca6f9883dd91027b985cf41",
+  "unchanged_server_files": {
+    "share.php": "f7f9167a73d0051289db32c7b56d481f0115e5976e01e5457578fe2e671ea6dc",
+    ".htaccess": "b15b9c0c8543cb206e654bcd19d77cef33840bb60084080c7a26cf4f27db8fd7",
+    "share-assets/words.json": "adb4330dabbc58842032d9d4086b9f65c51292ca493c4ca7581c23629b4d2bb4"
+  },
+  "checks": {
+    "release_game_groups": 47,
+    "model_and_data_tests": 64,
+    "save_migrations": 6,
+    "runtime_seeds": 5,
+    "runtime_tradable_prices": 161635,
+    "clean_git_tree_rebuild_identical": true,
+    "working_game_preserved": true,
+    "browser": [
+      "intro double click does not enable editing",
+      "continued existing January 2001 game",
+      "desktop market and Tamagotchi chart",
+      "390px mobile market and Counter-Strike chart",
+      "zero JavaScript console errors"
+    ],
+    "physical_phone_tested": false,
+    "games_200": {
+      "report": "reports/history-complete-2026-11-12/games-200.json",
+      "repeated_for_release": false,
+      "reason": "Exact same game bytes after normalizing only INTRO_COPY_EDITOR; data and mechanics unchanged.",
+      "runs": 200,
+      "unexpected_rejections": 0
+    }
+  },
+  "audit_report": "reports/history-complete-2026-11-12/index.html"
+}
