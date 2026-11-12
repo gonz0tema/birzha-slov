@@ -1,0 +1,812 @@
+[
+  {
+    "name": "Последний герой",
+    "start": 202,
+    "end": 207,
+    "months": 6,
+    "price": 124107.38,
+    "from": "2014-11",
+    "to": "2015-04",
+    "source_models": {
+      "3": 6
+    },
+    "source_provenance": {
+      "google": 6
+    },
+    "raw_google_values": {
+      "3": 6
+    }
+  },
+  {
+    "name": "Стим",
+    "start": 120,
+    "end": 126,
+    "months": 7,
+    "price": 214032.88,
+    "from": "2008-01",
+    "to": "2008-07",
+    "source_models": {
+      "2": 7
+    },
+    "source_provenance": {
+      "google": 7
+    },
+    "raw_google_values": {
+      "2": 7
+    }
+  },
+  {
+    "name": "Ночной дозор",
+    "start": 112,
+    "end": 118,
+    "months": 7,
+    "price": 149194,
+    "from": "2007-05",
+    "to": "2007-11",
+    "source_models": {
+      "1": 7
+    },
+    "source_provenance": {
+      "google": 7
+    },
+    "raw_google_values": {
+      "1": 7
+    }
+  },
+  {
+    "name": "Ночной дозор",
+    "start": 120,
+    "end": 143,
+    "months": 24,
+    "price": 149194,
+    "from": "2008-01",
+    "to": "2009-12",
+    "source_models": {
+      "1": 24
+    },
+    "source_provenance": {
+      "google": 24
+    },
+    "raw_google_values": {
+      "1": 24
+    }
+  },
+  {
+    "name": "Ночной дозор",
+    "start": 145,
+    "end": 178,
+    "months": 34,
+    "price": 149194,
+    "from": "2010-02",
+    "to": "2012-11",
+    "source_models": {
+      "1": 34
+    },
+    "source_provenance": {
+      "google": 34
+    },
+    "raw_google_values": {
+      "1": 34
+    }
+  },
+  {
+    "name": "Ночной дозор",
+    "start": 180,
+    "end": 193,
+    "months": 14,
+    "price": 149194,
+    "from": "2013-01",
+    "to": "2014-02",
+    "source_models": {
+      "1": 14
+    },
+    "source_provenance": {
+      "google": 14
+    },
+    "raw_google_values": {
+      "1": 14
+    }
+  },
+  {
+    "name": "Турецкий гамбит",
+    "start": 154,
+    "end": 160,
+    "months": 7,
+    "price": 36850,
+    "from": "2010-11",
+    "to": "2011-05",
+    "source_models": {
+      "1": 7
+    },
+    "source_provenance": {
+      "google": 7
+    },
+    "raw_google_values": {
+      "1": 7
+    }
+  },
+  {
+    "name": "Турецкий гамбит",
+    "start": 171,
+    "end": 179,
+    "months": 9,
+    "price": 36850,
+    "from": "2012-04",
+    "to": "2012-12",
+    "source_models": {
+      "1": 9
+    },
+    "source_provenance": {
+      "google": 9
+    },
+    "raw_google_values": {
+      "1": 9
+    }
+  },
+  {
+    "name": "Турецкий гамбит",
+    "start": 195,
+    "end": 204,
+    "months": 10,
+    "price": 36850,
+    "from": "2014-04",
+    "to": "2015-01",
+    "source_models": {
+      "1": 10
+    },
+    "source_provenance": {
+      "google": 10
+    },
+    "raw_google_values": {
+      "1": 10
+    }
+  },
+  {
+    "name": "Превед",
+    "start": 156,
+    "end": 162,
+    "months": 7,
+    "price": 14320,
+    "from": "2011-01",
+    "to": "2011-07",
+    "source_models": {
+      "1": 7
+    },
+    "source_provenance": {
+      "google": 7
+    },
+    "raw_google_values": {
+      "1": 7
+    }
+  },
+  {
+    "name": "Ктулху",
+    "start": 169,
+    "end": 175,
+    "months": 7,
+    "price": 102865,
+    "from": "2012-02",
+    "to": "2012-08",
+    "source_models": {
+      "5": 7
+    },
+    "source_provenance": {
+      "google": 7
+    },
+    "raw_google_values": {
+      "5": 7
+    }
+  },
+  {
+    "name": "Ктулху",
+    "start": 180,
+    "end": 185,
+    "months": 6,
+    "price": 82292,
+    "from": "2013-01",
+    "to": "2013-06",
+    "source_models": {
+      "4": 6
+    },
+    "source_provenance": {
+      "google": 6
+    },
+    "raw_google_values": {
+      "4": 6
+    }
+  },
+  {
+    "name": "Ктулху",
+    "start": 193,
+    "end": 199,
+    "months": 7,
+    "price": 82292,
+    "from": "2014-02",
+    "to": "2014-08",
+    "source_models": {
+      "4": 7
+    },
+    "source_provenance": {
+      "google": 7
+    },
+    "raw_google_values": {
+      "4": 7
+    }
+  },
+  {
+    "name": "Упячка",
+    "start": 188,
+    "end": 196,
+    "months": 9,
+    "price": 10998,
+    "from": "2013-09",
+    "to": "2014-05",
+    "source_models": {
+      "3": 9
+    },
+    "source_provenance": {
+      "google": 9
+    },
+    "raw_google_values": {
+      "3": 9
+    }
+  },
+  {
+    "name": "Упячка",
+    "start": 201,
+    "end": 206,
+    "months": 6,
+    "price": 7332,
+    "from": "2014-10",
+    "to": "2015-03",
+    "source_models": {
+      "2": 6
+    },
+    "source_provenance": {
+      "google": 6
+    },
+    "raw_google_values": {
+      "2": 6
+    }
+  },
+  {
+    "name": "Упячка",
+    "start": 209,
+    "end": 215,
+    "months": 7,
+    "price": 7332,
+    "from": "2015-06",
+    "to": "2015-12",
+    "source_models": {
+      "2": 7
+    },
+    "source_provenance": {
+      "google": 7
+    },
+    "raw_google_values": {
+      "2": 7
+    }
+  },
+  {
+    "name": "Одноклассники",
+    "start": 108,
+    "end": 114,
+    "months": 7,
+    "price": 3330056.86,
+    "from": "2007-01",
+    "to": "2007-07",
+    "source_models": {
+      "1": 7
+    },
+    "source_provenance": {
+      "google": 7
+    },
+    "raw_google_values": {
+      "1": 7
+    }
+  },
+  {
+    "name": "Гус Хиддинк",
+    "start": 188,
+    "end": 196,
+    "months": 9,
+    "price": 3686,
+    "from": "2013-09",
+    "to": "2014-05",
+    "source_models": {
+      "1": 9
+    },
+    "source_provenance": {
+      "google": 9
+    },
+    "raw_google_values": {
+      "1": 9
+    }
+  },
+  {
+    "name": "Президент.рф",
+    "start": 164,
+    "end": 172,
+    "months": 9,
+    "price": 928117,
+    "from": "2011-09",
+    "to": "2012-05",
+    "source_models": {
+      "1": 9
+    },
+    "source_provenance": {
+      "google": 9
+    },
+    "raw_google_values": {
+      "1": 9
+    }
+  },
+  {
+    "name": "Фейсбук",
+    "start": 139,
+    "end": 144,
+    "months": 6,
+    "price": 122919.33,
+    "from": "2009-08",
+    "to": "2010-01",
+    "source_models": {
+      "2": 6
+    },
+    "source_provenance": {
+      "google": 6
+    },
+    "raw_google_values": {
+      "2": 6
+    }
+  },
+  {
+    "name": "Авито",
+    "start": 145,
+    "end": 152,
+    "months": 8,
+    "price": 1145435.32,
+    "from": "2010-02",
+    "to": "2010-09",
+    "source_models": {
+      "1": 8
+    },
+    "source_provenance": {
+      "google": 8
+    },
+    "raw_google_values": {
+      "1": 8
+    }
+  },
+  {
+    "name": "Дота 2",
+    "start": 156,
+    "end": 161,
+    "months": 6,
+    "price": 42040.97,
+    "from": "2011-01",
+    "to": "2011-06",
+    "source_models": {
+      "1": 6
+    },
+    "source_provenance": {
+      "google": 6
+    },
+    "raw_google_values": {
+      "1": 6
+    }
+  },
+  {
+    "name": "ГТА 5",
+    "start": 167,
+    "end": 173,
+    "months": 7,
+    "price": 314711.9,
+    "from": "2011-12",
+    "to": "2012-06",
+    "source_models": {
+      "3": 7
+    },
+    "source_provenance": {
+      "google": 7
+    },
+    "raw_google_values": {
+      "3": 7
+    }
+  },
+  {
+    "name": "Гарлем шейк",
+    "start": 195,
+    "end": 200,
+    "months": 6,
+    "price": 2912,
+    "from": "2014-04",
+    "to": "2014-09",
+    "source_models": {
+      "2": 6
+    },
+    "source_provenance": {
+      "google": 6
+    },
+    "raw_google_values": {
+      "2": 6
+    }
+  },
+  {
+    "name": "Гарлем шейк",
+    "start": 205,
+    "end": 215,
+    "months": 11,
+    "price": 1456,
+    "from": "2015-02",
+    "to": "2015-12",
+    "source_models": {
+      "1": 11
+    },
+    "source_provenance": {
+      "google": 11
+    },
+    "raw_google_values": {
+      "1": 11
+    }
+  },
+  {
+    "name": "Биткоин",
+    "start": 197,
+    "end": 202,
+    "months": 6,
+    "price": 238802.09,
+    "from": "2014-06",
+    "to": "2014-11",
+    "source_models": {
+      "3": 6
+    },
+    "source_provenance": {
+      "google": 6
+    },
+    "raw_google_values": {
+      "3": 6
+    }
+  },
+  {
+    "name": "Кончита Вурст",
+    "start": 210,
+    "end": 215,
+    "months": 6,
+    "price": 26574,
+    "from": "2015-07",
+    "to": "2015-12",
+    "source_models": {
+      "1": 6
+    },
+    "source_provenance": {
+      "google": 6
+    },
+    "raw_google_values": {
+      "1": 6
+    }
+  },
+  {
+    "name": "Игра престолов",
+    "start": 162,
+    "end": 169,
+    "months": 8,
+    "price": 1680851,
+    "from": "2011-07",
+    "to": "2012-02",
+    "source_models": {
+      "3": 8
+    },
+    "source_provenance": {
+      "google": 8
+    },
+    "raw_google_values": {
+      "3": 8
+    }
+  },
+  {
+    "name": "Как приручить дракона",
+    "start": 161,
+    "end": 166,
+    "months": 6,
+    "price": 284597.4,
+    "from": "2011-06",
+    "to": "2011-11",
+    "source_models": {
+      "3": 6
+    },
+    "source_provenance": {
+      "google": 6
+    },
+    "raw_google_values": {
+      "3": 6
+    }
+  },
+  {
+    "name": "Сергей Лазарев",
+    "start": 170,
+    "end": 175,
+    "months": 6,
+    "price": 400724.8,
+    "from": "2012-03",
+    "to": "2012-08",
+    "source_models": {
+      "8": 6
+    },
+    "source_provenance": {
+      "google": 6
+    },
+    "raw_google_values": {
+      "8": 6
+    }
+  },
+  {
+    "name": "Чемпионат мира по футболу (ЧМ)",
+    "start": 156,
+    "end": 165,
+    "months": 10,
+    "price": 219890,
+    "from": "2011-01",
+    "to": "2011-10",
+    "source_models": {
+      "1": 10
+    },
+    "source_provenance": {
+      "google": 10
+    },
+    "raw_google_values": {
+      "1": 10
+    }
+  },
+  {
+    "name": "Чемпионат мира по футболу (ЧМ)",
+    "start": 167,
+    "end": 172,
+    "months": 6,
+    "price": 219890,
+    "from": "2011-12",
+    "to": "2012-05",
+    "source_models": {
+      "1": 6
+    },
+    "source_provenance": {
+      "google": 6
+    },
+    "raw_google_values": {
+      "1": 6
+    }
+  },
+  {
+    "name": "Чемпионат мира по футболу (ЧМ)",
+    "start": 208,
+    "end": 214,
+    "months": 7,
+    "price": 219890,
+    "from": "2015-05",
+    "to": "2015-11",
+    "source_models": {
+      "1": 7
+    },
+    "source_provenance": {
+      "google": 7
+    },
+    "raw_google_values": {
+      "1": 7
+    }
+  },
+  {
+    "name": "Хабиб",
+    "start": 195,
+    "end": 200,
+    "months": 6,
+    "price": 276420.5,
+    "from": "2014-04",
+    "to": "2014-09",
+    "source_models": {
+      "1": 6
+    },
+    "source_provenance": {
+      "google": 6
+    },
+    "raw_google_values": {
+      "1": 6
+    }
+  },
+  {
+    "name": "Хабиб",
+    "start": 202,
+    "end": 215,
+    "months": 14,
+    "price": 276420.5,
+    "from": "2014-11",
+    "to": "2015-12",
+    "source_models": {
+      "1": 14
+    },
+    "source_provenance": {
+      "google": 14
+    },
+    "raw_google_values": {
+      "1": 14
+    }
+  },
+  {
+    "name": "Зум",
+    "start": 176,
+    "end": 181,
+    "months": 6,
+    "price": 166772.27,
+    "from": "2012-09",
+    "to": "2013-02",
+    "source_models": {
+      "4": 6
+    },
+    "source_provenance": {
+      "google": 6
+    },
+    "raw_google_values": {
+      "4": 6
+    }
+  },
+  {
+    "name": "Зум",
+    "start": 204,
+    "end": 210,
+    "months": 7,
+    "price": 166772.27,
+    "from": "2015-01",
+    "to": "2015-07",
+    "source_models": {
+      "4": 7
+    },
+    "source_provenance": {
+      "google": 7
+    },
+    "raw_google_values": {
+      "4": 7
+    }
+  },
+  {
+    "name": "Дюна",
+    "start": 115,
+    "end": 120,
+    "months": 6,
+    "price": 317211,
+    "from": "2007-08",
+    "to": "2008-01",
+    "source_models": {
+      "3": 6
+    },
+    "source_provenance": {
+      "google": 6
+    },
+    "raw_google_values": {
+      "3": 6
+    }
+  },
+  {
+    "name": "Дюна",
+    "start": 127,
+    "end": 133,
+    "months": 7,
+    "price": 317211,
+    "from": "2008-08",
+    "to": "2009-02",
+    "source_models": {
+      "3": 7
+    },
+    "source_provenance": {
+      "google": 7
+    },
+    "raw_google_values": {
+      "3": 7
+    }
+  },
+  {
+    "name": "Дюна",
+    "start": 139,
+    "end": 149,
+    "months": 11,
+    "price": 317211,
+    "from": "2009-08",
+    "to": "2010-06",
+    "source_models": {
+      "3": 11
+    },
+    "source_provenance": {
+      "google": 11
+    },
+    "raw_google_values": {
+      "3": 11
+    }
+  },
+  {
+    "name": "Дюна",
+    "start": 155,
+    "end": 170,
+    "months": 16,
+    "price": 317211,
+    "from": "2010-12",
+    "to": "2012-03",
+    "source_models": {
+      "3": 16
+    },
+    "source_provenance": {
+      "google": 16
+    },
+    "raw_google_values": {
+      "3": 16
+    }
+  },
+  {
+    "name": "Дюна",
+    "start": 177,
+    "end": 182,
+    "months": 6,
+    "price": 211474,
+    "from": "2012-10",
+    "to": "2013-03",
+    "source_models": {
+      "2": 6
+    },
+    "source_provenance": {
+      "google": 6
+    },
+    "raw_google_values": {
+      "2": 6
+    }
+  },
+  {
+    "name": "Дюна",
+    "start": 192,
+    "end": 198,
+    "months": 7,
+    "price": 211474,
+    "from": "2014-01",
+    "to": "2014-07",
+    "source_models": {
+      "2": 7
+    },
+    "source_provenance": {
+      "google": 7
+    },
+    "raw_google_values": {
+      "2": 7
+    }
+  },
+  {
+    "name": "Дюна",
+    "start": 203,
+    "end": 215,
+    "months": 13,
+    "price": 211474,
+    "from": "2014-12",
+    "to": "2015-12",
+    "source_models": {
+      "2": 13
+    },
+    "source_provenance": {
+      "google": 13
+    },
+    "raw_google_values": {
+      "2": 13
+    }
+  },
+  {
+    "name": "Сигма",
+    "start": 204,
+    "end": 209,
+    "months": 6,
+    "price": 231992.05,
+    "from": "2015-01",
+    "to": "2015-06",
+    "source_models": {
+      "9": 6
+    },
+    "source_provenance": {
+      "google": 6
+    },
+    "raw_google_values": {
+      "9": 6
+    }
+  }
+]

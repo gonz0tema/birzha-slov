@@ -1,0 +1,32 @@
+[
+  {
+    "file": "slovo.html",
+    "identical": true,
+    "sha256": "6ad6f7d8c44580afee15def943aafad0e8ae2596c1024acf866635a6f8da718f"
+  },
+  {
+    "file": "year-reviews.html",
+    "identical": true,
+    "sha256": "ff87929c368c2f6fa57e9b9e3ceb7fdbec061ea603a997307e38c4d605500756"
+  },
+  {
+    "file": "data/game-data.json",
+    "identical": true,
+    "sha256": "c0891c801e84fb2c154e12f55aa8e9df97116175b47ef477ece229314fdbeb98"
+  },
+  {
+    "file": "data/game-listings.json",
+    "identical": true,
+    "sha256": "68d270dc0568d5fafe4b1ea7d3c7b2fb315ba966a8569a4ae67608e2afca1939"
+  },
+  {
+    "file": "data/game-seams.json",
+    "identical": true,
+    "sha256": "80e1bff676861b9225db868624d125938756c57e550699bad3e4f9c26f5f3700"
+  },
+  {
+    "file": "data/price-history-audit.json",
+    "identical": true,
+    "sha256": "69147c66f0f5ba898f2b75c289291ae0003784e0f670822298fe8583809c442c"
+  }
+]

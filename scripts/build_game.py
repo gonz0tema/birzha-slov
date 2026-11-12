@@ -152,9 +152,18 @@ for asset,source in zip(assets,atlas['assets']):
 (R/'data/trading-price-audit.json').write_text(json.dumps(trading_audit,ensure_ascii=False,indent=2)+'\n')
 # Reviewed estimates are a separate, reversible layer over earlier audits.
 from price_history import revise_prices
+from refined_history import load_refinements
 price_rules=json.loads((R/'data/price-history-rules.json').read_text())
 price_rules['spike_review']=json.loads((R/'data/google-spike-review.json').read_text())['points']
-price_audit,projections=revise_prices(assets,atlas,reviewed,price_rules)
+refinements,refined_audit=load_refinements(R,atlas)
+tech_refinements,tech_audit=load_refinements(R,atlas,'data/early-tech-rules.json','data/early-tech-sources/manifest.json')
+refinements.update(tech_refinements)
+games_refinements,games_audit=load_refinements(R,atlas,'data/early-games-rules.json','data/early-games-sources/manifest.json')
+refinements.update(games_refinements)
+price_audit,projections=revise_prices(assets,atlas,reviewed,price_rules,refinements)
+(R/'data/history-23-audit.json').write_text(json.dumps(refined_audit,ensure_ascii=False,indent=2)+'\n')
+(R/'data/early-tech-audit.json').write_text(json.dumps(tech_audit,ensure_ascii=False,indent=2)+'\n')
+(R/'data/early-games-audit.json').write_text(json.dumps(games_audit,ensure_ascii=False,indent=2)+'\n')
 (R/'data/price-history-audit.json').write_text(json.dumps(price_audit,ensure_ascii=False,indent=2)+'\n')
 (R/'data/price-projections.json').write_text(json.dumps(projections,ensure_ascii=False,indent=2)+'\n')
 # Retain the historical handover ratios and expose the actual trading ratios.
@@ -190,25 +199,38 @@ for review in reviews:
  assert review['lead'].strip() and review['sources'] and all(source['url'].startswith('https://') for source in review['sources'])
  assert review['text'] and review['intro'].strip() and 1<=len(review['news'])<=3
  assert all(uid in news_by_id and news_by_id[uid]['date'].startswith(str(review['year'])) for uid in review['news'])
-payload=dict(assets=assets,news=cards,reviews=reviews)
+# Keep source IDs stable for saved games and already published share cards.
+# Retired quotes have no names/UI and only settle positions in older saves.
+retired_names={r['name'] for r in json.loads((R/'data/game-retirements.json').read_text())}
+assert retired_names <= {a['name'] for a in assets}
+retired_prices={a['id']:a['prices'] for a in assets if a['name'] in retired_names}
+assets=[a for a in assets if a['name'] not in retired_names]
+cards=[c for c in cards if not retired_prices.keys() & set(c['ids'])]
+assert all(uid in {c['uid'] for c in cards} for review in reviews for uid in review['news'])
+payload=dict(assets=assets,retiredPrices=retired_prices,news=cards,reviews=reviews)
 (R/'data/game-data.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2))
 (R/'data/game-listings.json').write_text(json.dumps([dict(name=a['name'],listed=a['listed'],precision=reviewed[key(a['name'])]['precision'] if key(a['name']) in reviewed else ('legacy-month' if key(a['name']) in listing else 'year')) for a in assets],ensure_ascii=False,indent=2))
 (R/'data/game-seams.json').write_text(json.dumps(seams,ensure_ascii=False,indent=2))
 (R/'data/early-price-audit.json').write_text(json.dumps(early_price_audit,ensure_ascii=False,indent=2)+'\n')
 template=(R/'scripts/game-template.html').read_text()
+css=(R/'scripts/game.css').read_text()
+script=(R/'scripts/game.js').read_text()
+assert template.count('__GAME_CSS__')==1, 'Expected one game stylesheet placeholder'
+assert template.count('__GAME_JS__')==1, 'Expected one game script placeholder'
+assert css.count('__YEAR_REVIEW_CSS__')==1, 'Expected one annual review stylesheet placeholder'
 review_css=(R/'scripts/year-review.css').read_text()
-template=template.replace('__YEAR_REVIEW_CSS__',review_css)
+css=css.replace('__YEAR_REVIEW_CSS__',review_css)
 gallery=(R/'scripts/year-reviews-template.html').read_text()
-gallery=gallery.replace('__REVIEW_FONTS__','\n'.join(re.findall(r'@font-face\{.*?\}',template)))
+gallery=gallery.replace('__REVIEW_FONTS__','\n'.join(re.findall(r'@font-face\{.*?\}',css)))
 gallery=gallery.replace('__YEAR_REVIEW_CSS__',review_css).replace('__YEAR_REVIEWS__',json.dumps(reviews,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
 (R/'year-reviews.html').write_text(gallery)
-assert template.count('__GAME_DATA__')==1, 'Expected exactly one game data placeholder'
+assert script.count('__GAME_DATA__')==1, 'Expected exactly one game data placeholder'
 # Keep annual artwork inside the standalone HTML; JSON data stays text-only.
 for review in reviews:
  image=(R/'assets/year-review/webp'/f"{review['year']}.webp").read_bytes()
  assert image[:4]==b'RIFF' and image[8:12]==b'WEBP', 'Expected annual WebP artwork'
  review['image']='data:image/webp;base64,'+base64.b64encode(image).decode('ascii')
 embedded=json.dumps(payload,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
-s=template.replace('__GAME_DATA__',embedded)
+s=template.replace('__GAME_CSS__',css).replace('__GAME_JS__',script.replace('__GAME_DATA__',embedded))
 (R/'slovo.html').write_text(s)
 print('Built game:',len(assets),'assets,',len(cards),'news;',sum(a['born']==0 for a in assets),'listed at start')

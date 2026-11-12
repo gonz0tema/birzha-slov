@@ -1,0 +1,410 @@
+{
+  "version": 1,
+  "date": "2026-11-12",
+  "assets": [
+    {
+      "name": "ГТА 3",
+      "query": "GTA 3",
+      "listed": "2001-05",
+      "reconstruction": {
+        "before": "2004-09",
+        "knots": [
+          {
+            "month": "2001-05",
+            "relative": 0.12
+          },
+          {
+            "month": "2001-08",
+            "relative": 0.09
+          },
+          {
+            "month": "2001-09",
+            "relative": 0.18
+          },
+          {
+            "month": "2001-10",
+            "relative": 0.42
+          },
+          {
+            "month": "2001-11",
+            "relative": 0.65
+          },
+          {
+            "month": "2002-02",
+            "relative": 0.46
+          },
+          {
+            "month": "2002-04",
+            "relative": 0.65
+          },
+          {
+            "month": "2002-05",
+            "relative": 1.25
+          },
+          {
+            "month": "2002-07",
+            "relative": 1.65
+          },
+          {
+            "month": "2002-10",
+            "relative": 1.25
+          },
+          {
+            "month": "2003-01",
+            "relative": 1.45
+          },
+          {
+            "month": "2003-06",
+            "relative": 1.2
+          },
+          {
+            "month": "2003-11",
+            "relative": 1.4
+          },
+          {
+            "month": "2004-01",
+            "relative": 1.15
+          },
+          {
+            "month": "2004-05",
+            "relative": 0.92
+          },
+          {
+            "month": "2004-09",
+            "relative": 1
+          }
+        ],
+        "events": [
+          {
+            "month": "2001-10",
+            "fact": "Выход GTA III на PlayStation 2: 22 октября 2001.",
+            "url": "https://www.rockstargames.com/games/grandtheftauto3?m=wap"
+          },
+          {
+            "month": "2002-05",
+            "fact": "Версия для PC в продаже с 20 мая по пресс-релизу издателя.",
+            "url": "https://ir.take2games.com/static-files/8f1a3e16-66c5-42ec-9f8f-9b63311149bd"
+          }
+        ],
+        "basis": "Даты релизов подтверждены; уровни, ширина волн, промежуточные откаты и колебания — авторская игровая оценка. Масштаб привязан к первой пригодной Google-точке. Это не восстановленная абсолютная частотность Яндекса."
+      },
+      "query_reason": "GTA 3 содержит 76 положительных месяцев раннего контрольного окна против 62 у gta3; слова не суммируются. Широкий запрос может захватывать сочетания с названиями платформ."
+    },
+    {
+      "name": "Морровинд",
+      "query": "Morrowind",
+      "listed": "2000-05",
+      "reconstruction": {
+        "before": "2004-01",
+        "knots": [
+          {
+            "month": "2000-05",
+            "relative": 0.025
+          },
+          {
+            "month": "2000-08",
+            "relative": 0.02
+          },
+          {
+            "month": "2001-05",
+            "relative": 0.04
+          },
+          {
+            "month": "2001-09",
+            "relative": 0.03
+          },
+          {
+            "month": "2002-02",
+            "relative": 0.08
+          },
+          {
+            "month": "2002-04",
+            "relative": 0.18
+          },
+          {
+            "month": "2002-05",
+            "relative": 0.42
+          },
+          {
+            "month": "2002-06",
+            "relative": 0.72
+          },
+          {
+            "month": "2002-08",
+            "relative": 0.6
+          },
+          {
+            "month": "2002-11",
+            "relative": 0.95
+          },
+          {
+            "month": "2003-02",
+            "relative": 0.75
+          },
+          {
+            "month": "2003-06",
+            "relative": 1.25
+          },
+          {
+            "month": "2003-09",
+            "relative": 1.05
+          },
+          {
+            "month": "2003-11",
+            "relative": 1.2
+          },
+          {
+            "month": "2004-01",
+            "relative": 1
+          }
+        ],
+        "events": [
+          {
+            "month": "2002-05",
+            "fact": "Выход Morrowind 1 мая 2002.",
+            "url": "https://bethesda.net/en-AU/news/making-morrowind-20th-anniversary"
+          },
+          {
+            "month": "2002-11",
+            "fact": "Выход дополнения Tribunal; календарь RPGamer.",
+            "url": "https://archive.rpgamer.com/games/elderscrolls/elder3/elder3.html"
+          },
+          {
+            "month": "2003-06",
+            "fact": "Выход дополнения Bloodmoon; календарь RPGamer.",
+            "url": "https://archive.rpgamer.com/games/elderscrolls/elder3/elder3.html"
+          }
+        ],
+        "basis": "Даты релизов подтверждены; уровни, ширина волн, промежуточные откаты и колебания — авторская игровая оценка. Масштаб привязан к первой пригодной Google-точке. Это не восстановленная абсолютная частотность Яндекса."
+      },
+      "query_reason": "Латинское Morrowind даёт 95 положительных месяцев из 96; русский ряд до конца 2007-го почти пуст."
+    },
+    {
+      "name": "Виндоус 98",
+      "query": "Windows 98",
+      "listed": "1998-01",
+      "reconstruction": {
+        "before": "2004-01",
+        "knots": [
+          {
+            "month": "1998-01",
+            "relative": 0.35
+          },
+          {
+            "month": "1998-03",
+            "relative": 0.3
+          },
+          {
+            "month": "1998-05",
+            "relative": 0.75
+          },
+          {
+            "month": "1998-06",
+            "relative": 1.6
+          },
+          {
+            "month": "1998-07",
+            "relative": 1.9
+          },
+          {
+            "month": "1998-10",
+            "relative": 1.35
+          },
+          {
+            "month": "1999-02",
+            "relative": 1.65
+          },
+          {
+            "month": "1999-05",
+            "relative": 1.55
+          },
+          {
+            "month": "1999-06",
+            "relative": 2.35
+          },
+          {
+            "month": "1999-09",
+            "relative": 1.85
+          },
+          {
+            "month": "2000-01",
+            "relative": 2.2
+          },
+          {
+            "month": "2000-04",
+            "relative": 1.75
+          },
+          {
+            "month": "2000-08",
+            "relative": 2
+          },
+          {
+            "month": "2000-12",
+            "relative": 1.65
+          },
+          {
+            "month": "2001-03",
+            "relative": 1.9
+          },
+          {
+            "month": "2001-08",
+            "relative": 1.55
+          },
+          {
+            "month": "2001-10",
+            "relative": 1.4
+          },
+          {
+            "month": "2002-01",
+            "relative": 1.3
+          },
+          {
+            "month": "2002-06",
+            "relative": 1.1
+          },
+          {
+            "month": "2002-11",
+            "relative": 1.28
+          },
+          {
+            "month": "2003-04",
+            "relative": 1.08
+          },
+          {
+            "month": "2003-08",
+            "relative": 0.91
+          },
+          {
+            "month": "2004-01",
+            "relative": 1
+          }
+        ],
+        "events": [
+          {
+            "month": "1998-06",
+            "fact": "Начало продаж Windows 98 25 июня.",
+            "url": "https://news.microsoft.com/source/1998/06/25/microsoft-announces-immediate-availability-of-windows-98-in-more-than-40-countries/"
+          },
+          {
+            "month": "1999-06",
+            "fact": "Windows 98 Second Edition доступна в рознице 10 июня.",
+            "url": "https://news.microsoft.com/source/1999/06/10/microsoft-announces-immediate-availability-of-windows-98-second-edition/"
+          },
+          {
+            "month": "2001-10",
+            "fact": "Начало продаж Windows XP; постепенное снижение интереса к 98 после смены поколения — игровая интерпретация.",
+            "url": "https://news.microsoft.com/source/2001/10/25/windows-xp-is-here"
+          }
+        ],
+        "basis": "Даты релизов подтверждены; уровни, ширина волн, промежуточные откаты и колебания — авторская игровая оценка. Масштаб привязан к первой пригодной Google-точке. Это не восстановленная абсолютная частотность Яндекса."
+      },
+      "query_reason": "Прежние парные Windows 98 CSV используются повторно без изменения. Меняется только реконструкция до 2004-го."
+    },
+    {
+      "name": "Симс",
+      "query": "sims",
+      "listed": "1999-05",
+      "reconstruction": {
+        "before": "2004-01",
+        "knots": [
+          {
+            "month": "1999-05",
+            "relative": 0.035
+          },
+          {
+            "month": "1999-08",
+            "relative": 0.025
+          },
+          {
+            "month": "1999-11",
+            "relative": 0.045
+          },
+          {
+            "month": "2000-01",
+            "relative": 0.12
+          },
+          {
+            "month": "2000-02",
+            "relative": 0.3
+          },
+          {
+            "month": "2000-05",
+            "relative": 0.52
+          },
+          {
+            "month": "2000-08",
+            "relative": 0.46
+          },
+          {
+            "month": "2000-11",
+            "relative": 0.72
+          },
+          {
+            "month": "2001-03",
+            "relative": 0.62
+          },
+          {
+            "month": "2001-06",
+            "relative": 0.9
+          },
+          {
+            "month": "2001-09",
+            "relative": 0.8
+          },
+          {
+            "month": "2001-12",
+            "relative": 1.12
+          },
+          {
+            "month": "2002-04",
+            "relative": 0.94
+          },
+          {
+            "month": "2002-09",
+            "relative": 1.2
+          },
+          {
+            "month": "2002-12",
+            "relative": 1.05
+          },
+          {
+            "month": "2003-03",
+            "relative": 1.23
+          },
+          {
+            "month": "2003-06",
+            "relative": 1.08
+          },
+          {
+            "month": "2003-10",
+            "relative": 1.18
+          },
+          {
+            "month": "2004-01",
+            "relative": 1
+          }
+        ],
+        "events": [
+          {
+            "month": "2000-02",
+            "fact": "Первая The Sims вышла 4 февраля 2000.",
+            "url": "https://news.ea.com/press-releases/press-releases-details/2010/EAs-Groundbreaking-Franchise-The-Sims-Turns-Ten/default.aspx"
+          },
+          {
+            "month": "2003-12",
+            "fact": "EA подтверждает популярность оригинальной игры и дополнений в 2000–2003 годах; месяц здесь граница периода, не отдельный релиз.",
+            "url": "https://s204.q4cdn.com/701424631/files/doc_news/2006/01/1/314735.pdf"
+          }
+        ],
+        "basis": "Даты релизов подтверждены; уровни, ширина волн, промежуточные откаты и колебания — авторская игровая оценка. Масштаб привязан к первой пригодной Google-точке. Это не восстановленная абсолютная частотность Яндекса."
+      },
+      "query_reason": "sims даёт 96 положительных месяцев против 93 у The Sims. Это широкий запрос обо всей серии, как исходный «симс», а не только первая часть."
+    }
+  ],
+  "source_limitations": [
+    "Парные окна проверяют согласованность, но не являются независимыми выборками.",
+    "География Россия, веб-поиск, все категории. Google задаёт относительную форму, Wordstat 2018 — игровой масштаб.",
+    "Ранние латинские запросы и поздняя русская частотность не тождественны; высоты цен не выдаются за точный объём поиска.",
+    "Изначальные выгрузки и модели сохраняются; все цены с января 2018-го остаются прежними."
+  ]
+}

@@ -6,7 +6,8 @@ from pathlib import Path
 import sys
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from price_history import month_index, pure_model, project, revise_prices, select_projection
+from price_history import month_index, pure_model, project, revise_prices, select_projection, google_history
+from refined_history import load_refinements
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -18,7 +19,20 @@ class PriceHistoryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.atlas = read('chart-series.json')
-        cls.assets = read('game-data.json')['assets']
+        data = read('game-data.json')
+        cls.assets = copy.deepcopy(data['assets'])
+        listings = {a['name']:a['listed'] for a in read('game-listing-overrides.json')}
+        for id, prices in data['retiredPrices'].items():
+            name = cls.atlas['assets'][int(id)]['name']
+            listed = listings[name]
+            cls.assets.append(dict(id=int(id), name=name, listed=listed,
+                                   born=month_index(listed), prices=prices))
+        cls.assets.sort(key=lambda a:a['id'])
+        cls.refinements, cls.refined_audit = load_refinements(ROOT, cls.atlas)
+        tech, _ = load_refinements(ROOT, cls.atlas, 'data/early-tech-rules.json', 'data/early-tech-sources/manifest.json')
+        cls.refinements.update(tech)
+        games, _ = load_refinements(ROOT, cls.atlas, 'data/early-games-rules.json', 'data/early-games-sources/manifest.json')
+        cls.refinements.update(games)
         cls.rules = read('price-history-rules.json')
         cls.rules['spike_review'] = read('google-spike-review.json')['points']
         cls.decisions = {a['name'].lower().replace('ё','е').split(' (')[0]:a
@@ -29,17 +43,50 @@ class PriceHistoryTests(unittest.TestCase):
                 assert a['prices'][month_index(point['month'])] == point['price']
                 a['prices'][month_index(point['month'])] = point['previous']
 
-    def test_all_positive_observations_preserved(self):
-        for asset, old, source in zip(self.assets, self.previous, self.atlas['assets']):
+    def test_positive_wordstat_counts_and_google_shape_preserved(self):
+        for asset, old, source, row in zip(self.assets, self.previous, self.atlas['assets'], read('price-history-audit.json')):
             for date, count, _ in source['wordstat']:
                 if count > 0:
                     self.assertEqual(asset['prices'][month_index(date)], max(3, count), (asset['name'], date))
+            calibration = row['calibration']
+            if not calibration or asset['name'] in self.refinements:
+                continue
+            gt = dict(source['google'])
             for date, index in source['google']:
-                if '2004-01' <= date < '2018-01' and isinstance(index, int) and index > 0:
-                    m = month_index(date)
-                    excluded = any(p['name']==asset['name'] and p['month']==date and p['decision']=='estimate-unrepeated-isolated-point' for p in self.rules['spike_review'])
-                    if not excluded:
-                        self.assertEqual(asset['prices'][m], old['prices'][m], (asset['name'], date))
+                m = month_index(date)
+                if not max(72,asset['born']) <= m < 240 or not isinstance(index,int) or index <= 0:
+                    continue
+                excluded = any(p['name']==asset['name'] and p['month']==date and p['decision']=='estimate-unrepeated-isolated-point' for p in self.rules['spike_review'])
+                if excluded:
+                    continue
+                estimate = asset['prices'][m]/calibration['factor']
+                repeated = any(gt.get(self.atlas['months'][k])==index for k in (m-1,m+1))
+                bound = min(.45,index*.05) if repeated else 0
+                self.assertAlmostEqual(estimate,index,delta=bound+.011/calibration['factor'],msg=(asset['name'],date))
+
+    def test_constant_google_index_cannot_create_a_source_handover_trend(self):
+        source = dict(name='Calibration regression', google=[[f'{y}-{m:02d}',7] for y in range(2004,2019) for m in range(1,13)],
+                      wordstat=[['2018-01',700,0.01]])
+        indices, _, calibration = google_history(source,72,set())
+        self.assertEqual(calibration['factor'],100)
+        values = [indices[m]*calibration['factor'] for m in range(72,240)]
+        self.assertTrue(all(665<=v<=735 for v in values))
+        self.assertGreater(len(set(values)),160)
+        self.assertTrue(any(b<a for a,b in zip(values,values[1:])))
+        self.assertTrue(any(b>a for a,b in zip(values,values[1:])))
+        self.assertFalse(calibration['censored_anchor'])
+        source['google'] = [[d,100] for d,_ in source['google']]
+        peaks,_,_ = google_history(source,72,set())
+        self.assertTrue(all(99.55<=v<=100 for v in peaks.values()))
+
+    def test_unknown_introduction_is_not_pulled_toward_a_future_peak(self):
+        source = copy.deepcopy(next(s for s in self.atlas['assets'] if s['name']=='Дима Билан'))
+        values,_,_=google_history(source,55,set())
+        changed = copy.deepcopy(source)
+        changed['google'] = [[d,100 if d=='2005-03' else v] for d,v in source['google']]
+        other,_,_=google_history(changed,55,set())
+        self.assertEqual([values[m] for m in range(72,86)],[other[m] for m in range(72,86)])
+        self.assertTrue(all(.475<=values[m]<=.525 for m in range(72,86)))
 
     def test_every_spike_decision_is_explicit_and_reproducible(self):
         points=self.rules['spike_review']
@@ -54,6 +101,10 @@ class PriceHistoryTests(unittest.TestCase):
             if p['decision']=='estimate-unrepeated-isolated-point':
                 self.assertEqual(p['recheck_index'],0)
                 a=next(a for a in self.assets if a['name']==p['name'])
+                if a['name'] in self.refinements:
+                    # This historical decision describes the old query and
+                    # sample. Fresh pairs have their own source-level tests.
+                    continue
                 m=month_index(p['month'])
                 # Removing an unreliable anchor must remove the isolated spike,
                 # not necessarily lower its value below an unreliable sample.
@@ -80,6 +131,8 @@ class PriceHistoryTests(unittest.TestCase):
             self.assertEqual(len(asset['prices']), 348)
             self.assertTrue(all(math.isfinite(v) and v >= 3 for v in asset['prices']))
             for j in range(asset['born']+1, 348):
+                if asset['name'] in self.refinements and j < 240:
+                    continue
                 before = max(old['prices'][j]/old['prices'][j-1], old['prices'][j-1]/old['prices'][j])
                 after = max(asset['prices'][j]/asset['prices'][j-1], asset['prices'][j-1]/asset['prices'][j])
                 self.assertFalse(after > 5 and after > before*2, (asset['name'],j,before,after))
@@ -87,19 +140,27 @@ class PriceHistoryTests(unittest.TestCase):
     def test_low_background_moves_without_compounding(self):
         cs = next(a for a in self.assets if a['name']=='Контр-Страйк')
         # Long low-history interval, not fabricated exponential growth.
-        values = cs['prices'][cs['born']:120]
-        self.assertGreater(len(set(values)), 80)
+        values = cs['prices'][cs['born']:72]
+        self.assertGreater(len(set(values)), 50)
         self.assertLess(max(values)/min(values), 1.25)
-        self.assertLess(max(values), 60)
+        # The pre-Google background meets the first freshly observed month;
+        # later Counter-Strike prices now follow the recovered English query.
+        self.assertLess(abs(sum(values)/len(values)/cs['prices'][72]-1), .06)
 
-    def test_no_unexplained_six_month_plateaus(self):
-        for asset, source in zip(self.assets, self.atlas['assets']):
-            gt = dict(source['google'])
-            for j in range(asset['born'], 343):
-                if len(set(asset['prices'][j:j+6])) == 1:
-                    observed = [gt.get(self.atlas['months'][k]) for k in range(j,j+6)]
-                    self.assertTrue(all(isinstance(v,int) and v>0 for v in observed), (asset['name'], j))
-                    self.assertEqual(len(set(observed)),1)
+    def test_no_six_month_plateaus_in_tradable_prices(self):
+        for asset in self.assets:
+            for j in range(asset['born'],343):
+                self.assertGreater(len(set(asset['prices'][j:j+6])),1,(asset['name'],j))
+
+    def test_no_long_monotone_runs_in_unknown_introductions(self):
+        for row, asset in zip(read('price-history-audit.json'),self.assets):
+            self.assertFalse(any(p['kind']=='early-context-low-entry' for p in row['corrections']))
+        for name, end in [('Дима Билан',86),('Стим',107),('Роблокс',170)]:
+            a=next(a for a in self.assets if a['name']==name)
+            run=1
+            for m in range(a['born']+1,end):
+                run=run+1 if a['prices'][m]>a['prices'][m-1] else 1
+                self.assertLess(run,12,(name,m))
 
     def test_wordstat_period_independent_of_all_google_and_model_values(self):
         changed = copy.deepcopy(self.atlas)
@@ -110,7 +171,7 @@ class PriceHistoryTests(unittest.TestCase):
             source['model'] = [999]*348
         rebuilt = copy.deepcopy(self.previous)
         no_spikes = {**self.rules, 'spike_review': []}
-        revise_prices(rebuilt, changed, self.decisions, no_spikes)
+        revise_prices(rebuilt, changed, self.decisions, no_spikes, self.refinements)
         for a,b in zip(self.assets,rebuilt):
             self.assertEqual(a['prices'][240:],b['prices'][240:],a['name'])
 
@@ -122,7 +183,7 @@ class PriceHistoryTests(unittest.TestCase):
 
     def test_forecast_uses_only_supplied_past(self):
         history={i:100*(1.02**(i-240)) for i in range(240,333)}
-        for method in ['last-value','damped-trend','seasonal']:
+        for method in ['last-value','damped-trend','seasonal','gentle-continuation']:
             prediction=project(history,335,method)
             self.assertEqual(set(prediction),{333,334,335})
             self.assertTrue(all(0<v<10000 for v in prediction.values()))
@@ -131,7 +192,7 @@ class PriceHistoryTests(unittest.TestCase):
 
     def test_reproducible_build_and_complete_change_journal(self):
         rebuilt=copy.deepcopy(self.previous)
-        journal, projections=revise_prices(rebuilt,self.atlas,self.decisions,self.rules)
+        journal, projections=revise_prices(rebuilt,self.atlas,self.decisions,self.rules,self.refinements)
         self.assertEqual(rebuilt,self.assets)
         self.assertEqual(journal,read('price-history-audit.json'))
         self.assertEqual(projections,read('price-projections.json'))

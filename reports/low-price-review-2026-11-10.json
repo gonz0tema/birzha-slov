@@ -1,0 +1,303 @@
+{
+  "date": "2026-11-10",
+  "scope": "remaining 3 / 7.5 prices after listing; Wordstat months only",
+  "prices_changed": false,
+  "months": 211,
+  "assets": 13,
+  "rows": [
+    {
+      "name": "Симпл-димпл",
+      "zeros": 32,
+      "minima": [
+        7.5
+      ],
+      "first": "2018-02",
+      "last": "2020-09",
+      "jumps": [
+        {
+          "from": "2020-09",
+          "to": "2020-10",
+          "old": 7.5,
+          "new": 15.0,
+          "ratio": 2.0,
+          "source_next": 15.0
+        }
+      ]
+    },
+    {
+      "name": "Удивлённый Багз Банни",
+      "zeros": 35,
+      "minima": [
+        7.5
+      ],
+      "first": "2018-01",
+      "last": "2020-11",
+      "jumps": [
+        {
+          "from": "2020-11",
+          "to": "2020-12",
+          "old": 7.5,
+          "new": 2944.0,
+          "ratio": 392.53,
+          "source_next": 2944.0
+        }
+      ]
+    },
+    {
+      "name": "Чатгпт",
+      "zeros": 1,
+      "minima": [
+        7.5
+      ],
+      "first": "2022-11",
+      "last": "2022-11",
+      "jumps": [
+        {
+          "from": "2022-11",
+          "to": "2022-12",
+          "old": 7.5,
+          "new": 425.0,
+          "ratio": 56.67,
+          "source_next": 425.0
+        }
+      ]
+    },
+    {
+      "name": "Миджорни",
+      "zeros": 3,
+      "minima": [
+        7.5
+      ],
+      "first": "2022-03",
+      "last": "2022-05",
+      "jumps": [
+        {
+          "from": "2022-05",
+          "to": "2022-06",
+          "old": 7.5,
+          "new": 18.0,
+          "ratio": 2.4,
+          "source_next": 18.0
+        }
+      ]
+    },
+    {
+      "name": "Скибиди-туалет",
+      "zeros": 1,
+      "minima": [
+        3
+      ],
+      "first": "2023-02",
+      "last": "2023-02",
+      "jumps": [
+        {
+          "from": "2023-02",
+          "to": "2023-03",
+          "old": 3,
+          "new": 50.0,
+          "ratio": 16.67,
+          "source_next": 50.0
+        }
+      ]
+    },
+    {
+      "name": "Барбенгеймер",
+      "zeros": 14,
+      "minima": [
+        7.5
+      ],
+      "first": "2022-04",
+      "last": "2023-05",
+      "jumps": [
+        {
+          "from": "2023-05",
+          "to": "2023-06",
+          "old": 7.5,
+          "new": 16.0,
+          "ratio": 2.13,
+          "source_next": 16.0
+        }
+      ]
+    },
+    {
+      "name": "Тапать хомяка",
+      "zeros": 1,
+      "minima": [
+        3
+      ],
+      "first": "2024-03",
+      "last": "2024-03",
+      "jumps": [
+        {
+          "from": "2024-03",
+          "to": "2024-04",
+          "old": 3,
+          "new": 50.0,
+          "ratio": 16.67,
+          "source_next": 50.0
+        }
+      ]
+    },
+    {
+      "name": "Чилл гай",
+      "zeros": 12,
+      "minima": [
+        3
+      ],
+      "first": "2023-10",
+      "last": "2024-10",
+      "jumps": [
+        {
+          "from": "2024-08",
+          "to": "2024-09",
+          "old": 3,
+          "new": 5.0,
+          "ratio": 1.67,
+          "source_next": 5.0
+        },
+        {
+          "from": "2024-10",
+          "to": "2024-11",
+          "old": 3,
+          "new": 4230.0,
+          "ratio": 1410.0,
+          "source_next": 4230.0
+        }
+      ]
+    },
+    {
+      "name": "Лабубу",
+      "zeros": 59,
+      "minima": [
+        3
+      ],
+      "first": "2019-01",
+      "last": "2023-12",
+      "jumps": [
+        {
+          "from": "2023-06",
+          "to": "2023-07",
+          "old": 3,
+          "new": 8.0,
+          "ratio": 2.67,
+          "source_next": 8.0
+        },
+        {
+          "from": "2023-12",
+          "to": "2024-01",
+          "old": 3,
+          "new": 26.0,
+          "ratio": 8.67,
+          "source_next": 26.0
+        }
+      ]
+    },
+    {
+      "name": "Итальянский брейнрот",
+      "zeros": 2,
+      "minima": [
+        3
+      ],
+      "first": "2025-01",
+      "last": "2025-02",
+      "jumps": [
+        {
+          "from": "2025-02",
+          "to": "2025-03",
+          "old": 3,
+          "new": 451.0,
+          "ratio": 150.33,
+          "source_next": 451.0
+        }
+      ]
+    },
+    {
+      "name": "Нейрослоп",
+      "zeros": 7,
+      "minima": [
+        3
+      ],
+      "first": "2024-05",
+      "last": "2024-12",
+      "jumps": [
+        {
+          "from": "2024-08",
+          "to": "2024-09",
+          "old": 3,
+          "new": 10.0,
+          "ratio": 3.33,
+          "source_next": 10.0
+        },
+        {
+          "from": "2024-12",
+          "to": "2025-01",
+          "old": 3,
+          "new": 15.0,
+          "ratio": 5.0,
+          "source_next": 15.0
+        }
+      ]
+    },
+    {
+      "name": "Бекрумс",
+      "zeros": 20,
+      "minima": [
+        3
+      ],
+      "first": "2019-05",
+      "last": "2021-01",
+      "jumps": [
+        {
+          "from": "2019-08",
+          "to": "2019-09",
+          "old": 3,
+          "new": 17.0,
+          "ratio": 5.67,
+          "source_next": 17.0
+        },
+        {
+          "from": "2021-01",
+          "to": "2021-02",
+          "old": 3,
+          "new": 49.0,
+          "ratio": 16.33,
+          "source_next": 49.0
+        }
+      ]
+    },
+    {
+      "name": "Милан — Кортина",
+      "zeros": 24,
+      "minima": [
+        7.5
+      ],
+      "first": "2018-10",
+      "last": "2021-06",
+      "jumps": [
+        {
+          "from": "2019-05",
+          "to": "2019-06",
+          "old": 7.5,
+          "new": 113.0,
+          "ratio": 15.07,
+          "source_next": 113.0
+        },
+        {
+          "from": "2021-06",
+          "to": "2021-07",
+          "old": 7.5,
+          "new": 40.0,
+          "ratio": 5.33,
+          "source_next": 40.0
+        }
+      ]
+    }
+  ],
+  "findings": [
+    "All listed exits from minimum to positive Wordstat use the actual stored positive observation.",
+    "Zero for one selected query does not establish zero interest in the phenomenon.",
+    "No uniform minimum-price increase is justified by this audit.",
+    "Review narrow query coverage for ChatGPT and Surprised Bugs Bunny before changing their early estimates.",
+    "Keep genuine measured spikes and flat early sections; the 1000-unit cap controls reinvestment."
+  ]
+}

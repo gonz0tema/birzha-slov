@@ -1,0 +1,151 @@
+{
+  "new_export_files": {
+    "data/early-games-sources/7beb20f60378313cf2c9.csv": "7beb20f60378313cf2c93b7bc6e70bc89de29d5104582752dafa67507243921e",
+    "data/early-games-sources/4ba0c693313a2bca10a1.csv": "4ba0c693313a2bca10a1cc5f1e65c44a5f10c96c252a136a29c49017ecab66ea",
+    "data/early-games-sources/cd88d43dc1d6bd065393.csv": "cd88d43dc1d6bd06539374da161f5e81260e9dcb01f51322e572385167fee262",
+    "data/early-games-sources/9e1bc952a60b546a289f.csv": "9e1bc952a60b546a289f364c4e044c069718510da9c7b57165f322fbf7243ac8",
+    "data/early-games-sources/d02f39056e857723a154.csv": "d02f39056e857723a1545c97fe76efdafe8e93ca27b6bf05f0aab19772c9f054",
+    "data/early-games-sources/4fa9ffb6534b59e64c8d.csv": "4fa9ffb6534b59e64c8d01e6342154dd3583884516d4e0d21e9356523412a191",
+    "data/early-games-sources/005d1266fe50aa95a7c0.csv": "005d1266fe50aa95a7c0a1f4f16ee6935376c10050a0b444be9b1373ee05b3fe",
+    "data/early-games-sources/6b7ddfc01fbe99a94394.csv": "6b7ddfc01fbe99a943946975594df524dfec160ab6bbabb04d5607b0dd51d381"
+  },
+  "controls": [
+    {
+      "region": "RU",
+      "category": 0,
+      "search": "web",
+      "collected": "2026-11-12",
+      "start": "2004-01",
+      "end": "2011-12",
+      "months": 96,
+      "sha256": "7beb20f60378313cf2c93b7bc6e70bc89de29d5104582752dafa67507243921e",
+      "file": "data/early-games-sources/7beb20f60378313cf2c9.csv",
+      "comparison_queries": [
+        "GTA 3",
+        "Morrowind",
+        "The Sims"
+      ],
+      "url": "https://trends.google.com/trends/explore?date=2004-01-01%202011-12-31&geo=RU&q=GTA%203%2CMorrowind%2CThe%20Sims",
+      "positive_months": {
+        "GTA 3": 76,
+        "Morrowind": 95,
+        "The Sims": 93
+      }
+    },
+    {
+      "region": "RU",
+      "category": 0,
+      "search": "web",
+      "collected": "2026-11-12",
+      "start": "2004-01",
+      "end": "2011-12",
+      "months": 96,
+      "sha256": "4ba0c693313a2bca10a1cc5f1e65c44a5f10c96c252a136a29c49017ecab66ea",
+      "file": "data/early-games-sources/4ba0c693313a2bca10a1.csv",
+      "comparison_queries": [
+        "GTA 3",
+        "Morrowind",
+        "The Sims",
+        "gta3",
+        "sims"
+      ],
+      "url": "https://trends.google.com/trends/explore?date=2004-01-01%202011-12-31&geo=RU&q=GTA%203%2CMorrowind%2CThe%20Sims%2Cgta3%2Csims",
+      "positive_months": {
+        "GTA 3": 76,
+        "Morrowind": 95,
+        "The Sims": 93,
+        "gta3": 51,
+        "sims": 96
+      }
+    }
+  ],
+  "checked": "2026-11-12",
+  "selected": [
+    {
+      "name": "ГТА 3",
+      "query": "GTA 3",
+      "query_reason": "GTA 3 содержит 76 положительных месяцев раннего контрольного окна против 62 у gta3; слова не суммируются. Широкий запрос может захватывать сочетания с названиями платформ."
+    },
+    {
+      "name": "Морровинд",
+      "query": "Morrowind",
+      "query_reason": "Латинское Morrowind даёт 95 положительных месяцев из 96; русский ряд до конца 2007-го почти пуст."
+    },
+    {
+      "name": "Виндоус 98",
+      "query": "Windows 98",
+      "query_reason": "Прежние парные Windows 98 CSV используются повторно без изменения. Меняется только реконструкция до 2004-го."
+    },
+    {
+      "name": "Симс",
+      "query": "sims",
+      "query_reason": "sims даёт 96 положительных месяцев против 93 у The Sims. Это широкий запрос обо всей серии, как исходный «симс», а не только первая часть."
+    }
+  ],
+  "events": {
+    "ГТА 3": [
+      {
+        "month": "2001-10",
+        "fact": "Выход GTA III на PlayStation 2: 22 октября 2001.",
+        "url": "https://www.rockstargames.com/games/grandtheftauto3?m=wap"
+      },
+      {
+        "month": "2002-05",
+        "fact": "Версия для PC в продаже с 20 мая по пресс-релизу издателя.",
+        "url": "https://ir.take2games.com/static-files/8f1a3e16-66c5-42ec-9f8f-9b63311149bd"
+      }
+    ],
+    "Морровинд": [
+      {
+        "month": "2002-05",
+        "fact": "Выход Morrowind 1 мая 2002.",
+        "url": "https://bethesda.net/en-AU/news/making-morrowind-20th-anniversary"
+      },
+      {
+        "month": "2002-11",
+        "fact": "Выход дополнения Tribunal; календарь RPGamer.",
+        "url": "https://archive.rpgamer.com/games/elderscrolls/elder3/elder3.html"
+      },
+      {
+        "month": "2003-06",
+        "fact": "Выход дополнения Bloodmoon; календарь RPGamer.",
+        "url": "https://archive.rpgamer.com/games/elderscrolls/elder3/elder3.html"
+      }
+    ],
+    "Виндоус 98": [
+      {
+        "month": "1998-06",
+        "fact": "Начало продаж Windows 98 25 июня.",
+        "url": "https://news.microsoft.com/source/1998/06/25/microsoft-announces-immediate-availability-of-windows-98-in-more-than-40-countries/"
+      },
+      {
+        "month": "1999-06",
+        "fact": "Windows 98 Second Edition доступна в рознице 10 июня.",
+        "url": "https://news.microsoft.com/source/1999/06/10/microsoft-announces-immediate-availability-of-windows-98-second-edition/"
+      },
+      {
+        "month": "2001-10",
+        "fact": "Начало продаж Windows XP; постепенное снижение интереса к 98 после смены поколения — игровая интерпретация.",
+        "url": "https://news.microsoft.com/source/2001/10/25/windows-xp-is-here"
+      }
+    ],
+    "Симс": [
+      {
+        "month": "2000-02",
+        "fact": "Первая The Sims вышла 4 февраля 2000.",
+        "url": "https://news.ea.com/press-releases/press-releases-details/2010/EAs-Groundbreaking-Franchise-The-Sims-Turns-Ten/default.aspx"
+      },
+      {
+        "month": "2003-12",
+        "fact": "EA подтверждает популярность оригинальной игры и дополнений в 2000–2003 годах; месяц здесь граница периода, не отдельный релиз.",
+        "url": "https://s204.q4cdn.com/701424631/files/doc_news/2006/01/1/314735.pdf"
+      }
+    ]
+  },
+  "limitations": [
+    "Парные окна проверяют согласованность, но не являются независимыми выборками.",
+    "География Россия, веб-поиск, все категории. Google задаёт относительную форму, Wordstat 2018 — игровой масштаб.",
+    "Ранние латинские запросы и поздняя русская частотность не тождественны; высоты цен не выдаются за точный объём поиска.",
+    "Изначальные выгрузки и модели сохраняются; все цены с января 2018-го остаются прежними."
+  ]
+}

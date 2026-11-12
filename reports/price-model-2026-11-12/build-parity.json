@@ -1,0 +1,12 @@
+{
+  "identical": true,
+  "sha256": {
+    "slovo.html": "e825f3f5416f7772d958ee73171c6a4ef624db172bc59adc7dffdd0b58570e42",
+    "year-reviews.html": "ff87929c368c2f6fa57e9b9e3ceb7fdbec061ea603a997307e38c4d605500756",
+    "data/game-data.json": "12e90c7c46e8bcea3de7c2f66e7d1095c2a981094579fe16ef2c3b092ff4838f",
+    "data/game-listings.json": "68d270dc0568d5fafe4b1ea7d3c7b2fb315ba966a8569a4ae67608e2afca1939",
+    "data/game-seams.json": "a2ec69002caaa564c129fcc4ae12bfea4b5bd1b00e988644b0c168412b991207",
+    "data/price-history-audit.json": "6b4b1c0e5fd0580bb4ce9c8ff6dd8b65fba86ca586b82213d13af99f98a7793b",
+    "data/price-projections.json": "0259ac6148ec8a0eee1fb24f04071d22e71bb8584371afd1ed3f94c0aef36d88"
+  }
+}

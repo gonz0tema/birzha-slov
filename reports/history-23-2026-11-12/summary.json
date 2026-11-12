@@ -1,0 +1,24 @@
+{
+  "exports": 110,
+  "original_files_unchanged": 403,
+  "changed_prices": 2228,
+  "unchanged_assets": 160,
+  "games": 200,
+  "trades": 118558,
+  "month_advances": 40800,
+  "rejections": 0,
+  "maximum_final": 347638697466.10675,
+  "wordstat_period_unchanged": true,
+  "words_with_limitations": [
+    "Проблема 2000",
+    "Свиной грипп",
+    "Президент.рф",
+    "Айс бакет челлендж",
+    "Кубок конфедераций",
+    "Сын маминой подруги",
+    "Фудпорн",
+    "Евро-2020",
+    "Хоббихорсинг"
+  ],
+  "max_seam_factor": 2.5607
+}

@@ -1,0 +1,4226 @@
+[
+  {
+    "name": "Плейстейшен 2",
+    "query": "PS2",
+    "listed": "1999-03",
+    "calibration": {
+      "method": "paired-window-game-scale",
+      "factor": 1,
+      "query": "PS2",
+      "wordstat_query": "плейстейшен 2",
+      "censored_anchor": false,
+      "assumed_scale": false,
+      "background": 22462,
+      "anchor_window": "2014-01",
+      "limitation": "Relative Google history in game units, not historical Yandex query counts.",
+      "reconstruction": {
+        "before": "2004-01",
+        "knots": [
+          {
+            "month": "1999-03",
+            "relative": 0.22
+          },
+          {
+            "month": "1999-07",
+            "relative": 0.13
+          },
+          {
+            "month": "1999-11",
+            "relative": 0.2
+          },
+          {
+            "month": "2000-02",
+            "relative": 0.4
+          },
+          {
+            "month": "2000-03",
+            "relative": 0.95
+          },
+          {
+            "month": "2000-07",
+            "relative": 0.65
+          },
+          {
+            "month": "2000-11",
+            "relative": 1.2
+          },
+          {
+            "month": "2001-03",
+            "relative": 0.85
+          },
+          {
+            "month": "2001-11",
+            "relative": 1.12
+          },
+          {
+            "month": "2002-04",
+            "relative": 0.9
+          },
+          {
+            "month": "2002-12",
+            "relative": 1.28
+          },
+          {
+            "month": "2003-06",
+            "relative": 0.94
+          },
+          {
+            "month": "2003-09",
+            "relative": 1.08
+          },
+          {
+            "month": "2004-01",
+            "relative": 1
+          }
+        ],
+        "events": [
+          {
+            "month": "1999-03",
+            "fact": "Анонс консоли; дата допуска сохранена.",
+            "url": "https://www.edn.com/sony-unveils-next-generation-playstation/"
+          },
+          {
+            "month": "2000-03",
+            "fact": "Начало продаж в Японии; октябрь и ноябрь — США и Европа.",
+            "url": "https://www.playstation.com/en-us/playstation-history/2000-ps2-psp/"
+          },
+          {
+            "month": "2003-09",
+            "fact": "60 млн поставленных консолей подтверждают широкое распространение; продажи не подменяют поисковые наблюдения.",
+            "url": "https://sonyinteractive.com/en/press-releases/2003/playstation2-achieves-cumulative-worldwide-shipment-of-60-million-units/"
+          }
+        ],
+        "basis": "Даты событий подтверждены источниками; уровни опор, промежуточные откаты и ширина волн — авторская игровая оценка. Логарифмическое соединение опор с ограниченными воспроизводимыми колебаниями. Масштаб привязан только к первому пригодному наблюдению, без подгонки к далёкому пику. Это не историческая частотность Яндекса."
+      }
+    },
+    "windows": [
+      {
+        "start": "2004-01",
+        "end": "2012-01",
+        "files": [
+          "data/early-tech-sources/27c9b15287662b9ef598.csv",
+          "data/early-tech-sources/8c96a9a5227615bf6447.csv"
+        ],
+        "repeat": {
+          "status": "paired",
+          "factor": 1.0,
+          "months": 93,
+          "median_smape": 0.0,
+          "positive_months": 95,
+          "rejected_months": []
+        },
+        "calibration": null,
+        "factor": 12372.636242399605,
+        "connection": {
+          "method": "overlap-median",
+          "parent": "2008-01",
+          "factor": 1.0813325113026058,
+          "months": 49,
+          "median_smape": 0.014341961856199244
+        }
+      },
+      {
+        "start": "2008-01",
+        "end": "2016-01",
+        "files": [
+          "data/early-tech-sources/856709218361c7a4e189.csv",
+          "data/early-tech-sources/3a45503e7ea081664ffc.csv"
+        ],
+        "repeat": {
+          "status": "paired",
+          "factor": 0.9333333333333333,
+          "months": 95,
+          "median_smape": 0.0487804878048781,
+          "positive_months": 97,
+          "rejected_months": []
+        },
+        "calibration": null,
+        "factor": 11442.027418092845,
+        "connection": {
+          "method": "overlap-median",
+          "parent": "2014-01",
+          "factor": 4.3198048897738754,
+          "months": 25,
+          "median_smape": 0.036878894496398945
+        }
+      },
+      {
+        "start": "2014-01",
+        "end": "2020-01",
+        "files": [
+          "data/early-tech-sources/f1f40ee32c55993bfbed.csv",
+          "data/early-tech-sources/91c9dc60eb0546ab6249.csv"
+        ],
+        "repeat": {
+          "status": "paired",
+          "factor": 0.8333333333333334,
+          "months": 71,
+          "median_smape": 0.01834862385321114,
+          "positive_months": 73,
+          "rejected_months": []
+        },
+        "calibration": {
+          "factor": 2648.7370865242456,
+          "months": 12,
+          "period": "2018",
+          "median_smape": 0.14591955728683545,
+          "holdout_months": 12,
+          "holdout_smape": 0.19424837837493925
+        },
+        "factor": 2648.7370865242456,
+        "connection": {
+          "method": "wordstat-median",
+          "factor": 2648.7370865242456,
+          "months": 12,
+          "period": "2018",
+          "median_smape": 0.14591955728683545,
+          "holdout_months": 12,
+          "holdout_smape": 0.19424837837493925
+        }
+      }
+    ],
+    "points": [
+      {
+        "month": "1999-03",
+        "price": 58096.96,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "1999-04",
+        "price": 51351.92,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "1999-05",
+        "price": 45533.42,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "1999-06",
+        "price": 40867.91,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "1999-07",
+        "price": 34663.41,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "1999-08",
+        "price": 38946.77,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "1999-09",
+        "price": 46140.23,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "1999-10",
+        "price": 50759.58,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "1999-11",
+        "price": 52584.45,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "1999-12",
+        "price": 70887.28,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2000-01",
+        "price": 83592.22,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2000-02",
+        "price": 109656.92,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2000-03",
+        "price": 274618.28,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2000-04",
+        "price": 231594.65,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2000-05",
+        "price": 211486.56,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2000-06",
+        "price": 191858.66,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2000-07",
+        "price": 172603.12,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2000-08",
+        "price": 218184.81,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2000-09",
+        "price": 238180.04,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2000-10",
+        "price": 280024.78,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2000-11",
+        "price": 346714.12,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2000-12",
+        "price": 307565.51,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2001-01",
+        "price": 291659.36,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2001-02",
+        "price": 254190.81,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2001-03",
+        "price": 246117.05,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2001-04",
+        "price": 241279.6,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2001-05",
+        "price": 256847.2,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2001-06",
+        "price": 251303.22,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2001-07",
+        "price": 257011.56,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2001-08",
+        "price": 285706.8,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2001-09",
+        "price": 292263.88,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2001-10",
+        "price": 297348.46,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2001-11",
+        "price": 308378.77,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2001-12",
+        "price": 282731.83,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-01",
+        "price": 279197.16,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-02",
+        "price": 279191.45,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-03",
+        "price": 257790.97,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-04",
+        "price": 255593.67,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-05",
+        "price": 261050.59,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-06",
+        "price": 264346.42,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-07",
+        "price": 270653.28,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-08",
+        "price": 305738.84,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-09",
+        "price": 317955.49,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-10",
+        "price": 324499.03,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-11",
+        "price": 354318.89,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-12",
+        "price": 362896.34,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-01",
+        "price": 343707.23,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-02",
+        "price": 335331.96,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-03",
+        "price": 297507.09,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-04",
+        "price": 286379.18,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-05",
+        "price": 271734.12,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-06",
+        "price": 254032.27,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-07",
+        "price": 262249.28,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-08",
+        "price": 274530.72,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-09",
+        "price": 287356.2,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-10",
+        "price": 298444.2,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-11",
+        "price": 277435.43,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-12",
+        "price": 276771.42,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2004-01",
+        "price": 284570.63,
+        "kind": "refined-google-window-edge",
+        "window": "2004-01"
+      },
+      {
+        "month": "2004-02",
+        "price": 247452.72,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2004-03",
+        "price": 245007.85,
+        "kind": "refined-short-gap-estimate",
+        "window": null
+      },
+      {
+        "month": "2004-04",
+        "price": 244527.88,
+        "kind": "refined-short-gap-estimate",
+        "window": null
+      },
+      {
+        "month": "2004-05",
+        "price": 235080.09,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2004-06",
+        "price": 222707.45,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2004-07",
+        "price": 358806.45,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2004-08",
+        "price": 371179.09,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2004-09",
+        "price": 309315.91,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2004-10",
+        "price": 371179.09,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2004-11",
+        "price": 395924.36,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2004-12",
+        "price": 358806.45,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-01",
+        "price": 433042.27,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-02",
+        "price": 346433.81,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-03",
+        "price": 395924.36,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-04",
+        "price": 408297.0,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-05",
+        "price": 309315.91,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-06",
+        "price": 247452.72,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-07",
+        "price": 433042.27,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-08",
+        "price": 346433.81,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-09",
+        "price": 296943.27,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-10",
+        "price": 309315.91,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-11",
+        "price": 284570.63,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-12",
+        "price": 408297.0,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-01",
+        "price": 370525.13,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-02",
+        "price": 371179.09,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-03",
+        "price": 358806.45,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-04",
+        "price": 309315.91,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-05",
+        "price": 247452.72,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-06",
+        "price": 272198.0,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-07",
+        "price": 296943.27,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-08",
+        "price": 309315.91,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-09",
+        "price": 321688.54,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-10",
+        "price": 358806.45,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-11",
+        "price": 325813.47,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-12",
+        "price": 321688.54,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-01",
+        "price": 358806.45,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-02",
+        "price": 346433.81,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-03",
+        "price": 309315.91,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-04",
+        "price": 272198.0,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-05",
+        "price": 284539.61,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-06",
+        "price": 284570.63,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-07",
+        "price": 321688.54,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-08",
+        "price": 309315.91,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-09",
+        "price": 321688.54,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-10",
+        "price": 309315.91,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-11",
+        "price": 272198.0,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-12",
+        "price": 296943.27,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2008-01",
+        "price": 334061.18,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2008-02",
+        "price": 320376.77,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-03",
+        "price": 336740.51,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-04",
+        "price": 290310.88,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-05",
+        "price": 291520.72,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-06",
+        "price": 287192.61,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-07",
+        "price": 343756.92,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-08",
+        "price": 342497.17,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-09",
+        "price": 259711.34,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-10",
+        "price": 231871.68,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-11",
+        "price": 259711.34,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-12",
+        "price": 265066.78,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-01",
+        "price": 309315.91,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-02",
+        "price": 265066.78,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-03",
+        "price": 287192.61,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-04",
+        "price": 226540.58,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-05",
+        "price": 209735.83,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-06",
+        "price": 226540.58,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-07",
+        "price": 242937.71,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-08",
+        "price": 254002.7,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-09",
+        "price": 215483.08,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-10",
+        "price": 204425.2,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-11",
+        "price": 193366.88,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-12",
+        "price": 204425.2,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-01",
+        "price": 226540.58,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-02",
+        "price": 198665.58,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-03",
+        "price": 171248.59,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-04",
+        "price": 157057.93,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-05",
+        "price": 160188.38,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-06",
+        "price": 171248.59,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-07",
+        "price": 193366.88,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-08",
+        "price": 162218.17,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-09",
+        "price": 160188.38,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-10",
+        "price": 138065.02,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-11",
+        "price": 148471.63,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2010-12",
+        "price": 138065.02,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-01",
+        "price": 204425.2,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-02",
+        "price": 159868.06,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-03",
+        "price": 160188.38,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-04",
+        "price": 138065.02,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-05",
+        "price": 127001.35,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-06",
+        "price": 138065.02,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-07",
+        "price": 145601.64,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-08",
+        "price": 149127.27,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-09",
+        "price": 124821.03,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-10",
+        "price": 120348.75,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-11",
+        "price": 121594.54,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-12",
+        "price": 127001.35,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-01",
+        "price": 149127.27,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-02",
+        "price": 127001.35,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-03",
+        "price": 110540.49,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-04",
+        "price": 93796.71,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-05",
+        "price": 88432.39,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-06",
+        "price": 93796.71,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-07",
+        "price": 94602.71,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-08",
+        "price": 99486.44,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-09",
+        "price": 68505.49,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-10",
+        "price": 68571.63,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-11",
+        "price": 71638.42,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-12",
+        "price": 82720.93,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-01",
+        "price": 88432.39,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-02",
+        "price": 71638.42,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-03",
+        "price": 77378.34,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-04",
+        "price": 61931.85,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-05",
+        "price": 60545.52,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-06",
+        "price": 66324.29,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-07",
+        "price": 77378.34,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-08",
+        "price": 66324.29,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-09",
+        "price": 60545.52,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-10",
+        "price": 57851.64,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-11",
+        "price": 55270.24,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-12",
+        "price": 60545.52,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2014-01",
+        "price": 66324.29,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2014-02",
+        "price": 52710.89,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-03",
+        "price": 52974.74,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-04",
+        "price": 44584.89,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-05",
+        "price": 42158.49,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-06",
+        "price": 49435.21,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-07",
+        "price": 50546.25,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-08",
+        "price": 52974.74,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-09",
+        "price": 42158.49,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-10",
+        "price": 37302.39,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-11",
+        "price": 44584.89,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-12",
+        "price": 45685.92,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-01",
+        "price": 50546.25,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-02",
+        "price": 49435.21,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-03",
+        "price": 39731.06,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-04",
+        "price": 36535.56,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-05",
+        "price": 37302.39,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-06",
+        "price": 39731.06,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-07",
+        "price": 44584.89,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-08",
+        "price": 43253.7,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-09",
+        "price": 36188.64,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-10",
+        "price": 33764.91,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-11",
+        "price": 34872.24,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-12",
+        "price": 39731.06,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-01",
+        "price": 45685.92,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-02",
+        "price": 40819.78,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-03",
+        "price": 39731.06,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-04",
+        "price": 36445.83,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-05",
+        "price": 36342.14,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-06",
+        "price": 37302.39,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-07",
+        "price": 34872.24,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-08",
+        "price": 33764.91,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-09",
+        "price": 28012.45,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-10",
+        "price": 28914.54,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-11",
+        "price": 30006.03,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-12",
+        "price": 33764.91,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-01",
+        "price": 37302.39,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-02",
+        "price": 34255.42,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-03",
+        "price": 34872.24,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-04",
+        "price": 31340.28,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-05",
+        "price": 28914.54,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-06",
+        "price": 30006.03,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-07",
+        "price": 32440.27,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-08",
+        "price": 31340.28,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-09",
+        "price": 24058.35,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-10",
+        "price": 26487.37,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-11",
+        "price": 31267.18,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-12",
+        "price": 31340.28,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      }
+    ]
+  },
+  {
+    "name": "Ворлд оф Варкрафт",
+    "query": "World of Warcraft",
+    "listed": "2001-09",
+    "calibration": {
+      "method": "paired-window-game-scale",
+      "factor": 1,
+      "query": "World of Warcraft",
+      "wordstat_query": "ворлд оф варкрафт",
+      "censored_anchor": false,
+      "assumed_scale": false,
+      "background": 17599,
+      "anchor_window": "2014-01",
+      "limitation": "Relative Google history in game units, not historical Yandex query counts.",
+      "reconstruction": {
+        "before": "2004-08",
+        "knots": [
+          {
+            "month": "2001-09",
+            "relative": 0.18
+          },
+          {
+            "month": "2001-12",
+            "relative": 0.09
+          },
+          {
+            "month": "2002-05",
+            "relative": 0.14
+          },
+          {
+            "month": "2002-10",
+            "relative": 0.1
+          },
+          {
+            "month": "2003-05",
+            "relative": 0.22
+          },
+          {
+            "month": "2003-09",
+            "relative": 0.16
+          },
+          {
+            "month": "2004-02",
+            "relative": 0.25
+          },
+          {
+            "month": "2004-03",
+            "relative": 0.55
+          },
+          {
+            "month": "2004-05",
+            "relative": 0.42
+          },
+          {
+            "month": "2004-08",
+            "relative": 1
+          }
+        ],
+        "events": [
+          {
+            "month": "2001-09",
+            "fact": "Публичный анонс; дата допуска сохранена.",
+            "url": "https://www.shacknews.com/article/15778/world-of-warcraft-official"
+          },
+          {
+            "month": "2004-03",
+            "fact": "Начало закрытого бета-теста.",
+            "url": "https://www.gamespot.com/articles/world-of-warcraft-beta-begins/1100-6091783/"
+          },
+          {
+            "month": "2008-08",
+            "fact": "Русская версия выпущена 6 августа. Пик сохранён из Google; сентябрь не должен проваливаться из-за нулей прежнего написания.",
+            "url": "https://investor.activision.com/node/17661"
+          }
+        ],
+        "basis": "Даты событий подтверждены источниками; уровни опор, промежуточные откаты и ширина волн — авторская игровая оценка. Логарифмическое соединение опор с ограниченными воспроизводимыми колебаниями. Масштаб привязан только к первому пригодному наблюдению, без подгонки к далёкому пику. Это не историческая частотность Яндекса."
+      }
+    },
+    "windows": [
+      {
+        "start": "2004-01",
+        "end": "2012-01",
+        "files": [
+          "data/early-tech-sources/27c9b15287662b9ef598.csv",
+          "data/early-tech-sources/8c96a9a5227615bf6447.csv"
+        ],
+        "repeat": {
+          "status": "paired",
+          "factor": 1.0,
+          "months": 88,
+          "median_smape": 0.0,
+          "positive_months": 89,
+          "rejected_months": []
+        },
+        "calibration": null,
+        "factor": 8317.270187964847,
+        "connection": {
+          "method": "overlap-median",
+          "parent": "2008-01",
+          "factor": 1.0690941463783576,
+          "months": 49,
+          "median_smape": 0.005891762523102402
+        }
+      },
+      {
+        "start": "2008-01",
+        "end": "2016-01",
+        "files": [
+          "data/early-tech-sources/856709218361c7a4e189.csv",
+          "data/early-tech-sources/3a45503e7ea081664ffc.csv"
+        ],
+        "repeat": {
+          "status": "paired",
+          "factor": 0.926829268292683,
+          "months": 95,
+          "median_smape": 0.019323671497584557,
+          "positive_months": 97,
+          "rejected_months": []
+        },
+        "calibration": null,
+        "factor": 7779.735971934996,
+        "connection": {
+          "method": "overlap-median",
+          "parent": "2014-01",
+          "factor": 4.300725590118923,
+          "months": 25,
+          "median_smape": 0.019110024807554964
+        }
+      },
+      {
+        "start": "2014-01",
+        "end": "2020-01",
+        "files": [
+          "data/early-tech-sources/f1f40ee32c55993bfbed.csv",
+          "data/early-tech-sources/91c9dc60eb0546ab6249.csv"
+        ],
+        "repeat": {
+          "status": "paired",
+          "factor": 0.8333333333333334,
+          "months": 71,
+          "median_smape": 0.014388489208633195,
+          "positive_months": 73,
+          "rejected_months": []
+        },
+        "calibration": {
+          "factor": 1808.9356804835975,
+          "months": 12,
+          "period": "2018",
+          "median_smape": 0.1000283858831895,
+          "holdout_months": 12,
+          "holdout_smape": 0.16576492047739072
+        },
+        "factor": 1808.9356804835975,
+        "connection": {
+          "method": "wordstat-median",
+          "factor": 1808.9356804835975,
+          "months": 12,
+          "period": "2018",
+          "median_smape": 0.1000283858831895,
+          "holdout_months": 12,
+          "holdout_smape": 0.16576492047739072
+        }
+      }
+    ],
+    "points": [
+      {
+        "month": "2001-09",
+        "price": 25477.48,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2001-10",
+        "price": 20406.78,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2001-11",
+        "price": 16798.61,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2001-12",
+        "price": 12989.36,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-01",
+        "price": 14551.8,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-02",
+        "price": 15006.99,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-03",
+        "price": 16836.96,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-04",
+        "price": 18572.99,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-05",
+        "price": 20454.54,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-06",
+        "price": 19034.43,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-07",
+        "price": 17830.75,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-08",
+        "price": 16389.67,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-09",
+        "price": 15070.77,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-10",
+        "price": 14841.38,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-11",
+        "price": 16569.78,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-12",
+        "price": 18428.36,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-01",
+        "price": 20008.92,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-02",
+        "price": 22589.6,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-03",
+        "price": 23829.1,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-04",
+        "price": 28028.12,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-05",
+        "price": 30269.75,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-06",
+        "price": 28091.35,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-07",
+        "price": 26338.99,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-08",
+        "price": 23642.57,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-09",
+        "price": 22169.38,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-10",
+        "price": 24982.83,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-11",
+        "price": 26246.74,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-12",
+        "price": 28552.82,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2004-01",
+        "price": 34083.56,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2004-02",
+        "price": 35556.59,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2004-03",
+        "price": 79667.69,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2004-04",
+        "price": 68144.56,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2004-05",
+        "price": 61250.55,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2004-06",
+        "price": 77211.24,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2004-07",
+        "price": 103358.25,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2004-08",
+        "price": 141393.59,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2004-09",
+        "price": 130949.37,
+        "kind": "refined-short-gap-estimate",
+        "window": null
+      },
+      {
+        "month": "2004-10",
+        "price": 124759.05,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2004-11",
+        "price": 174662.67,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2004-12",
+        "price": 274469.92,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-01",
+        "price": 307739.0,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-02",
+        "price": 515670.75,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-03",
+        "price": 499036.21,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-04",
+        "price": 532305.29,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-05",
+        "price": 548939.83,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-06",
+        "price": 415863.51,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-07",
+        "price": 507353.48,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-08",
+        "price": 374277.16,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-09",
+        "price": 507353.48,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-10",
+        "price": 407546.24,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-11",
+        "price": 374277.16,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-12",
+        "price": 332690.81,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-01",
+        "price": 365959.89,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-02",
+        "price": 266152.65,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-03",
+        "price": 324373.54,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-04",
+        "price": 241200.84,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-05",
+        "price": 282787.19,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-06",
+        "price": 316056.27,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-07",
+        "price": 301107.04,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-08",
+        "price": 299421.73,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-09",
+        "price": 316056.27,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-10",
+        "price": 297588.05,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-11",
+        "price": 299421.73,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-12",
+        "price": 307739.0,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-01",
+        "price": 411106.18,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-02",
+        "price": 407546.24,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-03",
+        "price": 291104.46,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-04",
+        "price": 274469.92,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-05",
+        "price": 291104.46,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-06",
+        "price": 341008.08,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-07",
+        "price": 349325.35,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-08",
+        "price": 332690.81,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-09",
+        "price": 341008.08,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-10",
+        "price": 299421.73,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-11",
+        "price": 282787.19,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-12",
+        "price": 291104.46,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2008-01",
+        "price": 332690.81,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2008-02",
+        "price": 280639.17,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-03",
+        "price": 284510.23,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-04",
+        "price": 277017.86,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-05",
+        "price": 282315.94,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-06",
+        "price": 280639.17,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-07",
+        "price": 295629.97,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-08",
+        "price": 348090.05,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-09",
+        "price": 265647.08,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-10",
+        "price": 235658.07,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-11",
+        "price": 258150.49,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-12",
+        "price": 232060.03,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-01",
+        "price": 273143.3,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-02",
+        "price": 232060.03,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-03",
+        "price": 198441.86,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-04",
+        "price": 202083.3,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-05",
+        "price": 190950.77,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-06",
+        "price": 194588.25,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-07",
+        "price": 228159.58,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-08",
+        "price": 224566.3,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-09",
+        "price": 202083.3,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-10",
+        "price": 158017.13,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-11",
+        "price": 157105.38,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-12",
+        "price": 168476.75,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-01",
+        "price": 153493.28,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-02",
+        "price": 149606.75,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-03",
+        "price": 138508.93,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-04",
+        "price": 123523.38,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-05",
+        "price": 157105.38,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-06",
+        "price": 142107.17,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-07",
+        "price": 149606.75,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-08",
+        "price": 142107.17,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-09",
+        "price": 116030.02,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-10",
+        "price": 131016.33,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-11",
+        "price": 116030.02,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-12",
+        "price": 224566.3,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-01",
+        "price": 190950.77,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-02",
+        "price": 142107.17,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-03",
+        "price": 123523.38,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-04",
+        "price": 115624.95,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-05",
+        "price": 116030.02,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-06",
+        "price": 131016.33,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-07",
+        "price": 168476.75,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-08",
+        "price": 153493.28,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-09",
+        "price": 127104.51,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-10",
+        "price": 123523.38,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-11",
+        "price": 108536.14,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-12",
+        "price": 131016.33,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-01",
+        "price": 123523.38,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-02",
+        "price": 101878.84,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-03",
+        "price": 101041.65,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-04",
+        "price": 93546.39,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-05",
+        "price": 78552.69,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-06",
+        "price": 83893.28,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-07",
+        "price": 86050.16,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-08",
+        "price": 108536.14,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-09",
+        "price": 123523.38,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-10",
+        "price": 116030.02,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-11",
+        "price": 86050.16,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-12",
+        "price": 101041.65,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-01",
+        "price": 86050.16,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-02",
+        "price": 71053.58,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-03",
+        "price": 78552.69,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-04",
+        "price": 63552.26,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-05",
+        "price": 59917.64,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-06",
+        "price": 71053.58,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-07",
+        "price": 78805.91,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-08",
+        "price": 78552.69,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-09",
+        "price": 67407.35,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-10",
+        "price": 63552.26,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-11",
+        "price": 86050.16,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-12",
+        "price": 70702.9,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2014-01",
+        "price": 71053.58,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2014-02",
+        "price": 61654.37,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-03",
+        "price": 57583.66,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-04",
+        "price": 54268.07,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-05",
+        "price": 48538.84,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-06",
+        "price": 56676.78,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-07",
+        "price": 61654.37,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-08",
+        "price": 81402.11,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-09",
+        "price": 63312.75,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-10",
+        "price": 64970.76,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-11",
+        "price": 92104.85,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-12",
+        "price": 64970.76,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-01",
+        "price": 58336.42,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-02",
+        "price": 46881.34,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-03",
+        "price": 45223.39,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-04",
+        "price": 42807.23,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-05",
+        "price": 39463.51,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-06",
+        "price": 40246.28,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-07",
+        "price": 49291.42,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-08",
+        "price": 65721.9,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-09",
+        "price": 37836.6,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-10",
+        "price": 36178.71,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-11",
+        "price": 48538.84,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-12",
+        "price": 37836.6,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-01",
+        "price": 34520.19,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-02",
+        "price": 32105.42,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-03",
+        "price": 34520.19,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-04",
+        "price": 31200.86,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-05",
+        "price": 45223.39,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-06",
+        "price": 52609.66,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-07",
+        "price": 41905.93,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-08",
+        "price": 46881.34,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-09",
+        "price": 39493.94,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-10",
+        "price": 28791.83,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-11",
+        "price": 27134.04,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-12",
+        "price": 23815.74,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-01",
+        "price": 27134.04,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-02",
+        "price": 22154.85,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-03",
+        "price": 23819.46,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-04",
+        "price": 23059.5,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-05",
+        "price": 18089.36,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-06",
+        "price": 19746.97,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-07",
+        "price": 20492.4,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-08",
+        "price": 21403.62,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-09",
+        "price": 19746.97,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-10",
+        "price": 18089.36,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-11",
+        "price": 37836.6,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-12",
+        "price": 21403.62,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      }
+    ]
+  },
+  {
+    "name": "Айпод",
+    "query": "iPod",
+    "listed": "2001-10",
+    "calibration": {
+      "method": "paired-window-game-scale",
+      "factor": 1,
+      "query": "iPod",
+      "wordstat_query": "айпод",
+      "censored_anchor": false,
+      "assumed_scale": false,
+      "background": 20235,
+      "anchor_window": "2014-01",
+      "limitation": "Relative Google history in game units, not historical Yandex query counts.",
+      "reconstruction": {
+        "before": "2004-09",
+        "knots": [
+          {
+            "month": "2001-10",
+            "relative": 0.18
+          },
+          {
+            "month": "2001-11",
+            "relative": 0.28
+          },
+          {
+            "month": "2002-03",
+            "relative": 0.14
+          },
+          {
+            "month": "2002-07",
+            "relative": 0.4
+          },
+          {
+            "month": "2002-11",
+            "relative": 0.28
+          },
+          {
+            "month": "2003-04",
+            "relative": 0.7
+          },
+          {
+            "month": "2003-08",
+            "relative": 0.52
+          },
+          {
+            "month": "2004-01",
+            "relative": 1.05
+          },
+          {
+            "month": "2004-04",
+            "relative": 0.8
+          },
+          {
+            "month": "2004-09",
+            "relative": 1
+          }
+        ],
+        "events": [
+          {
+            "month": "2001-10",
+            "fact": "Анонс первого iPod 23 октября; продажи с 10 ноября.",
+            "url": "https://www.apple.com/newsroom/2001/10/23Apple-Presents-iPod/"
+          },
+          {
+            "month": "2002-07",
+            "fact": "Второе поколение и поддержка Windows.",
+            "url": "https://www.apple.com/newsroom/2002/07/17Apple-Unveils-New-iPods/"
+          },
+          {
+            "month": "2003-04",
+            "fact": "Третье поколение iPod.",
+            "url": "https://www.apple.com/newsroom/2003/04/28Apple-Introduces-New-iPods/"
+          },
+          {
+            "month": "2004-01",
+            "fact": "Два миллиона проданных iPod и выпуск iPod mini; подтверждение распространения, а не чисел поиска.",
+            "url": "https://www.apple.com/newsroom/2004/01/06Over-Two-Million-iPods-Sold/"
+          }
+        ],
+        "basis": "Даты событий подтверждены источниками; уровни опор, промежуточные откаты и ширина волн — авторская игровая оценка. Логарифмическое соединение опор с ограниченными воспроизводимыми колебаниями. Масштаб привязан только к первому пригодному наблюдению, без подгонки к далёкому пику. Это не историческая частотность Яндекса."
+      }
+    },
+    "windows": [
+      {
+        "start": "2004-01",
+        "end": "2012-01",
+        "files": [
+          "data/early-tech-sources/27c9b15287662b9ef598.csv",
+          "data/early-tech-sources/8c96a9a5227615bf6447.csv"
+        ],
+        "repeat": {
+          "status": "paired",
+          "factor": 1.0,
+          "months": 87,
+          "median_smape": 0.0,
+          "positive_months": 88,
+          "rejected_months": []
+        },
+        "calibration": null,
+        "factor": 7698.7945296310945,
+        "connection": {
+          "method": "overlap-median",
+          "parent": "2008-01",
+          "factor": 1.0786584339879601,
+          "months": 49,
+          "median_smape": 0.0043246227076668845
+        }
+      },
+      {
+        "start": "2008-01",
+        "end": "2016-01",
+        "files": [
+          "data/early-tech-sources/856709218361c7a4e189.csv",
+          "data/early-tech-sources/3a45503e7ea081664ffc.csv"
+        ],
+        "repeat": {
+          "status": "paired",
+          "factor": 0.9285714285714286,
+          "months": 95,
+          "median_smape": 0.0074165636588379834,
+          "positive_months": 97,
+          "rejected_months": []
+        },
+        "calibration": null,
+        "factor": 7137.379440095332,
+        "connection": {
+          "method": "overlap-median",
+          "parent": "2014-01",
+          "factor": 4.301277274635279,
+          "months": 25,
+          "median_smape": 0.007820298189635916
+        }
+      },
+      {
+        "start": "2014-01",
+        "end": "2020-01",
+        "files": [
+          "data/early-tech-sources/f1f40ee32c55993bfbed.csv",
+          "data/early-tech-sources/91c9dc60eb0546ab6249.csv"
+        ],
+        "repeat": {
+          "status": "paired",
+          "factor": 0.8333333333333334,
+          "months": 71,
+          "median_smape": 0.010582010582010581,
+          "positive_months": 73,
+          "rejected_months": []
+        },
+        "calibration": {
+          "factor": 1659.362785604315,
+          "months": 12,
+          "period": "2018",
+          "median_smape": 0.07239516450620244,
+          "holdout_months": 12,
+          "holdout_smape": 0.20033295696591075
+        },
+        "factor": 1659.362785604315,
+        "connection": {
+          "method": "wordstat-median",
+          "factor": 1659.362785604315,
+          "months": 12,
+          "period": "2018",
+          "median_smape": 0.07239516450620244,
+          "holdout_months": 12,
+          "holdout_smape": 0.20033295696591075
+        }
+      }
+    ],
+    "points": [
+      {
+        "month": "2001-10",
+        "price": 18970.16,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2001-11",
+        "price": 27539.84,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2001-12",
+        "price": 24886.58,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-01",
+        "price": 20141.17,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-02",
+        "price": 17502.34,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-03",
+        "price": 14446.31,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-04",
+        "price": 17707.97,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-05",
+        "price": 24928.53,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-06",
+        "price": 30181.83,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-07",
+        "price": 41966.64,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-08",
+        "price": 35652.03,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-09",
+        "price": 35094.51,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-10",
+        "price": 29763.38,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-11",
+        "price": 28865.46,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2002-12",
+        "price": 34774.42,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-01",
+        "price": 40321.39,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-02",
+        "price": 51118.68,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-03",
+        "price": 57744.37,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-04",
+        "price": 68132.29,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-05",
+        "price": 66168.16,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-06",
+        "price": 63254.8,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-07",
+        "price": 55491.71,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-08",
+        "price": 50237.01,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-09",
+        "price": 63133.91,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-10",
+        "price": 69237.01,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-11",
+        "price": 78922.36,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2003-12",
+        "price": 94387.2,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2004-01",
+        "price": 110594.62,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2004-02",
+        "price": 99849.51,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2004-03",
+        "price": 86992.57,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2004-04",
+        "price": 79406.32,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2004-05",
+        "price": 86593.06,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2004-06",
+        "price": 91494.26,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2004-07",
+        "price": 88809.26,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2004-08",
+        "price": 99769.27,
+        "kind": "refined-historical-reconstruction",
+        "window": null
+      },
+      {
+        "month": "2004-09",
+        "price": 100084.33,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2004-10",
+        "price": 169373.48,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2004-11",
+        "price": 148314.53,
+        "kind": "refined-short-gap-estimate",
+        "window": null
+      },
+      {
+        "month": "2004-12",
+        "price": 130879.51,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-01",
+        "price": 184771.07,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-02",
+        "price": 169373.48,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-03",
+        "price": 225542.94,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-04",
+        "price": 223265.04,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-05",
+        "price": 177072.27,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-06",
+        "price": 230963.84,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-07",
+        "price": 300252.99,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-08",
+        "price": 261759.01,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-09",
+        "price": 323349.37,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-10",
+        "price": 369542.14,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-11",
+        "price": 408036.11,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2005-12",
+        "price": 469626.47,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-01",
+        "price": 400337.32,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-02",
+        "price": 431132.49,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-03",
+        "price": 423433.7,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-04",
+        "price": 431132.49,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-05",
+        "price": 415734.9,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-06",
+        "price": 354144.55,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-07",
+        "price": 454228.88,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-08",
+        "price": 438831.29,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-09",
+        "price": 485024.06,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-10",
+        "price": 492722.85,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-11",
+        "price": 500421.64,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2006-12",
+        "price": 615903.56,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-01",
+        "price": 592807.18,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-02",
+        "price": 469626.47,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-03",
+        "price": 446530.08,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-04",
+        "price": 492722.85,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-05",
+        "price": 469626.47,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-06",
+        "price": 508120.44,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-07",
+        "price": 538915.62,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-08",
+        "price": 523518.03,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-09",
+        "price": 500421.64,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-10",
+        "price": 492722.85,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-11",
+        "price": 608204.77,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2007-12",
+        "price": 769879.45,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2008-01",
+        "price": 715987.89,
+        "kind": "refined-google-observation",
+        "window": "2004-01"
+      },
+      {
+        "month": "2008-02",
+        "price": 608204.77,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-03",
+        "price": 584244.6,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-04",
+        "price": 518985.44,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-05",
+        "price": 529184.72,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-06",
+        "price": 536067.63,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-07",
+        "price": 615087.84,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-08",
+        "price": 580671.2,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-09",
+        "price": 663266.28,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-10",
+        "price": 598008.48,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-11",
+        "price": 532748.3,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2008-12",
+        "price": 604890.28,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-01",
+        "price": 556715.6,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-02",
+        "price": 457047.12,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-03",
+        "price": 436398.58,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-04",
+        "price": 371143.73,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-05",
+        "price": 364261.17,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-06",
+        "price": 391790.4,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-07",
+        "price": 398672.32,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-08",
+        "price": 371143.73,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-09",
+        "price": 443281.58,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-10",
+        "price": 412435.73,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-11",
+        "price": 408864.79,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2009-12",
+        "price": 405554.09,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-01",
+        "price": 398672.32,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-02",
+        "price": 384908.34,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-03",
+        "price": 357378.42,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-04",
+        "price": 408864.79,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-05",
+        "price": 384908.34,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-06",
+        "price": 398672.32,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-07",
+        "price": 357378.42,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-08",
+        "price": 350495.48,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-09",
+        "price": 532748.3,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-10",
+        "price": 463929.66,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-11",
+        "price": 453723.1,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2010-12",
+        "price": 463929.66,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-01",
+        "price": 453723.1,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-02",
+        "price": 426198.64,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-03",
+        "price": 463929.66,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-04",
+        "price": 384908.34,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-05",
+        "price": 350866.14,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-06",
+        "price": 350495.48,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-07",
+        "price": 334774.04,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-08",
+        "price": 336728.95,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-09",
+        "price": 350495.48,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-10",
+        "price": 433079.91,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-11",
+        "price": 357378.42,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2011-12",
+        "price": 388212.33,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-01",
+        "price": 378026.12,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-02",
+        "price": 333411.35,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-03",
+        "price": 336728.95,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-04",
+        "price": 322961.49,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-05",
+        "price": 312767.57,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-06",
+        "price": 292122.3,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-07",
+        "price": 305885.99,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-08",
+        "price": 278357.8,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-09",
+        "price": 419317.25,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-10",
+        "price": 333411.35,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-11",
+        "price": 316077.37,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2012-12",
+        "price": 347173.17,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-01",
+        "price": 319648.98,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-02",
+        "price": 271475.21,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-03",
+        "price": 264592.36,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-04",
+        "price": 223288.7,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-05",
+        "price": 216403.38,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-06",
+        "price": 219980.54,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-07",
+        "price": 199336.16,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-08",
+        "price": 206217.87,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-09",
+        "price": 226861.55,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-10",
+        "price": 177283.82,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-11",
+        "price": 181274.88,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2008-01"
+      },
+      {
+        "month": "2013-12",
+        "price": 178689.21,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2014-01",
+        "price": 164922.67,
+        "kind": "refined-google-observation",
+        "window": "2008-01"
+      },
+      {
+        "month": "2014-02",
+        "price": 134960.37,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-03",
+        "price": 138003.39,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-04",
+        "price": 106176.66,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-05",
+        "price": 106337.41,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-06",
+        "price": 113941.57,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-07",
+        "price": 110069.68,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-08",
+        "price": 104124.19,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-09",
+        "price": 111591.38,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-10",
+        "price": 92785.93,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-11",
+        "price": 91953.76,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2014-12",
+        "price": 94306.71,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-01",
+        "price": 78403.79,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-02",
+        "price": 70936.55,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-03",
+        "price": 76192.28,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-04",
+        "price": 63331.74,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-05",
+        "price": 66374.51,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-06",
+        "price": 69416.13,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-07",
+        "price": 86009.86,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-08",
+        "price": 72456.73,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-09",
+        "price": 74671.33,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-10",
+        "price": 60287.64,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-11",
+        "price": 58077.7,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2015-12",
+        "price": 59598.62,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-01",
+        "price": 56556.45,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-02",
+        "price": 54342.55,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-03",
+        "price": 55034.84,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-04",
+        "price": 49780.88,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-05",
+        "price": 47464.17,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-06",
+        "price": 46737.9,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-07",
+        "price": 43693.05,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-08",
+        "price": 41484.07,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-09",
+        "price": 46045.45,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-10",
+        "price": 41484.07,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-11",
+        "price": 39267.69,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2016-12",
+        "price": 41484.07,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-01",
+        "price": 39962.75,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-02",
+        "price": 38440.91,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-03",
+        "price": 36228.37,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-04",
+        "price": 33577.59,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-05",
+        "price": 33749.43,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-06",
+        "price": 32681.12,
+        "kind": "refined-rounded-bin-estimate",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-07",
+        "price": 33187.26,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-08",
+        "price": 31665.87,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-09",
+        "price": 33187.26,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-10",
+        "price": 30143.82,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-11",
+        "price": 29450.77,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      },
+      {
+        "month": "2017-12",
+        "price": 28621.0,
+        "kind": "refined-google-observation",
+        "window": "2014-01"
+      }
+    ]
+  }
+]

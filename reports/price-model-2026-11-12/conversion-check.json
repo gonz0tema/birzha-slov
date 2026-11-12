@@ -1,0 +1,1204 @@
+{
+  "method": "Median count/index fitted on 2019-2021 positive integer observations; 2018 holdout; >=24 train and >=9 test months; diagnostic only, not a historical conversion.",
+  "rows": [
+    {
+      "name": "Тамагочи",
+      "positive_overlap": 105,
+      "count_correlation": 0.6373086625926138,
+      "share_correlation": 0.6762875696817386,
+      "holdout_2018_smape": 0.25781329665413244
+    },
+    {
+      "name": "Пейджер",
+      "positive_overlap": 105,
+      "count_correlation": 0.9914178101753346,
+      "share_correlation": 0.9936776283717197,
+      "holdout_2018_smape": 0.2997660984106736
+    },
+    {
+      "name": "Титаник",
+      "positive_overlap": 105,
+      "count_correlation": 0.8200200687789849,
+      "share_correlation": 0.9494581389879735,
+      "holdout_2018_smape": 0.19917645190801594
+    },
+    {
+      "name": "Виндоус 98",
+      "positive_overlap": 0,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "Проблема 2000",
+      "positive_overlap": 22,
+      "count_correlation": 0.16978861221774633,
+      "share_correlation": 0.19725057838717708
+    },
+    {
+      "name": "Матрица",
+      "positive_overlap": 105,
+      "count_correlation": 0.9080957767910848,
+      "share_correlation": 0.9419576896939511,
+      "holdout_2018_smape": 0.301927875159106
+    },
+    {
+      "name": "Аська",
+      "positive_overlap": 83,
+      "count_correlation": null,
+      "share_correlation": null,
+      "holdout_2018_smape": 0.12944123748830488
+    },
+    {
+      "name": "Симс",
+      "positive_overlap": 105,
+      "count_correlation": 0.652629847501056,
+      "share_correlation": 0.8691247983356233,
+      "holdout_2018_smape": 0.21312628960845584
+    },
+    {
+      "name": "Плейстейшен 2",
+      "positive_overlap": 105,
+      "count_correlation": 0.7504602095444939,
+      "share_correlation": 0.8613850995864789,
+      "holdout_2018_smape": 0.23184593700070388
+    },
+    {
+      "name": "Контр-Страйк",
+      "positive_overlap": 0,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "Алсу",
+      "positive_overlap": 105,
+      "count_correlation": 0.8989343879850044,
+      "share_correlation": 0.9733218999106182,
+      "holdout_2018_smape": 0.2775980494348121
+    },
+    {
+      "name": "Евровидение",
+      "positive_overlap": 92,
+      "count_correlation": 0.9948164265356719,
+      "share_correlation": 0.9949875455539121,
+      "holdout_2018_smape": 0.2611569849688778
+    },
+    {
+      "name": "Мп3",
+      "positive_overlap": 105,
+      "count_correlation": -0.5691519026947427,
+      "share_correlation": 0.12685189098361457,
+      "holdout_2018_smape": 0.23449087650349945
+    },
+    {
+      "name": "Масяня",
+      "positive_overlap": 105,
+      "count_correlation": 0.8636406075013505,
+      "share_correlation": 0.8992088815363074,
+      "holdout_2018_smape": 0.12073920644136799
+    },
+    {
+      "name": "ЖЖ (Живой журнал)",
+      "positive_overlap": 105,
+      "count_correlation": 0.9568961999017751,
+      "share_correlation": 0.9498635214786089,
+      "holdout_2018_smape": 0.08956163139758938
+    },
+    {
+      "name": "Виндоус ХП",
+      "positive_overlap": 8,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "Айпод",
+      "positive_overlap": 105,
+      "count_correlation": 0.7119658536405322,
+      "share_correlation": 0.8944650379118252,
+      "holdout_2018_smape": 0.3681323927887915
+    },
+    {
+      "name": "За стеклом",
+      "positive_overlap": 105,
+      "count_correlation": 0.8649956049435539,
+      "share_correlation": 0.8922235524267628,
+      "holdout_2018_smape": 0.1466021214556405
+    },
+    {
+      "name": "Последний герой",
+      "positive_overlap": 105,
+      "count_correlation": 0.9569622409640195,
+      "share_correlation": 0.9823372863962598,
+      "holdout_2018_smape": 0.27490751090290305
+    },
+    {
+      "name": "Фабрика звёзд",
+      "positive_overlap": 91,
+      "count_correlation": 0.9584757911965108,
+      "share_correlation": 0.9617816090805069,
+      "holdout_2018_smape": 0.20729647966956424
+    },
+    {
+      "name": "Гарри Поттер",
+      "positive_overlap": 105,
+      "count_correlation": 0.8573797852183068,
+      "share_correlation": 0.9536006416612388,
+      "holdout_2018_smape": 0.4202905600444158
+    },
+    {
+      "name": "Флешмоб",
+      "positive_overlap": 105,
+      "count_correlation": 0.1372839871753793,
+      "share_correlation": 0.4906099833731077,
+      "holdout_2018_smape": 0.4882899295146128
+    },
+    {
+      "name": "Стим",
+      "positive_overlap": 105,
+      "count_correlation": 0.9659718941597265,
+      "share_correlation": 0.9649644040952133,
+      "holdout_2018_smape": 0.19748457103594122
+    },
+    {
+      "name": "Морровинд",
+      "positive_overlap": 105,
+      "count_correlation": 0.5214146874055751,
+      "share_correlation": 0.7456334230269237,
+      "holdout_2018_smape": 0.2185009153424958
+    },
+    {
+      "name": "ГТА 3",
+      "positive_overlap": 105,
+      "count_correlation": 0.5312675538706917,
+      "share_correlation": 0.8286706524725456,
+      "holdout_2018_smape": 0.3131512579790733
+    },
+    {
+      "name": "Ворлд оф Варкрафт",
+      "positive_overlap": 105,
+      "count_correlation": 0.7711410942187454,
+      "share_correlation": 0.9164591303204841,
+      "holdout_2018_smape": 0.24241166743048304
+    },
+    {
+      "name": "Халф-Лайф 2",
+      "positive_overlap": 2,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "Тату",
+      "positive_overlap": 105,
+      "count_correlation": 0.45822396546543703,
+      "share_correlation": 0.9048018346432682,
+      "holdout_2018_smape": 0.4657911627591993
+    },
+    {
+      "name": "Дом-2",
+      "positive_overlap": 105,
+      "count_correlation": 0.5076264125250469,
+      "share_correlation": 0.4495909522233952,
+      "holdout_2018_smape": 0.5083435424124607
+    },
+    {
+      "name": "Ночной дозор",
+      "positive_overlap": 5,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "Ютуб",
+      "positive_overlap": 105,
+      "count_correlation": 0.7355950332958959,
+      "share_correlation": 0.9231877407193467,
+      "holdout_2018_smape": 0.2739372555889329
+    },
+    {
+      "name": "Турецкий гамбит",
+      "positive_overlap": 81,
+      "count_correlation": 0.6158398122048866,
+      "share_correlation": 0.5808948692117395,
+      "holdout_2018_smape": 0.14084863169228073
+    },
+    {
+      "name": "АДСЛ",
+      "positive_overlap": 103,
+      "count_correlation": 0.7204554758725303,
+      "share_correlation": 0.8668694327972224,
+      "holdout_2018_smape": 0.33762194407785434
+    },
+    {
+      "name": "Превед",
+      "positive_overlap": 0,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "Ктулху",
+      "positive_overlap": 105,
+      "count_correlation": 0.5943068713352244,
+      "share_correlation": 0.7666336050537438,
+      "holdout_2018_smape": 0.23358653561279039
+    },
+    {
+      "name": "Упячка",
+      "positive_overlap": 94,
+      "count_correlation": null,
+      "share_correlation": null,
+      "holdout_2018_smape": 0.11533798539695446
+    },
+    {
+      "name": "ВКонтакте",
+      "positive_overlap": 105,
+      "count_correlation": 0.8430736809620764,
+      "share_correlation": 0.9141946104587333,
+      "holdout_2018_smape": 0.37628674997693606
+    },
+    {
+      "name": "Одноклассники",
+      "positive_overlap": 105,
+      "count_correlation": 0.9450841133799737,
+      "share_correlation": 0.9891825360455094,
+      "holdout_2018_smape": 0.34431196312452683
+    },
+    {
+      "name": "Айфон",
+      "positive_overlap": 105,
+      "count_correlation": 0.7422586799552752,
+      "share_correlation": 0.7802547330912979,
+      "holdout_2018_smape": 0.18669196563525145
+    },
+    {
+      "name": "Плейстейшен 3",
+      "positive_overlap": 105,
+      "count_correlation": 0.8763645710867237,
+      "share_correlation": 0.9705046114089336,
+      "holdout_2018_smape": 0.2810182838556399
+    },
+    {
+      "name": "Роблокс",
+      "positive_overlap": 105,
+      "count_correlation": 0.9320934702542215,
+      "share_correlation": 0.8991158824814773,
+      "holdout_2018_smape": 0.2620830985007258
+    },
+    {
+      "name": "Серебро",
+      "positive_overlap": 105,
+      "count_correlation": -0.14389915257791885,
+      "share_correlation": 0.6982169489847538,
+      "holdout_2018_smape": 0.32572356515389816
+    },
+    {
+      "name": "Дима Билан",
+      "positive_overlap": 105,
+      "count_correlation": 0.8420605656076189,
+      "share_correlation": 0.9313869608579574,
+      "holdout_2018_smape": 0.34518576996431805
+    },
+    {
+      "name": "Аршавин",
+      "positive_overlap": 105,
+      "count_correlation": 0.6341372922707409,
+      "share_correlation": 0.7504210896658988,
+      "holdout_2018_smape": 0.29302240788658257
+    },
+    {
+      "name": "Гус Хиддинк",
+      "positive_overlap": 54,
+      "count_correlation": 0.8598054236889906,
+      "share_correlation": 0.8941918586021249
+    },
+    {
+      "name": "ГТА 4",
+      "positive_overlap": 105,
+      "count_correlation": 0.7192199005510514,
+      "share_correlation": 0.800058997862566,
+      "holdout_2018_smape": 0.16477788423115428
+    },
+    {
+      "name": "Симс 3",
+      "positive_overlap": 105,
+      "count_correlation": 0.9396000829133128,
+      "share_correlation": 0.969346766244367,
+      "holdout_2018_smape": 0.20910807636943798
+    },
+    {
+      "name": "ЕГЭ",
+      "positive_overlap": 105,
+      "count_correlation": 0.7846803975323924,
+      "share_correlation": 0.9017732280169126,
+      "holdout_2018_smape": 0.18488518591248235
+    },
+    {
+      "name": "Свиной грипп",
+      "positive_overlap": 22,
+      "count_correlation": 0.9979937715232894,
+      "share_correlation": 0.9990308815317129
+    },
+    {
+      "name": "Лига легенд",
+      "positive_overlap": 105,
+      "count_correlation": 0.8318840620129145,
+      "share_correlation": 0.8522467604454744,
+      "holdout_2018_smape": 0.3965197326345509
+    },
+    {
+      "name": "Айпад",
+      "positive_overlap": 105,
+      "count_correlation": 0.7942475730483656,
+      "share_correlation": 0.7838240446261221,
+      "holdout_2018_smape": 0.13130489446519075
+    },
+    {
+      "name": "Энгри Бёрдс",
+      "positive_overlap": 103,
+      "count_correlation": 0.10336933055487764,
+      "share_correlation": 0.44975245288391413,
+      "holdout_2018_smape": 0.33860147444781974
+    },
+    {
+      "name": "Трололо",
+      "positive_overlap": 105,
+      "count_correlation": 0.7893157638157656,
+      "share_correlation": 0.8745922325376769,
+      "holdout_2018_smape": 0.20338377035826954
+    },
+    {
+      "name": "Президент.рф",
+      "positive_overlap": 1,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "Фейсбук",
+      "positive_overlap": 105,
+      "count_correlation": 0.9427354187347704,
+      "share_correlation": 0.9872108992936829,
+      "holdout_2018_smape": 0.2567175733615432
+    },
+    {
+      "name": "Чатрулетка",
+      "positive_overlap": 105,
+      "count_correlation": -0.393512082760392,
+      "share_correlation": -0.3255229511524633,
+      "holdout_2018_smape": 0.20155431533256465
+    },
+    {
+      "name": "Твиттер",
+      "positive_overlap": 105,
+      "count_correlation": 0.9402639101910619,
+      "share_correlation": 0.9678102423582011,
+      "holdout_2018_smape": 0.228782349491679
+    },
+    {
+      "name": "Авито",
+      "positive_overlap": 105,
+      "count_correlation": 0.48077292738538085,
+      "share_correlation": 0.9167663277295778,
+      "holdout_2018_smape": 0.40369031167354125
+    },
+    {
+      "name": "Олимпиада",
+      "positive_overlap": 105,
+      "count_correlation": 0.978910743854587,
+      "share_correlation": 0.9418483745305286,
+      "holdout_2018_smape": 0.2018763660285605
+    },
+    {
+      "name": "+100500",
+      "positive_overlap": 105,
+      "count_correlation": 0.9256634734917973,
+      "share_correlation": 0.9736006171487995,
+      "holdout_2018_smape": 0.38513431929746467
+    },
+    {
+      "name": "Биглион",
+      "positive_overlap": 105,
+      "count_correlation": 0.9397045469787024,
+      "share_correlation": 0.9853831451919273,
+      "holdout_2018_smape": 0.34669316384108345
+    },
+    {
+      "name": "Майнкрафт",
+      "positive_overlap": 105,
+      "count_correlation": 0.5663629731570471,
+      "share_correlation": 0.7953576258230457,
+      "holdout_2018_smape": 0.12660252642166422
+    },
+    {
+      "name": "Твич",
+      "positive_overlap": 105,
+      "count_correlation": 0.939419645274361,
+      "share_correlation": 0.9411184864463463,
+      "holdout_2018_smape": 0.36851869747268773
+    },
+    {
+      "name": "Гангнам стайл",
+      "positive_overlap": 11,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "Бурановские бабушки",
+      "positive_overlap": 13,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "Телеграм",
+      "positive_overlap": 105,
+      "count_correlation": 0.9758525930479649,
+      "share_correlation": 0.9752285743409768,
+      "holdout_2018_smape": 0.21763728315746153
+    },
+    {
+      "name": "Дота 2",
+      "positive_overlap": 105,
+      "count_correlation": 0.9106204561298331,
+      "share_correlation": 0.9366342014187813,
+      "holdout_2018_smape": 0.18408518452028416
+    },
+    {
+      "name": "ГТА 5",
+      "positive_overlap": 105,
+      "count_correlation": 0.7063706459933587,
+      "share_correlation": 0.8758395956478504,
+      "holdout_2018_smape": 0.15733308192490011
+    },
+    {
+      "name": "Плейстейшен 4",
+      "positive_overlap": 105,
+      "count_correlation": 0.9205043694926108,
+      "share_correlation": 0.9451290967071254,
+      "holdout_2018_smape": 0.18798496978916931
+    },
+    {
+      "name": "Челябинский метеорит",
+      "positive_overlap": 105,
+      "count_correlation": 0.7878931344126576,
+      "share_correlation": 0.8622580352315761,
+      "holdout_2018_smape": 0.22714703029942124
+    },
+    {
+      "name": "Гарлем шейк",
+      "positive_overlap": 2,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "Биткоин",
+      "positive_overlap": 105,
+      "count_correlation": 0.9253333949764218,
+      "share_correlation": 0.8150075560610462,
+      "holdout_2018_smape": 0.18635580028820742
+    },
+    {
+      "name": "Сочи",
+      "positive_overlap": 105,
+      "count_correlation": 0.6697639656106683,
+      "share_correlation": 0.9001268457239855,
+      "holdout_2018_smape": 0.21541446064059336
+    },
+    {
+      "name": "Кончита Вурст",
+      "positive_overlap": 12,
+      "count_correlation": 0.9377143024187297,
+      "share_correlation": 0.8902160169655189
+    },
+    {
+      "name": "Айс бакет челлендж",
+      "positive_overlap": 0,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "Игра престолов",
+      "positive_overlap": 105,
+      "count_correlation": 0.9957141839096065,
+      "share_correlation": 0.9960878357230314,
+      "holdout_2018_smape": 0.41099246949348434
+    },
+    {
+      "name": "Как приручить дракона",
+      "positive_overlap": 105,
+      "count_correlation": 0.9613431235647927,
+      "share_correlation": 0.986736521475049,
+      "holdout_2018_smape": 0.387122896025526
+    },
+    {
+      "name": "Малефисента",
+      "positive_overlap": 105,
+      "count_correlation": 0.957057043968737,
+      "share_correlation": 0.973048907092663,
+      "holdout_2018_smape": 0.4834752630479485
+    },
+    {
+      "name": "Волк с Уолл-стрит",
+      "positive_overlap": 104,
+      "count_correlation": -0.1398459740355775,
+      "share_correlation": 0.22424616995702762,
+      "holdout_2018_smape": 0.3864203726979751
+    },
+    {
+      "name": "Чемпионат мира по хоккею",
+      "positive_overlap": 54,
+      "count_correlation": 0.9643050631391469,
+      "share_correlation": 0.9929550044311547,
+      "holdout_2018_smape": 0.4293533241695251
+    },
+    {
+      "name": "Карл",
+      "positive_overlap": 105,
+      "count_correlation": 0.5347376744629537,
+      "share_correlation": 0.5734165389568463,
+      "holdout_2018_smape": 0.23238809530480772
+    },
+    {
+      "name": "Ничоси",
+      "positive_overlap": 37,
+      "count_correlation": 0.17388919676967915,
+      "share_correlation": 0.22326290493710108
+    },
+    {
+      "name": "Третье сентября",
+      "positive_overlap": 104,
+      "count_correlation": 0.9386907879245214,
+      "share_correlation": 0.9621005446774472,
+      "holdout_2018_smape": 0.4492073600576815
+    },
+    {
+      "name": "Гарольд, скрывающий боль",
+      "positive_overlap": 4,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "Пепе",
+      "positive_overlap": 105,
+      "count_correlation": 0.9271132463403435,
+      "share_correlation": 0.8540832867738287,
+      "holdout_2018_smape": 0.18864991131918676
+    },
+    {
+      "name": "Сине-чёрное платье",
+      "positive_overlap": 0,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "Дискорд",
+      "positive_overlap": 105,
+      "count_correlation": 0.9034816981261287,
+      "share_correlation": 0.8910097758838538,
+      "holdout_2018_smape": 0.2200266735709544
+    },
+    {
+      "name": "Крафтовый",
+      "positive_overlap": 105,
+      "count_correlation": 0.389722169879446,
+      "share_correlation": 0.1931207324070285,
+      "holdout_2018_smape": 0.09473931504398228
+    },
+    {
+      "name": "Покемон Го",
+      "positive_overlap": 51,
+      "count_correlation": 0.8473226784771238,
+      "share_correlation": 0.9250680972829585,
+      "holdout_2018_smape": 0.48251219697808273
+    },
+    {
+      "name": "Вейп",
+      "positive_overlap": 105,
+      "count_correlation": 0.79259285763623,
+      "share_correlation": 0.8609377763689482,
+      "holdout_2018_smape": 0.3119244573934261
+    },
+    {
+      "name": "Дратути",
+      "positive_overlap": 79,
+      "count_correlation": 0.4583294288077735,
+      "share_correlation": 0.43821019179181925,
+      "holdout_2018_smape": 0.1227708775768125
+    },
+    {
+      "name": "Патимейкер",
+      "positive_overlap": 96,
+      "count_correlation": 0.8765968770875693,
+      "share_correlation": 0.9282097944364051,
+      "holdout_2018_smape": 0.38025774597410267
+    },
+    {
+      "name": "Рофл",
+      "positive_overlap": 105,
+      "count_correlation": 0.6559994556985919,
+      "share_correlation": 0.8699658286489635,
+      "holdout_2018_smape": 0.4839481018527111
+    },
+    {
+      "name": "Сергей Лазарев",
+      "positive_overlap": 105,
+      "count_correlation": 0.8552867385109176,
+      "share_correlation": 0.9333246256863386,
+      "holdout_2018_smape": 0.25058356320557323
+    },
+    {
+      "name": "Джамала",
+      "positive_overlap": 31,
+      "count_correlation": 0.2404374286399653,
+      "share_correlation": 0.3670562878197769
+    },
+    {
+      "name": "Спиннер",
+      "positive_overlap": 104,
+      "count_correlation": 0.81959117152197,
+      "share_correlation": 0.789493955393791,
+      "holdout_2018_smape": 0.497423207666196
+    },
+    {
+      "name": "Ждун",
+      "positive_overlap": 105,
+      "count_correlation": 0.883716557089185,
+      "share_correlation": 0.9263302596525316,
+      "holdout_2018_smape": 0.25834791106396365
+    },
+    {
+      "name": "Это фиаско, братан",
+      "positive_overlap": 0,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "На донышке",
+      "positive_overlap": 105,
+      "count_correlation": 0.6388974477729394,
+      "share_correlation": 0.846236222109629,
+      "holdout_2018_smape": 0.29207397165757637
+    },
+    {
+      "name": "Вжух",
+      "positive_overlap": 105,
+      "count_correlation": 0.9845281491355704,
+      "share_correlation": 0.9707337829483198,
+      "holdout_2018_smape": 0.1503123788778062
+    },
+    {
+      "name": "Эщкере",
+      "positive_overlap": 105,
+      "count_correlation": 0.5935799669191468,
+      "share_correlation": 0.6289899515795834,
+      "holdout_2018_smape": 0.3576072039011582
+    },
+    {
+      "name": "Фортнайт",
+      "positive_overlap": 105,
+      "count_correlation": 0.9062835296391956,
+      "share_correlation": 0.9581789912561561,
+      "holdout_2018_smape": 0.0903909788420735
+    },
+    {
+      "name": "Нинтендо Свитч",
+      "positive_overlap": 105,
+      "count_correlation": 0.9760767947607493,
+      "share_correlation": 0.9755159474582047,
+      "holdout_2018_smape": 0.29438792677167785
+    },
+    {
+      "name": "Кубок конфедераций",
+      "positive_overlap": 2,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "Слайм",
+      "positive_overlap": 105,
+      "count_correlation": 0.8606987236686163,
+      "share_correlation": 0.9511681476952664,
+      "holdout_2018_smape": 0.6420553699750644
+    },
+    {
+      "name": "Сквиши",
+      "positive_overlap": 105,
+      "count_correlation": 0.5819712138035195,
+      "share_correlation": 0.6558057919125913,
+      "holdout_2018_smape": 0.6859690354076868
+    },
+    {
+      "name": "Кринж",
+      "positive_overlap": 105,
+      "count_correlation": 0.8119532198982182,
+      "share_correlation": 0.8340766225409463,
+      "holdout_2018_smape": 0.47348616773432295
+    },
+    {
+      "name": "Чемпионат мира по футболу (ЧМ)",
+      "positive_overlap": 68,
+      "count_correlation": 0.9775857982109758,
+      "share_correlation": 0.9218490095710421
+    },
+    {
+      "name": "Акинфеев",
+      "positive_overlap": 105,
+      "count_correlation": 0.9940067997028293,
+      "share_correlation": 0.9950105284051498,
+      "holdout_2018_smape": 0.22500825466356533
+    },
+    {
+      "name": "Дзюба",
+      "positive_overlap": 105,
+      "count_correlation": 0.9840172598842862,
+      "share_correlation": 0.9961831156825879,
+      "holdout_2018_smape": 0.463573055044193
+    },
+    {
+      "name": "Головин",
+      "positive_overlap": 105,
+      "count_correlation": 0.9349106003371519,
+      "share_correlation": 0.9726019612226641,
+      "holdout_2018_smape": 0.3403804691464041
+    },
+    {
+      "name": "Хабиб",
+      "positive_overlap": 105,
+      "count_correlation": 0.978945941725231,
+      "share_correlation": 0.9941097143728448,
+      "holdout_2018_smape": 0.42526687356601645
+    },
+    {
+      "name": "Сын маминой подруги",
+      "positive_overlap": 104,
+      "count_correlation": 0.9280682496410698,
+      "share_correlation": 0.9513950260496715,
+      "holdout_2018_smape": 0.9509573528098056
+    },
+    {
+      "name": "Чернобыль",
+      "positive_overlap": 105,
+      "count_correlation": 0.9452278243466371,
+      "share_correlation": 0.9856453006952739,
+      "holdout_2018_smape": 0.2411553198527967
+    },
+    {
+      "name": "Фонк",
+      "positive_overlap": 102,
+      "count_correlation": 0.9508039643285395,
+      "share_correlation": 0.9539114391837477,
+      "holdout_2018_smape": 1.1217066254576713
+    },
+    {
+      "name": "Глэмпинг",
+      "positive_overlap": 90,
+      "count_correlation": 0.9758138083919061,
+      "share_correlation": 0.9821575385486205
+    },
+    {
+      "name": "Симп",
+      "positive_overlap": 105,
+      "count_correlation": 0.24826432312562496,
+      "share_correlation": 0.07351734861462572,
+      "holdout_2018_smape": 1.4847042640585535
+    },
+    {
+      "name": "Фудпорн",
+      "positive_overlap": 18,
+      "count_correlation": 0.900849343196399,
+      "share_correlation": 0.901798735000303
+    },
+    {
+      "name": "Коронавирус",
+      "positive_overlap": 35,
+      "count_correlation": 0.9412845493020582,
+      "share_correlation": 0.9157402198005093
+    },
+    {
+      "name": "Самоизоляция",
+      "positive_overlap": 24,
+      "count_correlation": 0.9902785116383834,
+      "share_correlation": 0.9972581571121684
+    },
+    {
+      "name": "Локдаун",
+      "positive_overlap": 40,
+      "count_correlation": 0.9949441965466873,
+      "share_correlation": 0.9952540967208097
+    },
+    {
+      "name": "Маска",
+      "positive_overlap": 105,
+      "count_correlation": 0.9207429966902057,
+      "share_correlation": 0.9680546137346747,
+      "holdout_2018_smape": 0.33353441939730555
+    },
+    {
+      "name": "Антисептик",
+      "positive_overlap": 105,
+      "count_correlation": 0.9718171003330133,
+      "share_correlation": 0.9855970181593796,
+      "holdout_2018_smape": 0.15056072212701574
+    },
+    {
+      "name": "Зум",
+      "positive_overlap": 105,
+      "count_correlation": 0.9677298700335065,
+      "share_correlation": 0.9620368184062436,
+      "holdout_2018_smape": 0.4766083124175638
+    },
+    {
+      "name": "Облако",
+      "positive_overlap": 105,
+      "count_correlation": 0.7290901160373048,
+      "share_correlation": 0.6539395681223681,
+      "holdout_2018_smape": 0.2491984077449533
+    },
+    {
+      "name": "Амонг Ас",
+      "positive_overlap": 73,
+      "count_correlation": 0.9940262438943428,
+      "share_correlation": 0.9969889985945207
+    },
+    {
+      "name": "Геншин",
+      "positive_overlap": 72,
+      "count_correlation": 0.9649061327991459,
+      "share_correlation": 0.9495681814447617
+    },
+    {
+      "name": "Плейстейшен 5",
+      "positive_overlap": 105,
+      "count_correlation": 0.9163778794117712,
+      "share_correlation": 0.9204645199745496,
+      "holdout_2018_smape": 0.17432314824998335
+    },
+    {
+      "name": "Ход королевы",
+      "positive_overlap": 80,
+      "count_correlation": 0.9936265843306193,
+      "share_correlation": 0.9914200905611784
+    },
+    {
+      "name": "Литл Биг",
+      "positive_overlap": 105,
+      "count_correlation": 0.982584927125258,
+      "share_correlation": 0.9906302321459981,
+      "holdout_2018_smape": 0.3855803743347654
+    },
+    {
+      "name": "Поп-ит",
+      "positive_overlap": 14,
+      "count_correlation": 0.9790619651544664,
+      "share_correlation": 0.9830536674695386
+    },
+    {
+      "name": "Симпл-димпл",
+      "positive_overlap": 7,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "Клабхаус",
+      "positive_overlap": 17,
+      "count_correlation": 0.9932757841380597,
+      "share_correlation": 0.9957439258320938
+    },
+    {
+      "name": "НФТ",
+      "positive_overlap": 105,
+      "count_correlation": 0.9505579099151781,
+      "share_correlation": 0.939486166821153,
+      "holdout_2018_smape": 0.33319292671411016
+    },
+    {
+      "name": "Рыбов",
+      "positive_overlap": 77,
+      "count_correlation": 0.9903661922201868,
+      "share_correlation": 0.9924322321534317
+    },
+    {
+      "name": "Удивлённый Багз Банни",
+      "positive_overlap": 0,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "О, повезло, повезло",
+      "positive_overlap": 51,
+      "count_correlation": 0.5990430978549753,
+      "share_correlation": 0.6716427821689073
+    },
+    {
+      "name": "Манижа",
+      "positive_overlap": 87,
+      "count_correlation": 0.9993372123128914,
+      "share_correlation": 0.9996049651720494,
+      "holdout_2018_smape": 0.3991967609835214
+    },
+    {
+      "name": "Дюна",
+      "positive_overlap": 105,
+      "count_correlation": 0.9715807024131854,
+      "share_correlation": 0.9756325070232783,
+      "holdout_2018_smape": 0.0708453002226871
+    },
+    {
+      "name": "ПЦР-тест",
+      "positive_overlap": 35,
+      "count_correlation": 0.7668321905299805,
+      "share_correlation": 0.7977572930895138
+    },
+    {
+      "name": "Евро-2020",
+      "positive_overlap": 35,
+      "count_correlation": 0.9517322974115453,
+      "share_correlation": 0.9307858521186795
+    },
+    {
+      "name": "Хагги Вагги",
+      "positive_overlap": 60,
+      "count_correlation": 0.9594721408109426,
+      "share_correlation": 0.9567227388799392
+    },
+    {
+      "name": "Киси Миси",
+      "positive_overlap": 59,
+      "count_correlation": 0.98060108886564,
+      "share_correlation": 0.9835489833068346
+    },
+    {
+      "name": "Вордл",
+      "positive_overlap": 75,
+      "count_correlation": 0.8664037067045007,
+      "share_correlation": 0.8577217752735328
+    },
+    {
+      "name": "Кинн",
+      "positive_overlap": 105,
+      "count_correlation": 0.9167185897468819,
+      "share_correlation": 0.9339689013750813,
+      "holdout_2018_smape": 0.47552982800733945
+    },
+    {
+      "name": "Нейросеть",
+      "positive_overlap": 105,
+      "count_correlation": 0.9464223688726205,
+      "share_correlation": 0.9442168347228141,
+      "holdout_2018_smape": 0.3877045912419471
+    },
+    {
+      "name": "Чатгпт",
+      "positive_overlap": 45,
+      "count_correlation": 0.8880831516708249,
+      "share_correlation": 0.8967334281792227
+    },
+    {
+      "name": "Миджорни",
+      "positive_overlap": 50,
+      "count_correlation": 0.945680142407151,
+      "share_correlation": 0.9495805230121922
+    },
+    {
+      "name": "Чушпан",
+      "positive_overlap": 30,
+      "count_correlation": 0.9805570667435082,
+      "share_correlation": 0.9793246075592009
+    },
+    {
+      "name": "Скибиди-туалет",
+      "positive_overlap": 2,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "Барбенгеймер",
+      "positive_overlap": 3,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "Промпт",
+      "positive_overlap": 54,
+      "count_correlation": 0.9110674821954325,
+      "share_correlation": 0.9231872083913316
+    },
+    {
+      "name": "База",
+      "positive_overlap": 105,
+      "count_correlation": 0.6449457726455413,
+      "share_correlation": 0.9588817207429684,
+      "holdout_2018_smape": 0.1847220518516908
+    },
+    {
+      "name": "Имба",
+      "positive_overlap": 105,
+      "count_correlation": 0.9784198011990373,
+      "share_correlation": 0.9781906453052863,
+      "holdout_2018_smape": 0.1931573862568845
+    },
+    {
+      "name": "Скуф",
+      "positive_overlap": 55,
+      "count_correlation": 0.8978978450101376,
+      "share_correlation": 0.8900053049422948
+    },
+    {
+      "name": "Квадробика",
+      "positive_overlap": 56,
+      "count_correlation": 0.967610036227118,
+      "share_correlation": 0.9837263987251379
+    },
+    {
+      "name": "Тапать хомяка",
+      "positive_overlap": 23,
+      "count_correlation": 0.9266735065674092,
+      "share_correlation": 0.9432896753843214
+    },
+    {
+      "name": "Альтушка",
+      "positive_overlap": 59,
+      "count_correlation": 0.8156368390734021,
+      "share_correlation": 0.84351825778714
+    },
+    {
+      "name": "Пикми",
+      "positive_overlap": 65,
+      "count_correlation": 0.9901327104787322,
+      "share_correlation": 0.9901397394789732
+    },
+    {
+      "name": "Сигма",
+      "positive_overlap": 105,
+      "count_correlation": 0.9775400524985235,
+      "share_correlation": 0.9753167104344479,
+      "holdout_2018_smape": 0.1930627522653698
+    },
+    {
+      "name": "Хоббихорсинг",
+      "positive_overlap": 71,
+      "count_correlation": 0.9839791038341004,
+      "share_correlation": 0.9904152265478587
+    },
+    {
+      "name": "Вайб",
+      "positive_overlap": 105,
+      "count_correlation": 0.9128840153712043,
+      "share_correlation": 0.919075892154855,
+      "holdout_2018_smape": 0.08950802976742496
+    },
+    {
+      "name": "Чиназес",
+      "positive_overlap": 61,
+      "count_correlation": 0.9769689118735586,
+      "share_correlation": 0.979805177906546
+    },
+    {
+      "name": "Чилл гай",
+      "positive_overlap": 6,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "Дубайский шоколад",
+      "positive_overlap": 28,
+      "count_correlation": 0.9655823836720975,
+      "share_correlation": 0.9770036808336818
+    },
+    {
+      "name": "Лабубу",
+      "positive_overlap": 17,
+      "count_correlation": 0.9908311855393181,
+      "share_correlation": 0.9925901465306567
+    },
+    {
+      "name": "Итальянский брейнрот",
+      "positive_overlap": 13,
+      "count_correlation": 0.9504061876555361,
+      "share_correlation": 0.9510454066412314
+    },
+    {
+      "name": "Нейрослоп",
+      "positive_overlap": 12,
+      "count_correlation": 0.9841313032035489,
+      "share_correlation": 0.9894141260186187
+    },
+    {
+      "name": "Вайбкодинг",
+      "positive_overlap": 17,
+      "count_correlation": 0.9733771025281248,
+      "share_correlation": 0.9823127229063782
+    },
+    {
+      "name": "Зумер",
+      "positive_overlap": 105,
+      "count_correlation": 0.8961671285371072,
+      "share_correlation": 0.8981615245980703,
+      "holdout_2018_smape": 0.6530197461494778
+    },
+    {
+      "name": "Сикс-севен",
+      "positive_overlap": 2,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "Черемша",
+      "positive_overlap": 105,
+      "count_correlation": 0.9896500435313638,
+      "share_correlation": 0.9870226820633778,
+      "holdout_2018_smape": 0.25595362558241724
+    },
+    {
+      "name": "Бурмалда",
+      "positive_overlap": 55,
+      "count_correlation": 0.9875266471451836,
+      "share_correlation": 0.986381791133391
+    },
+    {
+      "name": "Котость",
+      "positive_overlap": 8,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "Нишевость",
+      "positive_overlap": 9,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "Луксмаксинг",
+      "positive_overlap": 33,
+      "count_correlation": 0.9805767383637013,
+      "share_correlation": 0.9847665804469614
+    },
+    {
+      "name": "Бекрумс",
+      "positive_overlap": 55,
+      "count_correlation": 0.996227190841105,
+      "share_correlation": 0.9965967374121907
+    },
+    {
+      "name": "Панч",
+      "positive_overlap": 105,
+      "count_correlation": 0.4779943488201802,
+      "share_correlation": 0.7503073013763494,
+      "holdout_2018_smape": 0.23395215410826153
+    },
+    {
+      "name": "Милан — Кортина",
+      "positive_overlap": 2,
+      "count_correlation": null,
+      "share_correlation": null
+    },
+    {
+      "name": "Бангаранга",
+      "positive_overlap": 3,
+      "count_correlation": null,
+      "share_correlation": null
+    }
+  ],
+  "summary": {
+    "evaluated": 112,
+    "median_smape": 0.2616200417348018,
+    "mean_smape": 0.3130039301997194,
+    "over_50_percent": 7,
+    "fewer_than_12_positive_pairs": 24
+  }
+}

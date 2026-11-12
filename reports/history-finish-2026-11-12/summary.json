@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-12",
+  "active_assets": 178,
+  "unchanged_source_files": 515,
+  "early_changes": 20,
+  "tail_changes": 171,
+  "changed_tails": 57,
+  "flat_tails": 0,
+  "largest_tail_price_change": 0.19702529805175906,
+  "games": 200,
+  "trades": 117443,
+  "months": 40800,
+  "rejections": 0,
+  "maximum_final": 347638697466.10675,
+  "largest_game_change": {
+    "year": 2023,
+    "seed": 1998,
+    "strategy": "hold_market",
+    "before": 33602489.53416,
+    "after": 28920352.439250004,
+    "relative": -0.13933899421797835
+  },
+  "changed_profit_sign": 0,
+  "seasonal_results_unchanged": true,
+  "game_test_groups": 46,
+  "model_tests": 30,
+  "save_migrations": 6,
+  "published": false,
+  "html_sha256": "153fae16983122095ac6179fe993d2a750c705161b81c29862243200eeb36e9c"
+}

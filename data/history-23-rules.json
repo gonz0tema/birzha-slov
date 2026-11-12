@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "date": "2026-11-12",
+  "assets": [
+    {
+      "name": "Виндоус 98",
+      "query": "Windows 98",
+      "listed": "1998-01",
+      "original_google_query": "виндоус 98",
+      "wordstat_query": "виндоус 98"
+    },
+    {
+      "name": "Проблема 2000",
+      "query": "проблема 2000",
+      "listed": "1998-01",
+      "original_google_query": "проблема 2000",
+      "wordstat_query": "проблема 2000"
+    },
+    {
+      "name": "Контр-Страйк",
+      "query": "Counter-Strike",
+      "listed": "1999-03",
+      "original_google_query": "контр-страйк",
+      "wordstat_query": "контр-страйк"
+    },
+    {
+      "name": "Виндоус ХП",
+      "query": "Windows XP",
+      "listed": "2001-02",
+      "original_google_query": "виндоус хп",
+      "wordstat_query": "виндоус хп"
+    },
+    {
+      "name": "Халф-Лайф 2",
+      "query": "Half-Life 2",
+      "listed": "2003-05",
+      "original_google_query": "халф-лайф 2",
+      "wordstat_query": "халф-лайф 2"
+    },
+    {
+      "name": "Ночной дозор",
+      "query": "ночной дозор",
+      "listed": "2003-04",
+      "original_google_query": "ночной дозор",
+      "wordstat_query": "ночной дозор"
+    },
+    {
+      "name": "Превед",
+      "query": "превед",
+      "listed": "2006-02",
+      "original_google_query": "превед",
+      "wordstat_query": "превед"
+    },
+    {
+      "name": "Гус Хиддинк",
+      "query": "гус хиддинк",
+      "listed": "2006-04",
+      "original_google_query": "гус хиддинк",
+      "wordstat_query": "гус хиддинк"
+    },
+    {
+      "name": "Свиной грипп",
+      "query": "свиной грипп",
+      "listed": "2009-04",
+      "original_google_query": "свиной грипп",
+      "wordstat_query": "свиной грипп"
+    },
+    {
+      "name": "Президент.рф",
+      "query": "президент.рф",
+      "listed": "2009-11",
+      "original_google_query": "президент.рф",
+      "wordstat_query": "президент.рф"
+    },
+    {
+      "name": "Бурановские бабушки",
+      "query": "бурановские бабушки",
+      "listed": "2010-03",
+      "original_google_query": "бурановские бабушки",
+      "wordstat_query": "бурановские бабушки"
+    },
+    {
+      "name": "Кончита Вурст",
+      "query": "кончита вурст",
+      "listed": "2011-09",
+      "original_google_query": "кончита вурст",
+      "wordstat_query": "кончита вурст"
+    },
+    {
+      "name": "Айс бакет челлендж",
+      "query": "ice bucket challenge",
+      "listed": "2014-07",
+      "original_google_query": "айс бакет челлендж",
+      "wordstat_query": "айс бакет челлендж"
+    },
+    {
+      "name": "Гарольд, скрывающий боль",
+      "query": "гарольд скрывающий боль",
+      "listed": "2011-09",
+      "original_google_query": "гарольд, скрывающий боль",
+      "wordstat_query": "гарольд, скрывающий боль"
+    },
+    {
+      "name": "Сине-чёрное платье",
+      "query": "сине черное платье",
+      "listed": "2015-02",
+      "original_google_query": "сине-чёрное платье",
+      "wordstat_query": "сине-чёрное платье"
+    },
+    {
+      "name": "Это фиаско, братан",
+      "query": "это фиаско братан",
+      "listed": "2017-09",
+      "original_google_query": "это фиаско, братан",
+      "wordstat_query": "это фиаско, братан"
+    },
+    {
+      "name": "Кубок конфедераций",
+      "query": "кубок конфедераций",
+      "listed": "2010-12",
+      "original_google_query": "кубок конфедераций",
+      "wordstat_query": "кубок конфедераций"
+    },
+    {
+      "name": "Сын маминой подруги",
+      "query": "сын маминой подруги",
+      "listed": "2016-01",
+      "original_google_query": "сын маминой подруги",
+      "wordstat_query": "сын маминой подруги"
+    },
+    {
+      "name": "Глэмпинг",
+      "query": "глэмпинг",
+      "listed": "2016-01",
+      "original_google_query": "глэмпинг",
+      "wordstat_query": "глэмпинг"
+    },
+    {
+      "name": "Фудпорн",
+      "query": "фудпорн",
+      "listed": "2013-06",
+      "original_google_query": "фудпорн",
+      "wordstat_query": "фудпорн"
+    },
+    {
+      "name": "Евро-2020",
+      "query": "евро 2020",
+      "listed": "2012-03",
+      "original_google_query": "евро-2020",
+      "wordstat_query": "евро-2020",
+      "estimated_links": [{
+        "window": "2008-01",
+        "parent": "2014-01",
+        "month": "2014-09",
+        "basis": "Высота ранней истории — игровая оценка по общему сентябрьскому пику. Короткие окна подтвердили лето 2012-го и сентябрь 2014-го; УЕФА подтверждает выбор хозяев в сентябре 2014-го. Один пик не доказывает точный масштаб источников.",
+        "evidence": "reports/history-finish-2026-11-12/source-checks.json"
+      }]
+    },
+    {
+      "name": "Пикми",
+      "query": "пикми",
+      "listed": "2016-03",
+      "original_google_query": "пикми",
+      "wordstat_query": "пикми",
+      "note": "Обычный запрос пикми по прямому указанию пользователя; пикми девушка и вычитание игрушек не используются. История Wordstat и дата допуска сохранены."
+    },
+    {
+      "name": "Хоббихорсинг",
+      "query": "хоббихорсинг",
+      "listed": "2017-03",
+      "original_google_query": "хоббихорсинг",
+      "wordstat_query": "хоббихорсинг",
+      "event_estimate": {
+        "month": "2017-05",
+        "width_months": 1.3,
+        "amplitude": 1.5,
+        "basis": "Небольшая игровая волна на фоне выхода документального фильма весной и русской публикации о чемпионате 1 мая 2017-го. Даты подтверждены; ширина 1,3 месяца и высота до 2,5 фоновых уровней — авторская оценка. Google не дал достаточных данных ни для одного из трёх вариантов запроса.",
+        "evidence": "reports/history-finish-2026-11-12/source-checks.json"
+      }
+    }
+  ],
+  "method": "paired-monthly-windows-v1",
+  "region": "RU",
+  "wordstat_policy": "Preserve every original broad-query observation; no synonym sums or toy subtraction."
+}

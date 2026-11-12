@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "as_of": "2026-11-10",
+  "version": 2,
+  "as_of": "2026-11-12",
   "historical": {
     "Титаник": {
       "anchors": [
@@ -355,7 +355,7 @@
   },
   "source_policy": {
     "1998-2003": "reviewed historical game reconstruction",
-    "2004-2017": "Google observations and explicit censored-value estimates",
+    "2004-2017": "Google relative interest in a fixed game scale, not reconstructed Wordstat counts; bounded estimates for censored and repeated rounded indices",
     "2018-onward": "Wordstat observations only; absent final months forecast only from Wordstat"
   },
   "live_wordstat_check": {
@@ -369,5 +369,28 @@
     "decision": "Сохранить мемный контекст и ранний допуск по первой картинке; пользователь подтвердил 2026-11-10.",
     "limitation": "Запрос Wordstat общий: содержит и растение. Нельзя выдавать весь сезонный спрос за интерес к мему."
   },
-  "uncertainty": "Оценки не выдаются за восстановленные точные запросы. Отсутствие исторического объяснения само по себе не удаляет положительный всплеск."
+  "uncertainty": "Оценки не выдаются за восстановленные точные запросы. Отсутствие исторического объяснения само по себе не удаляет положительный всплеск.",
+  "game_calibration": {
+    "method": "fixed-2018-game-scale",
+    "anchor": "2018-01",
+    "formula": "game_price = estimated_Google_index * Wordstat_2018_01 / max(0.5, Google_2018_01)",
+    "purpose": "Constant game scale without a time-dependent handover or forced appreciation after listing. This is not a conversion to historical Yandex query counts.",
+    "censored_index": 0.5,
+    "censored_variation": 0.05,
+    "plateau_variation": "min(5% of index, 0.45 index points); adjacent repeated positive integers only",
+    "limitations": [
+      "A single January anchor joins game prices but does not establish absolute volumes before 2018.",
+      "Google normalizes query share and rounds it; populations and matching semantics differ between services.",
+      "Zero and <1 do not identify missing demand; their game estimate is explicit.",
+      "The short Night Watch sample includes weekly zeros and is not used as an exact monthly substitute."
+    ],
+    "references": [
+      "https://support.google.com/trends/answer/4365533?hl=ru",
+      "https://newsinitiative.withgoogle.com/resources/trainings/google-trends-understanding-the-data/",
+      "https://yandex.ru/support2/wordstat/ru/interface/new",
+      "https://dlab.epfl.ch/people/west/pub/West_CIKM-20.pdf",
+      "https://pages.di.unipi.it/ruggieri/Papers/www2019.pdf",
+      "https://1economic.ru/lib/116419"
+    ]
+  }
 }

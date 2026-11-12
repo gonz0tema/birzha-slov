@@ -1,0 +1,25 @@
+{
+  "games": 200,
+  "trades": 117453,
+  "months": 40800,
+  "rejections": 0,
+  "largest_change": {
+    "year": 2001,
+    "seed": 42,
+    "strategy": "hold_market",
+    "before": 1867760.9321400002,
+    "after": 1405127.9221400004,
+    "relative": -0.24769391094926418
+  },
+  "changed_profit_sign": 0,
+  "seasonal_results_unchanged": true,
+  "max_final": 347638697466.10675,
+  "html_sha256": "16bfcecf23cd020468882156fb9fe5e3bd4beb3140018dcd78cea68fc8330e1a",
+  "changed_assets": 3,
+  "changed_prices": 617,
+  "original_source_files": 515,
+  "new_exports": 7,
+  "model_tests": 38,
+  "game_test_groups": 47,
+  "published": false
+}

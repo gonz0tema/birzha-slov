@@ -1,0 +1,434 @@
+[
+  {
+    "name": "ГТА 3",
+    "query": "GTA 3",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "start": "2004-01",
+    "end": "2011-12",
+    "months": 96,
+    "sha256": "cd88d43dc1d6bd06539374da161f5e81260e9dcb01f51322e572385167fee262",
+    "file": "data/early-games-sources/cd88d43dc1d6bd065393.csv",
+    "comparison_queries": [
+      "GTA 3",
+      "Morrowind",
+      "sims"
+    ],
+    "url": "https://trends.google.com/trends/explore?date=2004-01-01%202011-12-31&geo=RU&q=GTA%203%2CMorrowind%2Csims"
+  },
+  {
+    "name": "Морровинд",
+    "query": "Morrowind",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "start": "2004-01",
+    "end": "2011-12",
+    "months": 96,
+    "sha256": "cd88d43dc1d6bd06539374da161f5e81260e9dcb01f51322e572385167fee262",
+    "file": "data/early-games-sources/cd88d43dc1d6bd065393.csv",
+    "comparison_queries": [
+      "GTA 3",
+      "Morrowind",
+      "sims"
+    ],
+    "url": "https://trends.google.com/trends/explore?date=2004-01-01%202011-12-31&geo=RU&q=GTA%203%2CMorrowind%2Csims"
+  },
+  {
+    "name": "Симс",
+    "query": "sims",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "start": "2004-01",
+    "end": "2011-12",
+    "months": 96,
+    "sha256": "cd88d43dc1d6bd06539374da161f5e81260e9dcb01f51322e572385167fee262",
+    "file": "data/early-games-sources/cd88d43dc1d6bd065393.csv",
+    "comparison_queries": [
+      "GTA 3",
+      "Morrowind",
+      "sims"
+    ],
+    "url": "https://trends.google.com/trends/explore?date=2004-01-01%202011-12-31&geo=RU&q=GTA%203%2CMorrowind%2Csims"
+  },
+  {
+    "name": "ГТА 3",
+    "query": "GTA 3",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "start": "2004-02",
+    "end": "2012-01",
+    "months": 96,
+    "sha256": "9e1bc952a60b546a289f364c4e044c069718510da9c7b57165f322fbf7243ac8",
+    "file": "data/early-games-sources/9e1bc952a60b546a289f.csv",
+    "comparison_queries": [
+      "GTA 3",
+      "Morrowind",
+      "sims"
+    ],
+    "url": "https://trends.google.com/trends/explore?date=2004-02-01%202012-01-31&geo=RU&q=GTA%203%2CMorrowind%2Csims"
+  },
+  {
+    "name": "Морровинд",
+    "query": "Morrowind",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "start": "2004-02",
+    "end": "2012-01",
+    "months": 96,
+    "sha256": "9e1bc952a60b546a289f364c4e044c069718510da9c7b57165f322fbf7243ac8",
+    "file": "data/early-games-sources/9e1bc952a60b546a289f.csv",
+    "comparison_queries": [
+      "GTA 3",
+      "Morrowind",
+      "sims"
+    ],
+    "url": "https://trends.google.com/trends/explore?date=2004-02-01%202012-01-31&geo=RU&q=GTA%203%2CMorrowind%2Csims"
+  },
+  {
+    "name": "Симс",
+    "query": "sims",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "start": "2004-02",
+    "end": "2012-01",
+    "months": 96,
+    "sha256": "9e1bc952a60b546a289f364c4e044c069718510da9c7b57165f322fbf7243ac8",
+    "file": "data/early-games-sources/9e1bc952a60b546a289f.csv",
+    "comparison_queries": [
+      "GTA 3",
+      "Morrowind",
+      "sims"
+    ],
+    "url": "https://trends.google.com/trends/explore?date=2004-02-01%202012-01-31&geo=RU&q=GTA%203%2CMorrowind%2Csims"
+  },
+  {
+    "name": "ГТА 3",
+    "query": "GTA 3",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "start": "2008-01",
+    "end": "2015-12",
+    "months": 96,
+    "sha256": "d02f39056e857723a1545c97fe76efdafe8e93ca27b6bf05f0aab19772c9f054",
+    "file": "data/early-games-sources/d02f39056e857723a154.csv",
+    "comparison_queries": [
+      "GTA 3",
+      "Morrowind",
+      "sims"
+    ],
+    "url": "https://trends.google.com/trends/explore?date=2008-01-01%202015-12-31&geo=RU&q=GTA%203%2CMorrowind%2Csims"
+  },
+  {
+    "name": "Морровинд",
+    "query": "Morrowind",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "start": "2008-01",
+    "end": "2015-12",
+    "months": 96,
+    "sha256": "d02f39056e857723a1545c97fe76efdafe8e93ca27b6bf05f0aab19772c9f054",
+    "file": "data/early-games-sources/d02f39056e857723a154.csv",
+    "comparison_queries": [
+      "GTA 3",
+      "Morrowind",
+      "sims"
+    ],
+    "url": "https://trends.google.com/trends/explore?date=2008-01-01%202015-12-31&geo=RU&q=GTA%203%2CMorrowind%2Csims"
+  },
+  {
+    "name": "Симс",
+    "query": "sims",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "start": "2008-01",
+    "end": "2015-12",
+    "months": 96,
+    "sha256": "d02f39056e857723a1545c97fe76efdafe8e93ca27b6bf05f0aab19772c9f054",
+    "file": "data/early-games-sources/d02f39056e857723a154.csv",
+    "comparison_queries": [
+      "GTA 3",
+      "Morrowind",
+      "sims"
+    ],
+    "url": "https://trends.google.com/trends/explore?date=2008-01-01%202015-12-31&geo=RU&q=GTA%203%2CMorrowind%2Csims"
+  },
+  {
+    "name": "ГТА 3",
+    "query": "GTA 3",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "start": "2008-02",
+    "end": "2016-01",
+    "months": 96,
+    "sha256": "4fa9ffb6534b59e64c8d01e6342154dd3583884516d4e0d21e9356523412a191",
+    "file": "data/early-games-sources/4fa9ffb6534b59e64c8d.csv",
+    "comparison_queries": [
+      "GTA 3",
+      "Morrowind",
+      "sims"
+    ],
+    "url": "https://trends.google.com/trends/explore?date=2008-02-01%202016-01-31&geo=RU&q=GTA%203%2CMorrowind%2Csims"
+  },
+  {
+    "name": "Морровинд",
+    "query": "Morrowind",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "start": "2008-02",
+    "end": "2016-01",
+    "months": 96,
+    "sha256": "4fa9ffb6534b59e64c8d01e6342154dd3583884516d4e0d21e9356523412a191",
+    "file": "data/early-games-sources/4fa9ffb6534b59e64c8d.csv",
+    "comparison_queries": [
+      "GTA 3",
+      "Morrowind",
+      "sims"
+    ],
+    "url": "https://trends.google.com/trends/explore?date=2008-02-01%202016-01-31&geo=RU&q=GTA%203%2CMorrowind%2Csims"
+  },
+  {
+    "name": "Симс",
+    "query": "sims",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "start": "2008-02",
+    "end": "2016-01",
+    "months": 96,
+    "sha256": "4fa9ffb6534b59e64c8d01e6342154dd3583884516d4e0d21e9356523412a191",
+    "file": "data/early-games-sources/4fa9ffb6534b59e64c8d.csv",
+    "comparison_queries": [
+      "GTA 3",
+      "Morrowind",
+      "sims"
+    ],
+    "url": "https://trends.google.com/trends/explore?date=2008-02-01%202016-01-31&geo=RU&q=GTA%203%2CMorrowind%2Csims"
+  },
+  {
+    "name": "ГТА 3",
+    "query": "GTA 3",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "start": "2014-01",
+    "end": "2019-12",
+    "months": 72,
+    "sha256": "005d1266fe50aa95a7c0a1f4f16ee6935376c10050a0b444be9b1373ee05b3fe",
+    "file": "data/early-games-sources/005d1266fe50aa95a7c0.csv",
+    "comparison_queries": [
+      "GTA 3",
+      "Morrowind",
+      "sims"
+    ],
+    "url": "https://trends.google.com/trends/explore?date=2014-01-01%202019-12-31&geo=RU&q=GTA%203%2CMorrowind%2Csims"
+  },
+  {
+    "name": "Морровинд",
+    "query": "Morrowind",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "start": "2014-01",
+    "end": "2019-12",
+    "months": 72,
+    "sha256": "005d1266fe50aa95a7c0a1f4f16ee6935376c10050a0b444be9b1373ee05b3fe",
+    "file": "data/early-games-sources/005d1266fe50aa95a7c0.csv",
+    "comparison_queries": [
+      "GTA 3",
+      "Morrowind",
+      "sims"
+    ],
+    "url": "https://trends.google.com/trends/explore?date=2014-01-01%202019-12-31&geo=RU&q=GTA%203%2CMorrowind%2Csims"
+  },
+  {
+    "name": "Симс",
+    "query": "sims",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "start": "2014-01",
+    "end": "2019-12",
+    "months": 72,
+    "sha256": "005d1266fe50aa95a7c0a1f4f16ee6935376c10050a0b444be9b1373ee05b3fe",
+    "file": "data/early-games-sources/005d1266fe50aa95a7c0.csv",
+    "comparison_queries": [
+      "GTA 3",
+      "Morrowind",
+      "sims"
+    ],
+    "url": "https://trends.google.com/trends/explore?date=2014-01-01%202019-12-31&geo=RU&q=GTA%203%2CMorrowind%2Csims"
+  },
+  {
+    "name": "ГТА 3",
+    "query": "GTA 3",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "start": "2014-02",
+    "end": "2020-01",
+    "months": 72,
+    "sha256": "6b7ddfc01fbe99a943946975594df524dfec160ab6bbabb04d5607b0dd51d381",
+    "file": "data/early-games-sources/6b7ddfc01fbe99a94394.csv",
+    "comparison_queries": [
+      "GTA 3",
+      "Morrowind",
+      "sims"
+    ],
+    "url": "https://trends.google.com/trends/explore?date=2014-02-01%202020-01-31&geo=RU&q=GTA%203%2CMorrowind%2Csims"
+  },
+  {
+    "name": "Морровинд",
+    "query": "Morrowind",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "start": "2014-02",
+    "end": "2020-01",
+    "months": 72,
+    "sha256": "6b7ddfc01fbe99a943946975594df524dfec160ab6bbabb04d5607b0dd51d381",
+    "file": "data/early-games-sources/6b7ddfc01fbe99a94394.csv",
+    "comparison_queries": [
+      "GTA 3",
+      "Morrowind",
+      "sims"
+    ],
+    "url": "https://trends.google.com/trends/explore?date=2014-02-01%202020-01-31&geo=RU&q=GTA%203%2CMorrowind%2Csims"
+  },
+  {
+    "name": "Симс",
+    "query": "sims",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "start": "2014-02",
+    "end": "2020-01",
+    "months": 72,
+    "sha256": "6b7ddfc01fbe99a943946975594df524dfec160ab6bbabb04d5607b0dd51d381",
+    "file": "data/early-games-sources/6b7ddfc01fbe99a94394.csv",
+    "comparison_queries": [
+      "GTA 3",
+      "Morrowind",
+      "sims"
+    ],
+    "url": "https://trends.google.com/trends/explore?date=2014-02-01%202020-01-31&geo=RU&q=GTA%203%2CMorrowind%2Csims"
+  },
+  {
+    "name": "Виндоус 98",
+    "query": "Windows 98",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "download": "multiTimeline (197).csv",
+    "start": "2014-01",
+    "end": "2019-12",
+    "months": 72,
+    "sha256": "8ce510b35e83c9bca0b0c7c7fc9f15e53fd78db7d4f6981bb807701408e5a503",
+    "file": "data/history-23-sources/8ce510b35e83c9bca0b0.csv",
+    "url": "https://trends.google.com/trends/explore?date=2014-01-01+2019-12-31&geo=RU&q=Windows+98"
+  },
+  {
+    "name": "Виндоус 98",
+    "query": "Windows 98",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "download": "multiTimeline (218).csv",
+    "start": "2014-02",
+    "end": "2020-01",
+    "months": 72,
+    "sha256": "f2402981cf5fb7e2d796ba4f5fb5a2b9d9d2365d752a7675c4a0e3daf976a376",
+    "file": "data/history-23-sources/f2402981cf5fb7e2d796.csv",
+    "url": "https://trends.google.com/trends/explore?date=2014-02-01+2020-01-31&geo=RU&q=Windows+98"
+  },
+  {
+    "name": "Виндоус 98",
+    "query": "Windows 98",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "download": "multiTimeline (241).csv",
+    "start": "2004-01",
+    "end": "2011-12",
+    "months": 96,
+    "sha256": "eec2585337f8ebb115650e06e82049cd3484735751d7012bb78c2e90995eb909",
+    "file": "data/history-23-sources/eec2585337f8ebb11565.csv",
+    "url": "https://trends.google.com/trends/explore?date=2004-01-01+2011-12-31&geo=RU&q=Windows+98"
+  },
+  {
+    "name": "Виндоус 98",
+    "query": "Windows 98",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "download": "multiTimeline (251).csv",
+    "start": "2004-02",
+    "end": "2012-01",
+    "months": 96,
+    "sha256": "9e4c549af3cc81ec5e1c6c5e731d3e8f6793f3b0eee7ce2bf814decdbf3d7495",
+    "file": "data/history-23-sources/9e4c549af3cc81ec5e1c.csv",
+    "url": "https://trends.google.com/trends/explore?date=2004-02-01+2012-01-31&geo=RU&q=Windows+98"
+  },
+  {
+    "name": "Виндоус 98",
+    "query": "Windows 98",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "download": "multiTimeline (261).csv",
+    "start": "2008-01",
+    "end": "2015-12",
+    "months": 96,
+    "sha256": "73cbcbf9e7de366989b5a9d318dc4c19cbd35a439dbfe703b2356d7a488bd460",
+    "file": "data/history-23-sources/73cbcbf9e7de366989b5.csv",
+    "url": "https://trends.google.com/trends/explore?date=2008-01-01+2015-12-31&geo=RU&q=Windows+98"
+  },
+  {
+    "name": "Виндоус 98",
+    "query": "Windows 98",
+    "region": "RU",
+    "category": 0,
+    "search": "web",
+    "collected": "2026-11-12",
+    "download": "multiTimeline (276).csv",
+    "start": "2008-02",
+    "end": "2016-01",
+    "months": 96,
+    "sha256": "7c4187601805639ee72529348ed0e4f846d2c0f3c339a0df0ebdc8aa3079d484",
+    "file": "data/history-23-sources/7c4187601805639ee725.csv",
+    "url": "https://trends.google.com/trends/explore?date=2008-02-01+2016-01-31&geo=RU&q=Windows+98"
+  }
+]

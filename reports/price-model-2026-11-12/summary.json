@@ -1,0 +1,22 @@
+{
+  "assets": 180,
+  "prices": 62640,
+  "tradable_prices": 32568,
+  "changed_points": 15253,
+  "old_flats": 45,
+  "remaining_flats": 0,
+  "old_long_rises": 53,
+  "new_long_rises": 16,
+  "preserved_wordstat": 17714,
+  "unchanged_source_files": 403,
+  "new_large_cliffs": [],
+  "spikes_checked": 78,
+  "censored_2018_anchors": 23,
+  "games": 200,
+  "trades": 118588,
+  "monthly_advances": 40800,
+  "rejected_trades": 0,
+  "final_min": 171953.08933,
+  "final_max": 347638697466.10675,
+  "previous_final_max": 433683016020.7898
+}

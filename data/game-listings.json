@@ -240,11 +240,6 @@
     "precision": "month"
   },
   {
-    "name": "Свиной грипп",
-    "listed": "2009-04",
-    "precision": "month"
-  },
-  {
     "name": "Лига легенд",
     "listed": "2008-10",
     "precision": "month"
@@ -263,11 +258,6 @@
     "name": "Трололо",
     "listed": "2010-02",
     "precision": "event-month"
-  },
-  {
-    "name": "Президент.рф",
-    "listed": "2009-11",
-    "precision": "month"
   },
   {
     "name": "Фейсбук",

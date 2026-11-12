@@ -4,8 +4,8 @@ import base64, io, json, re
 from pathlib import Path
 from fontTools.ttLib import TTFont
 root=Path(__file__).resolve().parents[1]
-template=(root/'scripts/game-template.html').read_text()
-font=TTFont(io.BytesIO(base64.b64decode(re.search(r'base64,([^)]*)',template).group(1))))
+css=(root/'scripts/game.css').read_text()
+font=TTFont(io.BytesIO(base64.b64decode(re.search(r'base64,([^)]*)',css).group(1))))
 font.flavor=None
 out=root/'hosting/share-assets';out.mkdir(exist_ok=True)
 font.save(out/'yandex-sans.ttf')

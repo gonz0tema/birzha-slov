@@ -1,0 +1,1602 @@
+[
+  {
+    "year": 1998,
+    "seed": 1,
+    "strategy": "hold_market",
+    "before": 1336624.42868,
+    "after": 1334788.6510299998,
+    "relative": -0.001373443138259156
+  },
+  {
+    "year": 1998,
+    "seed": 42,
+    "strategy": "hold_market",
+    "before": 1336624.42868,
+    "after": 1334788.6510299998,
+    "relative": -0.001373443138259156
+  },
+  {
+    "year": 1998,
+    "seed": 1998,
+    "strategy": "hold_market",
+    "before": 1336624.42868,
+    "after": 1334788.6510299998,
+    "relative": -0.001373443138259156
+  },
+  {
+    "year": 1998,
+    "seed": 2026,
+    "strategy": "hold_market",
+    "before": 1336624.42868,
+    "after": 1334788.6510299998,
+    "relative": -0.001373443138259156
+  },
+  {
+    "year": 1998,
+    "seed": 999998,
+    "strategy": "hold_market",
+    "before": 1336624.42868,
+    "after": 1334788.6510299998,
+    "relative": -0.001373443138259156
+  },
+  {
+    "year": 1999,
+    "seed": 1,
+    "strategy": "hold_market",
+    "before": 1870669.5622699999,
+    "after": 1868870.9390999998,
+    "relative": -0.000961486307510917
+  },
+  {
+    "year": 1999,
+    "seed": 42,
+    "strategy": "hold_market",
+    "before": 1870669.5622699999,
+    "after": 1868870.9390999998,
+    "relative": -0.000961486307510917
+  },
+  {
+    "year": 1999,
+    "seed": 1998,
+    "strategy": "hold_market",
+    "before": 1870669.5622699999,
+    "after": 1868870.9390999998,
+    "relative": -0.000961486307510917
+  },
+  {
+    "year": 1999,
+    "seed": 2026,
+    "strategy": "hold_market",
+    "before": 1870669.5622699999,
+    "after": 1868870.9390999998,
+    "relative": -0.000961486307510917
+  },
+  {
+    "year": 1999,
+    "seed": 999998,
+    "strategy": "hold_market",
+    "before": 1870669.5622699999,
+    "after": 1868870.9390999998,
+    "relative": -0.000961486307510917
+  },
+  {
+    "year": 2001,
+    "seed": 1,
+    "strategy": "hold_market",
+    "before": 1887138.87914,
+    "after": 1868888.74978,
+    "relative": -0.009670792945730144
+  },
+  {
+    "year": 2001,
+    "seed": 42,
+    "strategy": "hold_market",
+    "before": 1886011.0615000003,
+    "after": 1867760.9321400002,
+    "relative": -0.009676575992871084
+  },
+  {
+    "year": 2001,
+    "seed": 1998,
+    "strategy": "hold_market",
+    "before": 1886011.0615000003,
+    "after": 1867760.9321400002,
+    "relative": -0.009676575992871084
+  },
+  {
+    "year": 2001,
+    "seed": 2026,
+    "strategy": "hold_market",
+    "before": 1887208.9726800001,
+    "after": 1868958.84332,
+    "relative": -0.0096704337591631
+  },
+  {
+    "year": 2001,
+    "seed": 999998,
+    "strategy": "hold_market",
+    "before": 1887138.87914,
+    "after": 1868888.74978,
+    "relative": -0.009670792945730144
+  },
+  {
+    "year": 2004,
+    "seed": 1,
+    "strategy": "hold_market",
+    "before": 3611814.2623300003,
+    "after": 3598651.071440001,
+    "relative": -0.003644481674289546
+  },
+  {
+    "year": 2004,
+    "seed": 42,
+    "strategy": "hold_market",
+    "before": 3611814.2623300003,
+    "after": 3598651.071440001,
+    "relative": -0.003644481674289546
+  },
+  {
+    "year": 2004,
+    "seed": 1998,
+    "strategy": "hold_market",
+    "before": 3611814.2623300003,
+    "after": 3598651.071440001,
+    "relative": -0.003644481674289546
+  },
+  {
+    "year": 2004,
+    "seed": 2026,
+    "strategy": "hold_market",
+    "before": 3611814.2623300003,
+    "after": 3598651.071440001,
+    "relative": -0.003644481674289546
+  },
+  {
+    "year": 2004,
+    "seed": 999998,
+    "strategy": "hold_market",
+    "before": 3611814.2623300003,
+    "after": 3598651.071440001,
+    "relative": -0.003644481674289546
+  },
+  {
+    "year": 2011,
+    "seed": 1,
+    "strategy": "hold_market",
+    "before": 808226.3330600001,
+    "after": 806897.0435700001,
+    "relative": -0.0016446995546002263
+  },
+  {
+    "year": 2011,
+    "seed": 42,
+    "strategy": "hold_market",
+    "before": 808310.7703600001,
+    "after": 806981.4808700001,
+    "relative": -0.0016445277469308017
+  },
+  {
+    "year": 2011,
+    "seed": 1998,
+    "strategy": "hold_market",
+    "before": 808229.3072200001,
+    "after": 806900.0177300001,
+    "relative": -0.0016446935023579634
+  },
+  {
+    "year": 2011,
+    "seed": 2026,
+    "strategy": "hold_market",
+    "before": 808278.39242,
+    "after": 806949.10293,
+    "relative": -0.001644593623268964
+  },
+  {
+    "year": 2011,
+    "seed": 999998,
+    "strategy": "hold_market",
+    "before": 808372.868,
+    "after": 807043.57851,
+    "relative": -0.0016444014174904487
+  },
+  {
+    "year": 2018,
+    "seed": 1,
+    "strategy": "hold_market",
+    "before": 3034494.4830400003,
+    "after": 3041565.68896,
+    "relative": 0.0023302747655404854
+  },
+  {
+    "year": 2018,
+    "seed": 42,
+    "strategy": "hold_market",
+    "before": 3034650.1041400004,
+    "after": 3041743.9417000003,
+    "relative": 0.0023376130086043556
+  },
+  {
+    "year": 2018,
+    "seed": 1998,
+    "strategy": "hold_market",
+    "before": 3034565.78951,
+    "after": 3041636.95363,
+    "relative": 0.0023302062339343177
+  },
+  {
+    "year": 2018,
+    "seed": 2026,
+    "strategy": "hold_market",
+    "before": 3034745.7575,
+    "after": 3041835.71916,
+    "relative": 0.00233626215391447
+  },
+  {
+    "year": 2018,
+    "seed": 999998,
+    "strategy": "hold_market",
+    "before": 3034583.8308900003,
+    "after": 3041655.03681,
+    "relative": 0.002330206154800951
+  },
+  {
+    "year": 2023,
+    "seed": 1,
+    "strategy": "hold_market",
+    "before": 32369821.279830005,
+    "after": 27861754.49381,
+    "relative": -0.13926758343979584
+  },
+  {
+    "year": 2023,
+    "seed": 42,
+    "strategy": "hold_market",
+    "before": 33602506.7393,
+    "after": 28920368.409530003,
+    "relative": -0.1393389596227348
+  },
+  {
+    "year": 2023,
+    "seed": 1998,
+    "strategy": "hold_market",
+    "before": 33602489.53416,
+    "after": 28920352.439250004,
+    "relative": -0.13933899421797835
+  },
+  {
+    "year": 2023,
+    "seed": 2026,
+    "strategy": "hold_market",
+    "before": 33599645.4978,
+    "after": 28918002.953100003,
+    "relative": -0.13933606963223866
+  },
+  {
+    "year": 2023,
+    "seed": 999998,
+    "strategy": "hold_market",
+    "before": 33599575.91549,
+    "after": 28917932.135930005,
+    "relative": -0.13933639493948713
+  },
+  {
+    "year": 2026,
+    "seed": 1,
+    "strategy": "hold_market",
+    "before": 175244.06582,
+    "after": 174858.14471000002,
+    "relative": -0.00220219217235218
+  },
+  {
+    "year": 2026,
+    "seed": 42,
+    "strategy": "hold_market",
+    "before": 175845.48922000002,
+    "after": 175490.15677000003,
+    "relative": -0.0020207083592314046
+  },
+  {
+    "year": 2026,
+    "seed": 1998,
+    "strategy": "hold_market",
+    "before": 175729.96308000002,
+    "after": 175377.41010000004,
+    "relative": -0.002006220076649523
+  },
+  {
+    "year": 2026,
+    "seed": 2026,
+    "strategy": "hold_market",
+    "before": 172382.71207,
+    "after": 172046.64781000002,
+    "relative": -0.0019495241487065273
+  },
+  {
+    "year": 2026,
+    "seed": 999998,
+    "strategy": "hold_market",
+    "before": 176974.38859999998,
+    "after": 176638.32434,
+    "relative": -0.0018989429072675534
+  },
+  {
+    "year": 1998,
+    "seed": 1,
+    "strategy": "new_batch",
+    "before": 16552810239.655798,
+    "after": 16561035100.24623,
+    "relative": 0.0004968860556817667
+  },
+  {
+    "year": 1998,
+    "seed": 42,
+    "strategy": "new_batch",
+    "before": 16558302573.54535,
+    "after": 16566527124.25366,
+    "relative": 0.0004967025256230606
+  },
+  {
+    "year": 1998,
+    "seed": 1998,
+    "strategy": "new_batch",
+    "before": 16263593373.456228,
+    "after": 16271834657.73067,
+    "relative": 0.0005067320662290875
+  },
+  {
+    "year": 1998,
+    "seed": 2026,
+    "strategy": "new_batch",
+    "before": 16561818312.88323,
+    "after": 16570190050.63167,
+    "relative": 0.0005054842161822393
+  },
+  {
+    "year": 1998,
+    "seed": 999998,
+    "strategy": "new_batch",
+    "before": 16286281063.81327,
+    "after": 16294505713.16693,
+    "relative": 0.0005050047534751467
+  },
+  {
+    "year": 1999,
+    "seed": 1,
+    "strategy": "new_batch",
+    "before": 16279642757.608019,
+    "after": 16287631986.12557,
+    "relative": 0.0004907496212605
+  },
+  {
+    "year": 1999,
+    "seed": 42,
+    "strategy": "new_batch",
+    "before": 16249720700.2983,
+    "after": 16257709618.933727,
+    "relative": 0.0004916342122287531
+  },
+  {
+    "year": 1999,
+    "seed": 1998,
+    "strategy": "new_batch",
+    "before": 16193977554.26263,
+    "after": 16202202534.19929,
+    "relative": 0.0005079036270798643
+  },
+  {
+    "year": 1999,
+    "seed": 2026,
+    "strategy": "new_batch",
+    "before": 16492333277.74663,
+    "after": 16500557927.100288,
+    "relative": 0.0004986953158869767
+  },
+  {
+    "year": 1999,
+    "seed": 999998,
+    "strategy": "new_batch",
+    "before": 16121451435.42358,
+    "after": 16129424027.439129,
+    "relative": 0.0004945331409820231
+  },
+  {
+    "year": 2001,
+    "seed": 1,
+    "strategy": "new_batch",
+    "before": 16174818231.13499,
+    "after": 16182791152.15232,
+    "relative": 0.0004929218309224215
+  },
+  {
+    "year": 2001,
+    "seed": 42,
+    "strategy": "new_batch",
+    "before": 16150315938.634401,
+    "after": 16158305167.151953,
+    "relative": 0.0004946793949980322
+  },
+  {
+    "year": 2001,
+    "seed": 1998,
+    "strategy": "new_batch",
+    "before": 16028440023.697432,
+    "after": 16036412934.47551,
+    "relative": 0.0004974227539480403
+  },
+  {
+    "year": 2001,
+    "seed": 2026,
+    "strategy": "new_batch",
+    "before": 16326797901.70516,
+    "after": 16334787128.641489,
+    "relative": 0.0004893321387591243
+  },
+  {
+    "year": 2001,
+    "seed": 999998,
+    "strategy": "new_batch",
+    "before": 15992230788.47778,
+    "after": 16000220015.41411,
+    "relative": 0.0004995692622249415
+  },
+  {
+    "year": 2004,
+    "seed": 1,
+    "strategy": "new_batch",
+    "before": 16539703487.159859,
+    "after": 16548091433.76317,
+    "relative": 0.0005071400832441508
+  },
+  {
+    "year": 2004,
+    "seed": 42,
+    "strategy": "new_batch",
+    "before": 16546061657.368587,
+    "after": 16554286208.076899,
+    "relative": 0.0004970699903470432
+  },
+  {
+    "year": 2004,
+    "seed": 1998,
+    "strategy": "new_batch",
+    "before": 16247434749.872389,
+    "after": 16255659728.22783,
+    "relative": 0.0005062324288149789
+  },
+  {
+    "year": 2004,
+    "seed": 2026,
+    "strategy": "new_batch",
+    "before": 16545806779.27539,
+    "after": 16554031427.04783,
+    "relative": 0.0004970835137965146
+  },
+  {
+    "year": 2004,
+    "seed": 999998,
+    "strategy": "new_batch",
+    "before": 16271327572.55791,
+    "after": 16279699853.707338,
+    "relative": 0.0005145419826435571
+  },
+  {
+    "year": 2011,
+    "seed": 1,
+    "strategy": "new_batch",
+    "before": 11443917268.83698,
+    "after": 11531324851.62372,
+    "relative": 0.007637907609203021
+  },
+  {
+    "year": 2011,
+    "seed": 42,
+    "strategy": "new_batch",
+    "before": 11454063939.470821,
+    "after": 11541488357.16626,
+    "relative": 0.007632611286040758
+  },
+  {
+    "year": 2011,
+    "seed": 1998,
+    "strategy": "new_batch",
+    "before": 11447036873.555422,
+    "after": 11531498043.10159,
+    "relative": 0.007378430809573677
+  },
+  {
+    "year": 2011,
+    "seed": 2026,
+    "strategy": "new_batch",
+    "before": 11451650150.767801,
+    "after": 11539118118.64748,
+    "relative": 0.007638023055901222
+  },
+  {
+    "year": 2011,
+    "seed": 999998,
+    "strategy": "new_batch",
+    "before": 11452178183.15595,
+    "after": 11540482710.96801,
+    "relative": 0.007710718991601029
+  },
+  {
+    "year": 2018,
+    "seed": 1,
+    "strategy": "new_batch",
+    "before": 2600484377.67637,
+    "after": 2600484377.67637,
+    "relative": 0.0
+  },
+  {
+    "year": 2018,
+    "seed": 42,
+    "strategy": "new_batch",
+    "before": 2601175878.88102,
+    "after": 2601175878.88102,
+    "relative": 0.0
+  },
+  {
+    "year": 2018,
+    "seed": 1998,
+    "strategy": "new_batch",
+    "before": 2599333505.09974,
+    "after": 2599333505.09974,
+    "relative": 0.0
+  },
+  {
+    "year": 2018,
+    "seed": 2026,
+    "strategy": "new_batch",
+    "before": 2598844010.81208,
+    "after": 2598844010.81208,
+    "relative": 0.0
+  },
+  {
+    "year": 2018,
+    "seed": 999998,
+    "strategy": "new_batch",
+    "before": 2601075801.46349,
+    "after": 2601075801.46349,
+    "relative": 0.0
+  },
+  {
+    "year": 2023,
+    "seed": 1,
+    "strategy": "new_batch",
+    "before": 1624801727.55824,
+    "after": 1624801727.55824,
+    "relative": 0.0
+  },
+  {
+    "year": 2023,
+    "seed": 42,
+    "strategy": "new_batch",
+    "before": 1624801714.00274,
+    "after": 1624801714.00274,
+    "relative": 0.0
+  },
+  {
+    "year": 2023,
+    "seed": 1998,
+    "strategy": "new_batch",
+    "before": 1624801715.20306,
+    "after": 1624801715.20306,
+    "relative": 0.0
+  },
+  {
+    "year": 2023,
+    "seed": 2026,
+    "strategy": "new_batch",
+    "before": 1624801718.02054,
+    "after": 1624801718.02054,
+    "relative": 0.0
+  },
+  {
+    "year": 2023,
+    "seed": 999998,
+    "strategy": "new_batch",
+    "before": 1624801701.55965,
+    "after": 1624801701.55965,
+    "relative": 0.0
+  },
+  {
+    "year": 2026,
+    "seed": 1,
+    "strategy": "new_batch",
+    "before": 736308.50327,
+    "after": 736308.50327,
+    "relative": 0.0
+  },
+  {
+    "year": 2026,
+    "seed": 42,
+    "strategy": "new_batch",
+    "before": 737460.12834,
+    "after": 737460.12834,
+    "relative": 0.0
+  },
+  {
+    "year": 2026,
+    "seed": 1998,
+    "strategy": "new_batch",
+    "before": 737563.9893100001,
+    "after": 737563.9893100001,
+    "relative": 0.0
+  },
+  {
+    "year": 2026,
+    "seed": 2026,
+    "strategy": "new_batch",
+    "before": 736957.0209400001,
+    "after": 736957.0209400001,
+    "relative": 0.0
+  },
+  {
+    "year": 2026,
+    "seed": 999998,
+    "strategy": "new_batch",
+    "before": 737299.83788,
+    "after": 737299.83788,
+    "relative": 0.0
+  },
+  {
+    "year": 1998,
+    "seed": 1,
+    "strategy": "new_window",
+    "before": 49430212613.23485,
+    "after": 49430056678.557304,
+    "relative": -3.1546430674378456e-06
+  },
+  {
+    "year": 1998,
+    "seed": 42,
+    "strategy": "new_window",
+    "before": 49170890403.92255,
+    "after": 49170857816.85283,
+    "relative": -6.627309258044889e-07
+  },
+  {
+    "year": 1998,
+    "seed": 1998,
+    "strategy": "new_window",
+    "before": 49440036818.054016,
+    "after": 49440025408.15509,
+    "relative": -2.3078257338493557e-07
+  },
+  {
+    "year": 1998,
+    "seed": 2026,
+    "strategy": "new_window",
+    "before": 49188880924.03522,
+    "after": 49188718698.81867,
+    "relative": -3.298005839869056e-06
+  },
+  {
+    "year": 1998,
+    "seed": 999998,
+    "strategy": "new_window",
+    "before": 49233219261.687775,
+    "after": 49233167274.84664,
+    "relative": -1.0559301608648042e-06
+  },
+  {
+    "year": 1999,
+    "seed": 1,
+    "strategy": "new_window",
+    "before": 48839707332.81485,
+    "after": 48839682075.929855,
+    "relative": -5.171383362645443e-07
+  },
+  {
+    "year": 1999,
+    "seed": 42,
+    "strategy": "new_window",
+    "before": 48634186311.76427,
+    "after": 48634137675.50055,
+    "relative": -1.0000427149714497e-06
+  },
+  {
+    "year": 1999,
+    "seed": 1998,
+    "strategy": "new_window",
+    "before": 48864996710.68118,
+    "after": 48864852971.61438,
+    "relative": -2.9415548240541156e-06
+  },
+  {
+    "year": 1999,
+    "seed": 2026,
+    "strategy": "new_window",
+    "before": 48608992674.71057,
+    "after": 48608960830.54636,
+    "relative": -6.551084986705646e-07
+  },
+  {
+    "year": 1999,
+    "seed": 999998,
+    "strategy": "new_window",
+    "before": 48659976879.50107,
+    "after": 48659956258.758675,
+    "relative": -4.2377213704813954e-07
+  },
+  {
+    "year": 2001,
+    "seed": 1,
+    "strategy": "new_window",
+    "before": 48188164992.30476,
+    "after": 48188091436.76454,
+    "relative": -1.5264233497180868e-06
+  },
+  {
+    "year": 2001,
+    "seed": 42,
+    "strategy": "new_window",
+    "before": 47940871316.76521,
+    "after": 47940841297.612885,
+    "relative": -6.261703532350893e-07
+  },
+  {
+    "year": 2001,
+    "seed": 1998,
+    "strategy": "new_window",
+    "before": 48189681626.54632,
+    "after": 48189652471.948044,
+    "relative": -6.049966982946131e-07
+  },
+  {
+    "year": 2001,
+    "seed": 2026,
+    "strategy": "new_window",
+    "before": 47944653824.23569,
+    "after": 47944609417.61096,
+    "relative": -9.262059725845262e-07
+  },
+  {
+    "year": 2001,
+    "seed": 999998,
+    "strategy": "new_window",
+    "before": 47999385589.38674,
+    "after": 47999352185.007576,
+    "relative": -6.959334740708201e-07
+  },
+  {
+    "year": 2004,
+    "seed": 1,
+    "strategy": "new_window",
+    "before": 48495346920.94838,
+    "after": 48495314599.358025,
+    "relative": -6.664884861784515e-07
+  },
+  {
+    "year": 2004,
+    "seed": 42,
+    "strategy": "new_window",
+    "before": 48305197783.86667,
+    "after": 48305140317.34171,
+    "relative": -1.1896551010970313e-06
+  },
+  {
+    "year": 2004,
+    "seed": 1998,
+    "strategy": "new_window",
+    "before": 48496042144.988846,
+    "after": 48496002280.39729,
+    "relative": -8.220174222417498e-07
+  },
+  {
+    "year": 2004,
+    "seed": 2026,
+    "strategy": "new_window",
+    "before": 48251787025.32772,
+    "after": 48251764999.16411,
+    "relative": -4.564838935738891e-07
+  },
+  {
+    "year": 2004,
+    "seed": 999998,
+    "strategy": "new_window",
+    "before": 48303825902.95834,
+    "after": 48303798554.83414,
+    "relative": -5.661689047586904e-07
+  },
+  {
+    "year": 2011,
+    "seed": 1,
+    "strategy": "new_window",
+    "before": 29514758396.51922,
+    "after": 29570777975.21985,
+    "relative": 0.0018980192196740298
+  },
+  {
+    "year": 2011,
+    "seed": 42,
+    "strategy": "new_window",
+    "before": 29360580680.660732,
+    "after": 29414097422.425125,
+    "relative": 0.001822741257963001
+  },
+  {
+    "year": 2011,
+    "seed": 1998,
+    "strategy": "new_window",
+    "before": 29576356223.48548,
+    "after": 29628170778.443203,
+    "relative": 0.0017518910905116591
+  },
+  {
+    "year": 2011,
+    "seed": 2026,
+    "strategy": "new_window",
+    "before": 29258800912.79572,
+    "after": 29312120605.029144,
+    "relative": 0.0018223471423979287
+  },
+  {
+    "year": 2011,
+    "seed": 999998,
+    "strategy": "new_window",
+    "before": 29495218834.980545,
+    "after": 29545249772.842724,
+    "relative": 0.0016962389105195097
+  },
+  {
+    "year": 2018,
+    "seed": 1,
+    "strategy": "new_window",
+    "before": 3260820071.5690107,
+    "after": 3260820071.5690107,
+    "relative": 0.0
+  },
+  {
+    "year": 2018,
+    "seed": 42,
+    "strategy": "new_window",
+    "before": 3289730366.7304397,
+    "after": 3289730366.7304397,
+    "relative": 0.0
+  },
+  {
+    "year": 2018,
+    "seed": 1998,
+    "strategy": "new_window",
+    "before": 3287020792.9508104,
+    "after": 3287020792.9508104,
+    "relative": 0.0
+  },
+  {
+    "year": 2018,
+    "seed": 2026,
+    "strategy": "new_window",
+    "before": 3215122381.2323,
+    "after": 3215122381.2323,
+    "relative": 0.0
+  },
+  {
+    "year": 2018,
+    "seed": 999998,
+    "strategy": "new_window",
+    "before": 3300014657.225049,
+    "after": 3300014657.225049,
+    "relative": 0.0
+  },
+  {
+    "year": 2023,
+    "seed": 1,
+    "strategy": "new_window",
+    "before": 1880917799.1967897,
+    "after": 1880917799.1967897,
+    "relative": 0.0
+  },
+  {
+    "year": 2023,
+    "seed": 42,
+    "strategy": "new_window",
+    "before": 1880917799.1967897,
+    "after": 1880917799.1967897,
+    "relative": 0.0
+  },
+  {
+    "year": 2023,
+    "seed": 1998,
+    "strategy": "new_window",
+    "before": 1881168749.1967897,
+    "after": 1881168749.1967897,
+    "relative": 0.0
+  },
+  {
+    "year": 2023,
+    "seed": 2026,
+    "strategy": "new_window",
+    "before": 1861773190.2402499,
+    "after": 1861773190.2402499,
+    "relative": 0.0
+  },
+  {
+    "year": 2023,
+    "seed": 999998,
+    "strategy": "new_window",
+    "before": 1889299609.1967897,
+    "after": 1889299609.1967897,
+    "relative": 0.0
+  },
+  {
+    "year": 2026,
+    "seed": 1,
+    "strategy": "new_window",
+    "before": 15751707.713869995,
+    "after": 15751707.713869995,
+    "relative": 0.0
+  },
+  {
+    "year": 2026,
+    "seed": 42,
+    "strategy": "new_window",
+    "before": 15751707.713869995,
+    "after": 15751707.713869995,
+    "relative": 0.0
+  },
+  {
+    "year": 2026,
+    "seed": 1998,
+    "strategy": "new_window",
+    "before": 15995702.99651,
+    "after": 15995702.99651,
+    "relative": 0.0
+  },
+  {
+    "year": 2026,
+    "seed": 2026,
+    "strategy": "new_window",
+    "before": 15801761.217969997,
+    "after": 15801761.217969997,
+    "relative": 0.0
+  },
+  {
+    "year": 2026,
+    "seed": 999998,
+    "strategy": "new_window",
+    "before": 16217892.476630002,
+    "after": 16217892.476630002,
+    "relative": 0.0
+  },
+  {
+    "year": 1998,
+    "seed": 1,
+    "strategy": "season_september",
+    "before": 1972091728.06158,
+    "after": 1972091728.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 1998,
+    "seed": 42,
+    "strategy": "season_september",
+    "before": 1972091728.06158,
+    "after": 1972091728.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 1998,
+    "seed": 1998,
+    "strategy": "season_september",
+    "before": 1972091728.06158,
+    "after": 1972091728.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 1998,
+    "seed": 2026,
+    "strategy": "season_september",
+    "before": 1982486228.06158,
+    "after": 1982486228.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 1998,
+    "seed": 999998,
+    "strategy": "season_september",
+    "before": 1972091728.06158,
+    "after": 1972091728.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 1999,
+    "seed": 1,
+    "strategy": "season_september",
+    "before": 1972091728.06158,
+    "after": 1972091728.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 1999,
+    "seed": 42,
+    "strategy": "season_september",
+    "before": 1972091728.06158,
+    "after": 1972091728.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 1999,
+    "seed": 1998,
+    "strategy": "season_september",
+    "before": 1972091728.06158,
+    "after": 1972091728.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 1999,
+    "seed": 2026,
+    "strategy": "season_september",
+    "before": 1982486228.06158,
+    "after": 1982486228.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 1999,
+    "seed": 999998,
+    "strategy": "season_september",
+    "before": 1972091728.06158,
+    "after": 1972091728.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 2001,
+    "seed": 1,
+    "strategy": "season_september",
+    "before": 1972091728.06158,
+    "after": 1972091728.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 2001,
+    "seed": 42,
+    "strategy": "season_september",
+    "before": 1972091728.06158,
+    "after": 1972091728.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 2001,
+    "seed": 1998,
+    "strategy": "season_september",
+    "before": 1972091728.06158,
+    "after": 1972091728.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 2001,
+    "seed": 2026,
+    "strategy": "season_september",
+    "before": 1982486228.06158,
+    "after": 1982486228.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 2001,
+    "seed": 999998,
+    "strategy": "season_september",
+    "before": 1972091728.06158,
+    "after": 1972091728.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 2004,
+    "seed": 1,
+    "strategy": "season_september",
+    "before": 1972091728.06158,
+    "after": 1972091728.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 2004,
+    "seed": 42,
+    "strategy": "season_september",
+    "before": 1972091728.06158,
+    "after": 1972091728.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 2004,
+    "seed": 1998,
+    "strategy": "season_september",
+    "before": 1972091728.06158,
+    "after": 1972091728.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 2004,
+    "seed": 2026,
+    "strategy": "season_september",
+    "before": 1982486228.06158,
+    "after": 1982486228.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 2004,
+    "seed": 999998,
+    "strategy": "season_september",
+    "before": 1972091728.06158,
+    "after": 1972091728.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 2011,
+    "seed": 1,
+    "strategy": "season_september",
+    "before": 1972091728.06158,
+    "after": 1972091728.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 2011,
+    "seed": 42,
+    "strategy": "season_september",
+    "before": 1972091728.06158,
+    "after": 1972091728.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 2011,
+    "seed": 1998,
+    "strategy": "season_september",
+    "before": 1972091728.06158,
+    "after": 1972091728.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 2011,
+    "seed": 2026,
+    "strategy": "season_september",
+    "before": 1982486228.06158,
+    "after": 1982486228.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 2011,
+    "seed": 999998,
+    "strategy": "season_september",
+    "before": 1972091728.06158,
+    "after": 1972091728.06158,
+    "relative": 0.0
+  },
+  {
+    "year": 2018,
+    "seed": 1,
+    "strategy": "season_september",
+    "before": 1367253399.24,
+    "after": 1367253399.24,
+    "relative": 0.0
+  },
+  {
+    "year": 2018,
+    "seed": 42,
+    "strategy": "season_september",
+    "before": 1367253399.24,
+    "after": 1367253399.24,
+    "relative": 0.0
+  },
+  {
+    "year": 2018,
+    "seed": 1998,
+    "strategy": "season_september",
+    "before": 1367253399.24,
+    "after": 1367253399.24,
+    "relative": 0.0
+  },
+  {
+    "year": 2018,
+    "seed": 2026,
+    "strategy": "season_september",
+    "before": 1367253399.24,
+    "after": 1367253399.24,
+    "relative": 0.0
+  },
+  {
+    "year": 2018,
+    "seed": 999998,
+    "strategy": "season_september",
+    "before": 1367253399.24,
+    "after": 1367253399.24,
+    "relative": 0.0
+  },
+  {
+    "year": 2023,
+    "seed": 1,
+    "strategy": "season_september",
+    "before": 194130478.053,
+    "after": 194130478.053,
+    "relative": 0.0
+  },
+  {
+    "year": 2023,
+    "seed": 42,
+    "strategy": "season_september",
+    "before": 194130478.053,
+    "after": 194130478.053,
+    "relative": 0.0
+  },
+  {
+    "year": 2023,
+    "seed": 1998,
+    "strategy": "season_september",
+    "before": 194130478.053,
+    "after": 194130478.053,
+    "relative": 0.0
+  },
+  {
+    "year": 2023,
+    "seed": 2026,
+    "strategy": "season_september",
+    "before": 194130478.053,
+    "after": 194130478.053,
+    "relative": 0.0
+  },
+  {
+    "year": 2023,
+    "seed": 999998,
+    "strategy": "season_september",
+    "before": 194130478.053,
+    "after": 194130478.053,
+    "relative": 0.0
+  },
+  {
+    "year": 2026,
+    "seed": 1,
+    "strategy": "season_september",
+    "before": 688950.5930000001,
+    "after": 688950.5930000001,
+    "relative": 0.0
+  },
+  {
+    "year": 2026,
+    "seed": 42,
+    "strategy": "season_september",
+    "before": 688950.5930000001,
+    "after": 688950.5930000001,
+    "relative": 0.0
+  },
+  {
+    "year": 2026,
+    "seed": 1998,
+    "strategy": "season_september",
+    "before": 688950.5930000001,
+    "after": 688950.5930000001,
+    "relative": 0.0
+  },
+  {
+    "year": 2026,
+    "seed": 2026,
+    "strategy": "season_september",
+    "before": 688950.5930000001,
+    "after": 688950.5930000001,
+    "relative": 0.0
+  },
+  {
+    "year": 2026,
+    "seed": 999998,
+    "strategy": "season_september",
+    "before": 688950.5930000001,
+    "after": 688950.5930000001,
+    "relative": 0.0
+  },
+  {
+    "year": 1998,
+    "seed": 1,
+    "strategy": "season_calendar",
+    "before": 347638697466.10675,
+    "after": 347638697466.10675,
+    "relative": 0.0
+  },
+  {
+    "year": 1998,
+    "seed": 42,
+    "strategy": "season_calendar",
+    "before": 347638697466.10675,
+    "after": 347638697466.10675,
+    "relative": 0.0
+  },
+  {
+    "year": 1998,
+    "seed": 1998,
+    "strategy": "season_calendar",
+    "before": 347638697466.10675,
+    "after": 347638697466.10675,
+    "relative": 0.0
+  },
+  {
+    "year": 1998,
+    "seed": 2026,
+    "strategy": "season_calendar",
+    "before": 346799504486.10675,
+    "after": 346799504486.10675,
+    "relative": 0.0
+  },
+  {
+    "year": 1998,
+    "seed": 999998,
+    "strategy": "season_calendar",
+    "before": 347638697466.10675,
+    "after": 347638697466.10675,
+    "relative": 0.0
+  },
+  {
+    "year": 1999,
+    "seed": 1,
+    "strategy": "season_calendar",
+    "before": 343358024229.4557,
+    "after": 343358024229.4557,
+    "relative": 0.0
+  },
+  {
+    "year": 1999,
+    "seed": 42,
+    "strategy": "season_calendar",
+    "before": 343358024229.4557,
+    "after": 343358024229.4557,
+    "relative": 0.0
+  },
+  {
+    "year": 1999,
+    "seed": 1998,
+    "strategy": "season_calendar",
+    "before": 343358024229.4557,
+    "after": 343358024229.4557,
+    "relative": 0.0
+  },
+  {
+    "year": 1999,
+    "seed": 2026,
+    "strategy": "season_calendar",
+    "before": 342518831249.4557,
+    "after": 342518831249.4557,
+    "relative": 0.0
+  },
+  {
+    "year": 1999,
+    "seed": 999998,
+    "strategy": "season_calendar",
+    "before": 343358024229.4557,
+    "after": 343358024229.4557,
+    "relative": 0.0
+  },
+  {
+    "year": 2001,
+    "seed": 1,
+    "strategy": "season_calendar",
+    "before": 336740473195.0911,
+    "after": 336740473195.0911,
+    "relative": 0.0
+  },
+  {
+    "year": 2001,
+    "seed": 42,
+    "strategy": "season_calendar",
+    "before": 336740473195.0911,
+    "after": 336740473195.0911,
+    "relative": 0.0
+  },
+  {
+    "year": 2001,
+    "seed": 1998,
+    "strategy": "season_calendar",
+    "before": 336740473195.0911,
+    "after": 336740473195.0911,
+    "relative": 0.0
+  },
+  {
+    "year": 2001,
+    "seed": 2026,
+    "strategy": "season_calendar",
+    "before": 335901280215.0911,
+    "after": 335901280215.0911,
+    "relative": 0.0
+  },
+  {
+    "year": 2001,
+    "seed": 999998,
+    "strategy": "season_calendar",
+    "before": 336740473195.0911,
+    "after": 336740473195.0911,
+    "relative": 0.0
+  },
+  {
+    "year": 2004,
+    "seed": 1,
+    "strategy": "season_calendar",
+    "before": 327155878937.7897,
+    "after": 327155878937.7897,
+    "relative": 0.0
+  },
+  {
+    "year": 2004,
+    "seed": 42,
+    "strategy": "season_calendar",
+    "before": 327155878937.7897,
+    "after": 327155878937.7897,
+    "relative": 0.0
+  },
+  {
+    "year": 2004,
+    "seed": 1998,
+    "strategy": "season_calendar",
+    "before": 327155878937.7897,
+    "after": 327155878937.7897,
+    "relative": 0.0
+  },
+  {
+    "year": 2004,
+    "seed": 2026,
+    "strategy": "season_calendar",
+    "before": 326316685957.7897,
+    "after": 326316685957.7897,
+    "relative": 0.0
+  },
+  {
+    "year": 2004,
+    "seed": 999998,
+    "strategy": "season_calendar",
+    "before": 327155878937.7897,
+    "after": 327155878937.7897,
+    "relative": 0.0
+  },
+  {
+    "year": 2011,
+    "seed": 1,
+    "strategy": "season_calendar",
+    "before": 176655667370.61142,
+    "after": 176655667370.61142,
+    "relative": 0.0
+  },
+  {
+    "year": 2011,
+    "seed": 42,
+    "strategy": "season_calendar",
+    "before": 176655667370.61142,
+    "after": 176655667370.61142,
+    "relative": 0.0
+  },
+  {
+    "year": 2011,
+    "seed": 1998,
+    "strategy": "season_calendar",
+    "before": 176655667370.61142,
+    "after": 176655667370.61142,
+    "relative": 0.0
+  },
+  {
+    "year": 2011,
+    "seed": 2026,
+    "strategy": "season_calendar",
+    "before": 176675219420.04572,
+    "after": 176675219420.04572,
+    "relative": 0.0
+  },
+  {
+    "year": 2011,
+    "seed": 999998,
+    "strategy": "season_calendar",
+    "before": 176655667370.61142,
+    "after": 176655667370.61142,
+    "relative": 0.0
+  },
+  {
+    "year": 2018,
+    "seed": 1,
+    "strategy": "season_calendar",
+    "before": 53532234744.989,
+    "after": 53532234744.989,
+    "relative": 0.0
+  },
+  {
+    "year": 2018,
+    "seed": 42,
+    "strategy": "season_calendar",
+    "before": 53532234744.989,
+    "after": 53532234744.989,
+    "relative": 0.0
+  },
+  {
+    "year": 2018,
+    "seed": 1998,
+    "strategy": "season_calendar",
+    "before": 53532234744.989,
+    "after": 53532234744.989,
+    "relative": 0.0
+  },
+  {
+    "year": 2018,
+    "seed": 2026,
+    "strategy": "season_calendar",
+    "before": 53532234744.989,
+    "after": 53532234744.989,
+    "relative": 0.0
+  },
+  {
+    "year": 2018,
+    "seed": 999998,
+    "strategy": "season_calendar",
+    "before": 53532234744.989,
+    "after": 53532234744.989,
+    "relative": 0.0
+  },
+  {
+    "year": 2023,
+    "seed": 1,
+    "strategy": "season_calendar",
+    "before": 6792826585.667,
+    "after": 6792826585.667,
+    "relative": 0.0
+  },
+  {
+    "year": 2023,
+    "seed": 42,
+    "strategy": "season_calendar",
+    "before": 6792826585.667,
+    "after": 6792826585.667,
+    "relative": 0.0
+  },
+  {
+    "year": 2023,
+    "seed": 1998,
+    "strategy": "season_calendar",
+    "before": 6792826585.667,
+    "after": 6792826585.667,
+    "relative": 0.0
+  },
+  {
+    "year": 2023,
+    "seed": 2026,
+    "strategy": "season_calendar",
+    "before": 6792826585.667,
+    "after": 6792826585.667,
+    "relative": 0.0
+  },
+  {
+    "year": 2023,
+    "seed": 999998,
+    "strategy": "season_calendar",
+    "before": 6792826585.667,
+    "after": 6792826585.667,
+    "relative": 0.0
+  },
+  {
+    "year": 2026,
+    "seed": 1,
+    "strategy": "season_calendar",
+    "before": 6223660.862,
+    "after": 6223660.862,
+    "relative": 0.0
+  },
+  {
+    "year": 2026,
+    "seed": 42,
+    "strategy": "season_calendar",
+    "before": 6223660.862,
+    "after": 6223660.862,
+    "relative": 0.0
+  },
+  {
+    "year": 2026,
+    "seed": 1998,
+    "strategy": "season_calendar",
+    "before": 6223660.862,
+    "after": 6223660.862,
+    "relative": 0.0
+  },
+  {
+    "year": 2026,
+    "seed": 2026,
+    "strategy": "season_calendar",
+    "before": 6223660.862,
+    "after": 6223660.862,
+    "relative": 0.0
+  },
+  {
+    "year": 2026,
+    "seed": 999998,
+    "strategy": "season_calendar",
+    "before": 6223660.862,
+    "after": 6223660.862,
+    "relative": 0.0
+  }
+]

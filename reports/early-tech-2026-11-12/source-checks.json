@@ -1,0 +1,252 @@
+{
+  "date": "2026-11-12",
+  "region": "RU",
+  "search": "web",
+  "original_source_files_preserved": 515,
+  "new_export_files": {
+    "data/early-tech-sources/27c9b15287662b9ef598.csv": "27c9b15287662b9ef59880a76a86a85564cb034587766c61ae26d7e84c78ba0b",
+    "data/early-tech-sources/3a45503e7ea081664ffc.csv": "3a45503e7ea081664ffc5cd3279d0ebfd1d326d982d159ee780b7efa50a44239",
+    "data/early-tech-sources/856709218361c7a4e189.csv": "856709218361c7a4e189a16abc38236b4440b13c271b1a14b7117a87c2f23c80",
+    "data/early-tech-sources/8c96a9a5227615bf6447.csv": "8c96a9a5227615bf64478cc4236009b88e320e9868ae5a6b58fb1aff0c84bd30",
+    "data/early-tech-sources/91c9dc60eb0546ab6249.csv": "91c9dc60eb0546ab6249b3678373dadde792712a85ace82bfc2543c6849ed49a",
+    "data/early-tech-sources/9ba8c4f10c43d967b490.csv": "9ba8c4f10c43d967b490559dac2ed235638ef633c713c7e0a32828fec1904987",
+    "data/early-tech-sources/f1f40ee32c55993bfbed.csv": "f1f40ee32c55993bfbed6a1b9478cd90cfb5383745683c1681e541c0e2bce5f1"
+  },
+  "method": "UI CSV download from Google Trends. Three overlapping pairs shifted by one month. The paired downloads are consistency checks, not independent samples.",
+  "queries": {
+    "Плейстейшен 2": "PS2",
+    "Ворлд оф Варкрафт": "World of Warcraft",
+    "Айпод": "iPod"
+  },
+  "control": "PlayStation 2 compared with PS2 in the same chart. PS2 has 94/96 nonzero months versus 87/96 for PlayStation 2 in 2004–2011. Queries are not summed. The initial three-query export is preserved only as a control.",
+  "event_sources": [
+    {
+      "name": "Плейстейшен 2",
+      "query": "PS2",
+      "listed": "1999-03",
+      "reconstruction": {
+        "before": "2004-01",
+        "knots": [
+          {
+            "month": "1999-03",
+            "relative": 0.22
+          },
+          {
+            "month": "1999-07",
+            "relative": 0.13
+          },
+          {
+            "month": "1999-11",
+            "relative": 0.2
+          },
+          {
+            "month": "2000-02",
+            "relative": 0.4
+          },
+          {
+            "month": "2000-03",
+            "relative": 0.95
+          },
+          {
+            "month": "2000-07",
+            "relative": 0.65
+          },
+          {
+            "month": "2000-11",
+            "relative": 1.2
+          },
+          {
+            "month": "2001-03",
+            "relative": 0.85
+          },
+          {
+            "month": "2001-11",
+            "relative": 1.12
+          },
+          {
+            "month": "2002-04",
+            "relative": 0.9
+          },
+          {
+            "month": "2002-12",
+            "relative": 1.28
+          },
+          {
+            "month": "2003-06",
+            "relative": 0.94
+          },
+          {
+            "month": "2003-09",
+            "relative": 1.08
+          },
+          {
+            "month": "2004-01",
+            "relative": 1
+          }
+        ],
+        "events": [
+          {
+            "month": "1999-03",
+            "fact": "Анонс консоли; дата допуска сохранена.",
+            "url": "https://www.edn.com/sony-unveils-next-generation-playstation/"
+          },
+          {
+            "month": "2000-03",
+            "fact": "Начало продаж в Японии; октябрь и ноябрь — США и Европа.",
+            "url": "https://www.playstation.com/en-us/playstation-history/2000-ps2-psp/"
+          },
+          {
+            "month": "2003-09",
+            "fact": "60 млн поставленных консолей подтверждают широкое распространение; продажи не подменяют поисковые наблюдения.",
+            "url": "https://sonyinteractive.com/en/press-releases/2003/playstation2-achieves-cumulative-worldwide-shipment-of-60-million-units/"
+          }
+        ],
+        "basis": "Даты событий подтверждены источниками; уровни опор, промежуточные откаты и ширина волн — авторская игровая оценка. Логарифмическое соединение опор с ограниченными воспроизводимыми колебаниями. Масштаб привязан только к первому пригодному наблюдению, без подгонки к далёкому пику. Это не историческая частотность Яндекса."
+      },
+      "query_reason": "Более полный ряд распространённого латинского названия; русская транслитерация в исходной выгрузке имеет длинные технические нули. Синонимы не суммируются."
+    },
+    {
+      "name": "Ворлд оф Варкрафт",
+      "query": "World of Warcraft",
+      "listed": "2001-09",
+      "reconstruction": {
+        "before": "2004-08",
+        "knots": [
+          {
+            "month": "2001-09",
+            "relative": 0.18
+          },
+          {
+            "month": "2001-12",
+            "relative": 0.09
+          },
+          {
+            "month": "2002-05",
+            "relative": 0.14
+          },
+          {
+            "month": "2002-10",
+            "relative": 0.1
+          },
+          {
+            "month": "2003-05",
+            "relative": 0.22
+          },
+          {
+            "month": "2003-09",
+            "relative": 0.16
+          },
+          {
+            "month": "2004-02",
+            "relative": 0.25
+          },
+          {
+            "month": "2004-03",
+            "relative": 0.55
+          },
+          {
+            "month": "2004-05",
+            "relative": 0.42
+          },
+          {
+            "month": "2004-08",
+            "relative": 1
+          }
+        ],
+        "events": [
+          {
+            "month": "2001-09",
+            "fact": "Публичный анонс; дата допуска сохранена.",
+            "url": "https://www.shacknews.com/article/15778/world-of-warcraft-official"
+          },
+          {
+            "month": "2004-03",
+            "fact": "Начало закрытого бета-теста.",
+            "url": "https://www.gamespot.com/articles/world-of-warcraft-beta-begins/1100-6091783/"
+          },
+          {
+            "month": "2008-08",
+            "fact": "Русская версия выпущена 6 августа. Пик сохранён из Google; сентябрь не должен проваливаться из-за нулей прежнего написания.",
+            "url": "https://investor.activision.com/node/17661"
+          }
+        ],
+        "basis": "Даты событий подтверждены источниками; уровни опор, промежуточные откаты и ширина волн — авторская игровая оценка. Логарифмическое соединение опор с ограниченными воспроизводимыми колебаниями. Масштаб привязан только к первому пригодному наблюдению, без подгонки к далёкому пику. Это не историческая частотность Яндекса."
+      },
+      "query_reason": "Более полный ряд распространённого латинского названия; русская транслитерация в исходной выгрузке имеет длинные технические нули. Синонимы не суммируются."
+    },
+    {
+      "name": "Айпод",
+      "query": "iPod",
+      "listed": "2001-10",
+      "reconstruction": {
+        "before": "2004-09",
+        "knots": [
+          {
+            "month": "2001-10",
+            "relative": 0.18
+          },
+          {
+            "month": "2001-11",
+            "relative": 0.28
+          },
+          {
+            "month": "2002-03",
+            "relative": 0.14
+          },
+          {
+            "month": "2002-07",
+            "relative": 0.4
+          },
+          {
+            "month": "2002-11",
+            "relative": 0.28
+          },
+          {
+            "month": "2003-04",
+            "relative": 0.7
+          },
+          {
+            "month": "2003-08",
+            "relative": 0.52
+          },
+          {
+            "month": "2004-01",
+            "relative": 1.05
+          },
+          {
+            "month": "2004-04",
+            "relative": 0.8
+          },
+          {
+            "month": "2004-09",
+            "relative": 1
+          }
+        ],
+        "events": [
+          {
+            "month": "2001-10",
+            "fact": "Анонс первого iPod 23 октября; продажи с 10 ноября.",
+            "url": "https://www.apple.com/newsroom/2001/10/23Apple-Presents-iPod/"
+          },
+          {
+            "month": "2002-07",
+            "fact": "Второе поколение и поддержка Windows.",
+            "url": "https://www.apple.com/newsroom/2002/07/17Apple-Unveils-New-iPods/"
+          },
+          {
+            "month": "2003-04",
+            "fact": "Третье поколение iPod.",
+            "url": "https://www.apple.com/newsroom/2003/04/28Apple-Introduces-New-iPods/"
+          },
+          {
+            "month": "2004-01",
+            "fact": "Два миллиона проданных iPod и выпуск iPod mini; подтверждение распространения, а не чисел поиска.",
+            "url": "https://www.apple.com/newsroom/2004/01/06Over-Two-Million-iPods-Sold/"
+          }
+        ],
+        "basis": "Даты событий подтверждены источниками; уровни опор, промежуточные откаты и ширина волн — авторская игровая оценка. Логарифмическое соединение опор с ограниченными воспроизводимыми колебаниями. Масштаб привязан только к первому пригодному наблюдению, без подгонки к далёкому пику. Это не историческая частотность Яндекса."
+      },
+      "query_reason": "Более полный ряд распространённого латинского названия; русская транслитерация в исходной выгрузке имеет длинные технические нули. Синонимы не суммируются."
+    }
+  ]
+}

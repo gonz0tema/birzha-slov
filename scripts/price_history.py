@@ -51,7 +51,7 @@ def pure_model(source, anchors=None):
     return values
 
 
-def project(history, end, method):
+def project(history, end, method, name=''):
     """Forecast strictly from history <= its last month; no Google input."""
     last = max(history)
     recent = [max(3, history[m]) for m in range(max(min(history), last - 5), last + 1)]
@@ -73,6 +73,22 @@ def project(history, end, method):
             value = max(3, history[last]) * math.exp(slope * sum(.5**k for k in range(1, h+1)))
         elif method == 'last-value':
             value = max(3, history[last])
+        elif method == 'gentle-continuation':
+            # Only replace a flat fallback. Existing seasonal forecasts stay
+            # intact; a September event peak must still fall in October.
+            tail = recent[-3:]
+            direction = math.log(tail[-1]/tail[0]) / max(1, len(tail)-1)
+            direction = max(-math.log(1.25), min(math.log(1.25), direction))
+            drift = max(math.log(.82), min(math.log(1.18),
+                        direction * sum(.5**k for k in range(1, h+1))))
+            noise = min(.015, abs(drift)/2) if drift else .015
+            jitter = (variation(name, m)-1)/.05*noise
+            value = max(3.06, max(3, history[last])*math.exp(drift)) * math.exp(jitter)
+            previous = result.get(m-1, max(3, history[last]))
+            value = max(previous*.9, min(previous*1.1, value))
+            # Keep tiny estimated quotes moving after cent rounding too.
+            if round(value, 2) == previous:
+                value += .01 if variation(name, m) >= 1 or value <= 3.01 else -.01
         else:
             raise ValueError(method)
         result[m] = round(max(3, value), 2)
@@ -106,116 +122,131 @@ def select_projection(history, before=None):
     return best, scores
 
 
-def revise_prices(assets, atlas, listing_rules, rules):
+def google_history(source, born, quarantined):
+    """A relative-interest shape in GAME units, not reconstructed query counts.
+
+    One fixed multiplier joins the whole Google era to January 2018. Unlike
+    the old two-year taper it cannot create a trend in a constant index. A
+    censored anchor is explicitly an assumption and is recorded in the audit.
+    """
+    observed = {month_index(d): (.5 if v == '<1' else v) for d, v in source['google']}
+    for m in quarantined:
+        assert 72 < m < 239 and observed[m-1] == 0 and observed[m+1] == 0
+    gt = {m: (0 if m in quarantined else v) for m, v in observed.items()}
+    values, reasons = {}, {}
+    for m in range(max(72, born), 241):
+        index = gt[m]
+        reason = 'google-fixed-game-scale'
+        if index <= .5:
+            index = .5 * variation(source['name'], m)
+            reason = 'google-censored-background'
+        elif gt.get(m-1) == index or gt.get(m+1) == index:
+            # Only repeated rounded indices: <=5%, strictly inside a half-point
+            # rounding bin. This is bounded game texture, not new observation.
+            offset = (variation(source['name'], m)-1)/.05
+            index += -.45*(offset+1)/2 if index == 100 else min(.45, index*.05)*offset
+            reason = 'google-rounded-plateau-estimate'
+        values[m], reasons[m] = index, reason
+
+    # Do not infer years of growth between admission and the first observation.
+    # Only short internal gaps can borrow the two nearby measured endpoints.
+    m = max(72, born)
+    while m < 240:
+        if gt[m] != 0:
+            m += 1
+            continue
+        start = m
+        while m < 240 and gt[m] == 0:
+            m += 1
+        if m-start <= 3 and start > max(72, born) and gt[m] > 0:
+            for j in range(start, m):
+                weight = (j-start+1)/(m-start+1)
+                values[j] = math.exp(math.log(values[start-1])*(1-weight) + math.log(values[m])*weight)
+                values[j] = min(100, values[j] * variation(source['name'], j))
+                reasons[j] = 'google-censored-short-gap'
+    for m in quarantined:
+        if m >= born:
+            reasons[m] = 'google-unrepeated-isolated-estimate'
+
+    ws = {month_index(d): float(v) for d, v, _ in source['wordstat']}
+    anchor = max(.5, gt[240])
+    scale = max(3, ws[240]) / anchor
+    overlap = [ws[m]/v for m,v in gt.items() if m in ws and v >= 1 and ws[m] > 0]
+    calibration = dict(method='fixed-2018-game-scale', month='2018-01',
+                       wordstat=ws[240], google=observed[240], assumed_index=anchor,
+                       factor=scale, censored_anchor=gt[240] < 1,
+                       positive_overlap_months=len(overlap),
+                       overlap_median_factor=statistics.median(overlap) if overlap else None,
+                       limitation='Game scale only; Google relative interest does not identify historical Yandex counts.')
+    return values, reasons, calibration
+
+
+def revise_prices(assets, atlas, listing_rules, rules, refinements=None):
     journal, projections = [], []
     for asset, source in zip(assets, atlas['assets']):
         prices = asset['prices']
         previous = prices.copy()
-        background = previous.copy()
         reasons = {}
         ws = {month_index(d): float(v) for d, v, _ in source['wordstat']}
-        gt = {month_index(d): (.5 if v == '<1' else v) for d, v in source['google']}
         born = asset['born']
         quarantined = {month_index(p['month']) for p in rules.get('spike_review', [])
                        if p['name']==asset['name'] and p['decision']=='estimate-unrepeated-isolated-point'}
-        for j in quarantined:
-            # A second sample failed to reproduce an isolated measurement.
-            # Keep the raw row; exclude it only as a game-price anchor.
-            assert 72 < j < 239 and gt[j-1] == 0 and gt[j+1] == 0
-            gt[j] = 0
-            background[j] = math.sqrt(previous[j-1]*previous[j+1])
         rule = listing_rules.get(source['query'].replace('ё', 'е'), {})
         early = rule.get('early_prices', {})
         def put(m, value, reason):
             prices[m] = round(max(3, value), 2)
             reasons[m] = reason
 
-        # A censored Google zero is an estimate, never an exact price repeated
-        # for years. A short gap between positive samples uses a log bridge.
-        # Longer gaps retain a low background; no compounding random walk.
-        first_positive = next((m for m in range(max(72, born), 240) if gt[m] > 0), 240)
-        m = max(72, born)
-        while m < 240:
-            if gt[m] > 0:
-                m += 1
-                continue
-            start = m
-            while m < 240 and gt[m] == 0:
-                m += 1
-            end = m
-            bridge = end-start <= 3 and start > max(72, born) and end < 240
-            for j in range(start, end):
-                if bridge:
-                    weight = (j-start+1)/(end-start+1)
-                    value = math.exp(math.log(prices[start-1])*(1-weight) + math.log(prices[end])*weight)
-                    put(j, value*variation(asset['name'], j), 'google-censored-short-gap')
-                else:
-                    # Existing 2016–17 calibration is retained at the Wordstat
-                    # handover; do not introduce a new scale discontinuity.
-                    base = background[j]
-                    wobble = variation(asset['name'], j) if j != 239 else 1
-                    put(j, base*wobble, 'google-censored-background')
+        calibration = None
+        if born < 240:
+            if refinements and asset['name'] in refinements:
+                indices, kinds, calibration = refinements[asset['name']]
+                kinds = kinds.copy()
+            else:
+                indices, kinds, calibration = google_history(source, born, quarantined)
+            start = born if calibration.get('reconstruction') else max(72, born)
+            for j in range(start, 240):
+                value = indices[j] * calibration['factor']
+                # Avoid a technical flat line at the game floor as well.
+                if value < 3.3:
+                    value = 3.3 * variation(asset['name'], j)
+                    kinds[j] = 'google-game-floor'
+                put(j, value, kinds[j])
 
-        for date, value in source['google']:
-            j = month_index(date)
-            if value == '<1' and max(72, born) <= j < 240:
-                put(j, previous[j]*(variation(asset['name'], j) if j != 239 else 1), 'google-below-one-background')
-
-        for j in quarantined:
-            reasons[j] = 'google-unrepeated-isolated-estimate'
-
-        if born < 72:
+        if born < 72 and not (calibration and calibration.get('reconstruction')):
             historical = rules['historical'].get(asset['name'])
             if historical:
                 model = pure_model(source, historical['anchors'])
-                # January 2004 is a MODEL value in this denominator, never GT.
                 for j in range(born, 72):
                     put(j, prices[72]*model[j]/model[72], 'historical-model-calibration')
             elif early.get('pre_google_flat'):
-                # These explicit early estimates contain no measured shape.
-                # Keep a modest bounded background until the measured era.
+                # No evidence for a rising introduction: a stable, bounded
+                # background, on the same scale as the adjoining estimate.
                 base = prices[72]
                 for j in range(born, 72):
                     put(j, base*variation(asset['name'], j)/variation(asset['name'], 72), 'pre-google-background')
             else:
-                # Preserve the emergency fix's existing reconstructed shape,
-                # updating only its anchor if the estimated January changed.
                 for j in range(born, 72):
                     put(j, previous[j]*prices[72]/previous[72], 'pre-google-estimated-anchor')
 
-        # Long unobserved introductions may begin at a modest quote. Join the
-        # existing scale gradually across the WHOLE unknown interval, never
-        # by cutting a high background to 50 immediately before a real sample.
-        # Already established 1998 assets retain their historical reconstruction.
-        if (born >= 72 or early.get('pre_google_flat')) and first_positive-born >= 24:
-            end = first_positive-1
-            start_price = prices[born]
-            if start_price > 50:
-                for j in range(born, end+1):
-                    t = (j-born)/(end-born)
-                    weight = 1 - (3*t*t - 2*t*t*t)
-                    put(j, prices[j]*math.exp(math.log(50/start_price)*weight), 'early-context-low-entry')
-
         # Positive Wordstat observations, even sharp real spikes, are immutable.
-        # For observed zero, a tiny game-only quote avoids an untradeable asset.
         for j, count in ws.items():
             if j < born or count != 0:
                 continue
             nearby = [v for k,v in ws.items() if v > 0 and abs(k-j) <= 24]
-            base = min(7.5, min(nearby)/2 if nearby else 7.5)
-            base = max(3.3, base)
+            base = max(3.3, min(7.5, min(nearby)/2 if nearby else 7.5))
             put(j, base*variation(asset['name'], j), 'wordstat-zero-game-floor')
 
         eligible_ws = {j:v for j,v in ws.items() if j >= born}
-        method, scores = select_projection(eligible_ws)
-        forecast = project(eligible_ws, 347, method)
+        selected_method, scores = select_projection(eligible_ws)
+        method = 'gentle-continuation' if selected_method == 'last-value' else selected_method
+        forecast = project(eligible_ws, 347, method, asset['name'])
         for j, value in forecast.items():
             put(j, value, 'wordstat-only-projection')
         projections.append(dict(name=asset['name'],last_observation=month_name(max(ws)),method=method,
-                                training_smape=scores,estimated=[dict(month=month_name(j),price=v) for j,v in forecast.items()]))
-        for j in quarantined:
-            reasons[j] = 'google-unrepeated-isolated-estimate'
+                                selected_method=selected_method,training_smape=scores,
+                                estimated=[dict(month=month_name(j),price=v) for j,v in forecast.items()]))
         changes = [dict(month=month_name(j),previous=previous[j],price=prices[j],kind=reasons[j])
                    for j in sorted(reasons) if prices[j] != previous[j]]
-        journal.append(dict(name=asset['name'],corrections=changes))
+        journal.append(dict(name=asset['name'],calibration=calibration,corrections=changes))
     return journal, projections

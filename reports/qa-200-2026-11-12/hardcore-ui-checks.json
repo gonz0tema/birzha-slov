@@ -1,0 +1,39 @@
+[
+  {
+    "case": "four_extra_keys",
+    "previewVisible": false,
+    "rulesVisible": false
+  },
+  {
+    "case": "cancel_returns_normal",
+    "previewVisible": false
+  },
+  {
+    "case": "running_hardcore",
+    "pauseDisabled": true,
+    "tutorialVisible": false
+  },
+  {
+    "case": "hardcore_time",
+    "text": "Управление временем\n\nЯНВ 1998 · HARDCORE\n\n×\nСкорость игры\nx1\nx4\nx16\n\nHARDCORE: 5 минут = 1 месяц. Пауза и ускорение недоступны.\n\nВперёд на год →\n\nВ hardcore промотка и остановки на смене эпох недоступны.",
+    "speedButtons": [
+      {
+        "disabled": true,
+        "text": "x1"
+      },
+      {
+        "disabled": true,
+        "text": "x4"
+      },
+      {
+        "disabled": true,
+        "text": "x16"
+      }
+    ]
+  },
+  {
+    "case": "hardcore_cashout",
+    "disabled": false,
+    "visible": false
+  }
+]

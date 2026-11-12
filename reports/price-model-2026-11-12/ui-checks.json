@@ -1,0 +1,213 @@
+{
+  "matrix": [
+    {
+      "canvas": {
+        "height": 413,
+        "width": 1086
+      },
+      "height": 1000,
+      "name": "Дима Билан",
+      "overflow": false,
+      "price": "14 977,96",
+      "ready": {
+        "hc": false,
+        "height": 1000,
+        "m": 84,
+        "price": 14977.96,
+        "screen": "asset",
+        "selected": 42,
+        "width": 1440,
+        "year": 2005
+      },
+      "width": 1440
+    },
+    {
+      "canvas": {
+        "height": 413,
+        "width": 1086
+      },
+      "height": 1000,
+      "name": "Ночной дозор",
+      "overflow": false,
+      "price": "119 338",
+      "ready": {
+        "hc": false,
+        "height": 1000,
+        "m": 228,
+        "price": 119338,
+        "screen": "asset",
+        "selected": 29,
+        "width": 1440,
+        "year": 2017
+      },
+      "width": 1440
+    },
+    {
+      "canvas": {
+        "height": 390,
+        "width": 1086
+      },
+      "height": 1000,
+      "name": "Контр-Страйк",
+      "overflow": false,
+      "price": "299 994",
+      "ready": {
+        "hc": false,
+        "height": 1000,
+        "m": 240,
+        "price": 299994,
+        "screen": "asset",
+        "selected": 9,
+        "width": 1440,
+        "year": 2018
+      },
+      "width": 1440
+    },
+    {
+      "canvas": {
+        "height": 170,
+        "width": 366
+      },
+      "height": 844,
+      "name": "Дима Билан",
+      "overflow": false,
+      "price": "14 977,96",
+      "ready": {
+        "hc": false,
+        "height": 844,
+        "m": 84,
+        "price": 14977.96,
+        "screen": "asset",
+        "selected": 42,
+        "width": 390,
+        "year": 2005
+      },
+      "width": 390
+    },
+    {
+      "canvas": {
+        "height": 170,
+        "width": 366
+      },
+      "height": 844,
+      "name": "Ночной дозор",
+      "overflow": false,
+      "price": "119 338",
+      "ready": {
+        "hc": false,
+        "height": 844,
+        "m": 228,
+        "price": 119338,
+        "screen": "asset",
+        "selected": 29,
+        "width": 390,
+        "year": 2017
+      },
+      "width": 390
+    },
+    {
+      "canvas": {
+        "height": 170,
+        "width": 366
+      },
+      "height": 844,
+      "name": "Контр-Страйк",
+      "overflow": false,
+      "price": "299 994",
+      "ready": {
+        "hc": false,
+        "height": 844,
+        "m": 240,
+        "price": 299994,
+        "screen": "asset",
+        "selected": 9,
+        "width": 390,
+        "year": 2018
+      },
+      "width": 390
+    },
+    {
+      "canvas": {
+        "height": 170,
+        "width": 296
+      },
+      "height": 568,
+      "name": "Дима Билан",
+      "overflow": false,
+      "price": "14 977,96",
+      "ready": {
+        "hc": false,
+        "height": 568,
+        "m": 84,
+        "price": 14977.96,
+        "screen": "asset",
+        "selected": 42,
+        "width": 320,
+        "year": 2005
+      },
+      "width": 320
+    },
+    {
+      "canvas": {
+        "height": 170,
+        "width": 296
+      },
+      "height": 568,
+      "name": "Ночной дозор",
+      "overflow": false,
+      "price": "119 338",
+      "ready": {
+        "hc": false,
+        "height": 568,
+        "m": 228,
+        "price": 119338,
+        "screen": "asset",
+        "selected": 29,
+        "width": 320,
+        "year": 2017
+      },
+      "width": 320
+    },
+    {
+      "canvas": {
+        "height": 170,
+        "width": 296
+      },
+      "height": 568,
+      "name": "Контр-Страйк",
+      "overflow": false,
+      "price": "299 994",
+      "ready": {
+        "hc": false,
+        "height": 568,
+        "m": 240,
+        "price": 299994,
+        "screen": "asset",
+        "selected": 9,
+        "width": 320,
+        "year": 2018
+      },
+      "width": 320
+    }
+  ],
+  "manual": {
+    "mobileBuy": true,
+    "yearSkip": {
+      "from": 2018,
+      "to": 2019,
+      "oldPrice": 299994,
+      "newPrice": 246641
+    },
+    "tutorial2002": {
+      "word": "Симс",
+      "purchase": true,
+      "nextEnabled": true
+    },
+    "report": {
+      "words": 180,
+      "curves": 2,
+      "finite": true
+    }
+  },
+  "console": []
+}
