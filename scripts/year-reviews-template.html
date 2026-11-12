@@ -13,7 +13,7 @@ __YEAR_REVIEW_CSS__
 const reviews=__YEAR_REVIEWS__,KEY='slovo-intro-copy-v1';
 const status=document.getElementById('status');
 function readCopy(){try{const value=JSON.parse(localStorage.getItem(KEY)||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:{}}catch(error){return {}}}
-function key(year,kind){return 'review-v3-'+kind+'-'+year}
+function key(year,kind){return (kind==='lead'?'review-v4-':'review-v3-')+kind+'-'+year}
 function field(tag,year,kind,text){const el=document.createElement(tag);el.dataset.copy=key(year,kind);el.dataset.default=text;el.textContent=typeof readCopy()[el.dataset.copy]==='string'?readCopy()[el.dataset.copy]:text;el.setAttribute('aria-label',(kind==='lead'?'Заголовок':'Текст')+' '+year+' года');if(kind==='text')el.className='review-lead';return el}
 for(const review of reviews){
  const link=document.createElement('a');link.href='#year-'+review.year;link.textContent=review.year;document.getElementById('years').append(link);
