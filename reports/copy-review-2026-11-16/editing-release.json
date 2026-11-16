@@ -1,0 +1,74 @@
+{
+  "ok": true,
+  "url": "https://roschupka.ru/ya-u-mami-investor/editing/",
+  "username": "editor",
+  "credential_storage": "macOS Keychain: roschupka.ru/slovo-editing",
+  "html_sha256": "388bc7c778b40ea4de0ef984b2bccde3c0ea30aa110a222a7cd446a2302bed35",
+  "php_sha256": "50f5210c4e9482624f3d1979dd18e6e932780e282430f441e62debd361511849",
+  "game_unchanged": {
+    "index.html": "a873097a2d1d0174bd8f43b5df2e2d7401243f461f35fd0a85da3cf8e974662f",
+    "share.php": "f7f9167a73d0051289db32c7b56d481f0115e5976e01e5457578fe2e671ea6dc",
+    ".htaccess": "b15b9c0c8543cb206e654bcd19d77cef33840bb60084080c7a26cf4f27db8fd7"
+  },
+  "checks": [
+    {
+      "path": "(без слеша)",
+      "authentication": "none",
+      "status": 401
+    },
+    {
+      "path": "/",
+      "authentication": "none",
+      "status": 401
+    },
+    {
+      "path": "/index.php",
+      "authentication": "none",
+      "status": 401
+    },
+    {
+      "path": "/index.php?download=1",
+      "authentication": "none",
+      "status": 401
+    },
+    {
+      "path": "/index.php/anything",
+      "authentication": "none",
+      "status": 401
+    },
+    {
+      "path": "/credentials.php",
+      "authentication": "none",
+      "status": 404
+    },
+    {
+      "path": "/index.html",
+      "authentication": "none",
+      "status": 404
+    },
+    {
+      "path": "/game-copy.html",
+      "authentication": "none",
+      "status": 404
+    },
+    {
+      "path": "/",
+      "authentication": "wrong password",
+      "status": 401
+    },
+    {
+      "path": "/",
+      "authentication": "wrong username",
+      "status": 401
+    },
+    {
+      "path": "/",
+      "authentication": "correct",
+      "status": 200,
+      "sha256": "388bc7c778b40ea4de0ef984b2bccde3c0ea30aa110a222a7cd446a2302bed35",
+      "bytes": 7117706
+    }
+  ],
+  "head_checks": "401 without authentication; 200 with correct authentication",
+  "http_redirect": "HTTPS then 401"
+}

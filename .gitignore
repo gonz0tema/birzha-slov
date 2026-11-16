@@ -3,6 +3,7 @@
 .env.*
 *.pem
 *.key
+hosting/editing/credentials.php
 *.log
 *.tmp
 data/wordstat/attempts.json
