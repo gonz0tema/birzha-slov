@@ -1,0 +1,109 @@
+{
+  "ok": true,
+  "elapsedMs": 140151,
+  "screenCounts": {
+    "intro": 30,
+    "hardcore": 2,
+    "tutorial": 15,
+    "reviews": 29,
+    "words": 180,
+    "finals": 16,
+    "sharing": 22,
+    "interface": 11
+  },
+  "tests": [
+    {
+      "name": "Все экраны: intro",
+      "ok": true,
+      "count": 30
+    },
+    {
+      "name": "Все экраны: hardcore",
+      "ok": true,
+      "count": 2
+    },
+    {
+      "name": "Все экраны: tutorial",
+      "ok": true,
+      "count": 15
+    },
+    {
+      "name": "Все экраны: reviews",
+      "ok": true,
+      "count": 29
+    },
+    {
+      "name": "Все экраны: words",
+      "ok": true,
+      "count": 180
+    },
+    {
+      "name": "Все экраны: finals",
+      "ok": true,
+      "count": 16
+    },
+    {
+      "name": "Все экраны: sharing",
+      "ok": true,
+      "count": 22
+    },
+    {
+      "name": "Все экраны: interface",
+      "ok": true,
+      "count": 11
+    },
+    {
+      "name": "Мобильные шаги обучения",
+      "ok": true,
+      "count": 15
+    },
+    {
+      "name": "Варианты годового результата и hardcore",
+      "ok": true
+    },
+    {
+      "name": "Все форматы плаката",
+      "ok": true
+    },
+    {
+      "name": "Экспорт: исходник, правка, комментарий, источник",
+      "ok": true
+    },
+    {
+      "name": "Автосохранение после перезагрузки",
+      "ok": true
+    },
+    {
+      "name": "Полный цикл экспорта и импорта",
+      "ok": true
+    },
+    {
+      "name": "Другая версия отклонена без потери правок",
+      "ok": true
+    },
+    {
+      "name": "Конфликт: отмена и явное принятие",
+      "ok": true
+    },
+    {
+      "name": "Автономный HTML содержит правки",
+      "ok": true
+    },
+    {
+      "name": "Нет ошибок рендера",
+      "ok": true
+    }
+  ],
+  "artifact": "game-copy.html",
+  "artifactSha256": "10f73d8cfaa26f25a3773eba2b530399ab7d952f45779aef813da4617dc726d5",
+  "manualChecks": [
+    "Direct inline edit preserves Cyrillic, quotes and autosave on reload; test edit reverted",
+    "Desktop intro, tutorial, annual review and sharing inspected visually",
+    "Mobile game preview checked at 390px iframe width",
+    "All 29 images and both font families are embedded; no external scripts or CSS resources"
+  ],
+  "verificationLimits": [
+    "The in-app browser blocks file:// URLs; browser QA used the loopback HTTP preview.",
+    "Server PNG posters are represented by editable HTML with the same copy and embedded typeface; no public share results were created."
+  ]
+}

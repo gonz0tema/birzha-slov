@@ -1,0 +1,47 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><title>Copy desk browser checks</title>
+<style>body{font:15px/1.5 monospace;margin:30px}iframe{position:absolute;left:-20000px;top:0;width:1400px;height:1100px;border:0}pre{white-space:pre-wrap}</style>
+<h1>Проверка редактора текстов</h1><p id="progress">Подготовка</p><pre id="report"></pre><iframe id="app" title="Тестовый редактор"></iframe>
+<script>
+const app=document.getElementById('app'),progress=document.getElementById('progress'),report=document.getElementById('report');
+const results=[],errors=[],start=Date.now();let rendered=0,lastMessage,storageKey,backup,downloadBlob,doc,win,done=false;
+const assert=(condition,message)=>{if(!condition)throw new Error(message)};
+const check=(name,details)=>{results.push({name,ok:true,...details});progress.textContent=name+' · проверок '+results.length};
+const until=predicate=>new Promise((resolve,reject)=>{const deadline=Date.now()+20000;function tick(){if(predicate()){resolve();return}if(Date.now()>deadline){reject(new Error('Timeout: '+progress.textContent));return}requestAnimationFrame(tick)}tick()});
+function bind(){doc=app.contentDocument;win=app.contentWindow;win.addEventListener('message',event=>{if(event.data?.channel==='slovo-copy-desk-v1'){if(event.data.type==='rendered'){rendered++;lastMessage=event.data}if(event.data.type==='error')errors.push(event.data.message)}})}
+async function boot(){let count=rendered;app.src='../../game-copy.html?browser-test=1';await new Promise(resolve=>app.onload=()=>{bind();resolve()});await until(()=>doc.querySelector('#loading')?.hidden);assert(!doc.querySelector('#error').textContent,'Initial load error')}
+async function scene(id){if(win.location.hash==='#'+id)return;const count=rendered;win.location.hash=id;await until(()=>rendered>count||!doc.querySelector('#error').hidden);assert(doc.querySelector('#error').hidden,'Scene '+id+': '+doc.querySelector('#error').textContent)}
+async function click(el){el.click();await new Promise(requestAnimationFrame)}
+function input(el,value){el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}))}
+function interceptDownload(){win.URL.createObjectURL=blob=>{downloadBlob=blob;return 'blob:copy-desk-test'};win.URL.revokeObjectURL=()=>{};win.HTMLAnchorElement.prototype.click=function(){}}
+async function exportData(){interceptDownload();doc.querySelector('#export').click();assert(downloadBlob,'Missing export');return JSON.parse(await downloadBlob.text())}
+async function importData(data){const transfer=new win.DataTransfer();transfer.items.add(new win.File([JSON.stringify(data)],'test.json',{type:'application/json'}));doc.querySelector('#import-file').files=transfer.files;doc.querySelector('#import-file').dispatchEvent(new Event('change',{bubbles:true}));await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame)}
+async function run(){
+  await boot();const data=JSON.parse(doc.querySelector('#desk-data').textContent);storageKey='slovo-copy-desk-v1:'+data.revision;backup=win.localStorage.getItem(storageKey);win.localStorage.removeItem(storageKey);await boot();
+  const counts={};
+  for(const section of ['intro','hardcore','tutorial','reviews','words','finals','sharing','interface']){
+    progress.textContent='Экраны: '+section;
+    const count=rendered;doc.querySelector('[data-section="'+section+'"]').click();await until(()=>rendered>count);
+    const ids=[...doc.querySelectorAll('#scene-list [data-scene]')].map(e=>e.dataset.scene);counts[section]=ids.length;
+    for(const id of ids){progress.textContent='Экран: '+id;await scene(id);assert(doc.querySelector('#game-frame').sandbox.contains('allow-scripts'),'Sandbox missing');assert(!doc.querySelector('#game-frame').sandbox.contains('allow-same-origin'),'Game storage not isolated');assert(lastMessage?.visible?.length>0,'No editable text: '+id)}
+    check('Все экраны: '+section,{count:ids.length});
+  }
+  assert(counts.words===180&&counts.reviews===29&&counts.intro===30,'Incomplete catalog');
+  await scene('tutorial-0');doc.querySelector('#device').value='mobile';let count=rendered;doc.querySelector('#device').dispatchEvent(new Event('change'));await until(()=>rendered>count);
+  const tutorials=[...doc.querySelectorAll('#scene-list [data-scene]')].map(e=>e.dataset.scene);
+  for(const id of tutorials){await scene(id)}check('Мобильные шаги обучения',{count:tutorials.length});
+  for(const mode of ['gain','loss','zero']){await scene('review-2026');const selects=doc.querySelectorAll('#scene-options select');count=rendered;selects[0].value=mode;selects[0].dispatchEvent(new Event('change'));await until(()=>rendered>count);count=rendered;selects[1].value='hardcore';selects[1].dispatchEvent(new Event('change'));await until(()=>rendered>count)}check('Варианты годового результата и hardcore');
+  for(const format of ['post','vk','story']){await scene('share-calendar-word-loss');count=rendered;const select=doc.querySelector('#scene-options select');select.value=format;select.dispatchEvent(new Event('change'));await until(()=>rendered>count)}check('Все форматы плаката');
+  await scene('intro-1998');input(doc.querySelector('#search-copy'),'Всё, чем живёт мир,');const buttons=[...doc.querySelectorAll('.search-result')];const target=buttons.find(e=>e.querySelector('p').textContent==='Всё, чем живёт мир,');assert(target,'Text search failed');target.click();
+  const original=doc.querySelector('#field-original').textContent,value='Всё, чем живёт мир. Тест «ёлки»\n<img src=x onerror=alert(1)>';
+  input(doc.querySelector('#field-value'),value);input(doc.querySelector('#field-comment'),'Первая строка\nВторая строка — комментарий.');
+  const exported=await exportData();assert(exported.edits.length===1,'Expected one edit');assert(exported.edits[0].original===original&&exported.edits[0].value===value,'Original/new mismatch');assert(exported.edits[0].comment.includes('\n'),'Multiline comment lost');assert(exported.edits[0].sources.length,'Source mapping missing');check('Экспорт: исходник, правка, комментарий, источник');
+  await boot();assert(doc.querySelector('#change-count').textContent==='1','Reload lost edit');check('Автосохранение после перезагрузки');
+  win.localStorage.removeItem(storageKey);await boot();assert(doc.querySelector('#change-count').textContent==='0','Storage reset failed');await importData(exported);await until(()=>doc.querySelector('#loading').hidden);assert(doc.querySelector('#change-count').textContent==='1','Import missing edit');assert(JSON.stringify((await exportData()).edits)===JSON.stringify(exported.edits),'Roundtrip changed data');check('Полный цикл экспорта и импорта');
+  const before=JSON.stringify((await exportData()).edits);const wrong={...exported,revision:'wrong'};await importData(wrong);assert(!doc.querySelector('#error').hidden,'Wrong revision accepted');assert(JSON.stringify((await exportData()).edits)===before,'Rejected import mutated data');check('Другая версия отклонена без потери правок');
+  const conflict=JSON.parse(JSON.stringify(exported));conflict.edits[0].value='Входящая конфликтующая правка';await importData(conflict);assert(doc.querySelector('#import-conflict').open,'Conflict silently applied');doc.querySelector('#cancel-import').click();assert(JSON.stringify((await exportData()).edits)===before,'Cancel lost local data');await importData(conflict);doc.querySelector('#confirm-import').click();await until(()=>doc.querySelector('#loading').hidden);assert((await exportData()).edits[0].value===conflict.edits[0].value,'Conflict resolution failed');check('Конфликт: отмена и явное принятие');
+  interceptDownload();doc.querySelector('#save-html').click();const html=await downloadBlob.text();assert(html.startsWith('<!doctype html>'),'HTML export missing');const parsed=new DOMParser().parseFromString(html,'text/html'),seed=JSON.parse(parsed.querySelector('#desk-seed').textContent);assert(Object.values(seed.edits).includes(conflict.edits[0].value),'HTML lost draft');assert(!parsed.querySelector('#game-frame').hasAttribute('srcdoc'),'Duplicated iframe in HTML');check('Автономный HTML содержит правки');
+  assert(errors.length===0,errors.join('\n'));check('Нет ошибок рендера');
+  return {ok:true,elapsedMs:Date.now()-start,screenCounts:counts,tests:results};
+}
+run().then(value=>{report.textContent=JSON.stringify(value,null,2);progress.textContent='Готово · все проверки пройдены'}).catch(error=>{report.textContent=JSON.stringify({ok:false,error:error.message,stack:error.stack,tests:results,errors},null,2);progress.textContent='Проверка остановилась'}).finally(()=>{if(storageKey){if(backup===null)win.localStorage.removeItem(storageKey);else win.localStorage.setItem(storageKey,backup)}done=true;app.remove()});
+</script></html>
