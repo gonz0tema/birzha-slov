@@ -10,6 +10,7 @@
   const style = document.createElement('style');
   style.textContent = `
     *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .desk-sheet-mode > [hidden]{display:none!important}
     [data-field]{white-space:pre-wrap;border-radius:3px;cursor:text;outline-offset:3px}
     .desk-editing [data-field]:hover{outline:1px dashed #b99822;background:#ffdb4d22}
     .desk-editing [data-field]:focus{outline:2px solid #c9a400;background:#ffdb4d18}
@@ -66,7 +67,7 @@
       } else el.append(document.createTextNode(part));
     }
     el.dataset.field = field.id;
-    el.contentEditable = config.editing ? 'plaintext-only' : 'false';
+    el.contentEditable = config.editing && field.kind !== 'word' ? 'plaintext-only' : 'false';
     el.classList.toggle('desk-changed', text !== field.original);
     el.setAttribute('aria-label', field.label);
     el.spellcheck = true;
@@ -117,39 +118,9 @@
   function blank() {
     closeAll();
     [...document.body.children].forEach(e => {if (!['SCRIPT','STYLE'].includes(e.tagName)) e.hidden = true});
-    document.body.className = 'desk-editing';
+    document.body.className = 'desk-editing desk-sheet-mode';
     const sheet = document.createElement('main');sheet.className = 'desk-sheet';
     sheet.style.display = 'block';document.body.append(sheet);return sheet;
-  }
-  function fieldNode(tag, key) {
-    const el = document.createElement(tag);paint(el, fields[key]);return el;
-  }
-  function newsCard(news) {
-    const article = document.createElement('article');article.className = 'news' + (news.major ? ' major' : '');
-    const date = document.createElement('div');date.className = 'when mono';date.textContent = news.date.split('-').reverse().join('.');
-    article.append(date, fieldNode('h3', `news.${news.uid}.title`), fieldNode('p', `news.${news.uid}.text`));
-    const links = document.createElement('div');links.className = 'desk-context';
-    links.textContent = news.ids.length ? 'Связанные слова: ' : 'Фоновая новость · без связанного слова';
-    news.ids.forEach((id,i) => {const a=document.createElement('a');a.textContent=(i?', ':'')+assetById[id].name;a.href='#';a.dataset.wordId=id;links.append(a)});
-    article.append(links);return article;
-  }
-  function wordsScene(scene) {
-    const sheet = blank();
-    if (scene.type === 'word') {
-      const asset = assetById[scene.assetId];
-      sheet.append(fieldNode('h1', `asset.${asset.id}.name`));
-      const meta=document.createElement('p');meta.className='desk-context';meta.textContent='На рынке с '+asset.listed.split('-').reverse().join('.');sheet.append(meta);
-      sheet.append(fieldNode('div', `asset.${asset.id}.cat`), fieldNode('p', `asset.${asset.id}.desc`));
-      const news=GAME_DATA.news.filter(n=>n.ids.includes(asset.id));
-      const h=document.createElement('h2');h.dataset.deskUi='';h.textContent='Связанные новости · '+news.length;sheet.append(h);
-      if(!news.length){const p=document.createElement('p');p.className='desk-context';p.textContent='У этого слова нет связанных новостей в банке игры.';sheet.append(p)}
-      news.forEach(n=>sheet.append(newsCard(n)));
-    } else {
-      const news=scene.type==='background'?GAME_DATA.news.filter(n=>!n.ids.length):GAME_DATA.news;
-      const h=document.createElement('h1');h.dataset.deskUi='';h.textContent=scene.title+' · '+news.length;sheet.append(h);
-      news.forEach(n=>sheet.append(newsCard(n)));
-    }
-    return sheet;
   }
   function templateResult() {
     const body=$('resultbody'), paragraphs=body.querySelectorAll(':scope > p');
@@ -244,7 +215,6 @@
       g.hardcore=config.hardcore;g.done=scene.year===2026;renderMode();showEpoch();
       bind($('reviewtitle'),`review.${scene.year}.lead`);bind($('reviewtext'),`review.${scene.year}.text`);return $('epoch');
     }
-    if(['word','all-news','background'].includes(scene.type))return wordsScene(scene);
     if(scene.type==='result') {
       g.m=scene.end==='cashout'?245:348;g.done=true;g.endReason=scene.end==='cashout'?'cashout':'calendar';g.cash={high:600000,gain:125000,loss:75000,zero:100000,empty:100000}[scene.result];
       if(scene.result!=='empty'){const a=assets[0];g.trades=[{id:a.id,n:1,p:100,m:0,sell:false},{id:a.id,n:1,p:scene.result==='loss'?50:200,m:10,sell:true,profit:scene.result==='loss'?-50:100}]}
@@ -298,7 +268,7 @@
     if(event.source!==parent||event.data?.channel!==channel)return;
     const m=event.data;
     if(m.type==='init')initialize(m).catch(e=>send('error',{message:e.message,stack:e.stack}));
-    if(m.type==='editing'){config.editing=m.value;document.body.classList.toggle('desk-editing',m.value);document.querySelectorAll('[data-field]').forEach(e=>e.contentEditable=m.value?'plaintext-only':'false')}
+    if(m.type==='editing'){config.editing=m.value;document.body.classList.toggle('desk-editing',m.value);document.querySelectorAll('[data-field]').forEach(e=>e.contentEditable=m.value&&fields[e.dataset.field].kind!=='word'?'plaintext-only':'false')}
     if(m.type==='patch'){if(m.value===undefined)delete drafts[m.id];else drafts[m.id]=m.value;document.querySelectorAll('[data-field]').forEach(e=>{if(e.dataset.field===m.id)paint(e,fields[m.id],variables.get(e)||{})});measure()}
     if(m.type==='focus'){const el=[...document.querySelectorAll('[data-field]')].find(e=>e.dataset.field===m.id);el?.scrollIntoView({block:'center'});el?.focus()}
   });
@@ -306,7 +276,6 @@
     if(initializing)return;
     if(type==='keydown'&&event.key==='Escape'){event.preventDefault();event.target.blur();return}
     if(event.target.closest('[data-field]')){event.stopImmediatePropagation();if(type==='click'){const el=event.target.closest('[data-field]');selectedField=el.dataset.field;send('select',{id:selectedField})}return}
-    if(type==='click'&&event.target.closest('[data-word-id]')){event.preventDefault();send('word',{id:Number(event.target.closest('[data-word-id]').dataset.wordId)});return}
     if(event.target.closest('button,a,input,select,summary')||type==='submit'){event.preventDefault();event.stopImmediatePropagation()}
   },true);
   document.addEventListener('input',event=>{

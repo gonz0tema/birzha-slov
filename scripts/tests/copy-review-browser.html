@@ -9,23 +9,56 @@ const check=(name,details)=>{results.push({name,ok:true,...details});progress.te
 const until=predicate=>new Promise((resolve,reject)=>{const deadline=Date.now()+20000;function tick(){if(predicate()){resolve();return}if(Date.now()>deadline){reject(new Error('Timeout: '+progress.textContent));return}requestAnimationFrame(tick)}tick()});
 function bind(){doc=app.contentDocument;win=app.contentWindow;win.addEventListener('message',event=>{if(event.data?.channel==='slovo-copy-desk-v1'){if(event.data.type==='rendered'){rendered++;lastMessage=event.data}if(event.data.type==='error')errors.push(event.data.message)}})}
 async function boot(){let count=rendered;app.src='../../game-copy.html?browser-test=1';await new Promise(resolve=>app.onload=()=>{bind();resolve()});await until(()=>doc.querySelector('#loading')?.hidden);assert(!doc.querySelector('#error').textContent,'Initial load error')}
-async function scene(id){if(win.location.hash==='#'+id)return;const count=rendered;win.location.hash=id;await until(()=>rendered>count||!doc.querySelector('#error').hidden);assert(doc.querySelector('#error').hidden,'Scene '+id+': '+doc.querySelector('#error').textContent)}
+async function scene(id){if(win.location.hash==='#'+id)return;const count=rendered;win.location.hash=id;await until(()=>rendered>count||['words','news'].includes(id)&&!doc.querySelector('#materials').hidden&&doc.querySelector('#materials').dataset.section===id||!doc.querySelector('#error').hidden);assert(doc.querySelector('#error').hidden,'Scene '+id+': '+doc.querySelector('#error').textContent)}
 async function click(el){el.click();await new Promise(requestAnimationFrame)}
 function input(el,value){el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}))}
 function interceptDownload(){win.URL.createObjectURL=blob=>{downloadBlob=blob;return 'blob:copy-desk-test'};win.URL.revokeObjectURL=()=>{};win.HTMLAnchorElement.prototype.click=function(){}}
 async function exportData(){interceptDownload();doc.querySelector('#export').click();assert(downloadBlob,'Missing export');return JSON.parse(await downloadBlob.text())}
 async function importData(data){const transfer=new win.DataTransfer();transfer.items.add(new win.File([JSON.stringify(data)],'test.json',{type:'application/json'}));doc.querySelector('#import-file').files=transfer.files;doc.querySelector('#import-file').dispatchEvent(new Event('change',{bubbles:true}));await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame)}
+async function materialsChecks(data){
+  const visible=el=>el&&el.getBoundingClientRect().width>0&&el.getBoundingClientRect().height>0;
+  await scene('words');
+  const names=[...doc.querySelectorAll('.words-list li')].map(e=>e.textContent);
+  assert(names.length===178&&JSON.stringify(names)===JSON.stringify(data.assets.map(a=>a.name).sort((a,b)=>a.localeCompare(b,'ru'))),'Word catalog differs from active game assets');
+  assert(!doc.querySelector('#materials [contenteditable],#materials input,#materials textarea'),'Word list is editable');
+  assert(visible(doc.querySelector('.words-list'))&&!visible(doc.querySelector('.preview'))&&!visible(doc.querySelector('#scene-list')),'Word list hidden or game still visible');
+  assert(doc.querySelector('[data-section="words"] small').textContent==='178','Incorrect sidebar count');check('178 слов: видимый список, без редактирования');
+  input(doc.querySelector('#search-copy'),names[10]);assert(doc.querySelectorAll('.words-list li').length>0&&doc.querySelectorAll('.words-list li').length<178,'Word search failed');input(doc.querySelector('#search-copy'),'');
+  await scene('news');
+  assert(doc.querySelectorAll('.news-card').length===210&&doc.querySelectorAll('#materials [data-field]').length===420,'Incomplete news catalog');
+  assert(visible(doc.querySelector('.news-card'))&&!visible(doc.querySelector('.preview')),'News not visible independently');
+  const first=doc.querySelector('.news-card');assert(first.getBoundingClientRect().top<app.clientHeight,'News below blank game');
+  for(const n of data.news)for(const k of ['title','text'])assert(doc.querySelector('[data-field="news.'+n.uid+'.'+k+'"]').textContent===n[k],'News text mismatch');
+  check('210 новостей: видимые карточки, все 420 текстов совпали');
+  const select=doc.querySelector('#scene-options select');select.value='2026';select.dispatchEvent(new Event('change'));assert(doc.querySelectorAll('.news-card').length===data.news.filter(n=>n.date.startsWith('2026')).length,'Year filter failed');select.value='all';select.dispatchEvent(new Event('change'));input(doc.querySelector('#search-copy'),names[10]);assert(!visible(doc.querySelector('#field-results')),'Duplicate field results shown');input(doc.querySelector('#search-copy'),'');check('Фильтры слов и новостей');
+  const target=doc.querySelector('.news-card h2'),id=target.dataset.field,original=target.textContent,value=original+' — редакторская правка';target.focus();target.textContent=value;target.dispatchEvent(new Event('input',{bubbles:true}));
+  assert(doc.activeElement===target&&target.isConnected,'Editing lost focus');
+  input(doc.querySelector('#field-comment'),'Проверить заголовок\nКомментарий редактора');
+  assert(doc.querySelector('#inspector').previousElementSibling===target.closest('.news-card'),'Inspector is not next to selected news');
+  const exported=await exportData();assert(exported.edits.length===1&&exported.edits[0].id===id&&exported.edits[0].value===value&&exported.edits[0].original===original&&exported.edits[0].comment.includes('\n'),'News export lost data');
+  const only=doc.querySelector('#only-changed');only.checked=true;only.dispatchEvent(new Event('change'));assert(doc.querySelectorAll('.news-card').length===1,'Changed news filter failed');only.checked=false;only.dispatchEvent(new Event('change'));
+  input(doc.querySelector('#field-value'),'unused'); // No selected field after filtering; must leave the draft intact.
+  await boot();await scene('news');assert(doc.querySelector('[data-field="'+id+'"]').textContent===value,'Reload lost news edit');check('Правка новости: фокус, комментарий, фильтр, автосохранение');
+  const legacy=JSON.parse(JSON.stringify(exported));legacy.edits[0].scenes=['all-news','background-news','word-'+data.assets[0].id];
+  win.localStorage.removeItem(storageKey);await boot();await scene('news');await importData(legacy);assert(doc.querySelector('#error').hidden&&doc.querySelector('[data-field="'+id+'"]').textContent===value,'Legacy news import failed');check('Импорт прежнего формата со старыми адресами экранов');
+  doc.querySelector('[data-field="'+id+'"]').click();input(doc.querySelector('#field-value'),value+' из поля');assert(doc.querySelector('[data-field="'+id+'"]').textContent===value+' из поля','Inspector did not update card');
+  interceptDownload();doc.querySelector('#save-html').click();const html=await downloadBlob.text(),parsed=new DOMParser().parseFromString(html,'text/html');assert(JSON.parse(parsed.querySelector('#desk-seed').textContent).edits[id]===value+' из поля','HTML lost news edits');assert(parsed.querySelector('#inspector')&&!parsed.querySelector('#materials').children.length,'HTML snapshot lost inspector or duplicated news');check('Редактирование из поля и автономный HTML');
+  win.localStorage.removeItem(storageKey);await boot();await scene('words');app.style.width='390px';await new Promise(requestAnimationFrame);assert(doc.documentElement.scrollWidth<=390,'Mobile word list overflow');await scene('news');assert(doc.documentElement.scrollWidth<=390,'Mobile news overflow');app.style.width='1400px';check('Слова и новости на ширине 390 px');
+  for(const id of ['intro-1998','hardcore-rules','tutorial-examples','cover'])await scene(id);check('Остальные типы экранов открываются');
+}
 async function run(){
   await boot();const data=JSON.parse(doc.querySelector('#desk-data').textContent);storageKey='slovo-copy-desk-v1:'+data.revision;backup=win.localStorage.getItem(storageKey);win.localStorage.removeItem(storageKey);await boot();
+  await materialsChecks(data);
+  if(new URLSearchParams(location.search).has('materials'))return {ok:true,elapsedMs:Date.now()-start,tests:results};
   const counts={};
-  for(const section of ['intro','hardcore','tutorial','reviews','words','finals','sharing','interface']){
+  for(const section of ['intro','hardcore','tutorial','reviews','finals','sharing','interface']){
     progress.textContent='Экраны: '+section;
     const count=rendered;doc.querySelector('[data-section="'+section+'"]').click();await until(()=>rendered>count);
     const ids=[...doc.querySelectorAll('#scene-list [data-scene]')].map(e=>e.dataset.scene);counts[section]=ids.length;
     for(const id of ids){progress.textContent='Экран: '+id;await scene(id);assert(doc.querySelector('#game-frame').sandbox.contains('allow-scripts'),'Sandbox missing');assert(!doc.querySelector('#game-frame').sandbox.contains('allow-same-origin'),'Game storage not isolated');assert(lastMessage?.visible?.length>0,'No editable text: '+id)}
     check('Все экраны: '+section,{count:ids.length});
   }
-  assert(counts.words===180&&counts.reviews===29&&counts.intro===30,'Incomplete catalog');
+  assert(counts.reviews===29&&counts.intro===30,'Incomplete catalog');
   await scene('tutorial-0');doc.querySelector('#device').value='mobile';let count=rendered;doc.querySelector('#device').dispatchEvent(new Event('change'));await until(()=>rendered>count);
   const tutorials=[...doc.querySelectorAll('#scene-list [data-scene]')].map(e=>e.dataset.scene);
   for(const id of tutorials){await scene(id)}check('Мобильные шаги обучения',{count:tutorials.length});

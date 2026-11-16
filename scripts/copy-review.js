@@ -2,7 +2,7 @@
 const DATA=JSON.parse(document.getElementById('desk-data').textContent);
 const CHANNEL='slovo-copy-desk-v1',STORAGE='slovo-copy-desk-v1:'+DATA.revision;
 const $=id=>document.getElementById(id);
-const SECTIONS=[['intro','Интро'],['hardcore','Хардкор-интро'],['tutorial','Онбординг'],['reviews','Итоги года'],['words','Слова и новости'],['finals','Финальные экраны'],['sharing','Шеринг'],['interface','Остальной интерфейс']];
+const SECTIONS=[['intro','Интро'],['hardcore','Хардкор-интро'],['tutorial','Онбординг'],['reviews','Итоги года'],['words','Слова'],['news','Новости'],['finals','Финальные экраны'],['sharing','Шеринг'],['interface','Остальной интерфейс']];
 const scenes=[];
 const add=(section,id,title,type,rest={})=>scenes.push({section,id,title,type,...rest});
 for(const r of DATA.reviews)add('intro','intro-'+r.year,'Старт в '+r.year,'intro',{year:r.year,search:r.intro,note:'Первый экран и подводка к выбранному году. «Об игре и данных» раскрыто.'});
@@ -15,9 +15,8 @@ DATA.tutorial.steps.forEach((step,i)=>{
 });
 add('tutorial','tutorial-examples','Примеры для всех 29 стартовых лет','examples',{note:'Названия учебных слов и объяснения графиков. Проценты — пример из текущих данных.'});
 for(const r of DATA.reviews)add('reviews','review-'+r.year,r.year+' · '+r.lead,'review',{year:r.year,search:r.text,note:'Итоги '+r.year+' года · иллюстрация и текст из текущей версии игры.'});
-add('words','all-news','Все новости · 210','all-news');
-add('words','background-news','Новости без связанного слова','background');
-for(const a of [...DATA.assets].sort((a,b)=>a.name.localeCompare(b.name,'ru')))add('words','word-'+a.id,a.name,'word',{assetId:a.id,search:DATA.news.filter(n=>n.ids.includes(a.id)).map(n=>n.title+' '+n.text).join(' '),note:'Название и описание слова, затем все связанные новости из банка игры.'});
+add('words','words','Слова','words-list',{note:'Все слова игры по алфавиту. Названия доступны только для чтения.'});
+add('news','news','Новости','news-list',{note:'Все новости игры по дате. Заголовки и тексты можно редактировать прямо в карточках.'});
 add('finals','cashout-confirm','Подтверждение выхода в кэш','cashout');
 for(const [end,endTitle] of [['calendar','Финал 2027'],['cashout','Выход в кэш'],['hardcore','Финал hardcore']])for(const [result,resultTitle] of [['high','капитал от 300 000'],['gain','прибыль'],['loss','убыток'],['zero','без прибыли'],['empty','без покупок']])add('finals',`result-${end}-${result}`,endTitle+' · '+resultTitle,'result',{end,result,note:'Суммы, даты и названия в результате — примеры. Тексты взяты из функции финального экрана.'});
 for(const [end,endTitle] of [['calendar','Финал'],['cashout','Кэш'],['hardcore','Hardcore']])for(const word of [false,true])for(const [result,title] of [['gain','прибыль'],['loss','убыток'],['zero','ноль']])add('sharing',`share-${end}-${word?'word':'all'}-${result}`,endTitle+' · '+(word?'слово':'весь результат')+' · '+title,'share',{word,result,end,note:'Карточка и текст публикации. Формат переключается ниже. Это редактируемая HTML-версия серверного плаката.'});
@@ -28,6 +27,9 @@ add('sharing','share-texts','Все подписи и состояния шер�
 for(const [id,title,type,rest] of [['portfolio','Портфель · весь капитал','portfolio',{}],['portfolio-value','Портфель · стоимость слов','portfolio',{capital:'portfolio'}],['portfolio-words','Портфель · сравнение слов','portfolio',{capital:'words'}],['market','Рынок и форма сделки','market',{}],['empty-market','Рынок · пустой фильтр','market',{empty:true}],['time','Панель времени на телефоне','time',{device:'mobile'}],['settings','Настройки на телефоне','settings',{device:'mobile'}],['records-empty','Рекорды · пустой список','records',{}],['records-filled','Рекорды · сохранённый результат','records',{filled:true}],['confirm','Подтверждение новой партии','confirm',{}],['interface-texts','Все подписи, подсказки и состояния','interface-texts',{}]])add('interface',id,title,type,rest);
 
 const fields={...DATA.fields},sceneById=Object.fromEntries(scenes.map(s=>[s.id,s]));
+// Keep links and exports from the first editor version usable.
+function canonicalSceneId(id){return sceneById[id]?id:['all-news','background-news'].includes(id)?'news':DATA.assets.some(a=>'word-'+a.id===id)?'words':null}
+const nativeScene=()=>['words','news'].includes(currentScene?.id);
 let edits=Object.create(null),comments=Object.create(null),fieldScenes=Object.create(null),section='intro',currentScene,selectedField=null,frameHeight=860,frameReady=false,fullZoom=false,exportedAt=null,updatedAt=null,pendingImport=null;
 const draftValue=id=>Object.hasOwn(edits,id)?edits[id]:fields[id]?.original||'';
 const changed=id=>Object.hasOwn(edits,id)||!!comments[id];
@@ -53,7 +55,7 @@ function load(){
   $('change-count').textContent=changedIds().length;
 }
 function sceneChanged(scene){
-  return changedIds().some(id=>(fieldScenes[id]||[]).includes(scene.id)||scene.type==='word'&&(id.startsWith('asset.'+scene.assetId+'.')||DATA.news.some(n=>n.ids.includes(scene.assetId)&&id.startsWith('news.'+n.uid+'.')))||scene.year&&id.startsWith('review.'+scene.year+'.'));
+  return changedIds().some(id=>(fieldScenes[id]||[]).some(s=>canonicalSceneId(s)===scene.id)||scene.id==='news'&&id.startsWith('news.')||scene.year&&id.startsWith('review.'+scene.year+'.'));
 }
 function visibleScenes(){
   const query=$('search-copy').value.toLocaleLowerCase('ru').trim(),only=$('only-changed').checked;
@@ -61,8 +63,9 @@ function visibleScenes(){
 }
 function renderNav(){
   $('sections').replaceChildren();
-  for(const [id,title] of SECTIONS){const button=document.createElement('button');button.dataset.section=id;button.classList.toggle('active',section===id);button.textContent=title;const count=document.createElement('small');count.textContent=scenes.filter(s=>s.section===id).length;button.append(count);button.onclick=()=>{section=id;renderNav();const list=visibleScenes();if(list.length)showScene(list[0].id)};$('sections').append(button)}
+  for(const [id,title] of SECTIONS){const button=document.createElement('button');button.dataset.section=id;button.classList.toggle('active',section===id);button.textContent=title;const count=document.createElement('small');count.textContent=id==='words'?DATA.assets.length:id==='news'?DATA.news.length:scenes.filter(s=>s.section===id).length;button.append(count);button.onclick=()=>{section=id;if(['words','news'].includes(id)){showScene(id);return}renderNav();const list=visibleScenes();showScene((list[0]||scenes.find(s=>s.section===id)).id)};$('sections').append(button)}
   $('scene-list').replaceChildren();
+  $('scene-list').hidden=$('list-heading').hidden=nativeScene();
   const visible=visibleScenes();
   for(const scene of visible){const b=document.createElement('button');b.textContent=scene.title;b.dataset.scene=scene.id;b.classList.toggle('active',currentScene?.id===scene.id);b.classList.toggle('changed',sceneChanged(scene));b.onclick=()=>showScene(scene.id);$('scene-list').append(b)}
   $('list-heading').textContent=visible.length+' материалов';
@@ -71,16 +74,17 @@ function renderNav(){
 }
 function renderSearchResults(){
   const query=$('search-copy').value.toLocaleLowerCase('ru').trim(),only=$('only-changed').checked;
-  const results=$('field-results');results.replaceChildren();results.hidden=!query&&!only;
+  const results=$('field-results');results.replaceChildren();results.hidden=nativeScene()||!query&&!only;
   if(results.hidden)return;
-  const matches=Object.values(fields).filter(f=>(!only||changed(f.id))&&(!query||(draftValue(f.id)+' '+f.original+' '+f.label+' '+(comments[f.id]||'')).toLocaleLowerCase('ru').includes(query)));
+  const matches=Object.values(fields).filter(f=>f.kind!=='word'&&(!only||changed(f.id))&&(!query||(draftValue(f.id)+' '+f.original+' '+f.label+' '+(comments[f.id]||'')).toLocaleLowerCase('ru').includes(query)));
   const title=document.createElement('h2');title.textContent='Тексты во всех разделах · '+matches.length;results.append(title);
   for(const f of matches){const b=document.createElement('button');b.className='search-result'+(changed(f.id)?' changed':'');const label=document.createElement('small');label.textContent=f.label;const text=document.createElement('p');text.textContent=draftValue(f.id);b.append(label,text);b.onclick=()=>{selectField(f.id);$('inspector').scrollIntoView({block:'start',behavior:'smooth'})};results.append(b)}
 }
 function optionSelect(label,values,value,change){const wrap=document.createElement('label');wrap.textContent=label;const select=document.createElement('select');select.setAttribute('aria-label',label);for(const [v,t] of values){const o=document.createElement('option');o.value=v;o.textContent=t;select.append(o)}select.value=value;select.onchange=()=>change(select.value);wrap.append(select);$('scene-options').append(wrap)}
-let resultMode='gain',hardcoreMode=false,format='post';
+let resultMode='gain',hardcoreMode=false,format='post',newsYear='all';
 function renderOptions(){
   $('scene-options').replaceChildren();
+  if(currentScene.id==='news')optionSelect('Год',[['all','Все годы'],...DATA.reviews.map(r=>[String(r.year),String(r.year)])],newsYear,v=>{newsYear=v;renderMaterials()});
   if(currentScene.type==='review'){
     optionSelect('Результат года',[['gain','Прибыль'],['loss','Убыток'],['zero','Без изменений']],resultMode,v=>{resultMode=v;loadFrame()});
     optionSelect('Режим',[['normal','Обычная партия'],['hardcore','Hardcore']],hardcoreMode?'hardcore':'normal',v=>{hardcoreMode=v==='hardcore';loadFrame()});
@@ -90,11 +94,49 @@ function renderOptions(){
   if(currentScene.type==='time')optionSelect('Режим',[['normal','Обычная партия'],['hardcore','Hardcore']],hardcoreMode?'hardcore':'normal',v=>{hardcoreMode=v==='hardcore';loadFrame()});
 }
 function showScene(id){
-  const scene=sceneById[id];if(!scene)return;
-  currentScene=scene;section=scene.section;location.hash=id;selectedField=null;$('inspector').hidden=true;error('');
+  id=canonicalSceneId(id);const scene=sceneById[id];if(!scene)return;
+  parkInspector();currentScene=scene;section=scene.section;location.hash=id;error('');
   $('scene-title').textContent=scene.title;$('scene-note').textContent=scene.note||'';$('breadcrumbs').textContent='Материалы игры / '+SECTIONS.find(s=>s[0]===section)[1];
+  document.querySelector('.paging').hidden=nativeScene();
+  $('device').parentElement.hidden=$('zoom').hidden=nativeScene();
+  $('editing').parentElement.hidden=$('only-changed').parentElement.hidden=id==='words';
+  document.querySelector('.instruction').hidden=id==='words';
+  document.querySelector('.instruction').textContent=nativeScene()?'Нажмите на заголовок или текст новости и исправьте его. Правки сохраняются в этом браузере. Для передачи автору скачайте правки либо HTML.':'Нажмите на текст прямо в экране и исправьте его. Изменения сохраняются в этом браузере. Для передачи редактору или автору скачайте правки либо HTML.';
+  document.querySelector('.workspace').scrollTop=0;
   if(scene.device)$('device').value=scene.device;
-  renderNav();renderOptions();loadFrame();
+  renderNav();renderOptions();renderContent();
+}
+function parkInspector(){selectedField=null;$('inspector').hidden=true;$('field-results').before($('inspector'))}
+function renderContent(){
+  $('materials').hidden=!nativeScene();document.querySelector('.preview').hidden=nativeScene();
+  if(nativeScene()){$('game-frame').removeAttribute('srcdoc');frameReady=false;$('loading').hidden=true;renderMaterials()}
+  else loadFrame();
+}
+function renderMaterials(){
+  parkInspector();const root=$('materials');root.replaceChildren();root.dataset.section=currentScene.id;
+  const query=$('search-copy').value.toLocaleLowerCase('ru').trim();
+  const matches=text=>text.toLocaleLowerCase('ru').includes(query);
+  const summary=document.createElement('p');summary.className='materials-count';root.append(summary);
+  if(currentScene.id==='words'){
+    const assets=[...DATA.assets].sort((a,b)=>a.name.localeCompare(b.name,'ru')).filter(a=>matches(a.name));
+    summary.textContent='Показано '+assets.length+' из '+DATA.assets.length;
+    const list=document.createElement('ol');list.className='words-list';
+    for(const asset of assets){const item=document.createElement('li');item.textContent=asset.name;list.append(item)}
+    root.append(list);if(!assets.length)summary.textContent='Слова не найдены';return;
+  }
+  const assetNames=Object.fromEntries(DATA.assets.map(a=>[a.id,a.name]));
+  const news=DATA.news.filter(n=>(newsYear==='all'||n.date.startsWith(newsYear))&&(!$('only-changed').checked||['title','text'].some(k=>changed('news.'+n.uid+'.'+k)))&&matches([n.date,...n.ids.map(id=>assetNames[id]),...['title','text'].map(k=>draftValue('news.'+n.uid+'.'+k)+' '+(comments['news.'+n.uid+'.'+k]||''))].join(' '))).sort((a,b)=>a.date.localeCompare(b.date)||a.uid.localeCompare(b.uid));
+  summary.textContent='Показано '+news.length+' из '+DATA.news.length;
+  if(!news.length)summary.textContent='Новости не найдены. Измените поиск или фильтры.';
+  for(const n of news){
+    const article=document.createElement('article');article.className='news-card';article.dataset.news=n.uid;
+    const meta=document.createElement('div');meta.className='news-meta';meta.textContent=n.date.split('-').reverse().join('.')+' · '+(n.ids.length?n.ids.map(id=>assetNames[id]).join(', '):'Фоновая новость');article.append(meta);
+    for(const [key,tag,label] of [['title','h2','Заголовок'],['text','p','Текст новости']]){
+      const id='news.'+n.uid+'.'+key,el=document.createElement(tag);el.dataset.field=id;el.textContent=draftValue(id);el.contentEditable=$('editing').checked?'plaintext-only':'false';el.spellcheck=true;el.setAttribute('aria-label',label);el.classList.toggle('changed',changed(id));
+      el.onfocus=()=>selectField(id);el.onclick=()=>selectField(id);el.oninput=()=>applyEdit(id,el.innerText,false);article.append(el);fieldScenes[id]=['news'];
+    }
+    const details=document.createElement('button');details.className='news-details';details.textContent='Исходник и комментарий';details.onclick=()=>selectField('news.'+n.uid+'.text');article.append(details);root.append(article);
+  }
 }
 function loadFrame(){
   frameReady=false;$('loading').hidden=false;frameHeight=860;
@@ -102,15 +144,16 @@ function loadFrame(){
   frame.srcdoc=DATA.game;resizeFrame();
 }
 function resizeFrame(){
+  if(nativeScene())return;
   const width=$('device').value==='mobile'?390:1280;
   const available=$('frame-holder').parentElement.clientWidth-26;
   const scale=fullZoom?1:Math.min(1,available/width);
   const frame=$('game-frame');frame.style.width=width+'px';frame.style.height=frameHeight+'px';frame.style.transform=`scale(${scale})`;
   $('frame-holder').style.width=width*scale+'px';$('frame-holder').style.height=frameHeight*scale+'px';
 }
-function post(type,value={}){$('game-frame').contentWindow.postMessage({channel:CHANNEL,type,...value},'*')}
+function post(type,value={}){if(!nativeScene())$('game-frame').contentWindow.postMessage({channel:CHANNEL,type,...value},'*')}
 window.addEventListener('message',event=>{
-  if(event.source!==$('game-frame').contentWindow||event.data?.channel!==CHANNEL)return;
+  if(nativeScene()||event.source!==$('game-frame').contentWindow||event.data?.channel!==CHANNEL)return;
   const m=event.data;
   if(m.type==='ready')post('init',{scene:currentScene,fields,drafts:{...edits},editing:$('editing').checked,result:resultMode,hardcore:hardcoreMode,format:currentScene.type==='story'?'story':format,posterFont:DATA.posterFont});
   if(m.type==='rendered'){
@@ -118,24 +161,25 @@ window.addEventListener('message',event=>{
     for(const id of m.visible){if(!fieldScenes[id])fieldScenes[id]=[];if(!fieldScenes[id].includes(currentScene.id))fieldScenes[id].push(currentScene.id)}
     frameReady=true;$('loading').hidden=true;document.querySelector('.workspace').scrollTop=0;renderSearchResults();
   }
-  if(m.type==='size'){const height=currentScene.type==='all-news'||currentScene.type==='background'||['word','examples','share-texts','interface-texts'].includes(currentScene.type)?Math.min(60000,m.height):currentScene.type==='share'&&format==='story'||currentScene.type==='story'?1650:860;if(frameHeight!==height){frameHeight=height;resizeFrame()}}
+  if(m.type==='size'){const height=['examples','share-texts','interface-texts'].includes(currentScene.type)?Math.min(60000,m.height):currentScene.type==='share'&&format==='story'||currentScene.type==='story'?1650:860;if(frameHeight!==height){frameHeight=height;resizeFrame()}}
   if(m.type==='select')selectField(m.id);
   if(m.type==='edit')applyEdit(m.id,m.value,false);
-  if(m.type==='word')showScene('word-'+m.id);
   if(m.type==='error'){error('Не удалось показать экран: '+m.message);$('loading').hidden=true}
 });
 function tokens(text){return [...text.matchAll(/\{\{[^{}]+\}\}/g)].map(m=>m[0]).sort().join('|')}
 function validEdit(id,value){return typeof value==='string'&&value.length<=50000&&tokens(value)===tokens(fields[id].original)}
 function applyEdit(id,value,patch=true){
-  if(!fields[id])return;
+  if(!fields[id]||fields[id].kind==='word')return;
   if(!validEdit(id,value)){error('В этом тексте нужны подставляемые значения '+(tokens(fields[id].original).replaceAll('|',', ')||'без новых переменных')+'. Сохраните их в тексте; можно менять слова вокруг.');post('patch',{id,value:draftValue(id)});return false}
   error('');if(value===fields[id].original)delete edits[id];else edits[id]=value;
   if(patch)post('patch',{id,value:edits[id]});
+  for(const el of $('materials').querySelectorAll('[data-field]'))if(el.dataset.field===id){if(patch&&document.activeElement!==el)el.textContent=value;el.classList.toggle('changed',changed(id))}
   if(selectedField===id&&document.activeElement!==$('field-value'))$('field-value').value=value;
   persist();renderNav();return true;
 }
 function selectField(id){
-  if(!fields[id])return;selectedField=id;
+  if(!fields[id]||fields[id].kind==='word')return;selectedField=id;
+  if(currentScene.id==='news'){const el=[...$('materials').querySelectorAll('[data-field]')].find(e=>e.dataset.field===id);if(el)el.closest('.news-card').after($('inspector'))}
   $('inspector').hidden=false;$('field-title').textContent=fields[id].label;$('field-value').value=draftValue(id);$('field-original').textContent=fields[id].original;$('field-comment').value=comments[id]||'';
   const t=tokens(fields[id].original);$('token-note').textContent=t?'Сохраните переменные '+t.replaceAll('|',', ')+': вместо них игра подставляет свои значения.':'';
 }
@@ -143,14 +187,14 @@ $('field-value').oninput=()=>applyEdit(selectedField,$('field-value').value);
 $('field-comment').oninput=()=>{if(!selectedField)return;if($('field-comment').value)comments[selectedField]=$('field-comment').value;else delete comments[selectedField];persist();renderNav()};
 $('reset-field').onclick=()=>{if(selectedField){applyEdit(selectedField,fields[selectedField].original);$('field-value').value=fields[selectedField].original}};
 $('close-inspector').onclick=()=>$('inspector').hidden=true;
-$('editing').onchange=()=>post('editing',{value:$('editing').checked});
+$('editing').onchange=()=>{if(nativeScene())renderMaterials();else post('editing',{value:$('editing').checked})};
 $('device').onchange=loadFrame;
 $('zoom').onclick=()=>{fullZoom=!fullZoom;$('zoom').setAttribute('aria-pressed',String(fullZoom));$('zoom').textContent=fullZoom?'Уместить':'100%';resizeFrame()};
 $('previous').onclick=()=>{const list=visibleScenes(),i=list.findIndex(s=>s.id===currentScene.id);if(i>0)showScene(list[i-1].id)};
 $('next').onclick=()=>{const list=visibleScenes(),i=list.findIndex(s=>s.id===currentScene.id);if(i>=0&&i<list.length-1)showScene(list[i+1].id)};
-$('search-copy').oninput=renderNav;$('only-changed').onchange=renderNav;
+$('search-copy').oninput=$('only-changed').onchange=()=>{renderNav();if(nativeScene())renderMaterials()};
 window.addEventListener('resize',resizeFrame);
-window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(sceneById[id]&&currentScene?.id!==id)showScene(id)});
+window.addEventListener('hashchange',()=>{const id=canonicalSceneId(location.hash.slice(1));if(id&&currentScene?.id!==id)showScene(id)});
 
 function exportObject(){return {format:'slovo-copy-review',version:1,revision:DATA.revision,sourceHashes:DATA.sourceHashes,exportedAt:new Date().toISOString(),edits:changedIds().sort().map(id=>({...fields[id],value:draftValue(id),comment:comments[id]||'',scenes:fieldScenes[id]||[]}))}}
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
@@ -159,6 +203,7 @@ $('save-html').onclick=()=>{
   const copy=document.documentElement.cloneNode(true);
   copy.querySelector('#desk-seed').textContent=JSON.stringify(cache()).replace(/</g,'\\u003c');
   copy.querySelector('#game-frame').removeAttribute('srcdoc');
+  copy.querySelector('#field-results').before(copy.querySelector('#inspector'));copy.querySelector('#materials').replaceChildren();
   copy.querySelector('#scene-list').replaceChildren();copy.querySelector('#sections').replaceChildren();copy.querySelector('#field-results').replaceChildren();
   copy.querySelector('#inspector').hidden=true;
   download(new Blob(['<!doctype html>\n'+copy.outerHTML],{type:'text/html;charset=utf-8'}),'birzha-slov-teksty-s-pravkami.html');status('HTML с правками скачан');
@@ -173,13 +218,13 @@ function validateImport(data){
     ids.add(e.id);
     if(fields[e.id]&&fields[e.id].original!==e.original)throw new Error('Исходный текст поля «'+e.label+'» отличается. Ничего не загружено.');
     if(tokens(e.value)!==tokens(e.original))throw new Error('В поле «'+e.label+'» изменены игровые переменные. Ничего не загружено.');
-    if(e.scenes!==undefined&&(!Array.isArray(e.scenes)||!e.scenes.every(id=>typeof id==='string'&&sceneById[id])))throw new Error('В файле неизвестный экран. Ничего не загружено.');
+    if(e.scenes!==undefined&&(!Array.isArray(e.scenes)||!e.scenes.every(id=>typeof id==='string'&&canonicalSceneId(id))))throw new Error('В файле неизвестный экран. Ничего не загружено.');
   }
   return data;
 }
 function commitImport(data){
   for(const e of data.edits){if(!fields[e.id])fields[e.id]={id:e.id,original:e.original,label:e.label,kind:e.kind||'screen',sources:e.sources};if(e.value===e.original)delete edits[e.id];else edits[e.id]=e.value;if(e.comment)comments[e.id]=e.comment;else delete comments[e.id];fieldScenes[e.id]=[...new Set([...(fieldScenes[e.id]||[]),...(e.scenes||[])])]}
-  persist();renderNav();loadFrame();status('Загружено полей: '+data.edits.length);error('');
+  persist();renderNav();renderContent();status('Загружено полей: '+data.edits.length);error('');
 }
 function receiveImport(data){
   validateImport(data);
@@ -194,5 +239,5 @@ $('import-file').onchange=async()=>{const file=$('import-file').files[0];if(!fil
 $('cancel-import').onclick=()=>{pendingImport=null;$('import-conflict').close()};
 $('confirm-import').onclick=()=>{const data=pendingImport;pendingImport=null;$('import-conflict').close();if(data)commitImport(data)};
 window.addEventListener('storage',event=>{if(event.key===STORAGE)status('Правки изменились в другой вкладке. Скачайте свою версию перед перезагрузкой.',true)});
-$('inventory').textContent='178 слов · 210 новостей\n29 итогов года · 10 шагов обучения\nРаботает без интернета';
-load();showScene(sceneById[location.hash.slice(1)]?location.hash.slice(1):'intro-1998');
+$('inventory').textContent=DATA.assets.length+' слов · '+DATA.news.length+' новостей\n29 итогов года · 10 шагов обучения\nРаботает без интернета';
+load();showScene(canonicalSceneId(location.hash.slice(1))||'intro-1998');
