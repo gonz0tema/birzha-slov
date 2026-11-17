@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "url": "https://roschupka.ru/ya-u-mami-investor/editing/",
+  "anonymous_status": 401,
+  "authenticated_status": 200,
+  "html_sha256": "1a19f626b18f51cd94b35cac18dbcfed5f3ac8f60a26ce2e3f319302b1d18fd4",
+  "php_sha256": "8e7822e6b61efd914ea843e781bb42af74d280c09f28c2270c13c13c6e455969",
+  "backup": "backups/slovo/editing-20261117-rich-text/index-before.php",
+  "rich_text": true,
+  "revision": "04a1da6a3830213f56b4",
+  "credentials_unchanged": true,
+  "main_game_unchanged": true,
+  "browser_checks": 34,
+  "game_screens": 125,
+  "manual_checks": [
+    "Enter: separate paragraphs",
+    "Shift+Enter: br inside paragraph",
+    "Toolbar formats selection inside game iframe",
+    "Paragraph gap: 13.5px at font-size 18px",
+    "Reset removed test edits; draft count 0"
+  ]
+}

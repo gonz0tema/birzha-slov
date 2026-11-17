@@ -1,0 +1,11 @@
+/* Identical paragraph/list metrics in the editor and the game's preview. */
+.copy-prose{white-space:normal!important;overflow-wrap:anywhere}
+.copy-prose p,.copy-prose ul,.copy-prose ol,.copy-prose li{font:inherit!important;letter-spacing:inherit!important;color:inherit!important;margin:0!important;white-space:normal!important}
+.copy-prose p{padding:0!important}
+.copy-prose ul,.copy-prose ol{padding:0 0 0 1.5em!important;list-style-position:outside}
+.copy-prose ul{list-style-type:disc!important}.copy-prose ol{list-style-type:decimal!important}
+.copy-prose li{display:list-item!important;padding:0!important}
+.copy-prose>p+*,.copy-prose>ul+*,.copy-prose>ol+*,.copy-prose li>p+*,.copy-prose li>ul+*,.copy-prose li>ol+*{margin-top:.75em!important}
+.copy-prose li+li{margin-top:.3em!important}
+.copy-prose strong{font-weight:700}.copy-prose em{font-style:italic}
+[data-rich-mode=inline]{white-space:normal}

@@ -1,12 +1,22 @@
 /* A frozen, isolated copy of the actual game. No clocks, trades, saves or requests. */
 (() => {
   const channel = 'slovo-copy-desk-v1';
-  let config, fields, drafts, index, selectedField, initializing = true;
+  let config, fields, drafts, formats, index, selectedField, initializing = true;
+  const R=CopyRichText;
   const send = (type, value = {}) => parent.postMessage({channel, type, ...value}, '*');
   const norm = s => s.replace(/\s+/g, ' ').trim();
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const hash = s => {let n = 2166136261; for (const c of s) n = Math.imul(n ^ c.charCodeAt(0), 16777619); return (n >>> 0).toString(16)};
   const variables = new Map();
+  const richEditor=R.editorController({
+    onSelect:(el,field)=>{selectedField=field.id;send('select',{id:field.id})},
+    onState:state=>send('format-state',{state}),
+    onChange:(el,value,html)=>{
+      drafts[el.dataset.field]=value;formats[el.dataset.field]=html;
+      el.classList.toggle('desk-changed',html!==R.baseline(fields[el.dataset.field]));
+      send('edit',{id:el.dataset.field,value,html});measure();
+    }
+  });
   const style = document.createElement('style');
   style.textContent = `
     *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -56,19 +66,21 @@
     return fields[id];
   }
   function paint(el, field, values = {}) {
+    const isShort=!!el.closest('button,a,h1,h2,h3,label,summary,.desk-poster');
+    field.format=field.kind==='word'?'none':isShort?'inline':el.tagName==='P'||R.mode(field)==='block'?'block':'inline';
+    if(!field.originalHtml)field.originalHtml=R.fromText(field.original,field.format);
+    if(field.format==='block'&&el.tagName==='P'){
+      const replacement=document.createElement('div'),computed=getComputedStyle(el);
+      for(const attr of el.attributes)replacement.setAttribute(attr.name,attr.value);
+      for(const property of ['font','line-height','color','letter-spacing','margin-top','margin-bottom'])replacement.style.setProperty(property,computed.getPropertyValue(property));
+      el.replaceWith(replacement);el=replacement;
+    }
     variables.set(el, values);
     const text = Object.hasOwn(drafts, field.id) ? drafts[field.id] : field.original;
-    el.replaceChildren();
-    for (const part of text.split(/(\{\{[^{}]+\}\})/g)) {
-      if (part.startsWith('{{') && Object.hasOwn(values, part.slice(2, -2))) {
-        const token = document.createElement('span');
-        token.dataset.variable = part.slice(2, -2); token.contentEditable = 'false';
-        token.textContent = values[token.dataset.variable]; token.title = 'Пример игрового значения'; el.append(token);
-      } else el.append(document.createTextNode(part));
-    }
     el.dataset.field = field.id;
-    el.contentEditable = config.editing && field.kind !== 'word' ? 'plaintext-only' : 'false';
-    el.classList.toggle('desk-changed', text !== field.original);
+    const html=formats[field.id]||(Object.hasOwn(drafts,field.id)?R.fromText(text,field.format):R.baseline(field));
+    R.render(el,html,field.format,values);richEditor.attach(el,field,{values,editing:config.editing});
+    el.classList.toggle('desk-changed', html !== R.baseline(field));
     el.setAttribute('aria-label', field.label);
     el.spellcheck = true;
   }
@@ -88,18 +100,12 @@
     const id = field?.id || 'screen.' + hash(config.scene.type + '|' + original);
     bind(el, id, original);
   }
-  function textTemplate(el) {
-    function walk(node) {
-      if (node.nodeType === Node.TEXT_NODE) return node.textContent;
-      if (node.dataset?.variable) return '{{' + node.dataset.variable + '}}';
-      if (node.nodeName === 'BR') return '\n';
-      let text = [...node.childNodes].map(walk).join('');
-      if (node !== el && /^(DIV|P)$/.test(node.nodeName)) text = '\n' + text;
-      return text;
-    }
-    return walk(el);
-  }
   function annotate(root) {
+    // Body copy must be one block, rather than an editable span inside a paragraph.
+    for(const p of root.querySelectorAll('p')){
+      if(p.closest('[data-field],[data-desk-ui],.desk-context,[aria-hidden="true"],#startnotesizer')||p.children.length||!p.getClientRects().length||!/[А-Яа-яЁё]/.test(p.textContent))continue;
+      generic(p,p.textContent);
+    }
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
     for (const node of nodes) {
@@ -244,14 +250,14 @@
     return document.body;
   }
   async function initialize(message) {
-    config=message;fields={...message.fields};drafts=message.drafts;index=new Map();
+    config=message;fields=JSON.parse(JSON.stringify(message.fields));drafts=message.drafts;formats=message.formats||{};index=new Map();
     for(const f of Object.values(fields)){
       for(const text of [f.original,...(Object.hasOwn(drafts,f.id)?[drafts[f.id]]:[])]){
         const key=norm(text);if(!index.has(key))index.set(key,[]);if(!index.get(key).includes(f))index.get(key).push(f);
       }
     }
     for(const asset of assets){const old=asset.name;for(const key of ['name','cat','desc'])if(Object.hasOwn(drafts,`asset.${asset.id}.${key}`))asset[key]=drafts[`asset.${asset.id}.${key}`];const i=TUTORIAL_WORDS.indexOf(old);if(i>=0)TUTORIAL_WORDS[i]=asset.name}
-    for(const news of GAME_DATA.news)for(const key of ['title','text'])if(Object.hasOwn(drafts,`news.${news.uid}.${key}`))news[key]=drafts[`news.${news.uid}.${key}`];
+    for(const news of GAME_DATA.news)for(const key of ['title','text'])if(Object.hasOwn(drafts,`news.${news.uid}.${key}`))news[key]=esc(drafts[`news.${news.uid}.${key}`]);
     for(const review of GAME_DATA.reviews)for(const key of ['intro','lead','text'])if(Object.hasOwn(drafts,`review.${review.year}.${key}`))review[key]=drafts[`review.${review.year}.${key}`];
     const font=document.createElement('style');font.textContent="@font-face{font-family:'Desk Golos';src:url(data:font/ttf;base64,"+message.posterFont+") format('truetype');font-weight:900}";document.head.append(font);
     const root=sceneRoot(config.scene);
@@ -260,7 +266,7 @@
     // Game controls are now text surfaces. Disable their original mouse/keyboard actions.
     document.querySelectorAll('button:disabled').forEach(b=>b.disabled=false);
     initializing=false;
-    send('rendered',{fields:Object.values(fields).filter(f=>!message.fields[f.id]),visible:[...new Set([...document.querySelectorAll('[data-field]')].map(e=>e.dataset.field))]});
+    send('rendered',{fields:Object.values(fields).filter(f=>!message.fields[f.id]||f.format!==message.fields[f.id].format||f.originalHtml!==message.fields[f.id].originalHtml),visible:[...new Set([...document.querySelectorAll('[data-field]')].map(e=>e.dataset.field))]});
     measure();
   }
   function measure(){send('size',{height:Math.max(config?.scene.type==='share'?950:860,document.body.scrollHeight)})}
@@ -268,8 +274,9 @@
     if(event.source!==parent||event.data?.channel!==channel)return;
     const m=event.data;
     if(m.type==='init')initialize(m).catch(e=>send('error',{message:e.message,stack:e.stack}));
-    if(m.type==='editing'){config.editing=m.value;document.body.classList.toggle('desk-editing',m.value);document.querySelectorAll('[data-field]').forEach(e=>e.contentEditable=m.value&&fields[e.dataset.field].kind!=='word'?'plaintext-only':'false')}
-    if(m.type==='patch'){if(m.value===undefined)delete drafts[m.id];else drafts[m.id]=m.value;document.querySelectorAll('[data-field]').forEach(e=>{if(e.dataset.field===m.id)paint(e,fields[m.id],variables.get(e)||{})});measure()}
+    if(m.type==='editing'){config.editing=m.value;document.body.classList.toggle('desk-editing',m.value);document.querySelectorAll('[data-field]').forEach(e=>e.contentEditable=m.value&&fields[e.dataset.field].kind!=='word'?'true':'false')}
+    if(m.type==='patch'){if(m.value===undefined)delete drafts[m.id];else drafts[m.id]=m.value;if(m.html===undefined)delete formats[m.id];else formats[m.id]=m.html;document.querySelectorAll('[data-field]').forEach(e=>{if(e.dataset.field===m.id)paint(e,fields[m.id],variables.get(e)||{})});measure()}
+    if(m.type==='format')richEditor.command(m.action);
     if(m.type==='focus'){const el=[...document.querySelectorAll('[data-field]')].find(e=>e.dataset.field===m.id);el?.scrollIntoView({block:'center'});el?.focus()}
   });
   for(const type of ['click','dblclick','pointerdown','keydown','keyup','change','submit'])document.addEventListener(type,event=>{
@@ -278,10 +285,5 @@
     if(event.target.closest('[data-field]')){event.stopImmediatePropagation();if(type==='click'){const el=event.target.closest('[data-field]');selectedField=el.dataset.field;send('select',{id:selectedField})}return}
     if(event.target.closest('button,a,input,select,summary')||type==='submit'){event.preventDefault();event.stopImmediatePropagation()}
   },true);
-  document.addEventListener('input',event=>{
-    const el=event.target.closest('[data-field]');if(!el)return;
-    const value=textTemplate(el);drafts[el.dataset.field]=value;el.classList.toggle('desk-changed',value!==fields[el.dataset.field].original);
-    send('edit',{id:el.dataset.field,value});measure();
-  });
   send('ready');
 })();

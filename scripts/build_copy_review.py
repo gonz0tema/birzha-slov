@@ -185,6 +185,9 @@ console.log(vm.runInContext(`JSON.stringify({steps:tourSteps,words:TUTORIAL_WORD
     css = sources['scripts/game.css'].replace('__YEAR_REVIEW_CSS__', sources['scripts/year-review.css'])
     if '__YEAR_REVIEW_CSS__' not in sources['scripts/game.css']:
         css += '\n' + sources['scripts/year-review.css']
+    rich_css = (ROOT / 'scripts/copy-rich-text.css').read_text()
+    rich_js = (ROOT / 'scripts/copy-rich-text.js').read_text()
+    css += '\n' + rich_css
     game_script = sources['scripts/game.js'].replace('INTRO_COPY_EDITOR=true', 'INTRO_COPY_EDITOR=false')
     game_script = game_script.replace('__GAME_DATA__', embedded(data))
     # Opaque iframe origin and a private in-memory storage shim prevent touching the player's saves.
@@ -193,16 +196,16 @@ console.log(vm.runInContext(`JSON.stringify({steps:tourSteps,words:TUTORIAL_WORD
     game_html = game_html.replace('<head>', '<head><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:; connect-src \'none\';">')
     game_html = game_html.replace('<body>', '<body>' + prelude)
     bridge = (ROOT / 'scripts/copy-review-frame.js').read_text()
-    game_html = game_html.replace('</body>', '<script>' + bridge + '</script></body>')
+    game_html = game_html.replace('</body>', '<script>' + rich_js + '\n' + bridge + '</script></body>')
     font = base64.b64encode((ROOT / 'hosting/share-assets/golos-black.ttf').read_bytes()).decode()
     payload = dict(version=1, revision=revision, sourceHashes=revisions, fields=fields,
                    assets=[{k: v for k, v in a.items() if k != 'prices'} for a in data['assets']],
                    news=data['news'], reviews=[{k: v for k, v in r.items() if k != 'image'} for r in data['reviews']],
                    tutorial=tutorial, game=game_html, posterFont=font)
     page = (ROOT / 'scripts/copy-review-template.html').read_text()
-    page = page.replace('__DESK_CSS__', (ROOT / 'scripts/copy-review.css').read_text())
+    page = page.replace('__DESK_CSS__', (ROOT / 'scripts/copy-review.css').read_text() + '\n' + rich_css)
     page = page.replace('__DESK_DATA__', embedded(payload))
-    page = page.replace('__DESK_JS__', (ROOT / 'scripts/copy-review.js').read_text())
+    page = page.replace('__DESK_JS__', rich_js + '\n' + (ROOT / 'scripts/copy-review.js').read_text())
     OUT.write_text(page)
     print(json.dumps(dict(file=str(OUT), bytes=OUT.stat().st_size, fields=len(fields), revision=revision), ensure_ascii=False))
 

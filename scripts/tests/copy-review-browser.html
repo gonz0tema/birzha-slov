@@ -11,7 +11,7 @@ function bind(){doc=app.contentDocument;win=app.contentWindow;win.addEventListen
 async function boot(){let count=rendered;app.src='../../game-copy.html?browser-test=1';await new Promise(resolve=>app.onload=()=>{bind();resolve()});await until(()=>doc.querySelector('#loading')?.hidden);assert(!doc.querySelector('#error').textContent,'Initial load error')}
 async function scene(id){if(win.location.hash==='#'+id)return;const count=rendered;win.location.hash=id;await until(()=>rendered>count||['words','news'].includes(id)&&!doc.querySelector('#materials').hidden&&doc.querySelector('#materials').dataset.section===id||!doc.querySelector('#error').hidden);assert(doc.querySelector('#error').hidden,'Scene '+id+': '+doc.querySelector('#error').textContent)}
 async function click(el){el.click();await new Promise(requestAnimationFrame)}
-function input(el,value){el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}))}
+function input(el,value){if(el.hasAttribute('contenteditable'))el.textContent=value;else el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}))}
 function interceptDownload(){win.URL.createObjectURL=blob=>{downloadBlob=blob;return 'blob:copy-desk-test'};win.URL.revokeObjectURL=()=>{};win.HTMLAnchorElement.prototype.click=function(){}}
 async function exportData(){interceptDownload();doc.querySelector('#export').click();assert(downloadBlob,'Missing export');return JSON.parse(await downloadBlob.text())}
 async function importData(data){const transfer=new win.DataTransfer();transfer.items.add(new win.File([JSON.stringify(data)],'test.json',{type:'application/json'}));doc.querySelector('#import-file').files=transfer.files;doc.querySelector('#import-file').dispatchEvent(new Event('change',{bubbles:true}));await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame)}
@@ -37,20 +37,63 @@ async function materialsChecks(data){
   assert(doc.querySelector('#inspector').previousElementSibling===target.closest('.news-card'),'Inspector is not next to selected news');
   const exported=await exportData();assert(exported.edits.length===1&&exported.edits[0].id===id&&exported.edits[0].value===value&&exported.edits[0].original===original&&exported.edits[0].comment.includes('\n'),'News export lost data');
   const only=doc.querySelector('#only-changed');only.checked=true;only.dispatchEvent(new Event('change'));assert(doc.querySelectorAll('.news-card').length===1,'Changed news filter failed');only.checked=false;only.dispatchEvent(new Event('change'));
-  input(doc.querySelector('#field-value'),'unused'); // No selected field after filtering; must leave the draft intact.
   await boot();await scene('news');assert(doc.querySelector('[data-field="'+id+'"]').textContent===value,'Reload lost news edit');check('Правка новости: фокус, комментарий, фильтр, автосохранение');
-  const legacy=JSON.parse(JSON.stringify(exported));legacy.edits[0].scenes=['all-news','background-news','word-'+data.assets[0].id];
+  const legacy=JSON.parse(JSON.stringify(exported));legacy.version=1;delete legacy.edits[0].html;delete legacy.edits[0].textMode;legacy.edits[0].scenes=['all-news','background-news','word-'+data.assets[0].id];
   win.localStorage.removeItem(storageKey);await boot();await scene('news');await importData(legacy);assert(doc.querySelector('#error').hidden&&doc.querySelector('[data-field="'+id+'"]').textContent===value,'Legacy news import failed');check('Импорт прежнего формата со старыми адресами экранов');
-  doc.querySelector('[data-field="'+id+'"]').click();input(doc.querySelector('#field-value'),value+' из поля');assert(doc.querySelector('[data-field="'+id+'"]').textContent===value+' из поля','Inspector did not update card');
+  doc.querySelector('[data-field="'+id+'"]').click();input(doc.querySelector('#field-rich'),value+' из поля');assert(doc.querySelector('[data-field="'+id+'"]').textContent===value+' из поля','Inspector did not update card');
   assert((await exportData()).edits[0].value===value+' из поля','Export lost inspector edit');check('Редактирование из поля и экспорт правок');
   win.localStorage.removeItem(storageKey);await boot();await scene('words');app.style.width='390px';await new Promise(requestAnimationFrame);assert(doc.documentElement.scrollWidth<=390,'Mobile word list overflow');await scene('news');assert(doc.documentElement.scrollWidth<=390,'Mobile news overflow');app.style.width='1400px';check('Слова и новости на ширине 390 px');
   for(const id of ['intro-1998','hardcore-rules','tutorial-examples','cover'])await scene(id);check('Остальные типы экранов открываются');
+}
+async function richChecks(data){
+  const R=win.CopyRichText;
+  const sample='<div>Первый <b>жирный</b> и <i>курсив</i></div><p><br></p><p>Второй<br>строка</p><ul><li>Пункт один</li><li>Пункт два</li></ul>';
+  const clean=R.sanitize(sample,'block');
+  assert(clean==='<p>Первый <strong>жирный</strong> и <em>курсив</em></p><p>Второй<br>строка</p><ul><li><p>Пункт один</p></li><li><p>Пункт два</p></li></ul>','Paragraph/list normalization failed: '+clean);
+  assert(R.sanitize(clean,'block')===clean,'Canonical markup is not stable');
+  const hostile='<p onclick="alert(1)">Безопасно<script>alert(1)<\/script><img src=x onerror=alert(1)><a href="javascript:alert(1)">текст</a></p>';
+  assert(R.sanitize(hostile)==='<p>Безопаснотекст</p>','Unsafe paste retained tags/attributes');
+  assert(R.sanitize('<p>Один</p><p>Два</p><ul><li>Три</li></ul>','inline')==='Один Два Три','Inline restrictions failed');check('Нормализация абзацев, списков и безопасной разметки');
+  for(const text of ['Новости ',' — детали при наведении',' ИЗ '])assert(R.plain(R.sanitize('<strong>'+text+'</strong>','inline'))===text,'Lost spacing in a compound phrase');
+  for(const field of Object.values(data.fields))assert(R.plain(R.baseline(field))===field.original,'Baseline lost source text: '+field.id);
+  check('Все исходные тексты и пробелы составных фраз сохранены');
+  await scene('news');
+  let body=doc.querySelector('.news-body'),id=body.dataset.field;
+  body.focus();body.innerHTML=clean;body.dispatchEvent(new Event('input',{bubbles:true}));
+  const exported=await exportData(),edit=exported.edits.find(e=>e.id===id);
+  assert(exported.version===2&&edit.html===clean&&edit.value===R.plain(clean),'Rich export lost formatting');
+  const ps=body.querySelectorAll(':scope>p'),gap=ps[1].getBoundingClientRect().top-ps[0].getBoundingClientRect().bottom;
+  assert(Math.abs(gap-parseFloat(win.getComputedStyle(body).fontSize)*.75)<1,'Paragraph spacing is not fixed');
+  assert(!body.querySelector('p p'),'Nested paragraphs');check('JSON содержит разметку, отступ между абзацами — 0,75 em');
+  await boot();await scene('news');body=doc.querySelector('[data-field="'+id+'"]');assert(body.innerHTML===clean,'Reload lost rich text');
+  win.localStorage.removeItem(storageKey);await boot();await scene('news');await importData(exported);assert(doc.querySelector('[data-field="'+id+'"]').innerHTML===clean,'Import lost rich text');check('Форматирование переживает перезагрузку и экспорт/импорт');
+  const formattingConflict=JSON.parse(JSON.stringify(exported));formattingConflict.edits[0].html=formattingConflict.edits[0].html.replace('<strong>жирный</strong>','жирный');
+  await importData(formattingConflict);assert(doc.querySelector('#import-conflict').open,'Formatting-only conflict ignored');doc.querySelector('#cancel-import').click();assert((await exportData()).edits[0].html===clean,'Cancel lost formatting');check('Конфликт только форматирования показан и отменён');
+  body=doc.querySelector('[data-field="'+id+'"]');body.focus();input(body,'Обычный текст');
+  async function selectContents(el){el.focus();const range=doc.createRange();range.selectNodeContents(el);const selection=win.getSelection();selection.removeAllRanges();selection.addRange(range);await new Promise(requestAnimationFrame)}
+  await selectContents(body);doc.querySelector('[data-format="bold"]').click();assert(body.querySelector('b,strong'),'Bold toolbar did not format selected text');
+  await selectContents(body);doc.querySelector('[data-format="bold"]').click();assert(!body.querySelector('b,strong'),'Bold toolbar did not remove emphasis');
+  await selectContents(body);doc.querySelector('[data-format="italic"]').click();assert(body.querySelector('i,em'),'Italic toolbar failed');
+  await selectContents(body);doc.querySelector('[data-format="insertUnorderedList"]').click();assert(body.querySelector('ul li'),'List toolbar failed');
+  await selectContents(body);doc.querySelector('[data-format="insertOrderedList"]').click();assert(body.querySelector('ol li'),'Numbered list toolbar failed');check('Панель: жирный включается и выключается, курсив и оба списка');
+  await selectContents(body);const clipboard=new win.DataTransfer();clipboard.setData('text/html','<p style="color:red">Вставка <span style="font-weight:700">жирного</span> и <i>курсива</i><img src=x onerror=alert(1)></p>');
+  body.dispatchEvent(new win.ClipboardEvent('paste',{clipboardData:clipboard,bubbles:true,cancelable:true}));
+  const pasted=(await exportData()).edits.find(e=>e.id===id);assert(pasted.html.includes('<strong>жирного</strong>')&&pasted.html.includes('<em>курсива</em>')&&!/style=|<img|onerror/.test(pasted.html),'Paste handler lost emphasis or retained unsafe markup');check('Вставка сохраняет жирный и курсив, убирает постороннее оформление');
+  const title=doc.querySelector('.news-card h2');title.focus();await new Promise(requestAnimationFrame);assert(doc.querySelector('[data-format="insertOrderedList"]').disabled,'Lists enabled in a title');
+  const ev=new win.InputEvent('beforeinput',{inputType:'insertParagraph',bubbles:true,cancelable:true});assert(!title.dispatchEvent(ev),'Title accepts paragraph breaks');check('Заголовок не допускает списки и абзацы');
+  body.focus();await new Promise(requestAnimationFrame);doc.querySelector('#reset-field').click();assert(!doc.querySelector('[data-field="'+id+'"]').querySelector('strong,em,ul,ol'),'Reset kept formatting');
+  win.localStorage.removeItem(storageKey);await boot();check('Возврат исходника очищает форматирование');
+  const legacyValue=data.fields[id].original+' Старая правка';win.localStorage.setItem(storageKey,JSON.stringify({version:1,revision:data.revision,edits:{[id]:legacyValue},comments:{},fieldScenes:{[id]:['news']}}));await boot();await scene('news');assert(doc.querySelector('[data-field="'+id+'"]').textContent===legacyValue,'Legacy local draft lost');
+  const invalid=await exportData();invalid.edits[0].html='<p onclick="alert(1)">'+legacyValue+'</p>';await importData(invalid);assert(!doc.querySelector('#error').hidden&&doc.querySelector('[data-field="'+id+'"]').textContent===legacyValue,'Invalid markup accepted or damaged draft');
+  win.localStorage.removeItem(storageKey);await boot();check('Старый черновик восстановлен; некорректный импорт отклонён без потерь');
 }
 async function run(){
   await boot();const data=JSON.parse(doc.querySelector('#desk-data').textContent);storageKey='slovo-copy-desk-v1:'+data.revision;backup=win.localStorage.getItem(storageKey);win.localStorage.removeItem(storageKey);await boot();
   assert(!doc.querySelector('#save-html'),'Obsolete HTML export button remains');
   await materialsChecks(data);
+  if(new URLSearchParams(location.search).has('rich')){await richChecks(data);return {ok:true,elapsedMs:Date.now()-start,tests:results}}
   if(new URLSearchParams(location.search).has('materials'))return {ok:true,elapsedMs:Date.now()-start,tests:results};
+  await richChecks(data);
   const counts={};
   for(const section of ['intro','hardcore','tutorial','reviews','finals','sharing','interface']){
     progress.textContent='Экраны: '+section;
@@ -66,13 +109,13 @@ async function run(){
   for(const mode of ['gain','loss','zero']){await scene('review-2026');const selects=doc.querySelectorAll('#scene-options select');count=rendered;selects[0].value=mode;selects[0].dispatchEvent(new Event('change'));await until(()=>rendered>count);count=rendered;selects[1].value='hardcore';selects[1].dispatchEvent(new Event('change'));await until(()=>rendered>count)}check('Варианты годового результата и hardcore');
   for(const format of ['post','vk','story']){await scene('share-calendar-word-loss');count=rendered;const select=doc.querySelector('#scene-options select');select.value=format;select.dispatchEvent(new Event('change'));await until(()=>rendered>count)}check('Все форматы плаката');
   await scene('intro-1998');input(doc.querySelector('#search-copy'),'Всё, чем живёт мир,');const buttons=[...doc.querySelectorAll('.search-result')];const target=buttons.find(e=>e.querySelector('p').textContent==='Всё, чем живёт мир,');assert(target,'Text search failed');target.click();
-  const original=doc.querySelector('#field-original').textContent,value='Всё, чем живёт мир. Тест «ёлки»\n<img src=x onerror=alert(1)>';
-  input(doc.querySelector('#field-value'),value);input(doc.querySelector('#field-comment'),'Первая строка\nВторая строка — комментарий.');
+  const original=doc.querySelector('#field-original').textContent,value='Всё, чем живёт мир. Тест «ёлки» <img src=x onerror=alert(1)>';
+  input(doc.querySelector('#field-rich'),value);input(doc.querySelector('#field-comment'),'Первая строка\nВторая строка — комментарий.');
   const exported=await exportData();assert(exported.edits.length===1,'Expected one edit');assert(exported.edits[0].original===original&&exported.edits[0].value===value,'Original/new mismatch');assert(exported.edits[0].comment.includes('\n'),'Multiline comment lost');assert(exported.edits[0].sources.length,'Source mapping missing');check('Экспорт: исходник, правка, комментарий, источник');
   await boot();assert(doc.querySelector('#change-count').textContent==='1','Reload lost edit');check('Автосохранение после перезагрузки');
   win.localStorage.removeItem(storageKey);await boot();assert(doc.querySelector('#change-count').textContent==='0','Storage reset failed');await importData(exported);await until(()=>doc.querySelector('#loading').hidden);assert(doc.querySelector('#change-count').textContent==='1','Import missing edit');assert(JSON.stringify((await exportData()).edits)===JSON.stringify(exported.edits),'Roundtrip changed data');check('Полный цикл экспорта и импорта');
   const before=JSON.stringify((await exportData()).edits);const wrong={...exported,revision:'wrong'};await importData(wrong);assert(!doc.querySelector('#error').hidden,'Wrong revision accepted');assert(JSON.stringify((await exportData()).edits)===before,'Rejected import mutated data');check('Другая версия отклонена без потери правок');
-  const conflict=JSON.parse(JSON.stringify(exported));conflict.edits[0].value='Входящая конфликтующая правка';await importData(conflict);assert(doc.querySelector('#import-conflict').open,'Conflict silently applied');doc.querySelector('#cancel-import').click();assert(JSON.stringify((await exportData()).edits)===before,'Cancel lost local data');await importData(conflict);doc.querySelector('#confirm-import').click();await until(()=>doc.querySelector('#loading').hidden);assert((await exportData()).edits[0].value===conflict.edits[0].value,'Conflict resolution failed');check('Конфликт: отмена и явное принятие');
+  const conflict=JSON.parse(JSON.stringify(exported));conflict.edits[0].value='Входящая конфликтующая правка';conflict.edits[0].html=win.CopyRichText.fromText(conflict.edits[0].value,conflict.edits[0].textMode);await importData(conflict);assert(doc.querySelector('#import-conflict').open,'Conflict silently applied');doc.querySelector('#cancel-import').click();assert(JSON.stringify((await exportData()).edits)===before,'Cancel lost local data');await importData(conflict);doc.querySelector('#confirm-import').click();await until(()=>doc.querySelector('#loading').hidden);assert((await exportData()).edits[0].value===conflict.edits[0].value,'Conflict resolution failed');check('Конфликт: отмена и явное принятие');
   assert(errors.length===0,errors.join('\n'));check('Нет ошибок рендера');
   return {ok:true,elapsedMs:Date.now()-start,screenCounts:counts,tests:results};
 }

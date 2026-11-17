@@ -2,6 +2,7 @@
 const DATA=JSON.parse(document.getElementById('desk-data').textContent);
 const CHANNEL='slovo-copy-desk-v1',STORAGE='slovo-copy-desk-v1:'+DATA.revision;
 const $=id=>document.getElementById(id);
+const R=CopyRichText;
 const SECTIONS=[['intro','Интро'],['hardcore','Хардкор-интро'],['tutorial','Онбординг'],['reviews','Итоги года'],['words','Слова'],['news','Новости'],['finals','Финальные экраны'],['sharing','Шеринг'],['interface','Остальной интерфейс']];
 const scenes=[];
 const add=(section,id,title,type,rest={})=>scenes.push({section,id,title,type,...rest});
@@ -30,13 +31,28 @@ const fields={...DATA.fields},sceneById=Object.fromEntries(scenes.map(s=>[s.id,s
 // Keep links and exports from the first editor version usable.
 function canonicalSceneId(id){return sceneById[id]?id:['all-news','background-news'].includes(id)?'news':DATA.assets.some(a=>'word-'+a.id===id)?'words':null}
 const nativeScene=()=>['words','news'].includes(currentScene?.id);
-let edits=Object.create(null),comments=Object.create(null),fieldScenes=Object.create(null),section='intro',currentScene,selectedField=null,frameHeight=860,frameReady=false,fullZoom=false,exportedAt=null,updatedAt=null,pendingImport=null;
+let edits=Object.create(null),formats=Object.create(null),comments=Object.create(null),fieldScenes=Object.create(null),section='intro',currentScene,selectedField=null,frameHeight=860,frameReady=false,fullZoom=false,exportedAt=null,updatedAt=null,pendingImport=null,formatTarget=null;
 const draftValue=id=>Object.hasOwn(edits,id)?edits[id]:fields[id]?.original||'';
-const changed=id=>Object.hasOwn(edits,id)||!!comments[id];
-const changedIds=()=>[...new Set([...Object.keys(edits),...Object.keys(comments)])].filter(changed);
+const draftHTML=id=>formats[id]||(Object.hasOwn(edits,id)?R.fromText(edits[id],R.mode(fields[id])):R.baseline(fields[id]));
+const changed=id=>Object.hasOwn(edits,id)||Object.hasOwn(formats,id)||!!comments[id];
+const changedIds=()=>[...new Set([...Object.keys(edits),...Object.keys(formats),...Object.keys(comments)])].filter(changed);
+const richEditor=R.editorController({
+  onSelect:(el,field)=>{formatTarget='parent';if(el.id!=='field-rich')selectField(field.id);setFormatState({mode:R.mode(field)})},
+  onChange:(el,value,html)=>applyEdit(el.dataset.richEditor,value,el.id==='field-rich',html),
+  onState:state=>{formatTarget='parent';setFormatState(state)}
+});
+function setFormatState(state={}){
+  const enabled=!!selectedField&&$('editing').checked&&state.mode!=='none';
+  for(const b of document.querySelectorAll('[data-format]')){
+    const list=b.dataset.format.includes('List');b.disabled=!enabled||list&&state.mode!=='block';
+    b.setAttribute('aria-pressed',String(!!state[({bold:'bold',italic:'italic',insertUnorderedList:'unordered',insertOrderedList:'ordered'})[b.dataset.format]]));
+  }
+  $('format-hint').textContent=!enabled?'Выберите текст для форматирования':state.mode==='block'?'Enter — абзац · Shift+Enter — новая строка':'Жирный и курсив · без абзацев и списков';
+}
+for(const b of document.querySelectorAll('[data-format]')){b.onmousedown=e=>e.preventDefault();b.onclick=()=>{if(formatTarget==='frame')post('format',{action:b.dataset.format});else richEditor.command(b.dataset.format)}}
 function status(text,error=false){$('save-status').textContent=text;$('save-status').classList.toggle('error',error)}
 function error(text){$('error').hidden=!text;$('error').textContent=text||''}
-function cache(){return {version:1,revision:DATA.revision,edits,comments,fieldScenes,customFields:Object.fromEntries(Object.entries(fields).filter(([id])=>!DATA.fields[id])),updatedAt,exportedAt}}
+function cache(){return {version:2,revision:DATA.revision,edits,formats,comments,fieldScenes,presentation:Object.fromEntries(Object.values(fields).filter(f=>f.format).map(f=>[f.id,{format:f.format,originalHtml:f.originalHtml}])),customFields:Object.fromEntries(Object.entries(fields).filter(([id])=>!DATA.fields[id])),updatedAt,exportedAt}}
 function persist(){
   updatedAt=new Date().toISOString();
   try{localStorage.setItem(STORAGE,JSON.stringify(cache()));status('Сохранено в браузере · '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}))}
@@ -48,8 +64,10 @@ function load(){
   try{stored=JSON.parse(localStorage.getItem(STORAGE)||'null')}catch(e){status('Автосохранение недоступно — скачивайте правки',true)}
   try{seed=JSON.parse($('desk-seed').textContent)}catch(e){}
   const data=seed&&(!stored||String(seed.updatedAt)>String(stored.updatedAt))?seed:stored;
-  if(data?.revision===DATA.revision&&data.version===1){
+  if(data?.revision===DATA.revision&&[1,2].includes(data.version)){
     Object.assign(fields,data.customFields||{});edits=Object.assign(Object.create(null),data.edits||{});comments=Object.assign(Object.create(null),data.comments||{});fieldScenes=Object.assign(Object.create(null),data.fieldScenes||{});updatedAt=data.updatedAt;exportedAt=data.exportedAt;
+    for(const [id,p] of Object.entries(data.presentation||{}))if(fields[id]&&['inline','block'].includes(p.format))Object.assign(fields[id],p);
+    for(const [id,html] of Object.entries(data.formats||{}))if(fields[id]&&typeof html==='string')formats[id]=R.sanitize(html,R.mode(fields[id]));
     status(changedIds().length?'Восстановлено правок: '+changedIds().length:'Все тексты — исходные');
   }else status('Все тексты — исходные');
   $('change-count').textContent=changedIds().length;
@@ -101,12 +119,13 @@ function showScene(id){
   $('device').parentElement.hidden=$('zoom').hidden=nativeScene();
   $('editing').parentElement.hidden=$('only-changed').parentElement.hidden=id==='words';
   document.querySelector('.instruction').hidden=id==='words';
+  $('format-toolbar').hidden=id==='words';
   document.querySelector('.instruction').textContent=nativeScene()?'Нажмите на заголовок или текст новости и исправьте его. Правки сохраняются в этом браузере. Для передачи автору нажмите «Скачать правки».':'Нажмите на текст прямо в экране и исправьте его. Изменения сохраняются в этом браузере. Для передачи редактору или автору нажмите «Скачать правки».';
   document.querySelector('.workspace').scrollTop=0;
   if(scene.device)$('device').value=scene.device;
   renderNav();renderOptions();renderContent();
 }
-function parkInspector(){selectedField=null;$('inspector').hidden=true;$('field-results').before($('inspector'))}
+function parkInspector(){selectedField=null;formatTarget=null;setFormatState();$('inspector').hidden=true;$('field-results').before($('inspector'))}
 function renderContent(){
   $('materials').hidden=!nativeScene();document.querySelector('.preview').hidden=nativeScene();
   if(nativeScene()){$('game-frame').removeAttribute('srcdoc');frameReady=false;$('loading').hidden=true;renderMaterials()}
@@ -131,9 +150,9 @@ function renderMaterials(){
   for(const n of news){
     const article=document.createElement('article');article.className='news-card';article.dataset.news=n.uid;
     const meta=document.createElement('div');meta.className='news-meta';meta.textContent=n.date.split('-').reverse().join('.')+' · '+(n.ids.length?n.ids.map(id=>assetNames[id]).join(', '):'Фоновая новость');article.append(meta);
-    for(const [key,tag,label] of [['title','h2','Заголовок'],['text','p','Текст новости']]){
-      const id='news.'+n.uid+'.'+key,el=document.createElement(tag);el.dataset.field=id;el.textContent=draftValue(id);el.contentEditable=$('editing').checked?'plaintext-only':'false';el.spellcheck=true;el.setAttribute('aria-label',label);el.classList.toggle('changed',changed(id));
-      el.onfocus=()=>selectField(id);el.onclick=()=>selectField(id);el.oninput=()=>applyEdit(id,el.innerText,false);article.append(el);fieldScenes[id]=['news'];
+    for(const [key,tag,label] of [['title','h2','Заголовок'],['text','div','Текст новости']]){
+      const id='news.'+n.uid+'.'+key,el=document.createElement(tag);el.dataset.field=id;el.spellcheck=true;el.setAttribute('aria-label',label);el.classList.toggle('changed',changed(id));if(key==='text')el.classList.add('news-body');
+      R.render(el,draftHTML(id),R.mode(fields[id]));richEditor.attach(el,fields[id],{editing:$('editing').checked});el.onclick=()=>{selectField(id);formatTarget='parent';richEditor.remember()};article.append(el);fieldScenes[id]=['news'];
     }
     const details=document.createElement('button');details.className='news-details';details.textContent='Исходник и комментарий';details.onclick=()=>selectField('news.'+n.uid+'.text');article.append(details);root.append(article);
   }
@@ -155,39 +174,43 @@ function post(type,value={}){if(!nativeScene())$('game-frame').contentWindow.pos
 window.addEventListener('message',event=>{
   if(nativeScene()||event.source!==$('game-frame').contentWindow||event.data?.channel!==CHANNEL)return;
   const m=event.data;
-  if(m.type==='ready')post('init',{scene:currentScene,fields,drafts:{...edits},editing:$('editing').checked,result:resultMode,hardcore:hardcoreMode,format:currentScene.type==='story'?'story':format,posterFont:DATA.posterFont});
+  if(m.type==='ready')post('init',{scene:currentScene,fields,drafts:{...edits},formats:{...formats},editing:$('editing').checked,result:resultMode,hardcore:hardcoreMode,format:currentScene.type==='story'?'story':format,posterFont:DATA.posterFont});
   if(m.type==='rendered'){
-    for(const f of m.fields){if(!fields[f.id])fields[f.id]=f}
+    for(const f of m.fields){fields[f.id]={...fields[f.id],...f}}
     for(const id of m.visible){if(!fieldScenes[id])fieldScenes[id]=[];if(!fieldScenes[id].includes(currentScene.id))fieldScenes[id].push(currentScene.id)}
     frameReady=true;$('loading').hidden=true;document.querySelector('.workspace').scrollTop=0;renderSearchResults();
   }
   if(m.type==='size'){const height=['examples','share-texts','interface-texts'].includes(currentScene.type)?Math.min(60000,m.height):currentScene.type==='share'&&format==='story'||currentScene.type==='story'?1650:860;if(frameHeight!==height){frameHeight=height;resizeFrame()}}
-  if(m.type==='select')selectField(m.id);
-  if(m.type==='edit')applyEdit(m.id,m.value,false);
+  if(m.type==='select'){selectField(m.id);formatTarget='frame';setFormatState({mode:R.mode(fields[m.id])})}
+  if(m.type==='format-state'){formatTarget='frame';setFormatState(m.state)}
+  if(m.type==='edit')applyEdit(m.id,m.value,false,m.html);
   if(m.type==='error'){error('Не удалось показать экран: '+m.message);$('loading').hidden=true}
 });
 function tokens(text){return [...text.matchAll(/\{\{[^{}]+\}\}/g)].map(m=>m[0]).sort().join('|')}
 function validEdit(id,value){return typeof value==='string'&&value.length<=50000&&tokens(value)===tokens(fields[id].original)}
-function applyEdit(id,value,patch=true){
+function applyEdit(id,value,patch=true,html=null){
   if(!fields[id]||fields[id].kind==='word')return;
-  if(!validEdit(id,value)){error('В этом тексте нужны подставляемые значения '+(tokens(fields[id].original).replaceAll('|',', ')||'без новых переменных')+'. Сохраните их в тексте; можно менять слова вокруг.');post('patch',{id,value:draftValue(id)});return false}
+  if(!validEdit(id,value)){error('В этом тексте нужны подставляемые значения '+(tokens(fields[id].original).replaceAll('|',', ')||'без новых переменных')+'. Сохраните их в тексте; можно менять слова вокруг.');post('patch',{id,value:draftValue(id),html:draftHTML(id)});return false}
+  const safeHTML=html===null?R.fromText(value,R.mode(fields[id])):R.sanitize(html,R.mode(fields[id]));
+  if(html!==null&&R.plain(safeHTML)!==value){error('Не удалось сохранить структуру текста.');return false}
   error('');if(value===fields[id].original)delete edits[id];else edits[id]=value;
-  if(patch)post('patch',{id,value:edits[id]});
-  for(const el of $('materials').querySelectorAll('[data-field]'))if(el.dataset.field===id){if(patch&&document.activeElement!==el)el.textContent=value;el.classList.toggle('changed',changed(id))}
-  if(selectedField===id&&document.activeElement!==$('field-value'))$('field-value').value=value;
+  if(safeHTML===R.baseline(fields[id]))delete formats[id];else formats[id]=safeHTML;
+  if(patch)post('patch',{id,value:edits[id],html:formats[id]});
+  for(const el of $('materials').querySelectorAll('[data-field]'))if(el.dataset.field===id){if(patch&&document.activeElement!==el)R.render(el,draftHTML(id),R.mode(fields[id]));el.classList.toggle('changed',changed(id))}
+  if(selectedField===id&&document.activeElement!==$('field-rich'))R.render($('field-rich'),draftHTML(id),R.mode(fields[id]));
   persist();renderNav();return true;
 }
 function selectField(id){
   if(!fields[id]||fields[id].kind==='word')return;selectedField=id;
   if(currentScene.id==='news'){const el=[...$('materials').querySelectorAll('[data-field]')].find(e=>e.dataset.field===id);if(el)el.closest('.news-card').after($('inspector'))}
-  $('inspector').hidden=false;$('field-title').textContent=fields[id].label;$('field-value').value=draftValue(id);$('field-original').textContent=fields[id].original;$('field-comment').value=comments[id]||'';
+  $('inspector').hidden=false;$('field-title').textContent=fields[id].label;$('field-original').textContent=fields[id].original;$('field-comment').value=comments[id]||'';
+  const old=$('field-rich'),editor=old.cloneNode(false);old.replaceWith(editor);R.render(editor,draftHTML(id),R.mode(fields[id]));richEditor.attach(editor,fields[id],{editing:$('editing').checked});setFormatState({mode:R.mode(fields[id])});
   const t=tokens(fields[id].original);$('token-note').textContent=t?'Сохраните переменные '+t.replaceAll('|',', ')+': вместо них игра подставляет свои значения.':'';
 }
-$('field-value').oninput=()=>applyEdit(selectedField,$('field-value').value);
 $('field-comment').oninput=()=>{if(!selectedField)return;if($('field-comment').value)comments[selectedField]=$('field-comment').value;else delete comments[selectedField];persist();renderNav()};
-$('reset-field').onclick=()=>{if(selectedField){applyEdit(selectedField,fields[selectedField].original);$('field-value').value=fields[selectedField].original}};
+$('reset-field').onclick=()=>{if(selectedField){const id=selectedField;applyEdit(id,fields[id].original,true,R.baseline(fields[id]));for(const el of [$('field-rich'),...$('materials').querySelectorAll('[data-field]')])if(el.id==='field-rich'||el.dataset.field===id)R.render(el,draftHTML(id),R.mode(fields[id]))}};
 $('close-inspector').onclick=()=>$('inspector').hidden=true;
-$('editing').onchange=()=>{if(nativeScene())renderMaterials();else post('editing',{value:$('editing').checked})};
+$('editing').onchange=()=>{parkInspector();if(nativeScene())renderMaterials();else post('editing',{value:$('editing').checked})};
 $('device').onchange=loadFrame;
 $('zoom').onclick=()=>{fullZoom=!fullZoom;$('zoom').setAttribute('aria-pressed',String(fullZoom));$('zoom').textContent=fullZoom?'Уместить':'100%';resizeFrame()};
 $('previous').onclick=()=>{const list=visibleScenes(),i=list.findIndex(s=>s.id===currentScene.id);if(i>0)showScene(list[i-1].id)};
@@ -196,11 +219,11 @@ $('search-copy').oninput=$('only-changed').onchange=()=>{renderNav();if(nativeSc
 window.addEventListener('resize',resizeFrame);
 window.addEventListener('hashchange',()=>{const id=canonicalSceneId(location.hash.slice(1));if(id&&currentScene?.id!==id)showScene(id)});
 
-function exportObject(){return {format:'slovo-copy-review',version:1,revision:DATA.revision,sourceHashes:DATA.sourceHashes,exportedAt:new Date().toISOString(),edits:changedIds().sort().map(id=>({...fields[id],value:draftValue(id),comment:comments[id]||'',scenes:fieldScenes[id]||[]}))}}
+function exportObject(){return {format:'slovo-copy-review',version:2,richText:'slovo-copy-html-v1',revision:DATA.revision,sourceHashes:DATA.sourceHashes,exportedAt:new Date().toISOString(),edits:changedIds().sort().map(id=>({...fields[id],value:draftValue(id),html:draftHTML(id),textMode:R.mode(fields[id]),comment:comments[id]||'',scenes:fieldScenes[id]||[]}))}}
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $('export').onclick=()=>{const result=exportObject();download(new Blob([JSON.stringify(result,null,2)+'\n'],{type:'application/json;charset=utf-8'}),'birzha-slov-pravki-'+new Date().toISOString().slice(0,10)+'.json');exportedAt=result.exportedAt;try{localStorage.setItem(STORAGE,JSON.stringify(cache()))}catch(e){}status('Файл правок скачан · '+result.edits.length+' полей')};
 function validateImport(data){
-  if(!data||data.format!=='slovo-copy-review'||data.version!==1||!Array.isArray(data.edits))throw new Error('Это не файл правок этого редактора. Выберите JSON, скачанный кнопкой «Скачать правки».');
+  if(!data||data.format!=='slovo-copy-review'||![1,2].includes(data.version)||!Array.isArray(data.edits))throw new Error('Это не файл правок этого редактора. Выберите JSON, скачанный кнопкой «Скачать правки».');
   if(data.revision!==DATA.revision)throw new Error('Этот файл относится к другой версии игры. Текущие правки сохранены. Передайте обе версии автору для сверки.');
   if(data.edits.length>10000)throw new Error('В файле слишком много полей.');
   const ids=new Set();
@@ -209,20 +232,25 @@ function validateImport(data){
     ids.add(e.id);
     if(fields[e.id]&&fields[e.id].original!==e.original)throw new Error('Исходный текст поля «'+e.label+'» отличается. Ничего не загружено.');
     if(tokens(e.value)!==tokens(e.original))throw new Error('В поле «'+e.label+'» изменены игровые переменные. Ничего не загружено.');
+    if(data.version===2){
+      if(typeof e.html!=='string'||e.html.length>200000||!['block','inline','none'].includes(e.textMode))throw new Error('В файле повреждено форматирование. Ничего не загружено.');
+      if(e.html!==R.sanitize(e.html,e.textMode)||R.plain(e.html)!==e.value)throw new Error('В поле «'+e.label+'» некорректная разметка. Ничего не загружено.');
+      if(fields[e.id]&&R.mode(fields[e.id])!=='block'&&e.textMode==='block'&&fields[e.id].format==='inline')throw new Error('Для этого поля недоступны абзацы и списки.');
+    }
     if(e.scenes!==undefined&&(!Array.isArray(e.scenes)||!e.scenes.every(id=>typeof id==='string'&&canonicalSceneId(id))))throw new Error('В файле неизвестный экран. Ничего не загружено.');
   }
   return data;
 }
 function commitImport(data){
-  for(const e of data.edits){if(!fields[e.id])fields[e.id]={id:e.id,original:e.original,label:e.label,kind:e.kind||'screen',sources:e.sources};if(e.value===e.original)delete edits[e.id];else edits[e.id]=e.value;if(e.comment)comments[e.id]=e.comment;else delete comments[e.id];fieldScenes[e.id]=[...new Set([...(fieldScenes[e.id]||[]),...(e.scenes||[])])]}
+  for(const e of data.edits){if(!fields[e.id])fields[e.id]={id:e.id,original:e.original,label:e.label,kind:e.kind||'screen',sources:e.sources};if(data.version===2){fields[e.id].format=e.textMode;if(e.originalHtml)fields[e.id].originalHtml=R.sanitize(e.originalHtml,e.textMode)}if(e.value===e.original)delete edits[e.id];else edits[e.id]=e.value;const html=data.version===2?e.html:R.fromText(e.value,R.mode(fields[e.id]));if(html===R.baseline(fields[e.id]))delete formats[e.id];else formats[e.id]=html;if(e.comment)comments[e.id]=e.comment;else delete comments[e.id];fieldScenes[e.id]=[...new Set([...(fieldScenes[e.id]||[]),...(e.scenes||[])])]}
   persist();renderNav();renderContent();status('Загружено полей: '+data.edits.length);error('');
 }
 function receiveImport(data){
   validateImport(data);
-  const conflicts=data.edits.filter(e=>changed(e.id)&&(draftValue(e.id)!==e.value||(comments[e.id]||'')!==e.comment));
+  const conflicts=data.edits.filter(e=>changed(e.id)&&(draftValue(e.id)!==e.value||draftHTML(e.id)!==(e.html||R.fromText(e.value,R.mode(fields[e.id])))||(comments[e.id]||'')!==e.comment));
   if(!conflicts.length){commitImport(data);return}
   pendingImport=data;$('conflict-list').replaceChildren();
-  for(const e of conflicts){const article=document.createElement('article'),h=document.createElement('strong'),local=document.createElement('pre'),incoming=document.createElement('pre');h.textContent=e.label;local.textContent='В браузере:\n'+draftValue(e.id)+(comments[e.id]?'\nКомментарий: '+comments[e.id]:'');incoming.textContent='В файле:\n'+e.value+(e.comment?'\nКомментарий: '+e.comment:'');article.append(h,local,incoming);$('conflict-list').append(article)}
+  for(const e of conflicts){const article=document.createElement('article'),h=document.createElement('strong'),local=document.createElement('div'),incoming=document.createElement('div');h.textContent=e.label;for(const [node,label,html,comment] of [[local,'В браузере',draftHTML(e.id),comments[e.id]],[incoming,'В файле',e.html||R.fromText(e.value,R.mode(fields[e.id])),e.comment]]){const title=document.createElement('small'),body=document.createElement('div'),note=document.createElement('p');title.textContent=label;R.render(body,html,e.textMode||R.mode(fields[e.id]));note.textContent=comment?'Комментарий: '+comment:'';node.append(title,body,note)}article.append(h,local,incoming);$('conflict-list').append(article)}
   $('import-conflict').showModal();
 }
 $('import').onclick=()=>$('import-file').click();
