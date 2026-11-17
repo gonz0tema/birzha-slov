@@ -42,12 +42,13 @@ async function materialsChecks(data){
   const legacy=JSON.parse(JSON.stringify(exported));legacy.edits[0].scenes=['all-news','background-news','word-'+data.assets[0].id];
   win.localStorage.removeItem(storageKey);await boot();await scene('news');await importData(legacy);assert(doc.querySelector('#error').hidden&&doc.querySelector('[data-field="'+id+'"]').textContent===value,'Legacy news import failed');check('Импорт прежнего формата со старыми адресами экранов');
   doc.querySelector('[data-field="'+id+'"]').click();input(doc.querySelector('#field-value'),value+' из поля');assert(doc.querySelector('[data-field="'+id+'"]').textContent===value+' из поля','Inspector did not update card');
-  interceptDownload();doc.querySelector('#save-html').click();const html=await downloadBlob.text(),parsed=new DOMParser().parseFromString(html,'text/html');assert(JSON.parse(parsed.querySelector('#desk-seed').textContent).edits[id]===value+' из поля','HTML lost news edits');assert(parsed.querySelector('#inspector')&&!parsed.querySelector('#materials').children.length,'HTML snapshot lost inspector or duplicated news');check('Редактирование из поля и автономный HTML');
+  assert((await exportData()).edits[0].value===value+' из поля','Export lost inspector edit');check('Редактирование из поля и экспорт правок');
   win.localStorage.removeItem(storageKey);await boot();await scene('words');app.style.width='390px';await new Promise(requestAnimationFrame);assert(doc.documentElement.scrollWidth<=390,'Mobile word list overflow');await scene('news');assert(doc.documentElement.scrollWidth<=390,'Mobile news overflow');app.style.width='1400px';check('Слова и новости на ширине 390 px');
   for(const id of ['intro-1998','hardcore-rules','tutorial-examples','cover'])await scene(id);check('Остальные типы экранов открываются');
 }
 async function run(){
   await boot();const data=JSON.parse(doc.querySelector('#desk-data').textContent);storageKey='slovo-copy-desk-v1:'+data.revision;backup=win.localStorage.getItem(storageKey);win.localStorage.removeItem(storageKey);await boot();
+  assert(!doc.querySelector('#save-html'),'Obsolete HTML export button remains');
   await materialsChecks(data);
   if(new URLSearchParams(location.search).has('materials'))return {ok:true,elapsedMs:Date.now()-start,tests:results};
   const counts={};
@@ -72,7 +73,6 @@ async function run(){
   win.localStorage.removeItem(storageKey);await boot();assert(doc.querySelector('#change-count').textContent==='0','Storage reset failed');await importData(exported);await until(()=>doc.querySelector('#loading').hidden);assert(doc.querySelector('#change-count').textContent==='1','Import missing edit');assert(JSON.stringify((await exportData()).edits)===JSON.stringify(exported.edits),'Roundtrip changed data');check('Полный цикл экспорта и импорта');
   const before=JSON.stringify((await exportData()).edits);const wrong={...exported,revision:'wrong'};await importData(wrong);assert(!doc.querySelector('#error').hidden,'Wrong revision accepted');assert(JSON.stringify((await exportData()).edits)===before,'Rejected import mutated data');check('Другая версия отклонена без потери правок');
   const conflict=JSON.parse(JSON.stringify(exported));conflict.edits[0].value='Входящая конфликтующая правка';await importData(conflict);assert(doc.querySelector('#import-conflict').open,'Conflict silently applied');doc.querySelector('#cancel-import').click();assert(JSON.stringify((await exportData()).edits)===before,'Cancel lost local data');await importData(conflict);doc.querySelector('#confirm-import').click();await until(()=>doc.querySelector('#loading').hidden);assert((await exportData()).edits[0].value===conflict.edits[0].value,'Conflict resolution failed');check('Конфликт: отмена и явное принятие');
-  interceptDownload();doc.querySelector('#save-html').click();const html=await downloadBlob.text();assert(html.startsWith('<!doctype html>'),'HTML export missing');const parsed=new DOMParser().parseFromString(html,'text/html'),seed=JSON.parse(parsed.querySelector('#desk-seed').textContent);assert(Object.values(seed.edits).includes(conflict.edits[0].value),'HTML lost draft');assert(!parsed.querySelector('#game-frame').hasAttribute('srcdoc'),'Duplicated iframe in HTML');check('Автономный HTML содержит правки');
   assert(errors.length===0,errors.join('\n'));check('Нет ошибок рендера');
   return {ok:true,elapsedMs:Date.now()-start,screenCounts:counts,tests:results};
 }

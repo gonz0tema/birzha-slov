@@ -8,13 +8,13 @@
 @media(max-width:700px){.topbar{height:auto;min-height:90px;flex-wrap:wrap;padding:12px;gap:10px}.brand{font-size:14px}.save-state{margin-left:auto;max-width:170px}.file-tools{margin:0;width:100%}.file-tools button{flex:1}.layout{display:block;height:auto}.sidebar{border:0;border-bottom:1px solid #ddd;padding:14px}.search-box span,.sidebar-foot,.list-heading{display:none}.changed-filter{margin:10px 0}#sections{display:flex;overflow:auto;gap:5px}#sections button{white-space:nowrap;gap:8px;padding:9px;font-size:11px}#scene-list{display:flex;overflow:auto;margin-top:12px;max-height:85px}#scene-list button{flex-shrink:0;max-width:200px;font-size:11px}.workspace{padding:14px}.workspace-tools{flex-wrap:wrap}.scene-heading h1{font-size:22px}.scene-heading{margin-top:20px}.scene-heading p{font-size:11px}.preview{padding:5px;border-radius:9px}.paging{gap:4px}.paging button{padding:6px}.instruction{font-size:11px}.inspector{padding:16px}.display-tools{gap:12px}}
 </style></head>
 <body>
-<header class="topbar"><a class="brand" href="#intro-1998"><span class="brand-mark">Я</span><span>Биржа слов<small>Редактор всех текстов</small></span></a><div class="save-state" id="save-status" role="status">Загрузка…</div><div class="file-tools"><button id="import">Загрузить правки</button><button id="export" class="primary">Скачать правки <span id="change-count">0</span></button><button id="save-html" title="Скачать автономную копию вместе с текущими правками">Скачать HTML</button><input type="file" id="import-file" accept=".json,application/json" hidden></div></header>
+<header class="topbar"><a class="brand" href="#intro-1998"><span class="brand-mark">Я</span><span>Биржа слов<small>Редактор всех текстов</small></span></a><div class="save-state" id="save-status" role="status">Загрузка…</div><div class="file-tools"><button id="import">Загрузить правки</button><button id="export" class="primary">Скачать правки <span id="change-count">0</span></button><input type="file" id="import-file" accept=".json,application/json" hidden></div></header>
 <div class="layout">
 <aside class="sidebar"><label class="search-box"><span>Поиск по всем материалам</span><input id="search-copy" type="search" placeholder="Слово, год или фраза…" autocomplete="off"></label><label class="changed-filter"><input type="checkbox" id="only-changed">Только с правками</label><nav id="sections" aria-label="Разделы"></nav><div class="list-heading" id="list-heading"></div><nav id="scene-list" aria-label="Экраны и материалы"></nav><div class="sidebar-foot" id="inventory"></div></aside>
 <main class="workspace"><div class="workspace-tools"><div class="breadcrumbs" id="breadcrumbs"></div><div class="display-tools"><label>Вид <select id="device"><option value="desktop">Компьютер</option><option value="mobile">Телефон</option></select></label><button id="zoom" aria-pressed="false">100%</button><label><input type="checkbox" id="editing" checked>Редактировать</label></div></div>
 <div class="scene-heading"><div><h1 id="scene-title"></h1><p id="scene-note"></p></div><div class="paging"><button id="previous" aria-label="Предыдущий экран">←</button><span id="position"></span><button id="next" aria-label="Следующий экран">→</button></div></div>
 <div id="scene-options" class="scene-options"></div>
-<div class="instruction">Нажмите на текст прямо в экране и исправьте его. Изменения сохраняются в этом браузере. Для передачи редактору или автору скачайте правки либо HTML.</div>
+<div class="instruction">Нажмите на текст прямо в экране и исправьте его. Изменения сохраняются в этом браузере. Для передачи редактору или автору нажмите «Скачать правки».</div>
 <div id="error" role="alert" hidden></div>
 <section id="materials" hidden aria-label="Слова и новости"></section>
 <section class="preview" aria-label="Экран игры"><div id="frame-holder"><iframe id="game-frame" title="Редактируемый экран игры" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div><div id="loading">Готовлю экран…</div></section>
@@ -127,7 +127,7 @@ function showScene(id){
   $('device').parentElement.hidden=$('zoom').hidden=nativeScene();
   $('editing').parentElement.hidden=$('only-changed').parentElement.hidden=id==='words';
   document.querySelector('.instruction').hidden=id==='words';
-  document.querySelector('.instruction').textContent=nativeScene()?'Нажмите на заголовок или текст новости и исправьте его. Правки сохраняются в этом браузере. Для передачи автору скачайте правки либо HTML.':'Нажмите на текст прямо в экране и исправьте его. Изменения сохраняются в этом браузере. Для передачи редактору или автору скачайте правки либо HTML.';
+  document.querySelector('.instruction').textContent=nativeScene()?'Нажмите на заголовок или текст новости и исправьте его. Правки сохраняются в этом браузере. Для передачи автору нажмите «Скачать правки».':'Нажмите на текст прямо в экране и исправьте его. Изменения сохраняются в этом браузере. Для передачи редактору или автору нажмите «Скачать правки».';
   document.querySelector('.workspace').scrollTop=0;
   if(scene.device)$('device').value=scene.device;
   renderNav();renderOptions();renderContent();
@@ -225,15 +225,6 @@ window.addEventListener('hashchange',()=>{const id=canonicalSceneId(location.has
 function exportObject(){return {format:'slovo-copy-review',version:1,revision:DATA.revision,sourceHashes:DATA.sourceHashes,exportedAt:new Date().toISOString(),edits:changedIds().sort().map(id=>({...fields[id],value:draftValue(id),comment:comments[id]||'',scenes:fieldScenes[id]||[]}))}}
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $('export').onclick=()=>{const result=exportObject();download(new Blob([JSON.stringify(result,null,2)+'\n'],{type:'application/json;charset=utf-8'}),'birzha-slov-pravki-'+new Date().toISOString().slice(0,10)+'.json');exportedAt=result.exportedAt;try{localStorage.setItem(STORAGE,JSON.stringify(cache()))}catch(e){}status('Файл правок скачан · '+result.edits.length+' полей')};
-$('save-html').onclick=()=>{
-  const copy=document.documentElement.cloneNode(true);
-  copy.querySelector('#desk-seed').textContent=JSON.stringify(cache()).replace(/</g,'\\u003c');
-  copy.querySelector('#game-frame').removeAttribute('srcdoc');
-  copy.querySelector('#field-results').before(copy.querySelector('#inspector'));copy.querySelector('#materials').replaceChildren();
-  copy.querySelector('#scene-list').replaceChildren();copy.querySelector('#sections').replaceChildren();copy.querySelector('#field-results').replaceChildren();
-  copy.querySelector('#inspector').hidden=true;
-  download(new Blob(['<!doctype html>\n'+copy.outerHTML],{type:'text/html;charset=utf-8'}),'birzha-slov-teksty-s-pravkami.html');status('HTML с правками скачан');
-};
 function validateImport(data){
   if(!data||data.format!=='slovo-copy-review'||data.version!==1||!Array.isArray(data.edits))throw new Error('Это не файл правок этого редактора. Выберите JSON, скачанный кнопкой «Скачать правки».');
   if(data.revision!==DATA.revision)throw new Error('Этот файл относится к другой версии игры. Текущие правки сохранены. Передайте обе версии автору для сверки.');

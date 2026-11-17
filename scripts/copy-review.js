@@ -101,7 +101,7 @@ function showScene(id){
   $('device').parentElement.hidden=$('zoom').hidden=nativeScene();
   $('editing').parentElement.hidden=$('only-changed').parentElement.hidden=id==='words';
   document.querySelector('.instruction').hidden=id==='words';
-  document.querySelector('.instruction').textContent=nativeScene()?'Нажмите на заголовок или текст новости и исправьте его. Правки сохраняются в этом браузере. Для передачи автору скачайте правки либо HTML.':'Нажмите на текст прямо в экране и исправьте его. Изменения сохраняются в этом браузере. Для передачи редактору или автору скачайте правки либо HTML.';
+  document.querySelector('.instruction').textContent=nativeScene()?'Нажмите на заголовок или текст новости и исправьте его. Правки сохраняются в этом браузере. Для передачи автору нажмите «Скачать правки».':'Нажмите на текст прямо в экране и исправьте его. Изменения сохраняются в этом браузере. Для передачи редактору или автору нажмите «Скачать правки».';
   document.querySelector('.workspace').scrollTop=0;
   if(scene.device)$('device').value=scene.device;
   renderNav();renderOptions();renderContent();
@@ -199,15 +199,6 @@ window.addEventListener('hashchange',()=>{const id=canonicalSceneId(location.has
 function exportObject(){return {format:'slovo-copy-review',version:1,revision:DATA.revision,sourceHashes:DATA.sourceHashes,exportedAt:new Date().toISOString(),edits:changedIds().sort().map(id=>({...fields[id],value:draftValue(id),comment:comments[id]||'',scenes:fieldScenes[id]||[]}))}}
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 $('export').onclick=()=>{const result=exportObject();download(new Blob([JSON.stringify(result,null,2)+'\n'],{type:'application/json;charset=utf-8'}),'birzha-slov-pravki-'+new Date().toISOString().slice(0,10)+'.json');exportedAt=result.exportedAt;try{localStorage.setItem(STORAGE,JSON.stringify(cache()))}catch(e){}status('Файл правок скачан · '+result.edits.length+' полей')};
-$('save-html').onclick=()=>{
-  const copy=document.documentElement.cloneNode(true);
-  copy.querySelector('#desk-seed').textContent=JSON.stringify(cache()).replace(/</g,'\\u003c');
-  copy.querySelector('#game-frame').removeAttribute('srcdoc');
-  copy.querySelector('#field-results').before(copy.querySelector('#inspector'));copy.querySelector('#materials').replaceChildren();
-  copy.querySelector('#scene-list').replaceChildren();copy.querySelector('#sections').replaceChildren();copy.querySelector('#field-results').replaceChildren();
-  copy.querySelector('#inspector').hidden=true;
-  download(new Blob(['<!doctype html>\n'+copy.outerHTML],{type:'text/html;charset=utf-8'}),'birzha-slov-teksty-s-pravkami.html');status('HTML с правками скачан');
-};
 function validateImport(data){
   if(!data||data.format!=='slovo-copy-review'||data.version!==1||!Array.isArray(data.edits))throw new Error('Это не файл правок этого редактора. Выберите JSON, скачанный кнопкой «Скачать правки».');
   if(data.revision!==DATA.revision)throw new Error('Этот файл относится к другой версии игры. Текущие правки сохранены. Передайте обе версии автору для сверки.');
