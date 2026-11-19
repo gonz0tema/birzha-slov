@@ -12,6 +12,7 @@ function createGameSandbox(overrides = {}) {
    id, value: id === 'qty' ? '1' : '', checked: false, open: false,
    textContent: '', innerHTML: '', offsetHeight: 220, offsetWidth: 340,
    scrollLeft: 0, clientWidth: 500, scrollWidth: 500,
+   replaceChildren(...parts) { this.textContent = parts.map(part => typeof part === 'string' ? part : part.textContent).join('') },
    appendChild(child) { child.parentElement = this },
    insertBefore(child) { child.parentElement = this },
    focus: noop, scrollIntoView: noop, scrollBy: noop,
@@ -45,7 +46,8 @@ function createGameSandbox(overrides = {}) {
    scrollTo: noop, addEventListener: noop, removeEventListener: noop
   },
   document: {
-   body: {classList: {toggle: noop}}, documentElement: {style: {overflow: ''}},
+   body: {classList: {toggle: noop}, dataset: {}}, documentElement: {style: {overflow: ''}},
+   createElement: tagName => ({tagName}),
    hidden: false, getElementById: element, querySelector: () => null,
    querySelectorAll(selector) {
     if (selector !== '[data-speed]') return [];

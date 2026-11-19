@@ -33,11 +33,10 @@ class HistoryFinishTests(unittest.TestCase):
         later_rebuilds = {a['name'] for a in read('data/early-tech-rules.json')['assets']}
         later_rebuilds.update(a['name'] for a in read('data/early-games-rules.json')['assets'])
         later_rebuilds.update(a['name'] for a in read('data/history-complete-rules.json')['assets'])
-        self.assertEqual(len(self.data['assets']),len(self.before['assets']))
         self.assertEqual(self.data['news'],self.before['news'])
         self.assertEqual(self.data['reviews'],self.before['reviews'])
-        for a in self.assets.values():
-            b = self.old[a['id']]
+        for b in self.before['assets']:
+            a = self.assets[b['name']]
             self.assertEqual({k:v for k,v in a.items() if k!='prices'},
                              {k:v for k,v in b.items() if k!='prices'})
             self.assertEqual(a['prices'][:a['born']],b['prices'][:a['born']])
@@ -49,7 +48,10 @@ class HistoryFinishTests(unittest.TestCase):
 
     def test_final_fallback_has_small_nonflat_changes(self):
         updated=0
-        for a in self.assets.values():
+        for name in self.projections:
+            if name not in self.assets:  # Retired listings
+                continue
+            a = self.assets[name]
             self.assertGreater(len(set(a['prices'][345:])),1,a['name'])
             if self.projections[a['name']]['method']!='gentle-continuation':
                 continue

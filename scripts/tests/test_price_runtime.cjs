@@ -29,5 +29,5 @@ JSON.stringify(results);
 `,context);
 const result=JSON.parse(output);
 fs.writeFileSync(path.resolve(root,process.argv[2]||'reports/price-history-2026-11-10/runtime.json'),JSON.stringify(result,null,2)+'\n');
-console.log('PASS: 5 seeds × 178 assets × 349 calendar positions, hidden future assets, finite quotes, December price at final.');
+console.log('PASS: 5 seeds × 184 assets × 349 calendar positions, hidden future assets, finite quotes, December price at final.');
 console.log(result.map(r=>({seed:r.seed,tradablePoints:r.points,flatSegments:r.flats.length})));

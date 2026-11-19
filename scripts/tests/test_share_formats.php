@@ -13,6 +13,22 @@ foreach($cases as $case){
     foreach(['post'=>card($case),'vk'=>vk_card(card($case)),'story'=>story_card($case)] as $format=>$png){
         $size=getimagesizefromstring($png);$expected=['post'=>[1200,630],'vk'=>[1200,536],'story'=>[1080,1920]][$format];
         format_check([$size[0],$size[1]]===$expected&&$size['mime']==='image/png',$format.' dimensions and MIME');
+        [$left,$top,$width,$height]=['post'=>[30,546,500,78],'vk'=>[142,450,400,65],'story'=>[55,177,910,144]][$format];
+        $image=imagecreatefromstring($png);
+        $firstBlue=$left+$width;$lastBlue=$left;
+        for($y=$top;$y<$top+$height;$y++)for($x=$left;$x<$left+$width;$x++){
+            $rgb=imagecolorsforindex($image,imagecolorat($image,$x,$y));
+            if($rgb['blue']>$rgb['red']+75 && $rgb['blue']>$rgb['green']+50){
+                $firstBlue=min($firstBlue,$x);$lastBlue=max($lastBlue,$x);
+            }
+        }
+        format_check($lastBlue-$firstBlue>$width*.85,$format.' full-size wordmark');
+        if($format==='story'){
+            $bandY=$case['word']?1236:1130;
+            format_check(imagecolorat($image,60,$bandY+55)===0x191919,'story start band');
+            format_check(imagecolorat($image,138,$bandY+175)===0x191919,'story finish band');
+        }
+        imagedestroy($image);
     }
 }
 $id=str_repeat('b',32);$html=result_page($r,$id,'vk');

@@ -4,7 +4,7 @@ declare(strict_types=1);
 const GAME_URL = 'https://roschupka.ru/ya-u-mami-investor/';
 const SHARE_URL = GAME_URL . 'share.php';
 // A new identity creates fresh HTML and PNG URLs, without touching previous cards.
-const RESULT_CACHE_VERSION = 'poster-v2|preview-v3';
+const RESULT_CACHE_VERSION = 'poster-v5|preview-v3';
 function invalid(): never { throw new InvalidArgumentException('Некорректный результат'); }
 function num($v, float $min = 0, float $max = 1e18): float {
     if ((!is_int($v) && !is_float($v)) || !is_finite((float)$v) || $v < $min || $v > $max) invalid();
@@ -38,11 +38,14 @@ function poster_amount(float $n): string {
     }
     return number_format($n,$n>0&&$n<1?2:0,',',' ').' ₽';
 }
+function poster_period(array $r): array {
+    $start=1998+intdiv($r['startM'],12);$end=1998+intdiv($r['m'],12);
+    return ['Начал в '.$start.'.',($r['endReason']==='cashout'?'Вышел в кэш':'Дошёл до финала').' в '.$end.'.'];
+}
 function poster_copy(array $r): array {
     $profit=$r['word']?$r['word']['profit']:$r['total']-100000;
     $verb=$profit<0?'Я ПОТЕРЯЛ':($r['word']?'Я ПОДНЯЛ':'Я ЗАРАБОТАЛ');
-    $start=1998+(int)($r['startM']/12);$end=1998+(int)($r['m']/12);
-    return [$verb,poster_amount($profit),'Начал в '.$start.'. '.($r['endReason']==='cashout'?'Вышел в кэш':'Дошёл до финала').' в '.$end.'.'];
+    return [$verb,poster_amount($profit),implode(' ',poster_period($r))];
 }
 function result_text(array $r): array {
     $period=(1998+intdiv($r['startM'],12)).'–'.(1998+intdiv($r['m'],12));
@@ -65,10 +68,17 @@ function card(?array $r): string {
     ob_start();imagepng($im,null,6);$png=ob_get_clean();imagedestroy($im);return $png;
 }
 // Text is fitted to real font bounds, including long names and very large results.
-function poster_text($im,string $s,int $x,int $y,int $width,int $height,int $size,int $color): void {
+function poster_text($im,string $s,int $x,int $y,int $width,int $height,int $size,int $color,bool $alignRight=false): void {
     $font=__DIR__.'/share-assets/golos-black.ttf';
     do{$b=imagettfbbox($size,0,$font,$s);$w=$b[2]-$b[0];$h=$b[1]-$b[7];if($w<=$width&&$h<=$height)break;$size--;}while($size>1);
-    imagettftext($im,$size,0,$x-$b[0],$y+(int)(($height-$h)/2)-$b[7],$color,$font,$s);
+    $left=$alignRight?$x+$width-$w:$x;
+    imagettftext($im,$size,0,$left-$b[0],$y+(int)(($height-$h)/2)-$b[7],$color,$font,$s);
+}
+function poster_logo($im,int $x,int $y,int $width): void {
+    $logo=imagecreatefrompng(__DIR__.'/share-assets/wordmark.png');
+    $height=(int)round($width*imagesy($logo)/imagesx($logo));
+    imagecopyresampled($im,$logo,$x,$y,0,0,$width,$height,imagesx($logo),imagesy($logo));
+    imagedestroy($logo);
 }
 function poster_card(array $r): string {
     $im=imagecreatetruecolor(1200,630);
@@ -105,9 +115,9 @@ function poster_card(array $r): string {
     }
     $note=$r['endReason']==='calendar'?'С учётом стоимости оставшихся слов':'';
     if($r['hardcore'])$note=trim('HARDCORE · '.$note,' ·');
-    if($note)poster_text($im,$note,32,558,1136,18,14,$ink);
-    poster_text($im,'Поиск Яндекса · Биржа слов',32,590,810,26,24,$ink);
-    poster_text($im,'Игровые рубли',930,590,238,26,22,$ink);
+    poster_logo($im,32,550,490);
+    if($note)poster_text($im,$note,538,554,630,20,14,$ink,true);
+    poster_text($im,'Поиск Яндекса',650,579,518,36,24,$ink,true);
     ob_start();imagepng($im,null,6);$png=ob_get_clean();imagedestroy($im);return $png;
 }
 function vk_card(string $png): string {
@@ -118,12 +128,24 @@ function vk_card(string $png): string {
     imagecopyresampled($im,$source,(int)((1200-$w)/2),(int)((536-$h)/2),0,0,$w,$h,imagesx($source),imagesy($source));
     ob_start();imagepng($im,null,6);$png=ob_get_clean();imagedestroy($source);imagedestroy($im);return $png;
 }
+function story_period_band($im,string $text,int $x,int $y,int $angle): void {
+    $size=44;$padding=30;$height=96;
+    $box=imagettfbbox($size,0,__DIR__.'/share-assets/golos-black.ttf',$text);
+    $width=min(1080-$x-48,$box[2]-$box[0]+2*$padding);
+    $band=imagecreatetruecolor($width,$height);
+    imagefill($band,0,0,imagecolorallocate($band,25,25,25));
+    poster_text($band,$text,$padding,0,$width-2*$padding,$height,$size,imagecolorallocate($band,250,250,246));
+    $rotated=imagerotate($band,$angle,imagecolorallocatealpha($band,0,0,0,127));
+    imagecopy($im,$rotated,$x,$y,0,0,imagesx($rotated),imagesy($rotated));
+    imagedestroy($rotated);imagedestroy($band);
+}
 function story_card(array $r): string {
     $im=imagecreatetruecolor(1080,1920);$ink=imagecolorallocate($im,25,25,25);$yellow=imagecolorallocate($im,255,219,77);$white=imagecolorallocate($im,250,250,246);
-    imagefill($im,0,0,$r['word']?$white:$yellow);[$verb,$value,$period]=poster_copy($r);
+    imagefill($im,0,0,$r['word']?$white:$yellow);[$verb,$value]=poster_copy($r);
     // Keep essential content away from the story editor's top and bottom controls.
-    poster_text($im,'Поиск Яндекса · Биржа слов',64,250,952,64,44,$ink);
-    poster_text($im,$verb,64,420,952,90,90,$ink);
+    poster_logo($im,60,183,895);
+    poster_text($im,'Поиск Яндекса',64,328,952,43,28,$ink);
+    poster_text($im,$verb,64,448,952,90,90,$ink);
     if($r['word']){
         poster_text($im,$value,48,580,984,210,170,$ink);poster_text($im,'НА СЛОВЕ',64,830,952,70,66,$ink);
         $label='«'.mb_strtoupper($r['word']['name'],'UTF-8').'»';$parts=explode(' ',$label);$lines=[$label];
@@ -132,13 +154,15 @@ function story_card(array $r): string {
         foreach($lines as $i=>$line)poster_text($band,$line,28,16+$i*100,954,count($lines)===1?198:94,160,$black);
         $rotated=imagerotate($band,2,imagecolorallocatealpha($band,0,0,0,127));imagecopy($im,$rotated,(int)((1080-imagesx($rotated))/2),930,0,0,imagesx($rotated),imagesy($rotated));imagedestroy($band);imagedestroy($rotated);
     }else{
-        poster_text($im,'НА СЛОВАХ',64,540,952,90,90,$ink);poster_text($im,$value,48,760,984,260,180,$ink);
+        poster_text($im,'НА СЛОВАХ',64,550,952,90,90,$ink);poster_text($im,$value,48,760,984,260,180,$ink);
     }
-    poster_text($im,$period,64,1230,952,72,38,$ink);
+    [$start,$finish]=poster_period($r);
+    $bandY=$r['word']?1236:1130;
+    story_period_band($im,$start,48,$bandY,2);
+    story_period_band($im,$finish,124,$bandY+120,-2);
     $note=$r['endReason']==='calendar'?'С учётом стоимости оставшихся слов':'';if($r['hardcore'])$note=trim('HARDCORE · '.$note,' ·');
-    if($note)poster_text($im,$note,64,1330,952,50,28,$ink);
-    poster_text($im,'Сыграешь?',64,1430,952,80,64,$ink);
-    poster_text($im,'roschupka.ru/ya-u-mami-investor/',64,1540,952,44,30,$ink);poster_text($im,'Игровые рубли',64,1610,952,38,28,$ink);
+    if($note)poster_text($im,$note,64,$bandY+262,952,40,23,$ink);
+    poster_text($im,'Сыграешь?',64,1584,952,80,64,$ink);
     ob_start();imagepng($im,null,6);$png=ob_get_clean();imagedestroy($im);return $png;
 }
 function preview_url(string $id,string $extension='html',string $variant='post'): string {return GAME_URL.'share-preview/'.$id.($variant==='post'?'':'-'.$variant).'.'.$extension;}

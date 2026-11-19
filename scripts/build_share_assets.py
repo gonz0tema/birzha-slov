@@ -10,4 +10,5 @@ font.flavor=None
 out=root/'hosting/share-assets';out.mkdir(exist_ok=True)
 font.save(out/'yandex-sans.ttf')
 data=json.loads((root/'data/game-data.json').read_text())
-(out/'words.json').write_text(json.dumps([{'id':a['id'],'name':a['name']} for a in data['assets']],ensure_ascii=False))
+display_names=data.get('displayNames',{})
+(out/'words.json').write_text(json.dumps([{'id':a['id'],'name':display_names.get(str(a['id']),a['name'])} for a in data['assets']],ensure_ascii=False))

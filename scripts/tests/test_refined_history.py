@@ -37,8 +37,12 @@ class RefinedHistoryTests(unittest.TestCase):
         later_rebuilds.update(a['name'] for a in read('data/early-games-rules.json')['assets'])
         later_rebuilds.update(a['name'] for a in read('data/history-complete-rules.json')['assets'])
         self.assertEqual(len(self.refinements), 23)
-        for a in self.data['assets']:
-            b = before['assets'][a['id']]
+        current = {a['id']: a for a in self.data['assets']}
+        retired = self.data['retiredPrices']
+        for b in before['assets']:
+            if str(b['id']) in retired:
+                continue
+            a = current[b['id']]
             self.assertEqual({k:v for k,v in a.items() if k!='prices'},
                              {k:v for k,v in b.items() if k!='prices'}, a['name'])
             self.assertEqual(a['prices'][:a['born']], b['prices'][:a['born']])

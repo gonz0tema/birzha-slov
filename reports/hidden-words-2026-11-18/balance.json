@@ -1,0 +1,366 @@
+{
+  "marketSize": 178,
+  "runs": [
+    {
+      "seed": 1,
+      "largerPercent": 167,
+      "largerAbsolute": [
+        "Коронавирус"
+      ]
+    },
+    {
+      "seed": 7,
+      "largerPercent": 167,
+      "largerAbsolute": [
+        "Коронавирус"
+      ]
+    },
+    {
+      "seed": 31,
+      "largerPercent": 167,
+      "largerAbsolute": [
+        "Коронавирус"
+      ]
+    },
+    {
+      "seed": 101,
+      "largerPercent": 167,
+      "largerAbsolute": [
+        "Коронавирус"
+      ]
+    },
+    {
+      "seed": 911,
+      "largerPercent": 167,
+      "largerAbsolute": [
+        "Коронавирус"
+      ]
+    }
+  ],
+  "stress": [
+    {
+      "year": 1998,
+      "seed": 1,
+      "policy": "momentum",
+      "baseline": 156976053428.85052,
+      "extra": 1244864184.673555,
+      "candidateMonths": 80,
+      "changePct": -99.20697191865779
+    },
+    {
+      "year": 1998,
+      "seed": 1,
+      "policy": "foresight",
+      "baseline": 5962119498248.025,
+      "extra": 7350601994037.26,
+      "candidateMonths": 185,
+      "changePct": 23.288404336700076
+    },
+    {
+      "year": 2018,
+      "seed": 1,
+      "policy": "momentum",
+      "baseline": 1244288598.5311513,
+      "extra": 1244288598.5311513,
+      "candidateMonths": 0,
+      "changePct": 0
+    },
+    {
+      "year": 2018,
+      "seed": 1,
+      "policy": "foresight",
+      "baseline": 2315462236203.8516,
+      "extra": 2997766222502.287,
+      "candidateMonths": 50,
+      "changePct": 29.46729061826798
+    },
+    {
+      "year": 2026,
+      "seed": 1,
+      "policy": "momentum",
+      "baseline": 71.74195000000454,
+      "extra": 71.74195000000454,
+      "candidateMonths": 0,
+      "changePct": 0
+    },
+    {
+      "year": 2026,
+      "seed": 1,
+      "policy": "foresight",
+      "baseline": 87469439085.45499,
+      "extra": 87469439085.45499,
+      "candidateMonths": 0,
+      "changePct": 0
+    },
+    {
+      "year": 1998,
+      "seed": 7,
+      "policy": "momentum",
+      "baseline": 153344231828.1839,
+      "extra": 1210003008.1811438,
+      "candidateMonths": 80,
+      "changePct": -99.21092368864784
+    },
+    {
+      "year": 1998,
+      "seed": 7,
+      "policy": "foresight",
+      "baseline": 5960484051238.025,
+      "extra": 7348966547027.26,
+      "candidateMonths": 185,
+      "changePct": 23.294794245793483
+    },
+    {
+      "year": 2018,
+      "seed": 7,
+      "policy": "momentum",
+      "baseline": 1209419017.8851302,
+      "extra": 1209419017.8851302,
+      "candidateMonths": 0,
+      "changePct": 0
+    },
+    {
+      "year": 2018,
+      "seed": 7,
+      "policy": "foresight",
+      "baseline": 2314887996241.9517,
+      "extra": 2996621357464.284,
+      "candidateMonths": 50,
+      "changePct": 29.449950162991723
+    },
+    {
+      "year": 2026,
+      "seed": 7,
+      "policy": "momentum",
+      "baseline": 71.74195000000454,
+      "extra": 71.74195000000454,
+      "candidateMonths": 0,
+      "changePct": 0
+    },
+    {
+      "year": 2026,
+      "seed": 7,
+      "policy": "foresight",
+      "baseline": 87471676242.22467,
+      "extra": 87471676242.22467,
+      "candidateMonths": 0,
+      "changePct": 0
+    },
+    {
+      "year": 1998,
+      "seed": 31,
+      "policy": "momentum",
+      "baseline": 164161745300.38333,
+      "extra": 1209647482.5152187,
+      "candidateMonths": 86,
+      "changePct": -99.26313680431345
+    },
+    {
+      "year": 1998,
+      "seed": 31,
+      "policy": "foresight",
+      "baseline": 5956073306488.025,
+      "extra": 7344556185522.422,
+      "candidateMonths": 185,
+      "changePct": 23.312051541103518
+    },
+    {
+      "year": 2018,
+      "seed": 31,
+      "policy": "momentum",
+      "baseline": 1209321593.9519417,
+      "extra": 1209321593.9519417,
+      "candidateMonths": 0,
+      "changePct": 0
+    },
+    {
+      "year": 2018,
+      "seed": 31,
+      "policy": "foresight",
+      "baseline": 2316325658670.5146,
+      "extra": 2998614144268.863,
+      "candidateMonths": 50,
+      "changePct": 29.455637338575123
+    },
+    {
+      "year": 2026,
+      "seed": 31,
+      "policy": "momentum",
+      "baseline": 71.74195000000454,
+      "extra": 71.74195000000454,
+      "candidateMonths": 0,
+      "changePct": 0
+    },
+    {
+      "year": 2026,
+      "seed": 31,
+      "policy": "foresight",
+      "baseline": 87469778084.4112,
+      "extra": 87469778084.4112,
+      "candidateMonths": 0,
+      "changePct": 0
+    },
+    {
+      "year": 1998,
+      "seed": 101,
+      "policy": "momentum",
+      "baseline": 158830335615.29218,
+      "extra": 1244487789.1699955,
+      "candidateMonths": 82,
+      "changePct": -99.2164671916426
+    },
+    {
+      "year": 1998,
+      "seed": 101,
+      "policy": "foresight",
+      "baseline": 5962763009048.025,
+      "extra": 7351245888082.422,
+      "candidateMonths": 185,
+      "changePct": 23.285897442636628
+    },
+    {
+      "year": 2018,
+      "seed": 101,
+      "policy": "momentum",
+      "baseline": 1244170069.229442,
+      "extra": 1244170069.229442,
+      "candidateMonths": 0,
+      "changePct": 0
+    },
+    {
+      "year": 2018,
+      "seed": 101,
+      "policy": "foresight",
+      "baseline": 2315058328700.1616,
+      "extra": 2997171399450.8906,
+      "candidateMonths": 50,
+      "changePct": 29.464185083134197
+    },
+    {
+      "year": 2026,
+      "seed": 101,
+      "policy": "momentum",
+      "baseline": 74.12052000000453,
+      "extra": 74.12052000000453,
+      "candidateMonths": 0,
+      "changePct": 0
+    },
+    {
+      "year": 2026,
+      "seed": 101,
+      "policy": "foresight",
+      "baseline": 87466507964.01675,
+      "extra": 87466507964.01675,
+      "candidateMonths": 0,
+      "changePct": 0
+    },
+    {
+      "year": 1998,
+      "seed": 911,
+      "policy": "momentum",
+      "baseline": 159364484844.7612,
+      "extra": 1244800800.0675843,
+      "candidateMonths": 82,
+      "changePct": -99.21889698242356
+    },
+    {
+      "year": 1998,
+      "seed": 911,
+      "policy": "foresight",
+      "baseline": 5963626336188.025,
+      "extra": 7352108831977.26,
+      "candidateMonths": 185,
+      "changePct": 23.282520022486143
+    },
+    {
+      "year": 2018,
+      "seed": 911,
+      "policy": "momentum",
+      "baseline": 1244170069.229442,
+      "extra": 1244170069.229442,
+      "candidateMonths": 0,
+      "changePct": 0
+    },
+    {
+      "year": 2018,
+      "seed": 911,
+      "policy": "foresight",
+      "baseline": 2315788327430.9863,
+      "extra": 2997916499382.195,
+      "candidateMonths": 50,
+      "changePct": 29.455549277594194
+    },
+    {
+      "year": 2026,
+      "seed": 911,
+      "policy": "momentum",
+      "baseline": 74.12052000000453,
+      "extra": 74.12052000000453,
+      "candidateMonths": 0,
+      "changePct": 0
+    },
+    {
+      "year": 2026,
+      "seed": 911,
+      "policy": "foresight",
+      "baseline": 87468402865.72575,
+      "extra": 87468402865.72575,
+      "candidateMonths": 0,
+      "changePct": 0
+    }
+  ],
+  "good": {
+    "start": 337,
+    "end": 343,
+    "capital": 200000,
+    "qty": 0.001,
+    "profit": 179878.298,
+    "final": 379878.298
+  },
+  "loss": {
+    "start": 331,
+    "end": 332,
+    "capital": 400000,
+    "qty": 0.001,
+    "profit": -63193.72700000001,
+    "final": 336806.273
+  },
+  "flat": {
+    "start": 337,
+    "end": 337,
+    "capital": 200000,
+    "qty": 0.001,
+    "profit": 0,
+    "final": 200000
+  },
+  "large": {
+    "start": 341,
+    "end": 342,
+    "capital": 274513464000,
+    "qty": 1000,
+    "profit": 85244244000,
+    "final": 359757708000
+  },
+  "blocked": [
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ]
+}

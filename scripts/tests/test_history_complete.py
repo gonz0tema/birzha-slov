@@ -60,8 +60,8 @@ class CompleteHistoryTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256((ROOT / entry['file']).read_bytes()).hexdigest(), entry['sha256'])
 
     def test_only_declared_intervals_change_and_later_prices_are_identical(self):
-        for name, a in self.assets.items():
-            old = self.old[name]
+        for name, old in self.old.items():
+            a = self.assets[name]
             self.assertEqual({k:v for k,v in a.items() if k!='prices'},
                              {k:v for k,v in old.items() if k!='prices'})
             allowed = {m for s in self.reviewed.get(name, {}).get('segments', [])

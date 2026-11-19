@@ -214,7 +214,7 @@ PHP до обновления: `c50cd73c99980c2f30ab0abb8d91f32d993fa1f1546b6d01
 ## Где что находится
 
 - Исходники игры и готовый `slovo.html` — в репозитории `gonz0tema/slovo`.
-- Разметка игры находится в `scripts/game-template.html`, стили — в `scripts/game.css`, логика и переключатель `INTRO_COPY_EDITOR` — в `scripts/game.js`. Для релиза переключатель выключают в отдельной копии исходников перед сборкой `slovo.html`.
+- Разметка игры находится в `scripts/game-template.html`, стили — в `scripts/game.css`, логика и переключатель `INTRO_COPY_EDITOR` — в `scripts/game.js`. Переключатель выключен в общей сборке для локальной игры, GitHub и сайта.
 - SSH и SCP — только через алиас **`roschupka`**. Логины, IP и ключи в репозиторий не записываются.
 - На сервере: **`public_html/ya-u-mami-investor/index.html`** — копия `slovo.html`.
 - Настройки папки: `public_html/ya-u-mami-investor/.htaccess` — копия `hosting/.htaccess`.

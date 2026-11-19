@@ -7,13 +7,15 @@ const code=html.split('<script>')[1].split('</script>')[0];
 const data=JSON.parse(fs.readFileSync(path.join(root,'data/game-data.json'),'utf8'));
 const source=JSON.parse(fs.readFileSync(path.join(root,'data/chart-series.json'),'utf8'));
 const names=['Свиной грипп','Президент.рф'],retired=[48,53],key='slovo-game-v2',recordsKey='slovo-records-v2';
-assert.equal(data.assets.length,178);
+const original=data.assets.filter(a=>a.id<source.assets.length);
+assert.equal(original.length,178);
+assert.equal(data.assets.length,184);
 assert.deepStrictEqual(Object.keys(data.retiredPrices).map(Number),retired);
-for(const a of data.assets)assert.equal(source.assets[a.id].name,a.name,'existing IDs must never shift');
+for(const a of original)assert.equal(source.assets[a.id].name,a.name,'existing IDs must never shift');
 for(const name of names)assert(!html.includes(name),'removed name absent from standalone game');
 for(const news of data.news)assert(news.ids.every(id=>!retired.includes(id)));
 const words=JSON.parse(fs.readFileSync(path.join(root,'hosting/share-assets/words.json'),'utf8'));
-assert.deepStrictEqual(words,data.assets.map(({id,name})=>({id,name})));
+assert.deepStrictEqual(words,data.assets.map(({id,name})=>({id,name:data.displayNames[id]||name})));
 
 const record={total:123456,startYear:1998,endYear:2026,seed:89};
 function open(saved,width=1280){

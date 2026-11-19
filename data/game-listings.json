@@ -888,5 +888,35 @@
     "name": "Бангаранга",
     "listed": "2026-02",
     "precision": "month"
+  },
+  {
+    "name": "Яндекс",
+    "listed": "1998-01",
+    "precision": "approved-game-month"
+  },
+  {
+    "name": "гугл",
+    "listed": "1998-01",
+    "precision": "approved-game-month"
+  },
+  {
+    "name": "я",
+    "listed": "2004-01",
+    "precision": "approved-game-month"
+  },
+  {
+    "name": "порно",
+    "listed": "2004-01",
+    "precision": "approved-game-month"
+  },
+  {
+    "name": "слон",
+    "listed": "2008-01",
+    "precision": "approved-game-month"
+  },
+  {
+    "name": "говно",
+    "listed": "2008-01",
+    "precision": "approved-game-month"
   }
 ]

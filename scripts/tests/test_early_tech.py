@@ -43,10 +43,8 @@ class EarlyTechTests(unittest.TestCase):
         self.assertEqual(self.names, {'Плейстейшен 2','Ворлд оф Варкрафт','Айпод'})
         later_rebuilds = {a['name'] for a in read('data/early-games-rules.json')['assets']}
         later_rebuilds.update(a['name'] for a in read('data/history-complete-rules.json')['assets'])
-        old = {a['id']:a for a in self.before['assets']}
-        self.assertEqual(len(old),len(self.assets))
-        for a in self.assets.values():
-            b = old[a['id']]
+        for b in self.before['assets']:
+            a = self.assets[b['name']]
             self.assertEqual({k:v for k,v in a.items() if k!='prices'},
                              {k:v for k,v in b.items() if k!='prices'})
             self.assertEqual(a['prices'][:a['born']],b['prices'][:a['born']])

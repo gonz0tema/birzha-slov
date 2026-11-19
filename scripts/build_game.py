@@ -209,12 +209,39 @@ retired_prices={a['id']:a['prices'] for a in assets if a['name'] in retired_name
 assets=[a for a in assets if a['name'] not in retired_names]
 cards=[c for c in cards if not retired_prices.keys() & set(c['ids'])]
 assert all(uid in {c['uid'] for c in cards} for review in reviews for uid in review['news'])
-payload=dict(assets=assets,retiredPrices=retired_prices,news=cards,reviews=reviews)
+extra_words=json.loads((R/'data/extra-market-words.json').read_text())
+for word in extra_words:
+ born=month(word['listed'])
+ assert word['listed'] in atlas['months'] and len(word['prices'])==348-born, word['name']
+ assert all(math.isfinite(p) and p>=3 for p in word['prices']), word['name']
+ assert bool(word.get('achievement'))==word['searchOnly'], word['name']
+ assets.append(dict(id=word['id'],name=word['name'],query=word['name'].lower(),cat='Поисковый актив',
+                    desc='График показывает, как менялся интерес к слову.',listed=word['listed'],born=born,
+                    prices=[0]*born+word['prices'],searchOnly=word['searchOnly']))
+ if word['searchOnly']:
+  assets[-1]['achievement']=word['achievement']
+assert len({a['id'] for a in assets} | retired_prices.keys())==len(assets)+len(retired_prices)
+assert len({key(a['name']) for a in assets})==len(assets)
+# The original names are keys in the historical audits and observation sources.
+display_names={
+ 'Гарольд, скрывающий боль':'Гарольд скрывающий боль',
+ 'ЖЖ (Живой журнал)':'ЖЖ',
+ 'Милан — Кортина':'Милан Кортина',
+ 'О, повезло, повезло':'О повезло повезло',
+ 'Чемпионат мира по футболу (ЧМ)':'ЧМ',
+ 'Это фиаско, братан':'Это фиаско братан',
+}
+assert display_names.keys() <= {a['name'] for a in assets}
+names_by_id={a['id']:display_names[a['name']] for a in assets if a['name'] in display_names}
+payload=dict(assets=assets,retiredPrices=retired_prices,news=cards,reviews=reviews,displayNames=names_by_id)
 (R/'data/game-data.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2))
-(R/'data/game-listings.json').write_text(json.dumps([dict(name=a['name'],listed=a['listed'],precision=reviewed[key(a['name'])]['precision'] if key(a['name']) in reviewed else ('legacy-month' if key(a['name']) in listing else 'year')) for a in assets],ensure_ascii=False,indent=2))
+precision={key(a['name']):'approved-game-month' for a in extra_words}
+precision.update({k:row['precision'] for k,row in reviewed.items()})
+(R/'data/game-listings.json').write_text(json.dumps([dict(name=a['name'],listed=a['listed'],precision=precision.get(key(a['name']),'legacy-month' if key(a['name']) in listing else 'year')) for a in assets],ensure_ascii=False,indent=2))
 (R/'data/game-seams.json').write_text(json.dumps(seams,ensure_ascii=False,indent=2))
 (R/'data/early-price-audit.json').write_text(json.dumps(early_price_audit,ensure_ascii=False,indent=2)+'\n')
 template=(R/'scripts/game-template.html').read_text()
+template=template.replace('__PUBLIC_WORD_COUNT__',str(sum(not a.get('searchOnly') for a in assets)))
 css=(R/'scripts/game.css').read_text()
 script=(R/'scripts/game.js').read_text()
 assert template.count('__GAME_CSS__')==1, 'Expected one game stylesheet placeholder'
@@ -223,7 +250,7 @@ assert css.count('__YEAR_REVIEW_CSS__')==1, 'Expected one annual review styleshe
 review_css=(R/'scripts/year-review.css').read_text()
 css=css.replace('__YEAR_REVIEW_CSS__',review_css)
 gallery=(R/'scripts/year-reviews-template.html').read_text()
-gallery=gallery.replace('__REVIEW_FONTS__','\n'.join(re.findall(r'@font-face\{.*?\}',css)))
+gallery=gallery.replace('__REVIEW_FONTS__','\n'.join(re.findall(r'@font-face\{font-family:"Yandex Sans Text";.*?\}',css)))
 gallery=gallery.replace('__YEAR_REVIEW_CSS__',review_css).replace('__YEAR_REVIEWS__',json.dumps(reviews,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
 (R/'year-reviews.html').write_text(gallery)
 assert script.count('__GAME_DATA__')==1, 'Expected exactly one game data placeholder'

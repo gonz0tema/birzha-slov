@@ -1,0 +1,71 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Когда открываются шесть слов</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172731;background:#f2f5f6;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}main{max-width:1240px;padding:30px 26px 42px;margin:auto}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(31px,4.2vw,52px);line-height:1.05;letter-spacing:-.05em}h2{font-size:24px;letter-spacing:-.035em}h3{font-size:21px;letter-spacing:-.03em}.lead{color:#50626b;font-size:17px;margin:10px 0 18px}.sheet,.method{background:white;border:1px solid #d9dfe1;border-radius:18px}.sheet{padding:23px 24px 18px}.head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.head .unit{font-size:15px;color:#55636b}.legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin:7px 0 13px;color:#475962;font-size:14px}.key{display:inline-block;width:25px;border-top:3px solid;vertical-align:middle;margin-right:6px}.model{color:#a55c14;border-top-style:dashed}.trends{color:#3355b7}.ws{color:#007862}.grid,.dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}.dates{grid-template-columns:repeat(3,1fr);margin:12px 0}.dates>div{background:white;border:1px solid #d9dfe1;border-radius:12px;padding:12px 15px}.dates b,.dates span{display:block}.dates span{font-size:14px;color:#50616a}.card{min-width:0;border-top:1px solid #dbe1e3;padding-top:8px}.row{display:flex;gap:8px;justify-content:space-between;align-items:baseline}.date{color:#51636e;font-size:13px}.card svg{display:block;width:100%;height:144px;overflow:visible;touch-action:pan-y}.card svg text{fill:#536570;font:11px system-ui,sans-serif}label{font-size:14px;color:#43545e}.controls,.links{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}.controls{margin:14px 0}.controls select{font:inherit;background:white;border:1px solid #bcc9ce;color:#16252e;padding:6px;border-radius:6px}.hint,.small{font-size:14px;color:#4d606a}.hint{margin-top:6px}.read{margin:9px 0 0;font-variant-numeric:tabular-nums}.method{margin:14px 0;padding:17px 23px}.method p{margin:8px 0}.links{margin:14px 0}.links a,.method a{color:#264b91}button:focus-visible,select:focus-visible,svg:focus-visible{outline:3px solid #ba7b06}.selected{font-weight:650}@media(max-width:700px){main{padding:19px 11px}.sheet,.method{padding:13px}.grid{grid-template-columns:1fr}.dates{gap:5px}.dates>div{padding:8px}.date,.dates span{font-size:12px}.head{align-items:start;flex-direction:column;gap:2px}.legend{gap:3px 9px}.card svg{height:137px}.controls{align-items:start;flex-direction:column}.lead{font-size:15px}}
+</style><main><h1>Когда открываются шесть слов</h1>
+<p class="lead">Два поисковика доступны со старта. Остальные слова появляются парами, когда для них уже есть непрерывные наблюдения.</p>
+<div class="dates"><div><b>Январь 1998</b><span>Яндекс · гугл</span></div><div><b>Январь 2004</b><span>я · порно</span></div><div><b>Январь 2008</b><span>слон · говно</span></div></div>
+<div class="controls"><label>Показать <select id="mode"><option value="p">Доступные игроку цены</option><option value="g">Исходные индексы Google</option><option value="w">Исходный Вордстат</option></select></label>
+<label>Период <select id="period"><option value="0,131">1998–2008 · открытие шести слов</option><option value="0,155">1998–2010</option><option value="0,347">1998–2026 · вся партия</option><option value="0,71">1998–2003 · до Trends</option><option value="72,131">2004–2008 · первые замеры</option><option value="240,347">2018–2026 · Вордстат</option></select></label></div>
+<section class="sheet" id="board"><div class="head"><h2 id="period-title"></h2><span class="unit" id="unit"></span></div><div id="legend" class="legend"></div><div class="grid" id="grid"></div><p id="hint" class="hint"></p></section>
+<p class="read" id="inspect" aria-live="polite">Чтобы посмотреть конкретный месяц, коснитесь графика или выберите его клавишей Tab и нажмите стрелку.</p>
+<section class="method"><h2>Что известно о спросе</h2>
+<p><b>Яндекс.</b> С января 2004-го по декабрь 2006-го российский индекс Google для запроса «яндекс» вырос с 2 до 9. В отдельные месяцы он падал. Это доля интереса к запросу на нормированной шкале. Число российских запросов к Яндексу со словом «яндекс» из этих индексов получить нельзя.</p>
+<p><b>Гугл.</b> В 2004–2005 годах в этой выгрузке только нули. Первое положительное значение — 1 в феврале 2006-го. В 2006-м встречаются индексы 1 и 2. Для игровой оценки каждого раннего индекса 1–2 до конца 2007-го я усреднила три соседних месяца с двойным весом текущего и ограничила поправку до 0,45 пункта. Так каждый положительный замер округляется к исходному значению. Отдельный пробел в апреле 2006-го заполнен по соседям. Этот же расчёт применяется к ранним значениям 1–2 «Яндекса».</p>
+<p><b>До первых положительных замеров.</b> Данные об аудитории сервисов не говорят, сколько раз пользователи вводили их названия. В этом варианте я убрала рост по историческим новостям. Игровая цена колеблется около цены первого замера. Амплитуду оценила по отклонениям индекса того же слова от его местной медианы в 2010–2013 годах. Верхняя граница отклонения в модели — около 2% для «Яндекса» и 8% для «гугла». Выбор базового уровня и месяцы колебаний условны. В режиме исходных данных за годы без наблюдений линия отсутствует.</p>
+<p><b>Две следующие пары.</b> У «я» и «порно» индексы положительные с января 2004-го. У «слона» и «говна» в 2004–2005 годах много пропусков, в 2006-м также есть нули. За весь 2007-й у каждого есть 12 положительных замеров. Январь 2008-го — предложенная дата открытия после этого полного года. При старте партии позже игроку доступны все слова, чья дата открытия уже наступила. Пасхалки по-прежнему предполагается находить через поиск.</p>
+<p class="small">До 2018-го общий масштаб взят из предыдущей версии расчёта. С января 2018-го по сентябрь 2026-го цены равны числу запросов из архивных выгрузок российского Вордстата. Октябрь–декабрь 2026-го — прогноз. Ноябрь 2026-го в исходном Google неполный. Дополнительную выгрузку Google за короткое окно получить не удалось. Все выводы здесь основаны на доступных исходных рядах. <a href="https://support.google.com/trends/answer/4365533?hl=ru">Методика Google Trends</a></p></section>
+<div class="links"><a href="monthly.csv">Помесячные цены и исходные значения</a><a href="../hidden-words-2026-11-18/sources.zip">Архив 12 исходных выгрузок</a><a href="../hidden-words-2026-11-18/index.html">Предыдущий вариант для сравнения</a></div>
+</main><script>
+const data=__SERIES__,reasons=__REASONS__;
+const $=id=>document.getElementById(id),nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:2}),fmt=new Intl.NumberFormat('ru-RU',{notation:'compact',maximumFractionDigits:1});
+const colors={model:'#a55c14',g:'#3355b7',w:'#007862'};
+const month=m=>['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'][m%12]+' '+(1998+Math.floor(m/12));
+const cat=k=>k==='ws'?'w':['trends','plateau','coarse'].includes(k)?'g':'model';
+const modes={p:'Игровая цена 1 единицы',g:'Индекс Google · от 0 до 100',w:'Число запросов в месяц'};
+const cards=data.map(a=>{
+ const box=document.createElement('div');box.className='card';box.innerHTML='<div class="row"><h3>'+a.name+'</h3><span class="date">с января '+(1998+a.open/12)+'</span></div><svg role="img" tabindex="0" aria-label="График слова '+a.name+'"></svg>';
+ $('grid').append(box);return box.querySelector('svg')
+});
+const points=[];
+function draw(i){
+ const a=data[i],s=cards[i],[lo,hi]=$('period').value.split(',').map(Number),mode=$('mode').value,arr=a[mode],v=arr.slice(lo,hi+1).filter(x=>x!==null);
+ const w=Math.max(230,s.clientWidth),h=s.clientHeight,L=56,R=14,T=11,B=h-25;
+ const peak=Math.max(1,...v),base=10**Math.floor(Math.log10(peak));const max=(mode==='g'?Math.min(100,base*[1,1.5,2,2.5,3,4,5,6,8,10].find(x=>x*base>=peak)):base*[1,1.5,2,2.5,3,4,5,6,8,10].find(x=>x*base>=peak));
+ const x=m=>L+(m-lo)*(w-L-R)/(hi-lo),y=v=>B-v*(B-T)/max;const shapes=[];
+ const rect=(xa,xb,col)=>{if(xb>xa)shapes.push('<rect x="'+xa+'" y="'+T+'" width="'+(xb-xa)+'" height="'+(B-T)+'" fill="'+col+'"/>')};
+ const txt=(xx,yy,t,align='start')=>shapes.push('<text x="'+xx+'" y="'+yy+'" text-anchor="'+align+'">'+t+'</text>');
+ if(mode==='p')rect(x(lo),x(Math.max(lo,Math.min(hi,a.open))),'#eceff0');
+ if(mode==='p'&&a.first)rect(x(lo),x(Math.max(lo,Math.min(hi,a.first))),'#fff6e9');
+ for(const t of [0,max/2,max]){if(!v.length)break;shapes.push('<path d="M'+L+' '+y(t)+'H'+(w-R)+'" stroke="#dce2e4"/>');txt(L-6,y(t)+4,mode==='g'?nf.format(t):fmt.format(t),'end')}
+ const ny=Math.floor(hi/12)-Math.floor(lo/12)+1,step=ny>18?5:ny>8?2:1;let last=-100;
+ for(let m=lo;m<=hi;m+=12){if(Math.floor(m/12)===Math.floor(hi/12)||(m-lo)/12%step||x(m)-last<46||x(hi)-x(m)<54)continue;txt(x(m),h-5,String(1998+Math.floor(m/12)),m===lo?'start':'middle');last=x(m)}
+ txt(w-R,h-5,String(1998+Math.floor(hi/12)),'end');
+ let kind='',path='';
+ function finish(){if(path)shapes.push('<path d="'+path+'" fill="none" stroke="'+colors[kind]+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" '+(kind==='model'?'stroke-dasharray="5 4"':'')+'/>');path=''}
+ for(let j=lo+1;j<=hi;j++){
+  if(arr[j]===null||arr[j-1]===null){finish();continue}
+  const c=mode==='p'?([cat(a.k[j-1]),cat(a.k[j])].includes('model')?'model':cat(a.k[j])):mode;
+  if(!path||kind!==c){finish();kind=c;path='M'+x(j-1)+' '+y(arr[j-1])}path+=' L'+x(j)+' '+y(arr[j]);
+ }finish();
+ if(mode==='p'&&a.open>=lo&&a.open<=hi){shapes.push('<circle cx="'+x(a.open)+'" cy="'+y(a.p[a.open])+'" r="3.2" fill="'+colors[cat(a.k[a.open])]+'"/>')}
+ if(!v.length)txt((L+w-R)/2,(B+T)/2,mode==='p'?'Слово ещё закрыто':'За этот период измерений нет','middle');
+ shapes.push('<g class="cursor"></g>');s.innerHTML=shapes.join('');s.setAttribute('viewBox','0 0 '+w+' '+h);
+ points[i]={lo,hi,L,R,w,B,T,x,y,arr,m:Math.max(lo,Math.min(hi,a.open))};
+}
+function inspect(i,m){
+ const a=data[i],s=cards[i],g=points[i];m=Math.max(g.lo,Math.min(g.hi,m));g.m=m;
+ const xx=g.x(m),v=g.arr[m],p=a.p[m];
+ s.querySelector('.cursor').innerHTML='<path d="M'+xx+' '+g.T+'V'+g.B+'" stroke="#64727b" stroke-dasharray="2 3"/>'+(v===null?'':'<circle cx="'+xx+'" cy="'+g.y(v)+'" r="3" fill="#1d3641"/>');
+ $('inspect').textContent=a.name+' · '+month(m)+' · '+(p===null?'ещё закрыто':nf.format(p)+' за единицу, '+reasons[a.k[m]].toLowerCase())+'. Google — '+(a.g[m]===null?'нет измерения':a.g[m])+'. Вордстат — '+(a.w[m]===null?'нет измерения':nf.format(a.w[m]))+'.';
+}
+function refresh(){const mode=$('mode').value,[lo,hi]=$('period').value.split(',').map(Number);
+ $('period-title').textContent=(mode==='p'?'Цена после открытия слова':'Что измерено')+' · '+(1998+Math.floor(lo/12))+'–'+(1998+Math.floor(hi/12));$('unit').textContent=modes[mode];
+ const items=mode==='p'?[['model','Условная цена или прогноз'],['trends','По индексу Google'],['ws','По Вордстату']]:[[mode==='g'?'trends':'ws',mode==='g'?'Исходная выгрузка Google Trends':'Исходная выгрузка Вордстата']];
+ $('legend').innerHTML=items.map(([k,v])=>'<span><i class="key '+k+'"></i>'+v+'</span>').join('');
+ $('hint').textContent=mode==='p'?'Серая область — слово ещё закрыто. У каждого графика своя шкала цены.':'Даты открытия подписаны для сравнения. Здесь видны все доступные наблюдения в выбранном периоде, в том числе до начала торгов. У каждого графика своя шкала.';
+ cards.forEach((s,i)=>draw(i));$('inspect').textContent='Чтобы посмотреть месяц, коснитесь графика или выберите его клавишей Tab и нажмите стрелку.';
+}
+cards.forEach((s,i)=>{s.onpointermove=e=>{const g=points[i];inspect(i,Math.round(g.lo+(e.clientX-s.getBoundingClientRect().left-g.L)/(g.w-g.L-g.R)*(g.hi-g.lo)))};s.onpointerdown=s.onpointermove;
+s.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const g=points[i];inspect(i,e.key==='Home'?g.lo:e.key==='End'?g.hi:g.m+(e.key==='ArrowRight'?1:-1))}});
+$('mode').onchange=$('period').onchange=refresh;refresh();new ResizeObserver(refresh).observe($('board'));
+</script></html>

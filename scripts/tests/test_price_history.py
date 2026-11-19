@@ -20,7 +20,7 @@ class PriceHistoryTests(unittest.TestCase):
     def setUpClass(cls):
         cls.atlas = read('chart-series.json')
         data = read('game-data.json')
-        cls.assets = copy.deepcopy(data['assets'])
+        cls.assets = [copy.deepcopy(a) for a in data['assets'] if a['id'] < len(cls.atlas['assets'])]
         listings = {a['name']:a['listed'] for a in read('game-listing-overrides.json')}
         for id, prices in data['retiredPrices'].items():
             name = cls.atlas['assets'][int(id)]['name']

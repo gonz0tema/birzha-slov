@@ -44,13 +44,13 @@ function runBalance(config){
   config.strategy==='season_calendar'?[['Евровидение',3,4],['ЕГЭ',4,5],['Третье сентября',7,8]]:[];
  while(!g.done){
   const m=g.m,month=m%12;
-  if(config.strategy==='hold_market'&&m===start)allocate(assets.filter(a=>a.born<=m).map(a=>a.id));
+  if(config.strategy==='hold_market'&&m===start)allocate(marketAssets.filter(a=>a.born<=m).map(a=>a.id));
   if(config.strategy==='new_batch'){
-   const ids=assets.filter(a=>m===start?a.born<=m:a.born===m).map(a=>a.id);
+   const ids=marketAssets.filter(a=>m===start?a.born<=m:a.born===m).map(a=>a.id);
    if(ids.length){liquidate();allocate(ids)}
   }
   if(config.strategy==='new_window'){
-   liquidate();allocate(assets.filter(a=>a.born<=m&&a.born>m-12).map(a=>a.id));
+   liquidate();allocate(marketAssets.filter(a=>a.born<=m&&a.born>m-12).map(a=>a.id));
   }
   for(const [name,buy,sell] of seasonal){
    const a=byName(name);assert(a,name);

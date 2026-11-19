@@ -127,8 +127,8 @@ assert.equal(Math.min(...dimplPositive.map(p=>p[1]))/2,7.5,'Dimpl game floor is 
 for(const [m,v] of dimplPositive)assert.equal(dimplAsset.prices[sourceSeries.months.indexOf(m)],v,'Dimpl positive Wordstat month preserved');
 assert(!earlyPrices.some(a=>a.name==='Поп-ит'),'Pop It needs no estimated price changes');
 // Preserve every positive Wordstat point, including newly opened intervals.
-for(const a of builtAssets){
- const source=sourceSeries.assets[a.id];
+for(const source of sourceSeries.assets){
+ const a=builtAssets.find(a=>a.name===source.name);
  for(const [m,v] of source.wordstat)if(v>0)assert.equal(a.prices[monthIndex(m)],Math.max(3,v),a.name+' positive Wordstat '+m);
 }
 for(const row of listingDecisions.filter(a=>a.early_prices?.pre_google_flat)){
@@ -146,24 +146,24 @@ const {createGameSandbox}=require('./game-sandbox.cjs');
 const {sandbox,storage,element}=createGameSandbox({assert,fullEarlyListings});
 vm.createContext(sandbox);vm.runInContext(code,sandbox);
 vm.runInContext(`
-$('startyear').value='2020';$('startyear').oninput();assert.equal(chosenStartYear(),2020);assert.equal($('startyearvalue').textContent,2020);assert.equal($('startnote').textContent,GAME_DATA.reviews.find(r=>r.year===2020).intro);assert.equal($('duration').textContent,'29 лет');assert.equal($('start').textContent,'Начать с 2020 года →');assert.equal($('playtime').textContent,'1 час 24 минуты на скорости x1');$('startyear').value='1998';$('startyear').oninput();
-assert.equal($('playtime').textContent,'5 часов 48 минут на скорости x1');
-if(INTRO_COPY_EDITOR){introCopy['start-note']='Сейчас 1998 год. Моя подпись.';introCopy.start='Начать с 1998года→';$('startyear').value='2026';updateStartYear();assert.equal($('startnote').textContent,GAME_DATA.reviews.find(r=>r.year===2026).intro);assert.equal($('start').textContent,'Начать с 2026 года →');assert.equal($('duration').textContent,'29 лет');assert.equal($('playtime').textContent,'12 минут на скорости x1');delete introCopy['start-note'];delete introCopy.start;$('startyear').value='1998';updateStartYear()}
+$('startyear').value='2020';$('startyear').oninput();assert.equal(chosenStartYear(),2020);assert.equal($('startyearvalue').textContent,2020);assert.equal($('startnote').textContent,GAME_DATA.reviews.find(r=>r.year===2020).intro);assert.equal($('start').textContent,'Начать с 2020 года →');assert.equal($('playtime').textContent,'Игра займет 1 час 24 минуты на скорости x1');$('startyear').value='1998';$('startyear').oninput();
+assert.equal($('playtime').textContent,'Игра займет 5 часов 48 минут на скорости x1');
+if(INTRO_COPY_EDITOR){introCopy['start-note']='Сейчас 1998 год. Моя подпись.';introCopy.start='Начать с 1998года→';$('startyear').value='2026';updateStartYear();assert.equal($('startnote').textContent,GAME_DATA.reviews.find(r=>r.year===2026).intro);assert.equal($('start').textContent,'Начать с 2026 года →');assert.equal($('playtime').textContent,'Игра займет 12 минут на скорости x1');delete introCopy['start-note'];delete introCopy.start;$('startyear').value='1998';updateStartYear()}
 for(let y=1998;y<=2026;y++){$('startyear').value=String(y);updateStartYear();assert.equal($('startnote').textContent,GAME_DATA.reviews.find(r=>r.year===y).intro);assert(!$('startnote').textContent.includes('Сейчас '));assert(!$('playtime').textContent.includes('без пауз'))}
 assert.equal(new Set(GAME_DATA.reviews.map(r=>r.intro)).size,29);
 assert.equal(($('startnotesizer').innerHTML.match(/<p>/g)||[]).length,29);if(INTRO_COPY_EDITOR){introCopy['start-note-2000']='<img src=x> & длинная заметка';renderStartNoteSizer();assert($('startnotesizer').innerHTML.includes('&lt;img src=x&gt; &amp; длинная заметка'));assert(!$('startnotesizer').innerHTML.includes('<img'));delete introCopy['start-note-2000'];renderStartNoteSizer()}
 if(INTRO_COPY_EDITOR){introCopy['start-note-1998']='Мой текст для первого года.';$('startyear').value='1998';updateStartYear();assert.equal($('startnote').textContent,'Мой текст для первого года.');$('startyear').value='2001';updateStartYear();assert.equal($('startnote').textContent,GAME_DATA.reviews.find(r=>r.year===2001).intro);delete introCopy['start-note-1998']}$('startyear').value='1998';updateStartYear();
-assert.equal(assets.length,178);assert.equal(events.length,210);
-assert.equal(assets.filter(a=>a.born===0).length,13);
+assert.equal(assets.length,184);assert.equal(events.length,210);
+assert.equal(assets.filter(a=>a.born===0).length,15);
 assert(events.filter(e=>!e.ids.length).length===38);
 assert(!events.some(e=>e.title.includes('Новая волна интереса:')));
-for(const a of assets){assert.equal(a.prices.length,348);assert(a.prices.every(p=>Number.isFinite(p)&&p>=3));}
+for(const a of assets){assert.equal(a.prices.length,348);assert(a.prices.slice(a.born).every(p=>Number.isFinite(p)&&p>=3));}
 const future=assets.find(a=>a.name==='Чатгпт');pick(future.id);assert.equal(selected,0);assert.equal(price(future.id),0);
 const fraction=Math.min(.5,Math.floor(g.cash/price(0)*1000)/1000);assert(fraction>=.001);$('qty').value=String(fraction);const cash=g.cash;trade(false);assert.equal(g.hold[0].n,fraction);trade(true);assert(Math.abs(g.cash-cash)<1e-6);assert(!g.hold[0]);
 $('qty').value='0';trade(false);assert.equal(g.cash,cash);
 assert(!$('feed').innerHTML.includes('chips'));assert(!$('assetmeta').textContent.includes('2024'));
 for(let i=0;i<TOTAL;i++){advance();if(g.pendingEpoch)resolveEpoch(false);assert(Number.isFinite(worth()));assert(g.cash>=0);}
-assert(g.done);assert.equal(g.m,348);assert.equal(assets.filter(a=>a.born<=g.m).length,178);assert(events.every(e=>e.m<=g.m));
+assert(g.done);assert.equal(g.m,348);assert.equal(assets.filter(a=>a.born<=g.m).length,184);assert(events.every(e=>e.m<=g.m));
 const finalCash=g.cash;trade(false);assert.equal(g.cash,finalCash);assert.equal(read(KEY,null),null);assert.equal(read(RK,[]).length,1);
 reset();assert.equal(g.m,0);assert.equal(g.cash,INITIAL);assert.equal(Object.keys(g.hold).length,0);
 // Exercise the actual animation loop with a simulated clock, without real waits.
@@ -184,8 +184,29 @@ reset(2025);for(let i=0;i<24;i++){advance();if(g.pendingEpoch)resolveEpoch(false
 reset();
 console.log('PASS: 29 start years; epoch pause, holding, multi-position liquidation and early finish, empty-portfolio exit, duplicate action guard, equity offsets and shorter game finish.');
 console.log('PASS: 60 seconds per month; pause, hidden tab and speeds x1, x4, x16; removed x0.25 rejected.');
-console.log('PASS: 720 historical source handovers; 178 active assets, 210 news, 13 initial listings, locked assets, fractional trades, all 348 ticks, final score, records, saves and restart.');
+console.log('PASS: 720 historical source handovers; 184 active assets, 210 news, 15 initially tradeable, locked assets, fractional trades, all 348 ticks, final score, records, saves and restart.');
 `,sandbox);
+vm.runInNewContext(code+`
+const plurals=new Intl.PluralRules('ru');
+const yearForms={one:'год',few:'года',many:'лет'},monthForms={one:'месяц',few:'месяца',many:'месяцев'};
+for(let left=1;left<=TOTAL;left++){
+ const years=Math.floor(left/12),months=left%12;
+ const expected=[years&&years+' '+yearForms[plurals.select(years)],months&&months+' '+monthForms[plurals.select(months)]].filter(Boolean).join(' ');
+ assert.equal(formatRemainingMonths(left),expected);
+}
+reset(2012);
+assert.equal($('remaining').textContent,'15 лет');
+assert.equal($('mobileportfolioinfo').textContent,'До финала: 15 лет');
+g.m++;render();
+assert.equal($('remaining').textContent,'14 лет 11 месяцев');
+assert.equal($('mobileportfolioinfo').textContent,'До финала: 14 лет 11 месяцев');
+g.m=TOTAL-1;render();assert.equal($('remaining').textContent,'1 месяц');
+g.m=TOTAL;g.done=true;render();
+assert.equal($('remaining').textContent,'Партия завершена');
+assert.equal($('mobileportfolioinfo').textContent,'Партия завершена');
+console.log('PASS: Russian countdown forms for all 348 months and the finished state on both layouts.');
+`,createGameSandbox({assert}).sandbox);
+
 // Re-open a saved game while an epoch choice is pending.
 vm.runInContext("reset(2000);g.m=35;g.equity=Array(12).fill(INITIAL);advance();assert.equal(g.pendingEpoch,36);",sandbox);
 vm.runInNewContext(code+`\nassert.equal(g.startM,24);assert.equal(g.pendingEpoch,36);$('continue').onclick();assert($('epoch').open);assert(!running);resolveEpoch(false);assert.equal(g.pendingEpoch,null);assert(running);console.log('PASS: pending epoch choice survives reload.');`,{...sandbox});
@@ -258,14 +279,14 @@ const researchedListings={'Титаник':'1998-01','Фабрика звёзд'
 for(const [name,date] of Object.entries(researchedListings))assert.equal(assets.find(a=>a.name===name).listed,date,name);
 const earlyListings={'Литл Биг':'2013-04','Аршавин':'2000-08','Гус Хиддинк':'2006-04','ГТА 5':'2011-11','Покемон Го':'2015-09','Нинтендо Свитч':'2016-10','Акинфеев':'2003-03','Дзюба':'2006-07','Головин':'2014-09','Хабиб':'2012-01','Дима Билан':'2002-08','Сергей Лазарев':'2002-08','Джамала':'2009-08','Манижа':'2016-12','Бурановские бабушки':'2010-03','Симс 3':'2008-03','Виндоус ХП':'2001-02','Плейстейшен 3':'2005-05','ГТА 4':'2006-05','Ворлд оф Варкрафт':'2001-09','Фортнайт':'2011-12','Евро-2020':'2012-03','Милан — Кортина':'2018-10','Поп-ит':'2019-08','Симпл-димпл':'2018-02'};
 for(const [name,date] of Object.entries({...earlyListings,...fullEarlyListings}).filter(([name])=>!${JSON.stringify([...retiredNames])}.includes(name))){
- const asset=assets.find(a=>a.name===name);assert.equal(asset.listed,date,name);
+ const asset=assetById[GAME_DATA.assets.find(a=>a.name===name).id];assert.equal(asset.listed,date,name);
  reset(1998,false);g.tutorialPending=false;g.m=asset.born;pick(asset.id);$('qty').value='0.001';
  const beforeBuy=g.cash;trade(false);assert.equal(g.hold[asset.id].n,.001,name+' fractional purchase at early listing');
  assert(g.cash<beforeBuy);trade(true);assert(!g.hold[asset.id]);assert(Math.abs(g.cash-beforeBuy)<1e-6);
 }
 reset(1998,false);
 for(const asset of assets.filter(a=>a.born>0)){
- g.m=asset.born-1;selected=0;render();
+ $('search').value=asset.searchOnly?asset.name:'';g.m=asset.born-1;selected=0;render();
  assert(!$('market').innerHTML.includes('data-id="'+asset.id+'"'),asset.name+' before listing');
  assert(!$('ticker').innerHTML.includes('<span>'+asset.name.toUpperCase()+' <b'),asset.name+' ticker');
  pick(asset.id);assert.equal(selected,0);assert.equal(price(asset.id),0);
@@ -274,7 +295,7 @@ for(const asset of assets.filter(a=>a.born>0)){
  assert($('market').innerHTML.includes('data-id="'+asset.id+'"'),asset.name+' at listing');
  assert(price(asset.id)>0);assert.equal(chartPoints.length,1,'chart must start at listing');
 }
-console.log('PASS: all 165 later assets hidden and untradeable before listing; available with one-point history at listing.');
+console.log('PASS: all later assets hidden and untradeable before listing; available with one-point history at listing.');
 // A saved position admitted by the old calendar keeps its value after migration.
 reset(1998,false);const cheremsha=assets.find(a=>a.name==='Черемша');
 g.hold[cheremsha.id]={n:.5,cost:10};g.hold[0]={n:2,cost:20};
@@ -372,7 +393,7 @@ for(const id of ['market','feed','ticker','holdings','wordtabs']){const el=$(id)
 activateTab(0);$('portfoliohome').onclick();activateTab(1);assert.equal(rewrites,0,'tab changes must preserve existing lists and tab buttons');
 $('search').value='несуществующее слово';$('search').oninput();
 assert.equal(rewrites,1,'typing must only rewrite the market list');
-assert($('market').innerHTML.includes('Ничего не найдено'));
+assert($('market').innerHTML.includes('Ничего не найдено. В списке рынка 179 слов. Они появляются постепенно.'));
 $('search').value='';$('search').oninput();assert.equal(rewrites,2);
 rewrites=0;
 advance();assert(rewrites>0,'month changes still refresh market and news');
@@ -605,6 +626,13 @@ snap=makeShareSnapshot();assert(snap.done);assert.equal(snap.endReason,'cashout'
 const saved=read(RK,[]).find(r=>r.seed===g.seed);assert(saved.share);const frozen=JSON.stringify(saved.share);reset(2026);assert.equal(JSON.stringify(saved.share),frozen);
 snap=makeShareSnapshot();assert.equal(snap.words.length,0);assert.equal(snap.total,100000);g.done=true;g.cash=50000;assert(sharePost(makeShareSnapshot()).startsWith('Я потерял '+sharePosterAmount(50000)));g.hardcore=true;assert(sharePost(makeShareSnapshot()).includes('HARDCORE'));
 g.hardcore=false;reset(2024);g.tutorialPending=false;selected=0;curves[0][g.m]=10;$('qty').value='100';trade(false);curves[0][g.m]=20;$('qty').value='50';trade(true);curves[0][g.m]=30;$('qty').value='50';trade(false);curves[0][g.m]=40;$('qty').value='25';trade(true);snap=makeShareSnapshot();word=snap.words[0];assert.equal(word.spent,2500);assert.equal(word.received,2000);assert.equal(word.realized,1000);assert.equal(word.unrealized,1500);assert.equal(word.profit,2500);assert.equal(word.value,3000);
+reset(1998);
+for(const [cash,title] of [[0,'Ваши слова ничего не стоят'],[90000,'У рынка свои планы.'],[INITIAL,'У внимания есть цена.'],[3*INITIAL,'Ни слова больше.'],[522086.48,'Ни слова больше.']]){
+ g.cash=cash;showResult();
+ const final=$('resultbody').innerHTML;
+ assert(final.includes('<h2>'+title+'</h2>'));
+ assert(final.includes(fmt(cash)+' ₽</div>'));
+}
 // The final screen and the sharing dialog agree, even if the tie's first word
 // in the catalogue was bought second and every position lost value.
 reset(2024);showResult();assert($('resultbody').innerHTML.includes('Пока без покупок'));
@@ -721,7 +749,7 @@ for(const name of ['Плейстейшен 2','Ворлд оф Варкрафт'
 }
 console.log('PASS: All seven early games and tech assets use rebuilt curves in displayed quotes, held value and executed sales.');
 `,{...sandbox});
-for(const a of actualAssets)for(const [m,v] of sourceSeries.assets[a.id].wordstat)if(v>0)assert.equal(a.prices[monthIndex(m)],Math.max(3,v));
+for(const a of actualAssets.filter(a=>a.id<sourceSeries.assets.length))for(const [m,v] of sourceSeries.assets[a.id].wordstat)if(v>0)assert.equal(a.prices[monthIndex(m)],Math.max(3,v));
 const dom=actualAssets.find(a=>a.name==='Дом-2');assert(dom.prices[monthIndex('2004-08')]/dom.prices[monthIndex('2004-07')]<200);
 const pcr=actualAssets.find(a=>a.name==='ПЦР-тест');assert(pcr.prices.slice(345).every(p=>p>0&&Number.isFinite(p)));assert(Math.max(...pcr.prices.slice(pcr.born))<1e7);
 for(const entry of tradingAudit)for(const point of entry.corrections){const source=sourceSeries.assets.find(a=>a.name===entry.name);if(point.kind==='google-zero-estimate')assert.equal(new Map(source.google).get(point.month),0);if(point.kind==='late-source-zero-anchor')assert.equal(new Map(source.google).get('2026-09'),0)}
@@ -810,13 +838,13 @@ showCenter('portfolio');window.scrollY=420;pick(1);assert.equal(mobileReturnView
 showCenter('news');assert.equal(centerView,'news');assert(!$('newspanel').hidden);assert($('assetpanel').hidden);assert.equal(newsReadMonth,g.m);assert($('mobilenewsdot').hidden);
 showCenter('market');assert($('newspanel').hidden);assert.equal($('chartpanel').parentElement,$('assetpanel'));
 window.innerWidth=1440;showCenter('market');assert(!$('newspanel').hidden);assert(!$('assetpanel').hidden);assert.equal($('assetpanel').parentElement,$('marketview'));window.innerWidth=390;
-reset(1998);setRunning(true);openMobileTime();assert(!running);assert($('mobiletime').open);setGameSpeed(16);assert.equal(speed,16);assert($('mobiledate').textContent.includes('x16'));assert($('mobiletimehint').textContent.includes('3,75'));$('mobiletime').close();finishMobileTime();assert(running);
+reset(1998);setRunning(true);openMobileTime();assert(!running);assert($('mobiletime').open);setGameSpeed(16);assert.equal(speed,16);assert.equal($('mobilepace').textContent,'Время х16');assert($('mobiletimehint').textContent.includes('3,75'));$('mobiletime').close();finishMobileTime();assert(running);
 setRunning(false);openMobileTime();setGameSpeed(4);$('mobiletime').close();finishMobileTime();assert(!running);assert.equal(speed,4);
-reset(1998);openMobileTime();$('mobileskipyear').onclick();finishMobileTime();for(let i=1;i<=12;i++)loop(i*250);assert.equal(g.m,12);assert(!running);assert.equal(skipUntil,null);assert($('mobiledate').textContent.includes('1999'));
+reset(1998);openMobileTime();$('mobileskipyear').onclick();finishMobileTime();for(let i=1;i<=12;i++)loop(i*250);assert.equal(g.m,12);assert(!running);assert.equal(skipUntil,null);assert($('mobilemonth').textContent.includes('1999'));
 reset(2000);openMobileTime();$('mobileskipyear').onclick();finishMobileTime();for(let i=1;i<=12;i++)loop(i*250);assert.equal(g.m,36);assert.equal(g.pendingEpoch,36);assert(!running);assert($('epoch').open);resolveEpoch(false);
 reset(2010);const nextNews=events.find(e=>e.major&&e.m>g.m&&e.m<=g.m+12);assert(nextNews);openMobileTime();$('mobileskipyear').onclick();finishMobileTime();for(let i=1;i<=12;i++)loop(i*250);assert.equal(g.m,156);assert(g.m>nextNews.m);assert(!running);
 reset(2026);g.m=347;g.equity=Array(12).fill(INITIAL);openMobileTime();$('mobileskipyear').onclick();finishMobileTime();loop(250);assert(g.done);assert.equal(g.m,348);assert(!running);assert($('mobileskipyear').disabled);assert($('mobilepause').textContent==='■');
-reset(1998,true);openMobileTime();assert(running);assert($('mobilepause').disabled);assert($('mobileskipyear').disabled);setGameSpeed(16);assert.equal(speed,1);$('mobileskipyear').onclick();assert.equal(skipUntil,null);g.hardcoreStartedAt=Date.now()-HARDCORE_MONTH_MS-100;syncHardcore();assert.equal(g.m,1);assert($('mobiledate').textContent.includes('HARDCORE'));
+reset(1998,true);openMobileTime();assert(running);assert($('mobilepause').disabled);assert($('mobileskipyear').disabled);setGameSpeed(16);assert.equal(speed,1);$('mobileskipyear').onclick();assert.equal(skipUntil,null);g.hardcoreStartedAt=Date.now()-HARDCORE_MONTH_MS-100;syncHardcore();assert.equal(g.m,1);assert($('mobilepace').textContent.includes('HARDCORE'));
 g.m=347;g.hardcoreStartedAt=Date.now()-29*3600000-100;syncHardcore();assert(g.done);assert(!$('mobiletime').open);finishMobileTime();assert(!running);
 reset(2016);showCenter('market');startTutorial();for(let i=0;i<tourSteps.length;i++){tourIndex=i;renderTutorial();const step=currentTourStep();assert.equal(centerView,step.view);if(i===1)assert.equal(step.target,'mobilenav');if(i===3||i===4){assert.equal(centerView,'asset');assert(!$('assetpanel').hidden)}if(i===8){assert.equal(centerView,'news');assert(!$('newspanel').hidden)}if(i===9)assert.equal(step.target,'mobiletop')}
 finishTutorial();assert.equal(centerView,'market');assert(running);assert.equal(INTRO_COPY_EDITOR,${editorEnabled});
@@ -868,7 +896,7 @@ tourIndex=5;renderTutorial();assert(tutorialInteractive());assert.equal(tourPrac
 $('tournext').onclick();assert.equal(tourIndex,6);assert($('tournext').disabled);$('tournext').onclick();assert.equal(tourIndex,6);showCenter('portfolio');assert.equal(tourIndex,7);assert.equal(centerView,'portfolio');assert.equal(currentTourStep().target,'holdingssection');finishTutorial();assert(g.hold[choice]&&running);
 reset(2001);startTutorial();tourIndex=5;renderTutorial();assert.equal(assetById[g.tutorialChoice].name,'Дюна');const example=g.tutorialChoice;previewWord(example);pick(example);assert.equal(tourPracticeStage,'graph');assert.equal(openTabs.filter(id=>id===example).length,1);$('tournext').onclick();$('maxbuy').onclick();const maxq=tradeQuantity();$('tradeexecute').onclick();assert.equal(g.hold[example].n,maxq);assert(g.tutorialBought);$('tourback').onclick();$('tournext').onclick();assert(g.tutorialBought);finishTutorial();
 reset(2016);const advice=tutorialRecommendation(),candidate=tutorialCandidates()[0].id;for(const prices of Object.values(curves))for(let m=g.m+1;m<prices.length;m++)prices[m]=1e12;assert.equal(tutorialRecommendation(),advice,'recommendation cannot use future quotes');assert.equal(tutorialCandidates()[0].id,candidate);
-reset(2026);filter='all';render();const ids=Array.from($('market').innerHTML.matchAll(/data-id="(\\d+)"/g),m=>Number(m[1]));const expected=assets.filter(a=>a.born<=g.m).sort((a,b)=>a.name.localeCompare(b.name,'ru',{sensitivity:'base',numeric:true})).map(a=>a.id);assert.deepEqual(ids,expected);assert(!$('pixeloffice').innerHTML.includes('office-caption'));
+reset(2026);filter='all';render();const ids=Array.from($('market').innerHTML.matchAll(/data-id="(\\d+)"/g),m=>Number(m[1]));const expected=marketAssets.filter(a=>a.born<=g.m).sort((a,b)=>a.name.localeCompare(b.name,'ru',{sensitivity:'base',numeric:true})).map(a=>a.id);assert.deepEqual(ids,expected);assert(!$('pixeloffice').innerHTML.includes('office-caption'));
 console.log('PASS: all 29 annual reviews, last-year result, voluntary fractional/empty settlement and cancel, hardcore continuing reviews, valid tutorial choices in every start year, one real purchase and alphabetic market.');
 `,{...sandbox});
 
@@ -880,14 +908,128 @@ tourSteps.splice(1,0,practice,portfolio);
 startTutorial();$('tournext').onclick();
 const id=g.tutorialChoice;
 assert.equal(tourIndex,1);assert(tutorialInteractive());assert($('tournext').disabled);
+const rows=()=>Array.from($('market').innerHTML.matchAll(/data-id="(\\d+)"/g),m=>Number(m[1]));
+assert.equal(rows()[0],id);
+assert.equal(rows().filter(n=>n===id).length,1);
+assert.equal($('tourtext').textContent,'Нажмите на «'+assetById[id].name+'» в первой строке списка.');
+$('search').value='слово вне игры';renderMarket();
+assert.deepEqual(rows(),[id],'the tutorial example remains accessible after a different search');
+$('search').value='';renderMarket();
 previewWord(id);assert.equal(currentTourStep().target,'openpreview');
 $('openpreview').onclick();assert.equal(currentTourStep().target,'chartpanel');
 $('tourback').onclick();assert.equal(currentTourStep().target,'marketpanel');
+assert.equal(rows()[0],id,'going back pins the same example again');
 previewWord(id);$('openpreview').onclick();$('tournext').onclick();
 assert.equal(currentTourStep().target,'tradepanel');
 $('qty').value='0.001';$('tradeexecute').onclick();assert.equal(g.trades.length,1);
 $('tournext').onclick();assert.equal(tourIndex,2);assert($('tournext').disabled);
 $('portfoliohome').onclick();assert.equal(tourIndex,3);assert.equal(g.trades.length,1);
 finishTutorial();
+assert(!$('market').innerHTML.includes('tutorial-choice'));
+assert.deepEqual(rows(),marketAssets.filter(a=>a.born<=g.m).sort((a,b)=>a.name.localeCompare(b.name,'ru',{sensitivity:'base',numeric:true})).map(a=>a.id),'normal market order resumes');
 console.log('PASS: moving the purchase and portfolio steps preserves their rules and relative navigation.');
 `,{...sandbox});
+
+{
+ const approved=JSON.parse(fs.readFileSync(path.join(root,'data/extra-market-words.json'),'utf8'));
+ const {sandbox: marketSandbox}=createGameSandbox({assert,approved,AbortController});
+ vm.runInNewContext(code+String.raw`
+ const secrets=assets.filter(a=>a.searchOnly);
+ assert.deepEqual(secrets.map(a=>a.name),['гугл','я','порно','слон','говно']);
+ assert.equal(marketAssets.length,179);
+ const yandex=marketAssets.find(a=>a.name==='Яндекс');
+ assert.equal(yandex.born,0);
+ assert(!events.some(e=>e.ids.some(id=>assetById[id].searchOnly)));
+ for(const word of approved){
+  const asset=assetById[word.id];
+  assert.equal(asset.listed,word.listed);
+  for(let month=0;month<TOTAL;month++)
+   assert.equal(price(asset.id,month),month<asset.born?0:word.prices[month-asset.born],word.name+' / '+month);
+ }
+ function searchMarket(term){
+  $('search').value=term;
+  $('search').oninput();
+  return Array.from($('market').innerHTML.matchAll(/data-id="(\d+)"/g),match=>Number(match[1]));
+ }
+ reset(2026);filter='all';
+ const namesById={14:'ЖЖ',83:'Гарольд скрывающий боль',97:'Это фиаско братан',107:'ЧМ',136:'О повезло повезло',178:'Милан Кортина'};
+ for(const [key,label] of Object.entries(namesById)){
+  const id=Number(key),source=GAME_DATA.assets.find(a=>a.id===id);
+  assert.equal(assetById[id].name,label);
+  assert(searchMarket(label).includes(id));assert(searchMarket(source.name).includes(id));
+  assert.strictEqual(assetById[id].prices,source.prices);
+ }
+ const legacyRecord={...makeShareSnapshot(),done:true,words:[{id:14,name:'ЖЖ (Живой журнал)',profit:10}]};
+ openShare(legacyRecord);
+ assert.equal(shareSnapshot.words[0].name,'ЖЖ');
+ assert.equal(legacyRecord.words[0].name,'ЖЖ (Живой журнал)');
+ $('sharebox').close();
+ for(const width of [1280,390]){
+  window.innerWidth=width;
+  reset(1998);
+  filter='owned';
+  const filterHint='В этом фильтре слово не найдено. Выберите «Все», чтобы искать по всему рынку.';
+  const catalogHint='Ничего не найдено. В списке рынка 179 слов. Они появляются постепенно.';
+  for(const term of ['Яндекс','  Янд  ','гугл']){
+   assert.deepEqual(searchMarket(term),[]);
+   assert($('market').innerHTML.includes(filterHint));
+  }
+  for(const term of ['Биткоин','слон','гуг','несуществующее слово']){
+   assert.deepEqual(searchMarket(term),[]);
+   assert($('market').innerHTML.includes(catalogHint));
+  }
+  searchMarket('Яндекс');filter='all';renderMarket();
+  assert($('market').innerHTML.includes('data-id="'+yandex.id+'"'));
+  for(const a of secrets){
+   reset(Number(a.listed.slice(0,4)));
+   assert.equal(g.m,a.born);
+   if(a.born>0){
+    g.m--;assert(!searchMarket(a.name).includes(a.id));
+    $('toast').textContent='';g.hideYearReviews=true;advance();
+    assert(!$('toast').textContent.split(': ').pop().split(', ').includes(a.name));
+   }
+   for(const mode of ['all','owned','growth','new']){
+    filter=mode;assert(!searchMarket('').some(id=>assetById[id].searchOnly));
+   }
+   filter='all';assert(searchMarket('').includes(yandex.id));
+   assert(!searchMarket(a.name.slice(0,-1)).includes(a.id));
+   assert(!searchMarket(a.name+'а').includes(a.id));
+   assert.equal(searchMarket(' '+a.name.toUpperCase()+' ')[0],a.id);
+   assert(!tutorialCandidates().some(word=>word.searchOnly));
+   render();assert(!$('tickergroup').innerHTML.includes('>'+a.name+'</span>'));
+   previewWord(a.id);if(!isMobile())$('openpreview').onclick();
+   assert.equal($('assetname').textContent,a.name);assert.equal(chartPoints.length,1);
+   assert($('achievementnotice').hidden);assert(!earnedAchievements().length);
+   $('qty').value='0';trade(false);assert(!earnedAchievements().length);
+   assert(!$('feed').innerHTML.includes('data-achievement'));
+   $('qty').value='0.001';$('tradeexecute').onclick();
+   assert(!$('achievementnotice').hidden);assert(running);
+   const headline=a.achievement.split(': ').at(-1);
+   assert($('achievementcontent').innerHTML.includes(headline));
+   assert($('feed').innerHTML.includes(headline));assert.equal(earnedAchievements().length,1);
+   $('achievementclose').onclick();assert($('achievementnotice').hidden);
+   assert.equal(g.hold[a.id].n,.001);assert.equal(read(KEY,null).hold[a.id].n,.001);
+   assert($('holdings').innerHTML.includes('data-id="'+a.id+'"'));
+   assert(!searchMarket('').includes(a.id));assert(wordResults().some(word=>word.id===a.id));
+   $('sell').onclick();$('qty').value='0.001';$('tradeexecute').onclick();
+   assert(!g.hold[a.id]);assert(Math.abs(g.cash-INITIAL)<1e-6);
+   const firstMonth=g.m;g.m++;$('buy').onclick();$('qty').value='0.001';$('tradeexecute').onclick();
+   assert($('achievementnotice').hidden);assert.deepEqual(earnedAchievements().map(t=>t.m),[firstMonth]);
+   assert.equal($('feed').innerHTML.split('data-achievement=').length,2);
+  }
+ }
+ reset(1998,true);pick(yandex.id);$('qty').value='0.001';trade(false);
+ assert(!earnedAchievements().length);assert($('achievementnotice').hidden);
+ pick(secrets[0].id);$('qty').value='0.001';trade(false);assert(!$('achievementnotice').hidden);
+ assert(running&&g.hardcore);assert.deepEqual(read(KEY,null),{hardcoreRestart:true});
+ reset(2009);assert($('achievementnotice').hidden);assert(!earnedAchievements().length);
+ for(const a of [secrets[0],secrets[1]]){
+  pick(a.id);$('qty').value='0.001';trade(false);
+ }
+ assert($('achievementcontent').innerHTML.includes('гуглю в Яндексе'));
+ $('achievementclose').onclick();assert($('achievementcontent').innerHTML.includes('инвестирую в себя'));
+ assert($('feed').innerHTML.indexOf('инвестирую в себя')<$('feed').innerHTML.indexOf('гуглю в Яндексе'));
+ assert(!events.some(event=>event.achievement));
+ console.log('PASS: six approved price histories, public Yandex and five exact-search words; unlock dates, hidden listings/ticker, desktop/mobile discovery, trades and saved holdings.');
+ `,marketSandbox);
+}
