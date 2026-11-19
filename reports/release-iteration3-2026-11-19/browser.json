@@ -1,0 +1,31 @@
+{
+  "site": "https://roschupka.ru/ya-u-mami-investor/",
+  "release": "ccc1eba",
+  "browser": "26.10.0.0",
+  "tested": [
+    "intro, disabled drafts and editor",
+    "guided word",
+    "search filters",
+    "trade, achievement, news, saved game",
+    "speed, pause and resume",
+    "final, total and word sharing, stories"
+  ],
+  "desktop": {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "touch": false,
+    "sha256": "e473f67c0c3554cd4fb47e29fa019940f2898f29665ef4d90407e350b5a0e092",
+    "errors": []
+  },
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "touch": true,
+    "sha256": "e473f67c0c3554cd4fb47e29fa019940f2898f29665ef4d90407e350b5a0e092",
+    "errors": []
+  }
+}
