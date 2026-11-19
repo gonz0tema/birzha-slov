@@ -1,0 +1,5438 @@
+{
+ "revision": "04a1da6a3830213f56b4",
+ "successor": "8d025470d91c05be1f99",
+ "sourceHashes": {
+  "scripts/game-template.html": "b3a0d0453a35931971882d235a5ee99e260c1fb6de736437c8a4425294c88d37",
+  "scripts/game.css": "9475868c4b5ca5375477acceaad26ff1fdebfa6148bbe96a75b3cecd2e3d9208",
+  "scripts/game.js": "690e7990c83a5e2b841c785f995647949bdc300aa5cde42d59687718d40686dd",
+  "scripts/year-review.css": "d69b01cad32fa2fa302bef5b2233cb845b0423b97fbd90517a0ff41beca15373",
+  "data/game-data.json": "2f6ceaa4ecd6d90397664318cd6fc27757f8921a67f598fd6a9688591721afce",
+  "data/year-reviews.json": "3abc87e86a747092dd34432e99272f9cba2dd17ec3fe33a1af90a9c89c2f827c",
+  "news-1998-2026.md": "5e76ee1e39f4a9223d12a045e4af8a1ef6a85037bdae0e0688b279f44541397c",
+  "hosting/share.php": "f7f9167a73d0051289db32c7b56d481f0115e5976e01e5457578fe2e671ea6dc"
+ },
+ "fields": {
+  "interface.a7bb54faf919b6a3": {
+   "id": "interface.a7bb54faf919b6a3",
+   "original": "Поиск Яндекса",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 15
+    },
+    {
+     "file": "scripts/game-template.html",
+     "line": 18
+    },
+    {
+     "file": "scripts/game-template.html",
+     "line": 26
+    }
+   ]
+  },
+  "interface.0c00be74bd32a506": {
+   "id": "interface.0c00be74bd32a506",
+   "original": "Управление временем",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 15,
+     "attribute": "aria-label"
+    },
+    {
+     "file": "scripts/game-template.html",
+     "line": 17
+    }
+   ]
+  },
+  "interface.56ddc864bcf88ca1": {
+   "id": "interface.56ddc864bcf88ca1",
+   "original": "Свободные деньги",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 15
+    },
+    {
+     "file": "scripts/game-template.html",
+     "line": 20
+    }
+   ]
+  },
+  "interface.551db15748c60e40": {
+   "id": "interface.551db15748c60e40",
+   "original": "Пауза или продолжение",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 15,
+     "attribute": "aria-label"
+    },
+    {
+     "file": "scripts/game-template.html",
+     "line": 19,
+     "attribute": "aria-label"
+    }
+   ]
+  },
+  "interface.edf8215fab008a0c": {
+   "id": "interface.edf8215fab008a0c",
+   "original": "Разделы игры",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 16,
+     "attribute": "aria-label"
+    }
+   ]
+  },
+  "interface.34e74f1d0678c1aa": {
+   "id": "interface.34e74f1d0678c1aa",
+   "original": "Рынок",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 16
+    }
+   ]
+  },
+  "interface.ba82e85b6c12ee1a": {
+   "id": "interface.ba82e85b6c12ee1a",
+   "original": "Портфель",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 16
+    }
+   ]
+  },
+  "interface.715453f2aa432d25": {
+   "id": "interface.715453f2aa432d25",
+   "original": "Новости ",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 16
+    }
+   ]
+  },
+  "interface.c3d74e2b85f0fe10": {
+   "id": "interface.c3d74e2b85f0fe10",
+   "original": "Есть новые новости",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 16,
+     "attribute": "aria-label"
+    }
+   ]
+  },
+  "interface.985b5e0f2ccf1ba0": {
+   "id": "interface.985b5e0f2ccf1ba0",
+   "original": "Настройки",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 16
+    },
+    {
+     "file": "scripts/game-template.html",
+     "line": 23
+    }
+   ]
+  },
+  "interface.c43aacf6146f46ca": {
+   "id": "interface.c43aacf6146f46ca",
+   "original": "Закрыть управление временем",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 17,
+     "attribute": "aria-label"
+    }
+   ]
+  },
+  "interface.f60d8e3b45e857ca": {
+   "id": "interface.f60d8e3b45e857ca",
+   "original": "Скорость игры",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 17
+    }
+   ]
+  },
+  "interface.4abdf25d13a44384": {
+   "id": "interface.4abdf25d13a44384",
+   "original": "Вперёд на год →",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 17
+    },
+    {
+     "file": "scripts/game-template.html",
+     "line": 19
+    }
+   ]
+  },
+  "interface.23f28844eccf4d33": {
+   "id": "interface.23f28844eccf4d33",
+   "original": "До 12 игровых месяцев. С остановками на итогах года и в финале.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 17
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 580
+    }
+   ]
+  },
+  "interface.d10af2c195d77c43": {
+   "id": "interface.d10af2c195d77c43",
+   "original": "Биржа слов",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 18
+    }
+   ]
+  },
+  "interface.d9c720066876c4e1": {
+   "id": "interface.d9c720066876c4e1",
+   "original": "HARDCORE · 1 ЧАС = 1 ГОД",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 18
+    }
+   ]
+  },
+  "interface.14cfb70cef3d521f": {
+   "id": "interface.14cfb70cef3d521f",
+   "original": "РЫНОК ОТКРЫТ",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 18
+    }
+   ]
+  },
+  "interface.f416fa0d4d3b9ce9": {
+   "id": "interface.f416fa0d4d3b9ce9",
+   "original": "Как играть",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 18
+    },
+    {
+     "file": "scripts/game-template.html",
+     "line": 23
+    }
+   ]
+  },
+  "interface.17d3a26f6f841939": {
+   "id": "interface.17d3a26f6f841939",
+   "original": "Мои рекорды",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 18
+    },
+    {
+     "file": "scripts/game-template.html",
+     "line": 23
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 549
+    }
+   ]
+  },
+  "interface.46da52cbae3ec201": {
+   "id": "interface.46da52cbae3ec201",
+   "original": "Закончить игру",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 18
+    }
+   ]
+  },
+  "interface.7357ef994c82828e": {
+   "id": "interface.7357ef994c82828e",
+   "original": "Котировки и изменение цены за месяц",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 19,
+     "attribute": "aria-label"
+    }
+   ]
+  },
+  "interface.37bd0342a69b4385": {
+   "id": "interface.37bd0342a69b4385",
+   "original": "Ваше время на рынке",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 19
+    }
+   ]
+  },
+  "interface.36721619a6dcbffc": {
+   "id": "interface.36721619a6dcbffc",
+   "original": "▶ Старт",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 19
+    }
+   ]
+  },
+  "interface.b2c3649e96d07d5b": {
+   "id": "interface.b2c3649e96d07d5b",
+   "original": "Пройти до 12 месяцев; остановиться на итогах года или в финале",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 19,
+     "attribute": "title"
+    }
+   ]
+  },
+  "interface.f26713186fc241dc": {
+   "id": "interface.f26713186fc241dc",
+   "original": "доступно для покупок",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 20
+    }
+   ]
+  },
+  "interface.30e8a7e71b9ad0a5": {
+   "id": "interface.30e8a7e71b9ad0a5",
+   "original": "Стоимость портфеля",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 20
+    },
+    {
+     "file": "scripts/game-template.html",
+     "line": 23
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 388
+    }
+   ]
+  },
+  "interface.bfa3fc4ffab18e3d": {
+   "id": "interface.bfa3fc4ffab18e3d",
+   "original": "До финала",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 20
+    }
+   ]
+  },
+  "interface.b920e0ca136d5410": {
+   "id": "interface.b920e0ca136d5410",
+   "original": "1 января 2027 · подведение итогов",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 20
+    }
+   ]
+  },
+  "interface.f3095e080c6e9dc3": {
+   "id": "interface.f3095e080c6e9dc3",
+   "original": "← Рынок",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 323
+    }
+   ]
+  },
+  "interface.67e18bf5a4275f19": {
+   "id": "interface.67e18bf5a4275f19",
+   "original": "Портфель, рынок и открытые слова",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22,
+     "attribute": "aria-label"
+    }
+   ]
+  },
+  "interface.6497b730b954d3ac": {
+   "id": "interface.6497b730b954d3ac",
+   "original": "Мой портфель",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22,
+     "attribute": "title"
+    },
+    {
+     "file": "scripts/game-template.html",
+     "line": 22,
+     "attribute": "aria-label"
+    }
+   ]
+  },
+  "interface.c00bdd9e1112101e": {
+   "id": "interface.c00bdd9e1112101e",
+   "original": "Рынок слов",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 82
+    }
+   ]
+  },
+  "interface.b9b27b3a4b6194b7": {
+   "id": "interface.b9b27b3a4b6194b7",
+   "original": "Найти слово…",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22,
+     "attribute": "placeholder"
+    }
+   ]
+  },
+  "interface.671b91fd67ff9e23": {
+   "id": "interface.671b91fd67ff9e23",
+   "original": "Поиск слова",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22,
+     "attribute": "aria-label"
+    }
+   ]
+  },
+  "interface.215816bf42103f1f": {
+   "id": "interface.215816bf42103f1f",
+   "original": "Все",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22
+    }
+   ]
+  },
+  "interface.a1b3d37695e45b81": {
+   "id": "interface.a1b3d37695e45b81",
+   "original": "↗ Растут",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22
+    }
+   ]
+  },
+  "interface.32d5a2ea7ad3cfa9": {
+   "id": "interface.32d5a2ea7ad3cfa9",
+   "original": "Новые",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22
+    }
+   ]
+  },
+  "interface.bf1b67bfec130d0c": {
+   "id": "interface.bf1b67bfec130d0c",
+   "original": "В моём портфеле",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22
+    }
+   ]
+  },
+  "interface.565c638624fdca38": {
+   "id": "interface.565c638624fdca38",
+   "original": "Слово",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22
+    },
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.be0e705ced818790": {
+   "id": "interface.be0e705ced818790",
+   "original": "Цена",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22
+    }
+   ]
+  },
+  "interface.09e8fa02208f81d2": {
+   "id": "interface.09e8fa02208f81d2",
+   "original": "За месяц",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22
+    }
+   ]
+  },
+  "interface.a0c6c4c19ad4e962": {
+   "id": "interface.a0c6c4c19ad4e962",
+   "original": "Открыть выбранное слово в отдельной вкладке",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22,
+     "attribute": "aria-label"
+    }
+   ]
+  },
+  "interface.808f94dd97491c25": {
+   "id": "interface.808f94dd97491c25",
+   "original": "Открыть во вкладке ↗",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22
+    }
+   ]
+  },
+  "interface.1fb5077dcbaa5136": {
+   "id": "interface.1fb5077dcbaa5136",
+   "original": "Режим сделки",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22,
+     "attribute": "aria-label"
+    }
+   ]
+  },
+  "interface.f647805b78de6afd": {
+   "id": "interface.f647805b78de6afd",
+   "original": "Купить",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 314
+    }
+   ]
+  },
+  "interface.61dba182692900f6": {
+   "id": "interface.61dba182692900f6",
+   "original": "Продать",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 314
+    }
+   ]
+  },
+  "interface.737f7561bd7f352d": {
+   "id": "interface.737f7561bd7f352d",
+   "original": "Количество",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22
+    }
+   ]
+  },
+  "interface.005a65ad56d7b8c4": {
+   "id": "interface.005a65ad56d7b8c4",
+   "original": "Введите число",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22,
+     "attribute": "placeholder"
+    }
+   ]
+  },
+  "interface.fbe29c5a06f2854c": {
+   "id": "interface.fbe29c5a06f2854c",
+   "original": "Количество единиц",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22,
+     "attribute": "aria-label"
+    }
+   ]
+  },
+  "interface.f33c9a814c3c9699": {
+   "id": "interface.f33c9a814c3c9699",
+   "original": "Максимум",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22
+    }
+   ]
+  },
+  "interface.4445ff0c561fb4f9": {
+   "id": "interface.4445ff0c561fb4f9",
+   "original": "Сумма покупки",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 313
+    }
+   ]
+  },
+  "interface.04c14f7e25b22c9c": {
+   "id": "interface.04c14f7e25b22c9c",
+   "original": "История цены выбранного слова",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22,
+     "attribute": "aria-label"
+    }
+   ]
+  },
+  "interface.363a42c2dafd4394": {
+   "id": "interface.363a42c2dafd4394",
+   "original": "● Покупка",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22
+    }
+   ]
+  },
+  "interface.e6e62488f35612b9": {
+   "id": "interface.e6e62488f35612b9",
+   "original": "● Продажа",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22
+    }
+   ]
+  },
+  "interface.ac3fc5177cee4cd4": {
+   "id": "interface.ac3fc5177cee4cd4",
+   "original": " — детали при наведении",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 22
+    }
+   ]
+  },
+  "interface.afc0e5b57eee1779": {
+   "id": "interface.afc0e5b57eee1779",
+   "original": "Что показать на графике",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 23,
+     "attribute": "aria-label"
+    }
+   ]
+  },
+  "interface.d95443b9458b2c4a": {
+   "id": "interface.d95443b9458b2c4a",
+   "original": "Весь капитал",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 23
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 388
+    }
+   ]
+  },
+  "interface.95d7ec424a271d3a": {
+   "id": "interface.95d7ec424a271d3a",
+   "original": "Слова в портфеле",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 23
+    }
+   ]
+  },
+  "interface.fc9c3edb03f54c36": {
+   "id": "interface.fc9c3edb03f54c36",
+   "original": "История всего капитала, включая свободные деньги",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 23,
+     "attribute": "aria-label"
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 386
+    }
+   ]
+  },
+  "interface.ccff17ba616a86b1": {
+   "id": "interface.ccff17ba616a86b1",
+   "original": "В портфеле пока нет слов. Купите первое на вкладке «Рынок слов».",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 23
+    }
+   ]
+  },
+  "interface.ca0af3fea5549f55": {
+   "id": "interface.ca0af3fea5549f55",
+   "original": "Слова на графике",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 23,
+     "attribute": "aria-label"
+    }
+   ]
+  },
+  "interface.ae10b6b95c1ae558": {
+   "id": "interface.ae10b6b95c1ae558",
+   "original": "Мои слова",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 23
+    }
+   ]
+  },
+  "interface.b8efc121555b1267": {
+   "id": "interface.b8efc121555b1267",
+   "original": "Слово / количество",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 23
+    }
+   ]
+  },
+  "interface.82662f5ea0f247be": {
+   "id": "interface.82662f5ea0f247be",
+   "original": "Стоимость / прибыль и убыток",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 23
+    }
+   ]
+  },
+  "interface.91d86e010baf0c63": {
+   "id": "interface.91d86e010baf0c63",
+   "original": "Закончить игру и выйти в кэш",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 23
+    }
+   ]
+  },
+  "interface.efcdf40bd4772bad": {
+   "id": "interface.efcdf40bd4772bad",
+   "original": "Новая партия",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 23
+    },
+    {
+     "file": "scripts/game-template.html",
+     "line": 25
+    }
+   ]
+  },
+  "interface.a016e6f2b1d3ef69": {
+   "id": "interface.a016e6f2b1d3ef69",
+   "original": "Лента новостей",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 24
+    }
+   ]
+  },
+  "interface.2abbb01ef66d8a6a": {
+   "id": "interface.2abbb01ef66d8a6a",
+   "original": "Чем живёт мир — что ищут в Яндексе.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 25
+    }
+   ]
+  },
+  "interface.76d8f10ae2c59a6f": {
+   "id": "interface.76d8f10ae2c59a6f",
+   "original": "Биржа ",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 26
+    }
+   ]
+  },
+  "interface.1aed0436db0ae90e": {
+   "id": "interface.1aed0436db0ae90e",
+   "original": "слов",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 26
+    }
+   ]
+  },
+  "interface.7b643697071a737b": {
+   "id": "interface.7b643697071a737b",
+   "original": "Всё, чем живёт мир,",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 26
+    }
+   ]
+  },
+  "interface.9fc4c87060207269": {
+   "id": "interface.9fc4c87060207269",
+   "original": "попадает в поиск Яндекса",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 26
+    }
+   ]
+  },
+  "interface.1343804a4136690f": {
+   "id": "interface.1343804a4136690f",
+   "original": "В этой игре можно вложиться в аську, биткоин или «превед» — и заработать миллионы на интересе людей.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 26
+    }
+   ]
+  },
+  "interface.10763b2eb3217d0b": {
+   "id": "interface.10763b2eb3217d0b",
+   "original": "Что будут искать завтра?",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 26
+    }
+   ]
+  },
+  "interface.b2493c4e75da0761": {
+   "id": "interface.b2493c4e75da0761",
+   "original": "Покупайте слова до того, как они станут популярными. Следите за новостями и продавайте, пока интерес не угас.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 26
+    }
+   ]
+  },
+  "interface.99fa1eb464da8f09": {
+   "id": "interface.99fa1eb464da8f09",
+   "original": "29 лет",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 26
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 242
+    }
+   ]
+  },
+  "interface.e4048534bc69b8f0": {
+   "id": "interface.e4048534bc69b8f0",
+   "original": "Игра охватывает 1998—2026",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 26
+    }
+   ]
+  },
+  "interface.bdaa2d6a6dc91db6": {
+   "id": "interface.bdaa2d6a6dc91db6",
+   "original": "1 минута",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 26
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 242
+    }
+   ]
+  },
+  "interface.64470e975038a1f8": {
+   "id": "interface.64470e975038a1f8",
+   "original": "= 1 месяц в игре",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 26
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 242
+    }
+   ]
+  },
+  "interface.af4d39b625ef5a2b": {
+   "id": "interface.af4d39b625ef5a2b",
+   "original": "На старте — 100 000 игровых единиц. Слова появляются постепенно — всего в игре их 178. Можно покупать доли от 0,001. Ваш результат — деньги плюс стоимость слов.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 26
+    }
+   ]
+  },
+  "interface.da56059a718fa139": {
+   "id": "interface.da56059a718fa139",
+   "original": "С какого года начнём?",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 26
+    }
+   ]
+  },
+  "interface.14f08628cdf69501": {
+   "id": "interface.14f08628cdf69501",
+   "original": "В кармане пищит тамагочи, по пейджеру зовут на встречу, а в кино идут на «Титаник».",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 26
+    }
+   ]
+  },
+  "interface.4e3ccdb9b49f4af8": {
+   "id": "interface.4e3ccdb9b49f4af8",
+   "original": "HARDCORE / 29 РЕАЛЬНЫХ ЧАСОВ",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 26
+    }
+   ]
+  },
+  "interface.348dac4b9d2e34bb": {
+   "id": "interface.348dac4b9d2e34bb",
+   "original": "Вернуться в обычный режим",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 26
+    }
+   ]
+  },
+  "interface.ee902b451e77cbda": {
+   "id": "interface.ee902b451e77cbda",
+   "original": "Начать с 1998 года →",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 26
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 243
+    }
+   ]
+  },
+  "interface.a42aee58d60a7d2a": {
+   "id": "interface.a42aee58d60a7d2a",
+   "original": "Продолжить",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 26
+    },
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 282
+    }
+   ]
+  },
+  "interface.9e4d256050a37b61": {
+   "id": "interface.9e4d256050a37b61",
+   "original": "Пропустить обучение",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 26
+    }
+   ]
+  },
+  "interface.b13de0e840cdeb40": {
+   "id": "interface.b13de0e840cdeb40",
+   "original": "Об игре и данных",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 26
+    }
+   ]
+  },
+  "interface.db1d2478bdb884d0": {
+   "id": "interface.db1d2478bdb884d0",
+   "original": "Это художественная симуляция: история, новости и котировки смешивают узнаваемые события и вымысел. При нажатии «Поделиться результатом» итог отправляется на сервер и становится доступен по публичной ссылке. Закрытая игра не идёт в фоне. Новый запуск создаёт другой сценарий.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 26
+    }
+   ]
+  },
+  "interface.e333071aa10c9686": {
+   "id": "interface.e333071aa10c9686",
+   "original": "ВЫ ПРОШЛИ ДАЛЬШЕ 2026-ГО",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.0a765186dff67ff9": {
+   "id": "interface.0a765186dff67ff9",
+   "original": "Секретный режим для настоящих инвесторов:",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.9c729ae93470701e": {
+   "id": "interface.9c729ae93470701e",
+   "original": "1 час = 1 год. Один месяц длится 5 минут.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.15099865150c16de": {
+   "id": "interface.15099865150c16de",
+   "original": "Ускорение, замедление, пауза и автопауза отключены.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.c1d7a64b071f6727": {
+   "id": "interface.c1d7a64b071f6727",
+   "original": "Закрывать вкладку с игрой нельзя.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.491fe94f216e3b3d": {
+   "id": "interface.491fe94f216e3b3d",
+   "original": "Обучения нет.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.83767ce8b5e351cd": {
+   "id": "interface.83767ce8b5e351cd",
+   "original": "Обычный режим",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.6660475d25c1702a": {
+   "id": "interface.6660475d25c1702a",
+   "original": "Принять вызов",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.d5c085f78d19f570": {
+   "id": "interface.d5c085f78d19f570",
+   "original": "Закрыть обучение",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27,
+     "attribute": "title"
+    },
+    {
+     "file": "scripts/game-template.html",
+     "line": 27,
+     "attribute": "aria-label"
+    }
+   ]
+  },
+  "interface.9bbc8da3fd409158": {
+   "id": "interface.9bbc8da3fd409158",
+   "original": "Текст подсказки",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27,
+     "attribute": "aria-label"
+    }
+   ]
+  },
+  "interface.1a9fb1f3cf8e189a": {
+   "id": "interface.1a9fb1f3cf8e189a",
+   "original": "Назад",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.baf120df13c2d289": {
+   "id": "interface.baf120df13c2d289",
+   "original": "Дальше →",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 162
+    }
+   ]
+  },
+  "interface.8a46534c75cb1abb": {
+   "id": "interface.8a46534c75cb1abb",
+   "original": "Время на паузе, пока идёт обучение",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.1c22a66bdd248683": {
+   "id": "interface.1c22a66bdd248683",
+   "original": "ГОД В ПОИСКЕ",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.1f6f5d3f05553e3c": {
+   "id": "interface.1f6f5d3f05553e3c",
+   "original": "Выйти в кэш и закончить",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.3371b5d868df0665": {
+   "id": "interface.3371b5d868df0665",
+   "original": "Больше не показывать",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.b35a57d4b872b92e": {
+   "id": "interface.b35a57d4b872b92e",
+   "original": "ЗАВЕРШЕНИЕ ПАРТИИ",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.4410e60593277d6d": {
+   "id": "interface.4410e60593277d6d",
+   "original": "Выйти в кэш?",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.eaaf2636906cff2a": {
+   "id": "interface.eaaf2636906cff2a",
+   "original": "Все слова будут проданы по текущим ценам. Партия закончится, а результат сохранится в «Мои рекорды».",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.60491864a2a00470": {
+   "id": "interface.60491864a2a00470",
+   "original": "Остаться в игре",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.f97a773e790a0dab": {
+   "id": "interface.f97a773e790a0dab",
+   "original": "Закончить и сохранить результат",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.71de6c22fca17d71": {
+   "id": "interface.71de6c22fca17d71",
+   "original": "Мой результат",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.cbc349c2f39adcef": {
+   "id": "interface.cbc349c2f39adcef",
+   "original": "Закрыть карточку",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27,
+     "attribute": "aria-label"
+    }
+   ]
+  },
+  "interface.1b029ae600b40895": {
+   "id": "interface.1b029ae600b40895",
+   "original": "Весь результат",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.5ca6325f7f529177": {
+   "id": "interface.5ca6325f7f529177",
+   "original": "Отдельное слово",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.ff27522d4f5e372d": {
+   "id": "interface.ff27522d4f5e372d",
+   "original": "Слово для карточки",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27,
+     "attribute": "aria-label"
+    }
+   ]
+  },
+  "interface.b7adad2304e2fdee": {
+   "id": "interface.b7adad2304e2fdee",
+   "original": "Карточка игрового результата",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27,
+     "attribute": "alt"
+    }
+   ]
+  },
+  "interface.db06b10065af47b5": {
+   "id": "interface.db06b10065af47b5",
+   "original": "Текст публикации",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.a1ef0f7d53fd89ce": {
+   "id": "interface.a1ef0f7d53fd89ce",
+   "original": "В соцсеть передадим текст и персональную ссылку с этой карточкой.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.835ac77ffddcfe31": {
+   "id": "interface.835ac77ffddcfe31",
+   "original": "ВКонтакте ↗",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.58c480f540f31e0e": {
+   "id": "interface.58c480f540f31e0e",
+   "original": "Для сторис",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.1e2f1bda1368a2db": {
+   "id": "interface.1e2f1bda1368a2db",
+   "original": "Попробовать ещё раз",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.9d7ea6de164a404c": {
+   "id": "interface.9d7ea6de164a404c",
+   "original": "Карточка для сторис",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.a565273f4385909a": {
+   "id": "interface.a565273f4385909a",
+   "original": "Закрыть сторис",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27,
+     "attribute": "aria-label"
+    }
+   ]
+  },
+  "interface.1a51c629b41fd821": {
+   "id": "interface.1a51c629b41fd821",
+   "original": "Вертикальная карточка игрового результата",
+   "label": "Подпись или подсказка",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27,
+     "attribute": "alt"
+    }
+   ]
+  },
+  "interface.ce5b2b5d04d75519": {
+   "id": "interface.ce5b2b5d04d75519",
+   "original": "Сохраните картинку или выберите Instagram в меню «Поделиться». Добавьте её в сторис.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.69aefdfb35102ece": {
+   "id": "interface.69aefdfb35102ece",
+   "original": "Поделиться картинкой",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.c1e0fa8d9d8fbca7": {
+   "id": "interface.c1e0fa8d9d8fbca7",
+   "original": "Сохранить PNG",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.b2364fd81c3f244b": {
+   "id": "interface.b2364fd81c3f244b",
+   "original": "Ссылка на результат",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.8d81013698ad41db": {
+   "id": "interface.8d81013698ad41db",
+   "original": "Скопировать ссылку",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.5ac21c09aa44baea": {
+   "id": "interface.5ac21c09aa44baea",
+   "original": "Для кликабельной ссылки добавьте в Instagram наклейку «Ссылка».",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.4627e58006843507": {
+   "id": "interface.4627e58006843507",
+   "original": "НОВАЯ ПАРТИЯ",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.8a5ced489918cae1": {
+   "id": "interface.8a5ced489918cae1",
+   "original": "Начать новую историю?",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.eb8cc65fe24cd401": {
+   "id": "interface.eb8cc65fe24cd401",
+   "original": "Текущая партия будет заменена новым сценарием. Завершённые рекорды сохранятся.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.3a5acd0245fe70cb": {
+   "id": "interface.3a5acd0245fe70cb",
+   "original": "Остаться",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.9a885083e0268f44": {
+   "id": "interface.9a885083e0268f44",
+   "original": "Начать заново",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 27
+    }
+   ]
+  },
+  "interface.064a449c31b5c83c": {
+   "id": "interface.064a449c31b5c83c",
+   "original": "ЯНВ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 7
+    }
+   ]
+  },
+  "interface.a9867cfef80e1ed1": {
+   "id": "interface.a9867cfef80e1ed1",
+   "original": "ФЕВ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 7
+    }
+   ]
+  },
+  "interface.69b5e00a0d9d4d64": {
+   "id": "interface.69b5e00a0d9d4d64",
+   "original": "МАР",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 7
+    }
+   ]
+  },
+  "interface.6156a35999ecb178": {
+   "id": "interface.6156a35999ecb178",
+   "original": "АПР",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 7
+    }
+   ]
+  },
+  "interface.4534072851937db9": {
+   "id": "interface.4534072851937db9",
+   "original": "МАЙ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 7
+    }
+   ]
+  },
+  "interface.811d946c91632fd9": {
+   "id": "interface.811d946c91632fd9",
+   "original": "ИЮН",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 7
+    }
+   ]
+  },
+  "interface.8cb9252cb5046fc3": {
+   "id": "interface.8cb9252cb5046fc3",
+   "original": "ИЮЛ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 7
+    }
+   ]
+  },
+  "interface.e25885a93ac72d41": {
+   "id": "interface.e25885a93ac72d41",
+   "original": "АВГ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 7
+    }
+   ]
+  },
+  "interface.9c25c291faa3314e": {
+   "id": "interface.9c25c291faa3314e",
+   "original": "СЕН",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 7
+    }
+   ]
+  },
+  "interface.ed8cbbe8b82aa3e0": {
+   "id": "interface.ed8cbbe8b82aa3e0",
+   "original": "ОКТ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 7
+    }
+   ]
+  },
+  "interface.3b87b12873ece80d": {
+   "id": "interface.3b87b12873ece80d",
+   "original": "НОЯ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 7
+    }
+   ]
+  },
+  "interface.7d4e0930320ff25d": {
+   "id": "interface.7d4e0930320ff25d",
+   "original": "ДЕК",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 7
+    }
+   ]
+  },
+  "interface.f3d8123dd415c51f": {
+   "id": "interface.f3d8123dd415c51f",
+   "original": "Не удалось сохранить текст в браузере. Скопируйте его перед закрытием.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 58
+    }
+   ]
+  },
+  "interface.d70bd22098b812b7": {
+   "id": "interface.d70bd22098b812b7",
+   "original": "Весь прогресс hardcore будет потерян. Придётся начинать заново.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 73
+    }
+   ]
+  },
+  "interface.868e80a17c930119": {
+   "id": "interface.868e80a17c930119",
+   "original": "В hardcore время не останавливается",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 76
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 580
+    }
+   ]
+  },
+  "interface.7c83cd115286eda7": {
+   "id": "interface.7c83cd115286eda7",
+   "original": "Ваш капитал",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 80
+    }
+   ]
+  },
+  "interface.6007b930fe866d38": {
+   "id": "interface.6007b930fe866d38",
+   "original": "На старте у вас 100 000 свободных денег — на них можно покупать слова. Купленные слова составляют портфель. Его стоимость меняется вместе с ценами слов.\n\nЦель игры — заработать как можно больше. В итог идут и свободные деньги, и текущая стоимость портфеля.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 80
+    }
+   ]
+  },
+  "interface.1bb8a3dc5f5fa1c7": {
+   "id": "interface.1bb8a3dc5f5fa1c7",
+   "original": "Эта панель переключает разделы игры. Дальше посмотрим рынок слов.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 81
+    }
+   ]
+  },
+  "interface.a36e429f020610ca": {
+   "id": "interface.a36e429f020610ca",
+   "original": "Панель вкладок",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 81
+    }
+   ]
+  },
+  "interface.040c8bf8ddbcca04": {
+   "id": "interface.040c8bf8ddbcca04",
+   "original": "Эта панель переключает вкладки игры. Дальше посмотрим рынок слов.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 81
+    }
+   ]
+  },
+  "interface.41b00b1005fb3cab": {
+   "id": "interface.41b00b1005fb3cab",
+   "original": "Здесь слова, доступные для покупки и продажи, — по алфавиту. Найти нужное можно в списке, через поиск или с помощью фильтров. Клик по слову открывает его график и цену.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 82
+    }
+   ]
+  },
+  "interface.c40c12ea6219393d": {
+   "id": "interface.c40c12ea6219393d",
+   "original": "Читайте историю спроса",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 83
+    }
+   ]
+  },
+  "interface.2b3d5136cd0037c3": {
+   "id": "interface.2b3d5136cd0037c3",
+   "original": "График показывает, как менялась цена слова. Рост означает, что интерес усиливался, спад — что ослабевал. Прошлое помогает сформулировать гипотезу, но не обещает будущую прибыль.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 83
+    }
+   ]
+  },
+  "interface.99e8bc131e0ad147": {
+   "id": "interface.99e8bc131e0ad147",
+   "original": "Как купить и продать",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 84
+    }
+   ]
+  },
+  "interface.affe1be0c9656a6c": {
+   "id": "interface.affe1be0c9656a6c",
+   "original": "Выберите «Купить» или «Продать», введите количество и проверьте сумму. Кнопка «Максимум» подставляет доступное количество. Жёлтая кнопка подтверждает сделку. Купить больше 1 000 единиц одного слова невозможно — имейте это в виду.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 84
+    }
+   ]
+  },
+  "interface.0e5671192738a1ff": {
+   "id": "interface.0e5671192738a1ff",
+   "original": "Сделайте первую покупку",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 86
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 109
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 114
+    }
+   ]
+  },
+  "interface.a768c8ba02893d56": {
+   "id": "interface.a768c8ba02893d56",
+   "original": "Выберите слово",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 91
+    }
+   ]
+  },
+  "interface.9ced212c81999c66": {
+   "id": "interface.9ced212c81999c66",
+   "original": "Найдите слово для покупки",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 92
+    }
+   ]
+  },
+  "interface.dd836a48e6f4242a": {
+   "id": "interface.dd836a48e6f4242a",
+   "original": "Для первой покупки возьмём «",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 93
+    }
+   ]
+  },
+  "interface.1ee6f19c1adaf2fb": {
+   "id": "interface.1ee6f19c1adaf2fb",
+   "original": "». Введите название в поиск и нажмите на это слово в списке.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 93
+    }
+   ]
+  },
+  "interface.421772ed4114b571": {
+   "id": "interface.421772ed4114b571",
+   "original": "Откройте вкладку",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 97
+    }
+   ]
+  },
+  "interface.6e02db9453d246b9": {
+   "id": "interface.6e02db9453d246b9",
+   "original": "Откройте отдельную вкладку",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 98
+    }
+   ]
+  },
+  "interface.981e765524034f3f": {
+   "id": "interface.981e765524034f3f",
+   "original": "Вы открыли «",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 99
+    }
+   ]
+  },
+  "interface.912cc249968b625b": {
+   "id": "interface.912cc249968b625b",
+   "original": "». Нажмите «Открыть во вкладке», чтобы держать это слово под рукой. Так же работает двойной клик по слову в списке.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 99
+    }
+   ]
+  },
+  "interface.34b2ff9457067d78": {
+   "id": "interface.34b2ff9457067d78",
+   "original": "К покупке →",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 103
+    }
+   ]
+  },
+  "interface.903e46f631575b70": {
+   "id": "interface.903e46f631575b70",
+   "original": "Посмотрите на график",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 104
+    }
+   ]
+  },
+  "interface.7713faefa316f3b5": {
+   "id": "interface.7713faefa316f3b5",
+   "original": "Подтвердите покупку",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 108
+    }
+   ]
+  },
+  "interface.9a0e006ee5eca5d9": {
+   "id": "interface.9a0e006ee5eca5d9",
+   "original": "Купим немного слова «",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 110
+    }
+   ]
+  },
+  "interface.978659afa9b137a0": {
+   "id": "interface.978659afa9b137a0",
+   "original": "». Введите количество или нажмите «Максимум», проверьте сумму и подтвердите покупку жёлтой кнопкой. «Максимум» учитывает свободные деньги и лимит 1 000 единиц слова. Это настоящая сделка — покупка останется в портфеле.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 110
+    }
+   ]
+  },
+  "interface.8bd34dd05a8eed16": {
+   "id": "interface.8bd34dd05a8eed16",
+   "original": "Готово: «",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 115
+    }
+   ]
+  },
+  "interface.645f09bfe3f7a5a9": {
+   "id": "interface.645f09bfe3f7a5a9",
+   "original": "» теперь в вашем портфеле. Деньги списались, количество видно в форме сделки. Дальше вы сами откроете портфель и найдёте покупку.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 115
+    }
+   ]
+  },
+  "interface.3e3c94aa7a985992": {
+   "id": "interface.3e3c94aa7a985992",
+   "original": "Нажмите домик",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 122
+    }
+   ]
+  },
+  "interface.2a0e1b8a2f4c99f3": {
+   "id": "interface.2a0e1b8a2f4c99f3",
+   "original": "Нажмите «Портфель»",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 122
+    }
+   ]
+  },
+  "interface.9ac6fd5bf03e04a1": {
+   "id": "interface.9ac6fd5bf03e04a1",
+   "original": "Откройте свой портфель",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 122
+    }
+   ]
+  },
+  "interface.a4f19b723a77f0fd": {
+   "id": "interface.a4f19b723a77f0fd",
+   "original": "Теперь посмотрим, где хранятся купленные слова. Нажмите домик в строке вкладок над рынком.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 122
+    }
+   ]
+  },
+  "interface.76c5a94066c6c751": {
+   "id": "interface.76c5a94066c6c751",
+   "original": "Теперь посмотрим, где хранятся купленные слова. Нажмите «Портфель» в нижней навигации.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 122
+    }
+   ]
+  },
+  "interface.25915f266532040e": {
+   "id": "interface.25915f266532040e",
+   "original": "Покупки — в «Моих словах»",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 123
+    }
+   ]
+  },
+  "interface.d1fea24040970f57": {
+   "id": "interface.d1fea24040970f57",
+   "original": "Вы открыли портфель. В «Моих словах» показаны количество, текущая стоимость и результат каждой покупки. Выше — весь капитал и стоимость портфеля: названия переключают сумму и график.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 123
+    }
+   ]
+  },
+  "interface.d78e2b0e6681c1bc": {
+   "id": "interface.d78e2b0e6681c1bc",
+   "original": "Новости — ваши подсказки",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 124
+    }
+   ]
+  },
+  "interface.2448454c1834a706": {
+   "id": "interface.2448454c1834a706",
+   "original": "Выходит фильм, появляется новое увлечение, все обсуждают открытие — и люди идут в Поиск. Читайте новости и решайте, какие слова могут привлечь внимание. Готовых советов в ленте нет.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 124
+    }
+   ]
+  },
+  "interface.12bc72792ce8f30b": {
+   "id": "interface.12bc72792ce8f30b",
+   "original": "Нажмите дату вверху, чтобы выбрать скорость или промотать год. Кнопка рядом ставит игру на паузу. На скорости x1 месяц длится минуту. Промотка останавливается на итогах каждого года.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 125
+    }
+   ]
+  },
+  "interface.bef48e705fb9a210": {
+   "id": "interface.bef48e705fb9a210",
+   "original": "Время под вашим контролем",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 125
+    }
+   ]
+  },
+  "interface.b5d6b07667fb8486": {
+   "id": "interface.b5d6b07667fb8486",
+   "original": "На скорости x1 месяц длится минуту. Можно ускорить время или промотать сразу год. Закончить игру можно в любое время отдельной кнопкой.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 125
+    }
+   ]
+  },
+  "interface.c27544bfe2f18871": {
+   "id": "interface.c27544bfe2f18871",
+   "original": "ШАГ ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 160
+    }
+   ]
+  },
+  "interface.2ad89161382ae825": {
+   "id": "interface.2ad89161382ae825",
+   "original": " ИЗ ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 160
+    }
+   ]
+  },
+  "interface.a4631aa3f30aa94d": {
+   "id": "interface.a4631aa3f30aa94d",
+   "original": "Газ →",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 162
+    }
+   ]
+  },
+  "interface.0d85d1a06c931b1d": {
+   "id": "interface.0d85d1a06c931b1d",
+   "original": "Проблема 2000",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.3770b910b401f86c": {
+   "id": "interface.3770b910b401f86c",
+   "original": "Виндоус 98",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.ad7182513acfabf2": {
+   "id": "interface.ad7182513acfabf2",
+   "original": "Чемпионат мира по хоккею",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.3be0f8cb09111986": {
+   "id": "interface.3be0f8cb09111986",
+   "original": "Дюна",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.33912dec182c1a69": {
+   "id": "interface.33912dec182c1a69",
+   "original": "Евровидение",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.6a844441d9075c20": {
+   "id": "interface.6a844441d9075c20",
+   "original": "Контр-Страйк",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.7b193957ad9c1419": {
+   "id": "interface.7b193957ad9c1419",
+   "original": "ЖЖ (Живой журнал)",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.d4fb29ee4ae5313f": {
+   "id": "interface.d4fb29ee4ae5313f",
+   "original": "Флешмоб",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.55f1afd93b14c1db": {
+   "id": "interface.55f1afd93b14c1db",
+   "original": "Сочи",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.e1fde9729a3a48cc": {
+   "id": "interface.e1fde9729a3a48cc",
+   "original": "Одноклассники",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.1d3f31cb30e79618": {
+   "id": "interface.1d3f31cb30e79618",
+   "original": "Аська",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.e4a0b018d0250a32": {
+   "id": "interface.e4a0b018d0250a32",
+   "original": "Ютуб",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.b60402b2179cc353": {
+   "id": "interface.b60402b2179cc353",
+   "original": "Тату",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.e133a1bd909a84a1": {
+   "id": "interface.e133a1bd909a84a1",
+   "original": "Титаник",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.f08624e77e9c78a2": {
+   "id": "interface.f08624e77e9c78a2",
+   "original": "Игра престолов",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.1b6996fd5da70d72": {
+   "id": "interface.1b6996fd5da70d72",
+   "original": "Крафтовый",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.4204dff5487f51fe": {
+   "id": "interface.4204dff5487f51fe",
+   "original": "Твич",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.abfc3828ae58bbb0": {
+   "id": "interface.abfc3828ae58bbb0",
+   "original": "Масяня",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.0c2f0a81b717df70": {
+   "id": "interface.0c2f0a81b717df70",
+   "original": "Роблокс",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.4b8d5defaf44bf5f": {
+   "id": "interface.4b8d5defaf44bf5f",
+   "original": "Слайм",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.76f1404fa511ca12": {
+   "id": "interface.76f1404fa511ca12",
+   "original": "НФТ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.e746c5c2835acfa2": {
+   "id": "interface.e746c5c2835acfa2",
+   "original": "Фортнайт",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.072ad806fb6ba6eb": {
+   "id": "interface.072ad806fb6ba6eb",
+   "original": "Дискорд",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.bd822fc805f94a6f": {
+   "id": "interface.bd822fc805f94a6f",
+   "original": "Биткоин",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.b3402a25c77f9308": {
+   "id": "interface.b3402a25c77f9308",
+   "original": "Глэмпинг",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.4ba28c43cb345902": {
+   "id": "interface.4ba28c43cb345902",
+   "original": "Пикми",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.b71b0583e8920826": {
+   "id": "interface.b71b0583e8920826",
+   "original": "Вайб",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.02c76adb5ad9b905": {
+   "id": "interface.02c76adb5ad9b905",
+   "original": "Облако",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.bd9b1d1d4a18d562": {
+   "id": "interface.bd9b1d1d4a18d562",
+   "original": "Промпт",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 174
+    }
+   ]
+  },
+  "interface.9c1aea7bdfd0bb1e": {
+   "id": "interface.9c1aea7bdfd0bb1e",
+   "original": "У «",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 182
+    }
+   ]
+  },
+  "interface.b147f23d7add1141": {
+   "id": "interface.b147f23d7add1141",
+   "original": "» пока только первая точка на графике: истории для сравнения ещё нет. Первую покупку сделаем, чтобы освоить интерфейс.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 182
+    }
+   ]
+  },
+  "interface.9ef58a65dfccafb3": {
+   "id": "interface.9ef58a65dfccafb3",
+   "original": "Это график «",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 184
+    }
+   ]
+  },
+  "interface.84e56b3df5d34b6d": {
+   "id": "interface.84e56b3df5d34b6d",
+   "original": "». За последний месяц цена ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 184
+    }
+   ]
+  },
+  "interface.c2d29cad3784a838": {
+   "id": "interface.c2d29cad3784a838",
+   "original": "выросла на ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 184
+    }
+   ]
+  },
+  "interface.2292b1d267db72cd": {
+   "id": "interface.2292b1d267db72cd",
+   "original": "снизилась на ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 184
+    }
+   ]
+  },
+  "interface.407229fb09f97cd6": {
+   "id": "interface.407229fb09f97cd6",
+   "original": "не изменилась",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 184
+    }
+   ]
+  },
+  "interface.04fc1dc70fa4290b": {
+   "id": "interface.04fc1dc70fa4290b",
+   "original": ". График показывает прошлый интерес к слову, но не обещает будущего роста. Давайте купим немного для пробы.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 184
+    }
+   ]
+  },
+  "interface.9c12635b2be212a5": {
+   "id": "interface.9c12635b2be212a5",
+   "original": " год",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 241
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 271
+    }
+   ]
+  },
+  "interface.5dfb1767305704bf": {
+   "id": "interface.5dfb1767305704bf",
+   "original": "1 час",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 242
+    }
+   ]
+  },
+  "interface.05f37b23dee777ee": {
+   "id": "interface.05f37b23dee777ee",
+   "original": "= 1 год в игре",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 242
+    }
+   ]
+  },
+  "interface.016afdc293235aae": {
+   "id": "interface.016afdc293235aae",
+   "original": "Начать HARDCORE →",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 244
+    }
+   ]
+  },
+  "interface.86e81df588913b35": {
+   "id": "interface.86e81df588913b35",
+   "original": " года →",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 244
+    }
+   ]
+  },
+  "interface.3b717961ddfdfb91": {
+   "id": "interface.3b717961ddfdfb91",
+   "original": "час",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 247
+    }
+   ]
+  },
+  "interface.91ef805af3fa02e7": {
+   "id": "interface.91ef805af3fa02e7",
+   "original": "часа",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 247
+    }
+   ]
+  },
+  "interface.49e39038f710cbc8": {
+   "id": "interface.49e39038f710cbc8",
+   "original": "часов",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 247
+    }
+   ]
+  },
+  "interface.8a65d8e608d4099d": {
+   "id": "interface.8a65d8e608d4099d",
+   "original": "минута",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 247
+    }
+   ]
+  },
+  "interface.b29fadf21b111be2": {
+   "id": "interface.b29fadf21b111be2",
+   "original": "минуты",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 247
+    }
+   ]
+  },
+  "interface.2880997b35134624": {
+   "id": "interface.2880997b35134624",
+   "original": "минут",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 247
+    }
+   ]
+  },
+  "interface.de04b3ee642c6871": {
+   "id": "interface.de04b3ee642c6871",
+   "original": " реального времени",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 247
+    }
+   ]
+  },
+  "interface.fb8ed342d636cb7d": {
+   "id": "interface.fb8ed342d636cb7d",
+   "original": " на скорости x1",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 247
+    }
+   ]
+  },
+  "interface.8b2711b4efac2862": {
+   "id": "interface.8b2711b4efac2862",
+   "original": " · портфель ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 252
+    }
+   ]
+  },
+  "interface.042f5f7a1f2357db": {
+   "id": "interface.042f5f7a1f2357db",
+   "original": "Продолжить партию",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 254
+    }
+   ]
+  },
+  "interface.f70bfb3df062d9c7": {
+   "id": "interface.f70bfb3df062d9c7",
+   "original": "Новогодняя комната, ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 271
+    }
+   ]
+  },
+  "interface.53da83b23830ceac": {
+   "id": "interface.53da83b23830ceac",
+   "original": "В этом году вы заработали",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 278
+    }
+   ]
+  },
+  "interface.78ad965957354796": {
+   "id": "interface.78ad965957354796",
+   "original": "В этом году вы потеряли",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 278
+    }
+   ]
+  },
+  "interface.32668ef4c448b5c1": {
+   "id": "interface.32668ef4c448b5c1",
+   "original": "В этом году ваш капитал не изменился",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 278
+    }
+   ]
+  },
+  "interface.1bad5a2c8bcd31d9": {
+   "id": "interface.1bad5a2c8bcd31d9",
+   "original": "Посмотреть результат",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 282
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 580
+    }
+   ]
+  },
+  "interface.a2ab83d511255d04": {
+   "id": "interface.a2ab83d511255d04",
+   "original": "■ Финал",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 292
+    }
+   ]
+  },
+  "interface.b5f423d369d21ced": {
+   "id": "interface.b5f423d369d21ced",
+   "original": "Время идёт",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 292
+    }
+   ]
+  },
+  "interface.8a52f3ea51f7bba0": {
+   "id": "interface.8a52f3ea51f7bba0",
+   "original": "Ⅱ Пауза",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 292
+    }
+   ]
+  },
+  "interface.f55e6de08fa8602d": {
+   "id": "interface.f55e6de08fa8602d",
+   "original": "▶ Продолжить",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 292
+    }
+   ]
+  },
+  "interface.5015ee0e39d4f0ae": {
+   "id": "interface.5015ee0e39d4f0ae",
+   "original": "На рынке: ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 294
+    }
+   ]
+  },
+  "interface.d6c11f41594d1d99": {
+   "id": "interface.d6c11f41594d1d99",
+   "original": "Выпуск ограничен: можно держать до ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 301
+    }
+   ]
+  },
+  "interface.dd6ef011049ab26f": {
+   "id": "interface.dd6ef011049ab26f",
+   "original": " единиц слова. Лимит достигнут. Чтобы докупить, сначала продайте часть.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 301
+    }
+   ]
+  },
+  "interface.025fcad80b32aba6": {
+   "id": "interface.025fcad80b32aba6",
+   "original": " единиц слова. У вас ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 301
+    }
+   ]
+  },
+  "interface.512da22739efa4c1": {
+   "id": "interface.512da22739efa4c1",
+   "original": ". Можно докупить ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 301
+    }
+   ]
+  },
+  "interface.64f3ad19b9c6f2a0": {
+   "id": "interface.64f3ad19b9c6f2a0",
+   "original": "Партия завершена",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 303
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 304
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 338
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 580
+    }
+   ]
+  },
+  "interface.b05b989fa74f9c1a": {
+   "id": "interface.b05b989fa74f9c1a",
+   "original": "Сделки временно недоступны",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 303
+    }
+   ]
+  },
+  "interface.ca5e4bda3745be11": {
+   "id": "interface.ca5e4bda3745be11",
+   "original": "Слово пока недоступно",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 303
+    }
+   ]
+  },
+  "interface.3e783bfb243e272b": {
+   "id": "interface.3e783bfb243e272b",
+   "original": "Нет этого слова в портфеле",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 303
+    }
+   ]
+  },
+  "interface.5d032ae40c7e1fc5": {
+   "id": "interface.5d032ae40c7e1fc5",
+   "original": "Введите количество от 0,001 в пределах точности расчётов",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 303
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 304
+    }
+   ]
+  },
+  "interface.730b609063559470": {
+   "id": "interface.730b609063559470",
+   "original": "Недостаточно единиц в портфеле",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 303
+    }
+   ]
+  },
+  "interface.c956ca6786d9d887": {
+   "id": "interface.c956ca6786d9d887",
+   "original": "Недостаточно денег",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 303
+    }
+   ]
+  },
+  "interface.1a528da11bed9750": {
+   "id": "interface.1a528da11bed9750",
+   "original": "В портфеле недостаточно единиц",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 304
+    }
+   ]
+  },
+  "interface.6439b6e30f15e8ba": {
+   "id": "interface.6439b6e30f15e8ba",
+   "original": "Недостаточно денег на покупку",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 304
+    }
+   ]
+  },
+  "interface.c431452adbffb1d4": {
+   "id": "interface.c431452adbffb1d4",
+   "original": "У вас: ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 311
+    }
+   ]
+  },
+  "interface.65e77603d41681eb": {
+   "id": "interface.65e77603d41681eb",
+   "original": " шт. · ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 311
+    }
+   ]
+  },
+  "interface.303338275a8c486d": {
+   "id": "interface.303338275a8c486d",
+   "original": "Можно продавать доли от 0,001",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 311
+    }
+   ]
+  },
+  "interface.d928492673d4bd81": {
+   "id": "interface.d928492673d4bd81",
+   "original": "Лимит: ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 311
+    }
+   ]
+  },
+  "interface.2ca58042a4cc0d3f": {
+   "id": "interface.2ca58042a4cc0d3f",
+   "original": " шт. на слово",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 311
+    }
+   ]
+  },
+  "interface.c94a6d0ed73a994d": {
+   "id": "interface.c94a6d0ed73a994d",
+   "original": "Сумма продажи",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 313
+    }
+   ]
+  },
+  "interface.1b45ddc11c60f938": {
+   "id": "interface.1b45ddc11c60f938",
+   "original": " шт.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 314
+    }
+   ]
+  },
+  "interface.7aa959b9ec6c8b11": {
+   "id": "interface.7aa959b9ec6c8b11",
+   "original": "Продано: ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 317
+    }
+   ]
+  },
+  "interface.9efb72079a49d1fb": {
+   "id": "interface.9efb72079a49d1fb",
+   "original": "Куплено: ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 317
+    }
+   ]
+  },
+  "interface.15fd318a2a8b1946": {
+   "id": "interface.15fd318a2a8b1946",
+   "original": "Прибыль: ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 317
+    }
+   ]
+  },
+  "interface.0beb090ce7c781b6": {
+   "id": "interface.0beb090ce7c781b6",
+   "original": "Убыток: ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 317
+    }
+   ]
+  },
+  "interface.9959fbc318eb6a70": {
+   "id": "interface.9959fbc318eb6a70",
+   "original": "← Портфель",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 323
+    }
+   ]
+  },
+  "interface.938154fac3ef1268": {
+   "id": "interface.938154fac3ef1268",
+   "original": "\" aria-label=\"Закрыть вкладку ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 325
+    }
+   ]
+  },
+  "interface.362e90a0066a70f1": {
+   "id": "interface.362e90a0066a70f1",
+   "original": "\" title=\"Закрыть вкладку\">×",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 325
+    }
+   ]
+  },
+  "interface.518c9925f8ac7c94": {
+   "id": "interface.518c9925f8ac7c94",
+   "original": " / На рынке с ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 328
+    }
+   ]
+  },
+  "interface.a618eaa73af7cd32": {
+   "id": "interface.a618eaa73af7cd32",
+   "original": " за месяц",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 328
+    }
+   ]
+  },
+  "interface.4677955f4e04f900": {
+   "id": "interface.4677955f4e04f900",
+   "original": "Вкладки и музыка",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 330
+    }
+   ]
+  },
+  "interface.8e9fcd75deacdc35": {
+   "id": "interface.8e9fcd75deacdc35",
+   "original": "Тонкий экран",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 330
+    }
+   ]
+  },
+  "interface.28b14d2e9c94174f": {
+   "id": "interface.28b14d2e9c94174f",
+   "original": "Домашний офис",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 330
+    }
+   ]
+  },
+  "interface.d1fcf3044cea9aa4": {
+   "id": "interface.d1fcf3044cea9aa4",
+   "original": "Разговор с нейросетью",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 330
+    }
+   ]
+  },
+  "interface.b34e7f9665707f2b": {
+   "id": "interface.b34e7f9665707f2b",
+   "original": "От запроса к графику",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 330
+    }
+   ]
+  },
+  "interface.4d09b582f2b6b886": {
+   "id": "interface.4d09b582f2b6b886",
+   "original": " шт. в портфеле",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 335
+    }
+   ]
+  },
+  "interface.ef5d1c11210583f1": {
+   "id": "interface.ef5d1c11210583f1",
+   "original": "В портфеле",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 335
+    }
+   ]
+  },
+  "interface.9aa118a2c53613d7": {
+   "id": "interface.9aa118a2c53613d7",
+   "original": "В портфеле пока нет слов. Выберите «Все», чтобы купить первое.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 335
+    }
+   ]
+  },
+  "interface.c7f672fc599595f5": {
+   "id": "interface.c7f672fc599595f5",
+   "original": "За последние 12 игровых месяцев новых слов не появилось.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 335
+    }
+   ]
+  },
+  "interface.35d85f0347e23c19": {
+   "id": "interface.35d85f0347e23c19",
+   "original": "Ничего не найдено. Попробуйте другой фильтр.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 335
+    }
+   ]
+  },
+  "interface.91f872ea86462976": {
+   "id": "interface.91f872ea86462976",
+   "original": "Слов в портфеле: ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 338
+    }
+   ]
+  },
+  "interface.4c739afeeefc7cb4": {
+   "id": "interface.4c739afeeefc7cb4",
+   "original": " г. ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 338
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 580
+    }
+   ]
+  },
+  "interface.a7d04cd283fa1383": {
+   "id": "interface.a7d04cd283fa1383",
+   "original": " мес.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 338
+    },
+    {
+     "file": "scripts/game.js",
+     "line": 580
+    }
+   ]
+  },
+  "interface.5839549c1984ec6b": {
+   "id": "interface.5839549c1984ec6b",
+   "original": "РЕЗУЛЬТАТ ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 342
+    }
+   ]
+  },
+  "interface.aa3d54371a3a2100": {
+   "id": "interface.aa3d54371a3a2100",
+   "original": "\" aria-label=\"Выбрать ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 343
+    }
+   ]
+  },
+  "interface.92211b7758bbf6f1": {
+   "id": "interface.92211b7758bbf6f1",
+   "original": " шт. · средняя ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 343
+    }
+   ]
+  },
+  "interface.7d0b631c0741b69b": {
+   "id": "interface.7d0b631c0741b69b",
+   "original": "Здесь начнётся ваша история.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 343
+    }
+   ]
+  },
+  "interface.546994242e61a412": {
+   "id": "interface.546994242e61a412",
+   "original": "Выберите слово и сделайте первую покупку.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 343
+    }
+   ]
+  },
+  "interface.6533b1d0f3bc2e48": {
+   "id": "interface.6533b1d0f3bc2e48",
+   "original": "с начала игры",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 382
+    }
+   ]
+  },
+  "interface.cbb28e65d233709f": {
+   "id": "interface.cbb28e65d233709f",
+   "original": "к цене покупки",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 382
+    }
+   ]
+  },
+  "interface.ea000a1f2d88b68d": {
+   "id": "interface.ea000a1f2d88b68d",
+   "original": "Изменение цены слов, которые сейчас в портфеле. 0% — цена на старте партии или при появлении слова на рынке. Это сравнение цен, а не доходность ваших покупок.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 384
+    }
+   ]
+  },
+  "interface.adc2600fbeec6556": {
+   "id": "interface.adc2600fbeec6556",
+   "original": "Стоимость купленных слов с учётом покупок и продаж, без свободных денег.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 384
+    }
+   ]
+  },
+  "interface.cff8b1e5c6fa0719": {
+   "id": "interface.cff8b1e5c6fa0719",
+   "original": "Свободные деньги и стоимость купленных слов на каждом этапе партии.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 384
+    }
+   ]
+  },
+  "interface.2fbf63d7857ccbeb": {
+   "id": "interface.2fbf63d7857ccbeb",
+   "original": "Сравнение изменения цен слов в портфеле, в процентах",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 386
+    }
+   ]
+  },
+  "interface.b908e18cc7d0691c": {
+   "id": "interface.b908e18cc7d0691c",
+   "original": "История стоимости портфеля без свободных денег",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 386
+    }
+   ]
+  },
+  "interface.97bbc9a95c6f1818": {
+   "id": "interface.97bbc9a95c6f1818",
+   "original": " · Цена: ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 421
+    }
+   ]
+  },
+  "interface.c332690999f270bb": {
+   "id": "interface.c332690999f270bb",
+   "original": "квадрлн",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 453
+    }
+   ]
+  },
+  "interface.f30a16ee2d74d14b": {
+   "id": "interface.f30a16ee2d74d14b",
+   "original": "трлн",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 453
+    }
+   ]
+  },
+  "interface.504762a1b0ce1462": {
+   "id": "interface.504762a1b0ce1462",
+   "original": "млрд",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 453
+    }
+   ]
+  },
+  "interface.e3748fe0122e4836": {
+   "id": "interface.e3748fe0122e4836",
+   "original": "Вышел в кэш",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 457
+    }
+   ]
+  },
+  "interface.95bfa2747120d619": {
+   "id": "interface.95bfa2747120d619",
+   "original": "Дошёл до финала",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 457
+    }
+   ]
+  },
+  "interface.aa62a4870c67a2bf": {
+   "id": "interface.aa62a4870c67a2bf",
+   "original": "Я потерял",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 458
+    }
+   ]
+  },
+  "interface.d9ad1e9955d18278": {
+   "id": "interface.d9ad1e9955d18278",
+   "original": "Я поднял",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 458
+    }
+   ]
+  },
+  "interface.3d484df945961dfd": {
+   "id": "interface.3d484df945961dfd",
+   "original": "Я заработал",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 458
+    }
+   ]
+  },
+  "interface.16b4c6d6fabf9c8a": {
+   "id": "interface.16b4c6d6fabf9c8a",
+   "original": " на слове «",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 459
+    }
+   ]
+  },
+  "interface.b64eed07577bce12": {
+   "id": "interface.b64eed07577bce12",
+   "original": " на словах",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 459
+    }
+   ]
+  },
+  "interface.5e4b4291d0760fb9": {
+   "id": "interface.5e4b4291d0760fb9",
+   "original": "С учётом оставшихся слов. ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 460
+    }
+   ]
+  },
+  "interface.15c23e72486369a2": {
+   "id": "interface.15c23e72486369a2",
+   "original": "Игровые рубли · Биржа слов. Сыграешь?",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 460
+    }
+   ]
+  },
+  "interface.6516fb0fc3760a51": {
+   "id": "interface.6516fb0fc3760a51",
+   "original": "Выбрать слово",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 477
+    }
+   ]
+  },
+  "interface.4d595c18438dc63e": {
+   "id": "interface.4d595c18438dc63e",
+   "original": " · самое прибыльное",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 477
+    }
+   ]
+  },
+  "interface.46fb0ee344005d77": {
+   "id": "interface.46fb0ee344005d77",
+   "original": "Готовим персональную ссылку и картинку…",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 487
+    }
+   ]
+  },
+  "interface.30f4b157ba82243d": {
+   "id": "interface.30f4b157ba82243d",
+   "original": "Не удалось сохранить результат.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 492
+    }
+   ]
+  },
+  "interface.54d7fd43b31b9735": {
+   "id": "interface.54d7fd43b31b9735",
+   "original": "Не удалось получить ссылку на результат.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 492
+    }
+   ]
+  },
+  "interface.d4b8d09df5482178": {
+   "id": "interface.d4b8d09df5482178",
+   "original": "Карточка готова. Выберите соцсеть — публикацию подтвердите там.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 497
+    }
+   ]
+  },
+  "interface.7df7a330d03b11fe": {
+   "id": "interface.7df7a330d03b11fe",
+   "original": "Не удалось подготовить карточку. Проверьте интернет и попробуйте ещё раз.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 498
+    }
+   ]
+  },
+  "interface.c73801382240c248": {
+   "id": "interface.c73801382240c248",
+   "original": "Готовим вертикальную карточку…",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 512
+    }
+   ]
+  },
+  "interface.5e4efb56355de115": {
+   "id": "interface.5e4efb56355de115",
+   "original": "Карточка готова. Публикацию подтвердите в Instagram.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 523
+    }
+   ]
+  },
+  "interface.f6625cee86fb2655": {
+   "id": "interface.f6625cee86fb2655",
+   "original": "Не удалось подготовить сторис. Попробуйте ещё раз.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 524
+    }
+   ]
+  },
+  "interface.c1f76a939ce523be": {
+   "id": "interface.c1f76a939ce523be",
+   "original": "Картинка передана в выбранное приложение.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 529
+    }
+   ]
+  },
+  "interface.adc662f934780619": {
+   "id": "interface.adc662f934780619",
+   "original": "Отправка отменена. Картинка доступна для сохранения.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 530
+    }
+   ]
+  },
+  "interface.f615f56121891545": {
+   "id": "interface.f615f56121891545",
+   "original": "Не удалось передать картинку. Сохраните PNG и добавьте его в сторис.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 530
+    }
+   ]
+  },
+  "interface.e89b22bdccccb1ba": {
+   "id": "interface.e89b22bdccccb1ba",
+   "original": "Ссылка скопирована. Добавьте её наклейкой в сторис.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 533
+    }
+   ]
+  },
+  "interface.9f793d2232d615b0": {
+   "id": "interface.9f793d2232d615b0",
+   "original": "Скопируйте выделенную ссылку.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 533
+    }
+   ]
+  },
+  "interface.242719c902e2f303": {
+   "id": "interface.242719c902e2f303",
+   "original": "1 ЯНВАРЯ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 545
+    }
+   ]
+  },
+  "interface.101facbbe5fc97e8": {
+   "id": "interface.101facbbe5fc97e8",
+   "original": "РЕЗУЛЬТАТ ЗАФИКСИРОВАН",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 545
+    }
+   ]
+  },
+  "interface.ef26fccc28575c43": {
+   "id": "interface.ef26fccc28575c43",
+   "original": "РЫНОК ЗАКРЫТ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 545
+    }
+   ]
+  },
+  "interface.60d470d6db347a21": {
+   "id": "interface.60d470d6db347a21",
+   "original": "Вы услышали будущее.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 545
+    }
+   ]
+  },
+  "interface.24c22d0de00468f9": {
+   "id": "interface.24c22d0de00468f9",
+   "original": "У внимания есть цена.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 545
+    }
+   ]
+  },
+  "interface.c4cb5be375e72614": {
+   "id": "interface.c4cb5be375e72614",
+   "original": "У рынка свои планы.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 545
+    }
+   ]
+  },
+  "interface.8729e8936aa09cc6": {
+   "id": "interface.8729e8936aa09cc6",
+   "original": "Вы вышли в кэш и завершили партию.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 545
+    }
+   ]
+  },
+  "interface.8c81dfc59463b0f3": {
+   "id": "interface.8c81dfc59463b0f3",
+   "original": "Вот сколько стоит ваша история.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 545
+    }
+   ]
+  },
+  "interface.b56cf0ed61b2f1fc": {
+   "id": "interface.b56cf0ed61b2f1fc",
+   "original": " к стартовому капиталу. ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 545
+    }
+   ]
+  },
+  "interface.4f9e2904f4e1974b": {
+   "id": "interface.4f9e2904f4e1974b",
+   "original": "Все позиции проданы; итог сохранён в рекордах.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 545
+    }
+   ]
+  },
+  "interface.9432f872f8bad2c2": {
+   "id": "interface.9432f872f8bad2c2",
+   "original": "Стоимость оставшихся слов включена в результат.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 545
+    }
+   ]
+  },
+  "interface.d91da337f09637e8": {
+   "id": "interface.d91da337f09637e8",
+   "original": "Сделок за партию",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 545
+    }
+   ]
+  },
+  "interface.400d861a80535f87": {
+   "id": "interface.400d861a80535f87",
+   "original": "Самое удачное слово",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 545
+    }
+   ]
+  },
+  "interface.db35e81476e820f5": {
+   "id": "interface.db35e81476e820f5",
+   "original": "Моё слово",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 545
+    }
+   ]
+  },
+  "interface.c8e93a5c560eaad5": {
+   "id": "interface.c8e93a5c560eaad5",
+   "original": "Пока без покупок",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 545
+    }
+   ]
+  },
+  "interface.79d5e62443457ba6": {
+   "id": "interface.79d5e62443457ba6",
+   "original": "Поделиться результатом ↗",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 545
+    }
+   ]
+  },
+  "interface.eb41ad7844a6db66": {
+   "id": "interface.eb41ad7844a6db66",
+   "original": "Ещё одна история →",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 545
+    }
+   ]
+  },
+  "interface.ae29400e7f173ba1": {
+   "id": "interface.ae29400e7f173ba1",
+   "original": "Вернуться к игре",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 549
+    }
+   ]
+  },
+  "interface.4e719fbf6f713a71": {
+   "id": "interface.4e719fbf6f713a71",
+   "original": "ТОЛЬКО В ЭТОМ БРАУЗЕРЕ",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 549
+    }
+   ]
+  },
+  "interface.a6ef654bd476798b": {
+   "id": "interface.a6ef654bd476798b",
+   "original": "10 лучших личных результатов. Они сохраняются только в этом браузере.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 549
+    }
+   ]
+  },
+  "interface.a754f62877572911": {
+   "id": "interface.a754f62877572911",
+   "original": " · с ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 549
+    }
+   ]
+  },
+  "interface.102dcd5d8636066d": {
+   "id": "interface.102dcd5d8636066d",
+   "original": " до ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 549
+    }
+   ]
+  },
+  "interface.240923e47575b96f": {
+   "id": "interface.240923e47575b96f",
+   "original": " сделок",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 549
+    }
+   ]
+  },
+  "interface.f41f129c1860fce0": {
+   "id": "interface.f41f129c1860fce0",
+   "original": "Поделиться ↗",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 549
+    }
+   ]
+  },
+  "interface.d1216ebdec2f42e0": {
+   "id": "interface.d1216ebdec2f42e0",
+   "original": "Завершите первую партию, чтобы оставить здесь результат.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 549
+    }
+   ]
+  },
+  "interface.6c99e7d8fbd8fa26": {
+   "id": "interface.6c99e7d8fbd8fa26",
+   "original": "Вернуться",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 549
+    }
+   ]
+  },
+  "interface.e56ed55d0f73578f": {
+   "id": "interface.e56ed55d0f73578f",
+   "original": "Продажа",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 552
+    }
+   ]
+  },
+  "interface.46d1c79ab0623f72": {
+   "id": "interface.46d1c79ab0623f72",
+   "original": "Покупка",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 552
+    }
+   ]
+  },
+  "interface.52f6cc07914dcd6b": {
+   "id": "interface.52f6cc07914dcd6b",
+   "original": " шт. по ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 552
+    }
+   ]
+  },
+  "interface.51bf1fbe8cf0aa6d": {
+   "id": "interface.51bf1fbe8cf0aa6d",
+   "original": "Новая история",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 555
+    }
+   ]
+  },
+  "interface.65530fd463eac0be": {
+   "id": "interface.65530fd463eac0be",
+   "original": "Пауза",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 580
+    }
+   ]
+  },
+  "interface.3de3cb708a113843": {
+   "id": "interface.3de3cb708a113843",
+   "original": "Продолжить игру",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 580
+    }
+   ]
+  },
+  "interface.88975fa77a5505dd": {
+   "id": "interface.88975fa77a5505dd",
+   "original": "партия завершена",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 580
+    }
+   ]
+  },
+  "interface.c2103a0a0d701db4": {
+   "id": "interface.c2103a0a0d701db4",
+   "original": "время идёт",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 580
+    }
+   ]
+  },
+  "interface.0bb2232e2eb72e5c": {
+   "id": "interface.0bb2232e2eb72e5c",
+   "original": "на паузе",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 580
+    }
+   ]
+  },
+  "interface.d57888ddc79c005f": {
+   "id": "interface.d57888ddc79c005f",
+   "original": "HARDCORE: 5 минут = 1 месяц. Пауза и ускорение недоступны.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 580
+    }
+   ]
+  },
+  "interface.f0be0c9038931343": {
+   "id": "interface.f0be0c9038931343",
+   "original": "1 минута = 1 игровой месяц",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 580
+    }
+   ]
+  },
+  "interface.fd51bbe69bfdd0e5": {
+   "id": "interface.fd51bbe69bfdd0e5",
+   "original": "15 секунд = 1 игровой месяц",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 580
+    }
+   ]
+  },
+  "interface.d3cde8d73362247f": {
+   "id": "interface.d3cde8d73362247f",
+   "original": "3,75 секунды = 1 игровой месяц",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 580
+    }
+   ]
+  },
+  "interface.3478e251eb5c9391": {
+   "id": "interface.3478e251eb5c9391",
+   "original": "В hardcore промотка и остановки на смене эпох недоступны.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 580
+    }
+   ]
+  },
+  "interface.beb6193fd5152bc6": {
+   "id": "interface.beb6193fd5152bc6",
+   "original": "HARDCORE · финал 1 января 2027",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 580
+    }
+   ]
+  },
+  "interface.cb5315edda96944d": {
+   "id": "interface.cb5315edda96944d",
+   "original": "До финала: ",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 580
+    }
+   ]
+  },
+  "sharing.8d9eee8d5aa1f8eb": {
+   "id": "sharing.8d9eee8d5aa1f8eb",
+   "original": "Я ПОТЕРЯЛ",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 43
+    }
+   ]
+  },
+  "sharing.8059597bd284602c": {
+   "id": "sharing.8059597bd284602c",
+   "original": "Я ПОДНЯЛ",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 43
+    }
+   ]
+  },
+  "sharing.70ab10aca2d3539a": {
+   "id": "sharing.70ab10aca2d3539a",
+   "original": "Я ЗАРАБОТАЛ",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 43
+    }
+   ]
+  },
+  "sharing.c6aab961907df30f": {
+   "id": "sharing.c6aab961907df30f",
+   "original": "Начал в ",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 45
+    }
+   ]
+  },
+  "sharing.e3748fe0122e4836": {
+   "id": "sharing.e3748fe0122e4836",
+   "original": "Вышел в кэш",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 45
+    }
+   ]
+  },
+  "sharing.95bfa2747120d619": {
+   "id": "sharing.95bfa2747120d619",
+   "original": "Дошёл до финала",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 45
+    }
+   ]
+  },
+  "sharing.b8012cb642c887a0": {
+   "id": "sharing.b8012cb642c887a0",
+   "original": " в ",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 45
+    }
+   ]
+  },
+  "sharing.52b99c2a977b538a": {
+   "id": "sharing.52b99c2a977b538a",
+   "original": "Я ",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 50
+    }
+   ]
+  },
+  "sharing.16b4c6d6fabf9c8a": {
+   "id": "sharing.16b4c6d6fabf9c8a",
+   "original": " на слове «",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 50
+    }
+   ]
+  },
+  "sharing.b64eed07577bce12": {
+   "id": "sharing.b64eed07577bce12",
+   "original": " на словах",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 50
+    }
+   ]
+  },
+  "sharing.0461e22e8e871099": {
+   "id": "sharing.0461e22e8e871099",
+   "original": "Выход в кэш · партия завершена",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 51
+    }
+   ]
+  },
+  "sharing.10b0b434b429a10e": {
+   "id": "sharing.10b0b434b429a10e",
+   "original": "Финал · стоимость слов включена в итог",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 51
+    }
+   ]
+  },
+  "sharing.d68fe59ed6d68df0": {
+   "id": "sharing.d68fe59ed6d68df0",
+   "original": ". Игровые рубли.",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 52
+    }
+   ]
+  },
+  "sharing.a7bb54faf919b6a3": {
+   "id": "sharing.a7bb54faf919b6a3",
+   "original": "Поиск Яндекса",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 62
+    }
+   ]
+  },
+  "sharing.d10af2c195d77c43": {
+   "id": "sharing.d10af2c195d77c43",
+   "original": "Биржа слов",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 62
+    }
+   ]
+  },
+  "sharing.7b643697071a737b": {
+   "id": "sharing.7b643697071a737b",
+   "original": "Всё, чем живёт мир,",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 63
+    }
+   ]
+  },
+  "sharing.c9d242667abe3b47": {
+   "id": "sharing.c9d242667abe3b47",
+   "original": "становится поиском.",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 63
+    }
+   ]
+  },
+  "sharing.0086dbb6241c7666": {
+   "id": "sharing.0086dbb6241c7666",
+   "original": "Покупайте слова. Замечайте тренды.",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 63
+    }
+   ]
+  },
+  "sharing.4b172c6d93bbbbad": {
+   "id": "sharing.4b172c6d93bbbbad",
+   "original": "Игровой результат · roschupka.ru",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 64
+    }
+   ]
+  },
+  "sharing.d5cc2e4b042b0d25": {
+   "id": "sharing.d5cc2e4b042b0d25",
+   "original": "НА СЛОВЕ",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 81
+    },
+    {
+     "file": "hosting/share.php",
+     "line": 128
+    }
+   ]
+  },
+  "sharing.347282908f309350": {
+   "id": "sharing.347282908f309350",
+   "original": "НА СЛОВАХ",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 98
+    },
+    {
+     "file": "hosting/share.php",
+     "line": 135
+    }
+   ]
+  },
+  "sharing.d0e9073b2b6cd0b4": {
+   "id": "sharing.d0e9073b2b6cd0b4",
+   "original": "С учётом стоимости оставшихся слов",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 106
+    },
+    {
+     "file": "hosting/share.php",
+     "line": 138
+    }
+   ]
+  },
+  "sharing.7a8e776215d92782": {
+   "id": "sharing.7a8e776215d92782",
+   "original": "Поиск Яндекса · Биржа слов",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 109
+    },
+    {
+     "file": "hosting/share.php",
+     "line": 125
+    }
+   ]
+  },
+  "sharing.c86321bc3bc67442": {
+   "id": "sharing.c86321bc3bc67442",
+   "original": "Игровые рубли",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 110
+    },
+    {
+     "file": "hosting/share.php",
+     "line": 141
+    }
+   ]
+  },
+  "sharing.2b80123cddab4da3": {
+   "id": "sharing.2b80123cddab4da3",
+   "original": "Сыграешь?",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 140
+    }
+   ]
+  },
+  "sharing.b8409ad1739dffdb": {
+   "id": "sharing.b8409ad1739dffdb",
+   "original": "Биржа слов — Поиск Яндекса",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 160
+    },
+    {
+     "file": "hosting/share.php",
+     "line": 1,
+     "attribute": "og:site_name"
+    }
+   ]
+  },
+  "sharing.7695dc2714c711f2": {
+   "id": "sharing.7695dc2714c711f2",
+   "original": "Биржа слов — результат игры",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 225
+    }
+   ]
+  },
+  "sharing.557d4a46afdf92bc": {
+   "id": "sharing.557d4a46afdf92bc",
+   "original": "Этот адрес не поддерживается",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 261
+    }
+   ]
+  },
+  "sharing.b2bd9c047c7e1650": {
+   "id": "sharing.b2bd9c047c7e1650",
+   "original": "Ожидается JSON",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 262
+    }
+   ]
+  },
+  "sharing.792f427fec637114": {
+   "id": "sharing.792f427fec637114",
+   "original": "Слишком большой результат",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 263
+    }
+   ]
+  },
+  "sharing.4792ee0b01fc27c3": {
+   "id": "sharing.4792ee0b01fc27c3",
+   "original": "Метод не поддерживается",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 266
+    }
+   ]
+  },
+  "sharing.46162f574685c8be": {
+   "id": "sharing.46162f574685c8be",
+   "original": "Результат не найден",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 268
+    },
+    {
+     "file": "hosting/share.php",
+     "line": 269
+    }
+   ]
+  },
+  "sharing.bb820a2baf097bdd": {
+   "id": "sharing.bb820a2baf097bdd",
+   "original": "Слишком много карточек. Попробуйте позже.",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 276
+    }
+   ]
+  },
+  "sharing.7dd177c19a05b151": {
+   "id": "sharing.7dd177c19a05b151",
+   "original": "Не удалось прочитать результат партии",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 276
+    }
+   ]
+  },
+  "sharing.f6027da2014a8d71": {
+   "id": "sharing.f6027da2014a8d71",
+   "original": "Не удалось создать карточку. Попробуйте ещё раз.",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 276
+    }
+   ]
+  },
+  "asset.14.name": {
+   "id": "asset.14.name",
+   "original": "ЖЖ (Живой журнал)",
+   "label": "ЖЖ (Живой журнал)",
+   "kind": "word",
+   "sources": [
+    {
+     "file": "data/game-data.json",
+     "assetId": 14,
+     "property": "name",
+     "owner": "data/chart-series.json"
+    }
+   ]
+  },
+  "asset.14.cat": {
+   "id": "asset.14.cat",
+   "original": "Поисковый актив",
+   "label": "ЖЖ (Живой журнал)",
+   "kind": "word",
+   "sources": [
+    {
+     "file": "data/game-data.json",
+     "assetId": 14,
+     "property": "cat",
+     "owner": "scripts/build_game.py"
+    }
+   ]
+  },
+  "asset.14.desc": {
+   "id": "asset.14.desc",
+   "original": "Внимание меняется. Следите за лентой и историей спроса.",
+   "label": "ЖЖ (Живой журнал)",
+   "kind": "word",
+   "sources": [
+    {
+     "file": "data/game-data.json",
+     "assetId": 14,
+     "property": "desc",
+     "owner": "scripts/build_game.py"
+    }
+   ]
+  },
+  "asset.83.name": {
+   "id": "asset.83.name",
+   "original": "Гарольд, скрывающий боль",
+   "label": "Гарольд, скрывающий боль",
+   "kind": "word",
+   "sources": [
+    {
+     "file": "data/game-data.json",
+     "assetId": 83,
+     "property": "name",
+     "owner": "data/chart-series.json"
+    }
+   ]
+  },
+  "asset.83.cat": {
+   "id": "asset.83.cat",
+   "original": "Поисковый актив",
+   "label": "Гарольд, скрывающий боль",
+   "kind": "word",
+   "sources": [
+    {
+     "file": "data/game-data.json",
+     "assetId": 83,
+     "property": "cat",
+     "owner": "scripts/build_game.py"
+    }
+   ]
+  },
+  "asset.83.desc": {
+   "id": "asset.83.desc",
+   "original": "Внимание меняется. Следите за лентой и историей спроса.",
+   "label": "Гарольд, скрывающий боль",
+   "kind": "word",
+   "sources": [
+    {
+     "file": "data/game-data.json",
+     "assetId": 83,
+     "property": "desc",
+     "owner": "scripts/build_game.py"
+    }
+   ]
+  },
+  "asset.97.name": {
+   "id": "asset.97.name",
+   "original": "Это фиаско, братан",
+   "label": "Это фиаско, братан",
+   "kind": "word",
+   "sources": [
+    {
+     "file": "data/game-data.json",
+     "assetId": 97,
+     "property": "name",
+     "owner": "data/chart-series.json"
+    }
+   ]
+  },
+  "asset.97.cat": {
+   "id": "asset.97.cat",
+   "original": "Поисковый актив",
+   "label": "Это фиаско, братан",
+   "kind": "word",
+   "sources": [
+    {
+     "file": "data/game-data.json",
+     "assetId": 97,
+     "property": "cat",
+     "owner": "scripts/build_game.py"
+    }
+   ]
+  },
+  "asset.97.desc": {
+   "id": "asset.97.desc",
+   "original": "Внимание меняется. Следите за лентой и историей спроса.",
+   "label": "Это фиаско, братан",
+   "kind": "word",
+   "sources": [
+    {
+     "file": "data/game-data.json",
+     "assetId": 97,
+     "property": "desc",
+     "owner": "scripts/build_game.py"
+    }
+   ]
+  },
+  "asset.107.name": {
+   "id": "asset.107.name",
+   "original": "Чемпионат мира по футболу (ЧМ)",
+   "label": "Чемпионат мира по футболу (ЧМ)",
+   "kind": "word",
+   "sources": [
+    {
+     "file": "data/game-data.json",
+     "assetId": 107,
+     "property": "name",
+     "owner": "data/chart-series.json"
+    }
+   ]
+  },
+  "asset.107.cat": {
+   "id": "asset.107.cat",
+   "original": "Поисковый актив",
+   "label": "Чемпионат мира по футболу (ЧМ)",
+   "kind": "word",
+   "sources": [
+    {
+     "file": "data/game-data.json",
+     "assetId": 107,
+     "property": "cat",
+     "owner": "scripts/build_game.py"
+    }
+   ]
+  },
+  "asset.107.desc": {
+   "id": "asset.107.desc",
+   "original": "Внимание меняется. Следите за лентой и историей спроса.",
+   "label": "Чемпионат мира по футболу (ЧМ)",
+   "kind": "word",
+   "sources": [
+    {
+     "file": "data/game-data.json",
+     "assetId": 107,
+     "property": "desc",
+     "owner": "scripts/build_game.py"
+    }
+   ]
+  },
+  "asset.136.name": {
+   "id": "asset.136.name",
+   "original": "О, повезло, повезло",
+   "label": "О, повезло, повезло",
+   "kind": "word",
+   "sources": [
+    {
+     "file": "data/game-data.json",
+     "assetId": 136,
+     "property": "name",
+     "owner": "data/chart-series.json"
+    }
+   ]
+  },
+  "asset.136.cat": {
+   "id": "asset.136.cat",
+   "original": "Поисковый актив",
+   "label": "О, повезло, повезло",
+   "kind": "word",
+   "sources": [
+    {
+     "file": "data/game-data.json",
+     "assetId": 136,
+     "property": "cat",
+     "owner": "scripts/build_game.py"
+    }
+   ]
+  },
+  "asset.136.desc": {
+   "id": "asset.136.desc",
+   "original": "Внимание меняется. Следите за лентой и историей спроса.",
+   "label": "О, повезло, повезло",
+   "kind": "word",
+   "sources": [
+    {
+     "file": "data/game-data.json",
+     "assetId": 136,
+     "property": "desc",
+     "owner": "scripts/build_game.py"
+    }
+   ]
+  },
+  "asset.178.name": {
+   "id": "asset.178.name",
+   "original": "Милан — Кортина",
+   "label": "Милан — Кортина",
+   "kind": "word",
+   "sources": [
+    {
+     "file": "data/game-data.json",
+     "assetId": 178,
+     "property": "name",
+     "owner": "data/chart-series.json"
+    }
+   ]
+  },
+  "asset.178.cat": {
+   "id": "asset.178.cat",
+   "original": "Поисковый актив",
+   "label": "Милан — Кортина",
+   "kind": "word",
+   "sources": [
+    {
+     "file": "data/game-data.json",
+     "assetId": 178,
+     "property": "cat",
+     "owner": "scripts/build_game.py"
+    }
+   ]
+  },
+  "asset.178.desc": {
+   "id": "asset.178.desc",
+   "original": "Внимание меняется. Следите за лентой и историей спроса.",
+   "label": "Милан — Кортина",
+   "kind": "word",
+   "sources": [
+    {
+     "file": "data/game-data.json",
+     "assetId": 178,
+     "property": "desc",
+     "owner": "scripts/build_game.py"
+    }
+   ]
+  }
+ }
+}

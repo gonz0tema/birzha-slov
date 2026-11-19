@@ -44,18 +44,28 @@
     .desk-poster .subject{left:2.5%;top:16.4%;font-size:6cqw}
     .desk-poster .amount{left:2%;top:31.4%;width:96%;font-size:16.6cqw;white-space:nowrap}
     .desk-poster .band{left:3%;top:71%;width:94%;background:#191919;color:#fafaf6;padding:1.5%;transform:rotate(-2deg);font-size:3.5cqw;white-space:nowrap}
-    .desk-poster .note{left:2.66%;top:88.5%;font-size:1.16cqw}
-    .desk-poster .brand{left:2.66%;top:93.6%;font-size:2cqw}
-    .desk-poster .rubles{right:2.66%;top:93.6%;font-size:1.83cqw}
+    .desk-poster .logo{left:2.67%;top:87.30%;width:40.83%;height:auto}
+    .desk-poster .note,.desk-poster .brand{right:2.67%;text-align:right}
+    .desk-poster .note{top:88%;font-size:1.16cqw}.desk-poster .brand{top:92%;font-size:2cqw}
     .desk-poster.word .verb{font-size:5.16cqw}.desk-poster.word .amount{top:15.5%;font-size:14.5cqw}
-    .desk-poster.word .subject{top:45%;font-size:4.16cqw}.desk-poster.word .band{top:55%;background:#ffdb4d;color:#191919;font-size:9cqw;white-space:normal;min-height:26%;padding:2%;text-align:center}
-    .desk-poster.story{aspect-ratio:1080/1920}.desk-poster.story .brand{top:13%;left:6%;font-size:4cqw}
-    .desk-poster.story .verb{top:22%;left:6%;font-size:8cqw}.desk-poster.story .subject{top:28%;left:6%;font-size:8cqw}
-    .desk-poster.story .amount{top:39.5%;left:4.5%;font-size:16.5cqw}.desk-poster.story .band{top:64%;left:6%;font-size:3.5cqw;background:none;color:#191919;transform:none;padding:0;width:88%}
-    .desk-poster.story.word .amount{top:30%;font-size:15.7cqw}.desk-poster.story.word .subject{top:43%;font-size:6cqw}.desk-poster.story.word .word-band{top:49%;background:#ffdb4d;transform:rotate(-2deg);font-size:11cqw;min-height:12%;width:94%;left:3%;padding:2%}
-    .desk-poster.story .note{top:69.3%;left:6%;font-size:2.6cqw}.desk-poster.story .call{top:74.5%;left:6%;font-size:6cqw}
-    .desk-poster.story .url{top:80.2%;left:6%;font-size:2.8cqw}.desk-poster.story .rubles{top:83.9%;left:6%;font-size:2.6cqw;right:auto}
-    .desk-vk{aspect-ratio:1200/536;background:#ffdb4d;padding:1.33% 10%}.desk-vk.word-bg{background:#fafaf6}
+    .desk-poster.word .subject{top:45%;font-size:4.16cqw}.desk-poster.word .word-band{top:55%;background:#ffdb4d;color:#191919;font-size:9cqw;white-space:normal;min-height:26%;padding:2%}
+    .desk-poster.story{aspect-ratio:1080/1920}
+    .desk-poster.story .logo{left:5.56%;top:9.53%;width:82.87%}
+    .desk-poster.story .brand{text-align:left;left:5.93%;right:auto;top:17.08%;font-size:2.6cqw}
+    .desk-poster.story .verb{top:23.33%;left:5.93%;font-size:8.33cqw}
+    .desk-poster.story .subject{top:28.65%;left:5.93%;font-size:8.33cqw}
+    .desk-poster.story .amount{top:39.58%;left:4.44%;font-size:16.67cqw}
+    .desk-poster.story.word .amount{top:30.2%;font-size:15.7cqw}.desk-poster.story.word .subject{top:43.2%;font-size:6.1cqw}
+    .desk-poster.story.word .word-band{top:49%;left:3%;width:94%;min-height:12%;font-size:11cqw}
+    .desk-poster.story .period{background:#191919;color:#fafaf6;width:max-content;max-width:90%;padding:1.8% 2.7%;font-size:4cqw;white-space:nowrap}
+    .desk-poster.story .start-period{top:58.85%;left:4.44%;transform:rotate(-2deg)}
+    .desk-poster.story .end-period{top:65.10%;left:11.48%;transform:rotate(2deg)}
+    .desk-poster.story.word .start-period{top:64.38%}.desk-poster.story.word .end-period{top:70.63%}
+    .desk-poster.story .note{left:5.93%;right:auto;top:72.5%;font-size:2.13cqw}
+    .desk-poster.story.word .note{top:78.02%}
+    .desk-poster.story .call{top:82.5%;left:5.93%;font-size:5.93cqw}
+    .desk-vk{aspect-ratio:1200/536;background:#ffdb4d;display:grid;place-items:center}
+    .desk-vk.word-bg{background:#fafaf6}.desk-vk .desk-poster{width:80%;container-type:inline-size}
     #sharebox:has(.story){max-width:600px}dialog::backdrop{backdrop-filter:none!important}
     @media(max-width:680px){.desk-sheet{margin:0;border:0;border-radius:0;padding:20px}.desk-sheet h1{font-size:26px}}
   `;
@@ -92,6 +102,9 @@
     }
     const field = fields[id] || register(id, original, source.label || config.scene.title,
       [{file:source.file || 'scripts/game.js', function:source.function, selector:source.selector || (el.id ? '#' + el.id : undefined), scene:config.scene.id}]);
+    if(source.emphasize&&!field.originalHtml){
+      field.originalHtml=R.fromText(original,R.mode(field)).replace(source.emphasize,'<strong>'+source.emphasize+'</strong>');
+    }
     paint(el, field, values);
   }
   function generic(el, original, key) {
@@ -113,7 +126,9 @@
       if (!p || p.closest('[data-field],script,style,svg,select,textarea,[aria-hidden="true"],#startnotesizer,.desk-context,[data-desk-ui],.desk-field-row small')) continue;
       if (!/[А-Яа-яЁёA-Za-z]/.test(node.textContent) || !p.getClientRects().length) continue;
       const value = node.textContent;
-      const el = document.createElement('span'); node.replaceWith(el); generic(el, value);
+      if(p.closest('.brand-type'))continue;
+      if(p.childNodes.length===1&&p.hasAttribute('data-intro-copy'))generic(p,value);
+      else{const el=document.createElement('span');node.replaceWith(el);generic(el,value)}
     }
   }
   function closeAll() {
@@ -148,13 +163,18 @@
     const wrap=document.createElement('div');wrap.className='desk-poster-wrap';
     const poster=document.createElement('div');poster.className='desk-poster'+(word?' word':'')+(format==='story'?' story':'');
     const parts=[['verb',verb],['subject',word?'НА СЛОВЕ':'НА СЛОВАХ'],['amount',sharePosterAmount(profit)],
-      ['brand','Поиск Яндекса · Биржа слов'],['rubles','Игровые рубли']];
+      ['brand','Поиск Яндекса']];
     for(const [cls,text] of parts){const el=document.createElement('div');el.className='part '+cls;el.textContent=text;poster.append(el);if(cls!=='amount')generic(el,text)}
+    const logo=document.createElement('img');logo.className='part logo';logo.alt='Биржа слов';logo.src='data:image/png;base64,__POSTER_LOGO__';poster.append(logo);
     if(word){const band=document.createElement('div');band.className='part band word-band';band.textContent='«БИТКОИН»';poster.append(band);bind(band,'poster.word','«{{слово}}»',{слово:'БИТКОИН'},{file:'hosting/share.php',function:'poster_card'})}
-    if(!word||format==='story'){const band=document.createElement('div');band.className='part band';poster.append(band);bind(band,'poster.period.'+(calendar?'calendar':'cashout'),period,{начало:'1998',конец:calendar?'2027':'2018'},{file:'hosting/share.php',function:'poster_copy'})}
+    if(format==='story'){
+      for(const [cls,key,text,values] of [['start-period','start','Начал в {{начало}}.',{начало:'1998'}],['end-period',calendar?'calendar':'cashout',(calendar?'Дошёл до финала':'Вышел в кэш')+' в {{конец}}.',{конец:calendar?'2027':'2018'}]]){
+        const band=document.createElement('div');band.className='part period '+cls;poster.append(band);bind(band,'poster.story.'+key,text,values,{file:'hosting/share.php',function:'poster_period'});
+      }
+    }else if(!word){const band=document.createElement('div');band.className='part band';poster.append(band);bind(band,'poster.period.'+(calendar?'calendar':'cashout'),period,{начало:'1998',конец:calendar?'2027':'2018'},{file:'hosting/share.php',function:'poster_copy'})}
     const note=(scene.end==='hardcore'?'HARDCORE · ':'')+(calendar?'С учётом стоимости оставшихся слов':'');
     if(note){const el=document.createElement('div');el.className='part note';el.textContent=note;poster.append(el);generic(el,note)}
-    if(format==='story'){for(const [cls,text] of [['call','Сыграешь?'],['url','roschupka.ru/ya-u-mami-investor/']]){const el=document.createElement('div');el.className='part '+cls;el.textContent=text;poster.append(el);generic(el,text)}}
+    if(format==='story'){const el=document.createElement('div');el.className='part call';el.textContent='Сыграешь?';poster.append(el);generic(el,el.textContent)}
     if(format==='vk'){const vk=document.createElement('div');vk.className='desk-vk'+(word?' word-bg':'');vk.append(poster);wrap.append(vk)}else wrap.append(poster);
     return wrap;
   }
@@ -173,7 +193,7 @@
   }
   function supplemental(scene) {
     const sheet=blank(),h=document.createElement('h1');h.dataset.deskUi='';h.textContent=scene.title;sheet.append(h);
-    const list=Object.values(fields).filter(f=>scene.type==='share-texts'?f.kind==='sharing'||f.sources.some(s=>s.file==='scripts/game.js'&&s.line>=442&&s.line<=536):f.kind==='interface');
+    const list=Object.values(fields).filter(f=>scene.type==='share-texts'?f.kind==='sharing'||f.sources.some(s=>s.section==='sharing'):f.kind==='interface');
     for(const f of list){const row=document.createElement('div');row.className='desk-field-row';const label=document.createElement('small');label.textContent=f.label;const text=document.createElement('div');paint(text,f);row.append(label,text);sheet.append(row)}
     return sheet;
   }
@@ -187,7 +207,7 @@
       $('intro').showModal();
       bind($('startnote'),`review.${chosenStartYear()}.intro`);
       bind($('start'),scene.type==='hardcore-intro'?'intro.start.hardcore':'intro.start.normal',scene.type==='hardcore-intro'?'Начать HARDCORE →':'Начать с {{год}} года →',{год:String(chosenStartYear())},{function:'updateStartYear'});
-      bind($('playtime'),'intro.playtime.'+(scene.type==='hardcore-intro'?'hardcore':'normal'),'{{длительность}}'+(scene.type==='hardcore-intro'?' реального времени':' на скорости x1'),{длительность:$('playtime').textContent.replace(/ (реального времени|на скорости x1)$/,'')},{function:'updateStartYear'});
+      bind($('playtime'),'intro.playtime.'+(scene.type==='hardcore-intro'?'hardcore':'normal'),'Игра займет {{длительность}}'+(scene.type==='hardcore-intro'?' реального времени':' на скорости x1'),{длительность:$('playtime').textContent.replace(/^Игра займет /,'').replace(/ (реального времени|на скорости x1)$/,'')},{function:'updateStartYear'});
       return $('intro');
     }
     if(scene.type==='hardcore-rules'){setHardcorePreview(true);$('hardcoreinfo').showModal();return $('hardcoreinfo')}
@@ -206,8 +226,22 @@
       let text=$('tourtext').textContent,values={};
       if(scene.stage){text=text.replaceAll(name,'{{слово}}');values.слово=name;
         if(scene.stage==='graph'){text=text.replace(/\d+[,.]\d+%/g,m=>{values.изменение=m;return '{{изменение}}'})}}
-      bind($('tourtext'),scene.stage==='graph'?'tutorial.graph.'+hash(text):'tutorial.'+key+mobile+'.text',text,values,{function:'tourSteps / tutorialRecommendation'});
+      bind($('tourtext'),scene.stage==='graph'?'tutorial.graph.'+hash(text):'tutorial.'+key+mobile+'.text',text,values,{function:'tourSteps / tutorialRecommendation',emphasize:scene.stage==='choose'?'«{{слово}}»':null});
       tourActive=false;return document.body;
+    }
+    if(scene.type==='achievement'){
+      const a=assetById[scene.assetId],trade={id:a.id,m:g.m,n:0.001,p:price(a.id),sell:false};
+      g.trades=[trade];g.hold[a.id]={n:trade.n,cost:trade.n*trade.p};g.cash-=g.hold[a.id].cost;
+      const popup=scene.placement==='notice';
+      if(popup)pick(a.id);else if(isMobile())showCenter('news');
+      render();setRunning(true);
+      if(popup){achievementQueue.push(trade);showNextAchievement();clearTimeout(achievementTimer)}
+      for(const card of document.querySelectorAll('#achievementcontent,#feed [data-achievement="'+a.id+'"]')){
+        for(const part of ['label','title']){
+          const el=card.querySelector('.achievement-'+part);if(el)bind(el,'achievement.'+a.id+'.'+part);
+        }
+      }
+      return document.body;
     }
     if(scene.type==='examples') {
       const examples=[];
@@ -222,7 +256,7 @@
       bind($('reviewtitle'),`review.${scene.year}.lead`);bind($('reviewtext'),`review.${scene.year}.text`);return $('epoch');
     }
     if(scene.type==='result') {
-      g.m=scene.end==='cashout'?245:348;g.done=true;g.endReason=scene.end==='cashout'?'cashout':'calendar';g.cash={high:600000,gain:125000,loss:75000,zero:100000,empty:100000}[scene.result];
+      g.m=scene.end==='cashout'?245:348;g.done=true;g.endReason=scene.end==='cashout'?'cashout':'calendar';g.cash={high:600000,gain:125000,loss:75000,zero:100000,empty:100000,broke:0}[scene.result];
       if(scene.result!=='empty'){const a=assets[0];g.trades=[{id:a.id,n:1,p:100,m:0,sell:false},{id:a.id,n:1,p:scene.result==='loss'?50:200,m:10,sell:true,profit:scene.result==='loss'?-50:100}]}
       render();showResult();templateResult();return $('result');
     }
@@ -246,7 +280,11 @@
     if(scene.type==='settings'){centerView='settings';render();return document.body}
     centerView=scene.type==='market'?'market':'portfolio';render();
     if(scene.capital){setCapitalMode(scene.capital)}
-    if(scene.type==='market'&&scene.empty){filter='owned';renderMarket()}
+    if(scene.type==='market'){
+      if(scene.empty)document.querySelector('[data-filter="owned"]').click();
+      if(scene.query){$('search').value=scene.query;renderMarket()}
+    }
+    if(scene.type!=='paused')setRunning(true);
     return document.body;
   }
   async function initialize(message) {

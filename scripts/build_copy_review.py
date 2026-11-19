@@ -137,10 +137,16 @@ def main():
     data = json.loads(sources['data/game-data.json'])
     # The source JSON owns current authored reviews, including changes since the last game build.
     data['reviews'] = json.loads(sources['data/year-reviews.json'])
-    assert len(data['assets']) == 178 and len(data['news']) == 210 and len(data['reviews']) == 29
-    template = sources['scripts/game-template.html']
+    assets = [{**a, 'name': data['displayNames'].get(str(a['id']), a['name'])} for a in data['assets']]
+    assert assets and len({a['id'] for a in assets}) == len(assets)
+    assert all(a.get('achievement') for a in assets if a.get('searchOnly'))
+    assert len(data['reviews']) == 29
+    template = sources['scripts/game-template.html'].replace(
+        '__PUBLIC_WORD_COUNT__', str(sum(not a.get('searchOnly') for a in assets)))
     CopyHTML('scripts/game-template.html').feed(template)
     for file, kind in [('scripts/game.js', 'interface'), ('hosting/share.php', 'sharing')]:
+        share_start = sources[file].find('function shareSample(')
+        share_end = sources[file].find('function showResult(')
         for pos, value in script_strings(sources[file]):
             if not re.search('[А-Яа-яЁё]', value) or '<svg' in value:
                 continue
@@ -149,17 +155,24 @@ def main():
             if re.search(r'</?[a-z]', value):
                 CopyHTML(file, line, kind).feed(value)
             else:
-                add(value, file, 'Текст шеринга' if kind == 'sharing' else 'Подсказка или состояние', kind, line=line)
+                add(value, file, 'Текст шеринга' if kind == 'sharing' else 'Подсказка или состояние', kind, line=line,
+                    **({'section': 'sharing'} if file == 'scripts/game.js' and share_start <= pos < share_end else {}))
     server_page = sources['hosting/share.php'].split('<!doctype html>', 1)[1].split('</html>', 1)[0]
     CopyHTML('hosting/share.php', kind='sharing').feed(re.sub(r'<\?.*?\?>', '', server_page, flags=re.S))
-    for asset in data['assets']:
+    for asset in assets:
+        if asset.get('achievement'):
+            prefix, separator, title = asset['achievement'].partition(': ')
+            for part, value in [('label', prefix + ':' if separator else ''), ('title', title if separator else prefix)]:
+                add(value, 'data/extra-market-words.json', 'Достижение · ' + asset['name'], 'achievement',
+                    key=f"achievement.{asset['id']}.{part}", assetId=asset['id'], property='achievement', part=part)
         for key in ('name', 'cat', 'desc'):
             add(asset[key], 'data/game-data.json', asset['name'], 'word',
                 key=f"asset.{asset['id']}.{key}", assetId=asset['id'], property=key,
-                owner='scripts/build_game.py' if key != 'name' else 'data/chart-series.json')
+                owner=('data/extra-market-words.json' if 'searchOnly' in asset else 'scripts/build_game.py'
+                       if key != 'name' or str(asset['id']) in data['displayNames'] else 'data/chart-series.json'))
     # Read the news bank directly, and validate its relationship to the compiled data.
     bank = {m[0]: m for m in re.findall(r'### (N\d{3})\. (.*?)\n\n\*\*Дата / окно:\*\* ([^\n]+)\n\n(.*?)\n\n\*Редактору, не в ленту\.\*', sources['news-1998-2026.md'], re.S)}
-    assert len(bank) == 210
+    assert len(bank) == len(data['news'])
     for news in data['news']:
         _, news['title'], news['date'], news['text'] = bank[news['uid']]
         for key in ('title', 'text'):
@@ -181,6 +194,8 @@ console.log(vm.runInContext(`JSON.stringify({steps:tourSteps,words:TUTORIAL_WORD
 """
     tutorial = json.loads(subprocess.check_output(['node', '-e', node], cwd=ROOT, text=True))
     revisions = {p: digest(s) for p, s in sources.items()}
+    logo = (ROOT / 'hosting/share-assets/wordmark.png').read_bytes()
+    revisions['hosting/share-assets/wordmark.png'] = hashlib.sha256(logo).hexdigest()
     revision = digest(json.dumps(revisions, sort_keys=True))[:20]
     css = sources['scripts/game.css'].replace('__YEAR_REVIEW_CSS__', sources['scripts/year-review.css'])
     if '__YEAR_REVIEW_CSS__' not in sources['scripts/game.css']:
@@ -195,11 +210,12 @@ console.log(vm.runInContext(`JSON.stringify({steps:tourSteps,words:TUTORIAL_WORD
     game_html = template.replace('__GAME_CSS__', css).replace('__GAME_JS__', game_script)
     game_html = game_html.replace('<head>', '<head><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:; connect-src \'none\';">')
     game_html = game_html.replace('<body>', '<body>' + prelude)
-    bridge = (ROOT / 'scripts/copy-review-frame.js').read_text()
+    bridge = (ROOT / 'scripts/copy-review-frame.js').read_text().replace('__POSTER_LOGO__', base64.b64encode(logo).decode())
     game_html = game_html.replace('</body>', '<script>' + rich_js + '\n' + bridge + '</script></body>')
     font = base64.b64encode((ROOT / 'hosting/share-assets/golos-black.ttf').read_bytes()).decode()
-    payload = dict(version=1, revision=revision, sourceHashes=revisions, fields=fields,
-                   assets=[{k: v for k, v in a.items() if k != 'prices'} for a in data['assets']],
+    previous = json.loads((ROOT / 'scripts/copy-review-previous.json').read_text())
+    payload = dict(version=1, revision=revision, previous=previous, sourceHashes=revisions, fields=fields,
+                   assets=[{k: v for k, v in a.items() if k != 'prices'} for a in assets],
                    news=data['news'], reviews=[{k: v for k, v in r.items() if k != 'image'} for r in data['reviews']],
                    tutorial=tutorial, game=game_html, posterFont=font)
     page = (ROOT / 'scripts/copy-review-template.html').read_text()

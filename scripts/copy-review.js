@@ -3,7 +3,9 @@ const DATA=JSON.parse(document.getElementById('desk-data').textContent);
 const CHANNEL='slovo-copy-desk-v1',STORAGE='slovo-copy-desk-v1:'+DATA.revision;
 const $=id=>document.getElementById(id);
 const R=CopyRichText;
-const SECTIONS=[['intro','Интро'],['hardcore','Хардкор-интро'],['tutorial','Онбординг'],['reviews','Итоги года'],['words','Слова'],['news','Новости'],['finals','Финальные экраны'],['sharing','Шеринг'],['interface','Остальной интерфейс']];
+const SECTIONS=[['intro','Интро'],['hardcore','Хардкор-интро'],['tutorial','Онбординг'],['reviews','Итоги года'],['words','Слова'],['achievements','Достижения'],['news','Новости'],['finals','Финальные экраны'],['sharing','Шеринг'],['interface','Остальной интерфейс']];
+const hiddenWords=DATA.assets.filter(a=>a.searchOnly);
+const publicCount=DATA.assets.length-hiddenWords.length;
 const scenes=[];
 const add=(section,id,title,type,rest={})=>scenes.push({section,id,title,type,...rest});
 for(const r of DATA.reviews)add('intro','intro-'+r.year,'Старт в '+r.year,'intro',{year:r.year,search:r.intro,note:'Первый экран и подводка к выбранному году. «Об игре и данных» раскрыто.'});
@@ -16,16 +18,20 @@ DATA.tutorial.steps.forEach((step,i)=>{
 });
 add('tutorial','tutorial-examples','Примеры для всех 29 стартовых лет','examples',{note:'Названия учебных слов и объяснения графиков. Проценты — пример из текущих данных.'});
 for(const r of DATA.reviews)add('reviews','review-'+r.year,r.year+' · '+r.lead,'review',{year:r.year,search:r.text,note:'Итоги '+r.year+' года · иллюстрация и текст из текущей версии игры.'});
-add('words','words','Слова','words-list',{note:'Все слова игры по алфавиту. Названия доступны только для чтения.'});
+add('words','words','Слова','words-list',{note:'Названия из игры. Пасхалки открываются при точном поиске с указанного месяца.'});
+for(const a of hiddenWords)for(const placement of ['notice','news']){
+  const label=placement==='notice'?'Уведомление о покупке':'Запись в ленте';
+  add('achievements','achievement-'+a.id+'-'+placement,a.name+' · '+label,'achievement',{assetId:a.id,placement,year:Number(a.listed.slice(0,4)),search:a.achievement});
+}
 add('news','news','Новости','news-list',{note:'Все новости игры по дате. Заголовки и тексты можно редактировать прямо в карточках.'});
 add('finals','cashout-confirm','Подтверждение выхода в кэш','cashout');
-for(const [end,endTitle] of [['calendar','Финал 2027'],['cashout','Выход в кэш'],['hardcore','Финал hardcore']])for(const [result,resultTitle] of [['high','капитал от 300 000'],['gain','прибыль'],['loss','убыток'],['zero','без прибыли'],['empty','без покупок']])add('finals',`result-${end}-${result}`,endTitle+' · '+resultTitle,'result',{end,result,note:'Суммы, даты и названия в результате — примеры. Тексты взяты из функции финального экрана.'});
+for(const [end,endTitle] of [['calendar','Финал 2027'],['cashout','Выход в кэш'],['hardcore','Финал hardcore']])for(const [result,resultTitle] of [['high','капитал от 300 000'],['gain','прибыль'],['loss','убыток'],['zero','без прибыли'],['empty','без покупок'],['broke','нулевой капитал']])add('finals',`result-${end}-${result}`,endTitle+' · '+resultTitle,'result',{end,result,note:'Суммы, даты и названия в результате — примеры. Тексты взяты из функции финального экрана.'});
 for(const [end,endTitle] of [['calendar','Финал'],['cashout','Кэш'],['hardcore','Hardcore']])for(const word of [false,true])for(const [result,title] of [['gain','прибыль'],['loss','убыток'],['zero','ноль']])add('sharing',`share-${end}-${word?'word':'all'}-${result}`,endTitle+' · '+(word?'слово':'весь результат')+' · '+title,'share',{word,result,end,note:'Карточка и текст публикации. Формат переключается ниже. Это редактируемая HTML-версия серверного плаката.'});
 add('sharing','story-dialog','Окно «Для сторис»','story',{note:'Подписи и инструкции окна сохранения вертикальной карточки.'});
 add('sharing','result-page','Страница результата по ссылке','result-page');
 add('sharing','cover','Общая обложка ссылки на игру','cover');
 add('sharing','share-texts','Все подписи и состояния шеринга','share-texts',{note:'Включая подготовку, ошибки, отмену отправки, общую обложку и страницу результата по ссылке.'});
-for(const [id,title,type,rest] of [['portfolio','Портфель · весь капитал','portfolio',{}],['portfolio-value','Портфель · стоимость слов','portfolio',{capital:'portfolio'}],['portfolio-words','Портфель · сравнение слов','portfolio',{capital:'words'}],['market','Рынок и форма сделки','market',{}],['empty-market','Рынок · пустой фильтр','market',{empty:true}],['time','Панель времени на телефоне','time',{device:'mobile'}],['settings','Настройки на телефоне','settings',{device:'mobile'}],['records-empty','Рекорды · пустой список','records',{}],['records-filled','Рекорды · сохранённый результат','records',{filled:true}],['confirm','Подтверждение новой партии','confirm',{}],['interface-texts','Все подписи, подсказки и состояния','interface-texts',{}]])add('interface',id,title,type,rest);
+for(const [id,title,type,rest] of [['portfolio','Портфель · весь капитал','portfolio',{}],['portfolio-value','Портфель · стоимость слов','portfolio',{capital:'portfolio'}],['portfolio-words','Портфель · сравнение слов','portfolio',{capital:'words'}],['market','Рынок и форма сделки','market',{}],['empty-market','Рынок · пустой фильтр','market',{empty:true}],['search-filter','Поиск · совпадение скрыто фильтром','market',{query:'Яндекс',empty:true}],['search-future','Поиск · слово ещё не на рынке','market',{query:'Хоббихорсинг'}],['pause','Игра на паузе','paused',{}],['time','Панель времени на телефоне','time',{device:'mobile'}],['settings','Настройки на телефоне','settings',{device:'mobile'}],['records-empty','Рекорды · пустой список','records',{}],['records-filled','Рекорды · сохранённый результат','records',{filled:true}],['confirm','Подтверждение новой партии','confirm',{}],['interface-texts','Все подписи, подсказки и состояния','interface-texts',{}]])add('interface',id,title,type,rest);
 
 const fields={...DATA.fields},sceneById=Object.fromEntries(scenes.map(s=>[s.id,s]));
 // Keep links and exports from the first editor version usable.
@@ -59,6 +65,30 @@ function persist(){
   catch(e){status('Браузер не сохранил правки — скачайте файл',true)}
   $('change-count').textContent=changedIds().length;
 }
+// The previous desk kept unchanged field definitions in its HTML, outside localStorage.
+function previousExport(){
+  const previous=DATA.previous;
+  if(previous.successor!==DATA.revision)return null;
+  const raw=localStorage.getItem(CHANNEL+':'+previous.revision);
+  if(!raw)return null;
+  const old=JSON.parse(raw);
+  if(old.revision!==previous.revision||![1,2].includes(old.version))return null;
+  const ids=new Set([...Object.keys(old.edits||{}),...Object.keys(old.formats||{}),...Object.keys(old.comments||{})]);
+  const entries=[];
+  for(const id of ids){
+    const original=old.customFields?.[id]||previous.fields[id]||DATA.fields[id];
+    if(!original)throw new Error('Не удалось прочитать прежнее поле '+id);
+    const field={...original,...old.presentation?.[id]};
+    const mode=R.mode(field),value=old.edits?.[id]??field.original;
+    entries.push({...field,value,html:old.formats?.[id]??(value===field.original?R.baseline(field):R.fromText(value,mode)),textMode:mode,comment:old.comments?.[id]||'',scenes:old.fieldScenes?.[id]||[]});
+  }
+  if(!entries.length)return null;
+  return {format:'slovo-copy-review',version:2,richText:'slovo-copy-html-v1',revision:old.revision,sourceHashes:previous.sourceHashes,exportedAt:old.updatedAt,edits:entries};
+}
+function compatiblePrevious(entry){
+  const field=fields[entry.id];
+  return field&&field.kind!=='word'&&field.original===entry.original&&(!entry.originalHtml||!field.originalHtml||field.originalHtml===entry.originalHtml);
+}
 function load(){
   let stored=null,seed=null;
   try{stored=JSON.parse(localStorage.getItem(STORAGE)||'null')}catch(e){status('Автосохранение недоступно — скачивайте правки',true)}
@@ -70,6 +100,21 @@ function load(){
     for(const [id,html] of Object.entries(data.formats||{}))if(fields[id]&&typeof html==='string')formats[id]=R.sanitize(html,R.mode(fields[id]));
     status(changedIds().length?'Восстановлено правок: '+changedIds().length:'Все тексты — исходные');
   }else status('Все тексты — исходные');
+  try{
+    const previous=previousExport();
+    if(previous){
+      $('old-export').hidden=false;
+      $('old-export').onclick=()=>download(new Blob([JSON.stringify(previous,null,2)+'\n'],{type:'application/json'}),'birzha-slov-prezhnie-pravki.json');
+      if(!data){
+        const matching=previous.edits.filter(compatiblePrevious);
+        const incoming={...previous,revision:DATA.revision,edits:matching};
+        validateImport(incoming);
+        for(const entry of matching)applyImportedEntry(entry);
+        persist();
+        status('Перенесено прежних правок: '+matching.length+' из '+previous.edits.length+'. Полный прежний файл доступен для скачивания.');
+      }
+    }
+  }catch(e){status('Прежний черновик сохранён отдельно. '+e.message,true)}
   $('change-count').textContent=changedIds().length;
 }
 function sceneChanged(scene){
@@ -107,7 +152,7 @@ function renderOptions(){
     optionSelect('Результат года',[['gain','Прибыль'],['loss','Убыток'],['zero','Без изменений']],resultMode,v=>{resultMode=v;loadFrame()});
     optionSelect('Режим',[['normal','Обычная партия'],['hardcore','Hardcore']],hardcoreMode?'hardcore':'normal',v=>{hardcoreMode=v==='hardcore';loadFrame()});
   }
-  if(currentScene.type==='share'||currentScene.type==='story')optionSelect('Формат',[['post','Пост · 1200 × 630'],['vk','ВКонтакте · 1200 × 536'],['story','Сторис · 1080 × 1920']],currentScene.type==='story'?'story':format,v=>{format=v;loadFrame()});
+  if(currentScene.type==='share')optionSelect('Формат',[['post','Пост · 1200 × 630'],['vk','ВКонтакте · 1200 × 536'],['story','Сторис · 1080 × 1920']],currentScene.type==='story'?'story':format,v=>{format=v;loadFrame()});
   if(currentScene.type==='tutorial')optionSelect('Пример стартового года',DATA.reviews.map(r=>[String(r.year),String(r.year)]),String(currentScene.year||1998),v=>{currentScene={...currentScene,year:Number(v)};loadFrame()});
   if(currentScene.type==='time')optionSelect('Режим',[['normal','Обычная партия'],['hardcore','Hardcore']],hardcoreMode?'hardcore':'normal',v=>{hardcoreMode=v==='hardcore';loadFrame()});
 }
@@ -137,11 +182,20 @@ function renderMaterials(){
   const matches=text=>text.toLocaleLowerCase('ru').includes(query);
   const summary=document.createElement('p');summary.className='materials-count';root.append(summary);
   if(currentScene.id==='words'){
-    const assets=[...DATA.assets].sort((a,b)=>a.name.localeCompare(b.name,'ru')).filter(a=>matches(a.name));
-    summary.textContent='Показано '+assets.length+' из '+DATA.assets.length;
-    const list=document.createElement('ol');list.className='words-list';
-    for(const asset of assets){const item=document.createElement('li');item.textContent=asset.name;list.append(item)}
-    root.append(list);if(!assets.length)summary.textContent='Слова не найдены';return;
+    const assets=DATA.assets.filter(a=>matches(a.name)).sort((a,b)=>a.name.localeCompare(b.name,'ru'));
+    summary.textContent=assets.length?'Показано '+assets.length+' из '+DATA.assets.length:'Слова не найдены';
+    for(const hidden of [false,true]){
+      const group=assets.filter(a=>!!a.searchOnly===hidden);if(!group.length)continue;
+      const title=document.createElement('h2');title.textContent=(hidden?'Пасхалки':'Слова рынка')+' · '+group.length;root.append(title);
+      const list=document.createElement('ol');list.className='words-list';list.dataset.group=hidden?'hidden':'market';
+      for(const a of group){
+        const item=document.createElement('li'),name=document.createElement('span');name.textContent=a.name;item.append(name);
+        if(hidden){const date=document.createElement('small');date.textContent='с '+a.listed.split('-').reverse().join('.');item.append(' ',date)}
+        list.append(item);
+      }
+      root.append(list);
+    }
+    return;
   }
   const assetNames=Object.fromEntries(DATA.assets.map(a=>[a.id,a.name]));
   const news=DATA.news.filter(n=>(newsYear==='all'||n.date.startsWith(newsYear))&&(!$('only-changed').checked||['title','text'].some(k=>changed('news.'+n.uid+'.'+k)))&&matches([n.date,...n.ids.map(id=>assetNames[id]),...['title','text'].map(k=>draftValue('news.'+n.uid+'.'+k)+' '+(comments['news.'+n.uid+'.'+k]||''))].join(' '))).sort((a,b)=>a.date.localeCompare(b.date)||a.uid.localeCompare(b.uid));
@@ -241,11 +295,19 @@ function validateImport(data){
   }
   return data;
 }
+function applyImportedEntry(e,version=2){
+  if(!fields[e.id])fields[e.id]={id:e.id,original:e.original,label:e.label,kind:e.kind||'screen',sources:e.sources};if(version===2){fields[e.id].format=e.textMode;if(e.originalHtml)fields[e.id].originalHtml=R.sanitize(e.originalHtml,e.textMode)}if(e.value===e.original)delete edits[e.id];else edits[e.id]=e.value;const html=version===2?e.html:R.fromText(e.value,R.mode(fields[e.id]));if(html===R.baseline(fields[e.id]))delete formats[e.id];else formats[e.id]=html;if(e.comment)comments[e.id]=e.comment;else delete comments[e.id];fieldScenes[e.id]=[...new Set([...(fieldScenes[e.id]||[]),...(e.scenes||[])])]
+}
 function commitImport(data){
-  for(const e of data.edits){if(!fields[e.id])fields[e.id]={id:e.id,original:e.original,label:e.label,kind:e.kind||'screen',sources:e.sources};if(data.version===2){fields[e.id].format=e.textMode;if(e.originalHtml)fields[e.id].originalHtml=R.sanitize(e.originalHtml,e.textMode)}if(e.value===e.original)delete edits[e.id];else edits[e.id]=e.value;const html=data.version===2?e.html:R.fromText(e.value,R.mode(fields[e.id]));if(html===R.baseline(fields[e.id]))delete formats[e.id];else formats[e.id]=html;if(e.comment)comments[e.id]=e.comment;else delete comments[e.id];fieldScenes[e.id]=[...new Set([...(fieldScenes[e.id]||[]),...(e.scenes||[])])]}
+  for(const e of data.edits)applyImportedEntry(e,data.version);
   persist();renderNav();renderContent();status('Загружено полей: '+data.edits.length);error('');
 }
 function receiveImport(data){
+  if(data?.revision===DATA.previous.revision&&DATA.previous.successor===DATA.revision&&Array.isArray(data.edits)){
+    const unmatched=data.edits.filter(entry=>!entry||!compatiblePrevious(entry));
+    if(unmatched.length)throw new Error('В прежнем файле есть изменённые или удалённые поля ('+unmatched.length+'). Передайте исходный файл автору для сверки. Текущие правки сохранены.');
+    data={...data,revision:DATA.revision};
+  }
   validateImport(data);
   const conflicts=data.edits.filter(e=>changed(e.id)&&(draftValue(e.id)!==e.value||draftHTML(e.id)!==(e.html||R.fromText(e.value,R.mode(fields[e.id])))||(comments[e.id]||'')!==e.comment));
   if(!conflicts.length){commitImport(data);return}
@@ -258,5 +320,5 @@ $('import-file').onchange=async()=>{const file=$('import-file').files[0];if(!fil
 $('cancel-import').onclick=()=>{pendingImport=null;$('import-conflict').close()};
 $('confirm-import').onclick=()=>{const data=pendingImport;pendingImport=null;$('import-conflict').close();if(data)commitImport(data)};
 window.addEventListener('storage',event=>{if(event.key===STORAGE)status('Правки изменились в другой вкладке. Скачайте свою версию перед перезагрузкой.',true)});
-$('inventory').textContent=DATA.assets.length+' слов · '+DATA.news.length+' новостей\n29 итогов года · 10 шагов обучения\nРаботает без интернета';
+$('inventory').textContent=publicCount+' слов рынка · '+hiddenWords.length+' пасхалок · '+DATA.news.length+' новостей\n29 итогов года · 10 шагов обучения\nРаботает без интернета';
 load();showScene(canonicalSceneId(location.hash.slice(1))||'intro-1998');

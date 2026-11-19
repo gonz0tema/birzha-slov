@@ -18,12 +18,17 @@ async function importData(data){const transfer=new win.DataTransfer();transfer.i
 async function materialsChecks(data){
   const visible=el=>el&&el.getBoundingClientRect().width>0&&el.getBoundingClientRect().height>0;
   await scene('words');
-  const names=[...doc.querySelectorAll('.words-list li')].map(e=>e.textContent);
-  assert(names.length===178&&JSON.stringify(names)===JSON.stringify(data.assets.map(a=>a.name).sort((a,b)=>a.localeCompare(b,'ru'))),'Word catalog differs from active game assets');
+  const names=[...doc.querySelectorAll('.words-list li span')].map(e=>e.textContent);
+  for(const [key,hidden] of [['market',false],['hidden',true]]){
+    const actual=[...doc.querySelectorAll('[data-group="'+key+'"] li span')].map(e=>e.textContent);
+    const expected=data.assets.filter(a=>!!a.searchOnly===hidden).map(a=>a.name).sort((a,b)=>a.localeCompare(b,'ru'));
+    assert(JSON.stringify(actual)===JSON.stringify(expected),'Word group differs from current game: '+key);
+  }
+  assert(names.length===184&&names.includes('Яндекс')&&names.includes('ЖЖ')&&names.includes('ЧМ'),'Missing current names');
   assert(!doc.querySelector('#materials [contenteditable],#materials input,#materials textarea'),'Word list is editable');
   assert(visible(doc.querySelector('.words-list'))&&!visible(doc.querySelector('.preview'))&&!visible(doc.querySelector('#scene-list')),'Word list hidden or game still visible');
-  assert(doc.querySelector('[data-section="words"] small').textContent==='178','Incorrect sidebar count');check('178 слов: видимый список, без редактирования');
-  input(doc.querySelector('#search-copy'),names[10]);assert(doc.querySelectorAll('.words-list li').length>0&&doc.querySelectorAll('.words-list li').length<178,'Word search failed');input(doc.querySelector('#search-copy'),'');
+  assert(doc.querySelector('[data-section="words"] small').textContent===String(names.length),'Incorrect sidebar count');check('179 слов рынка и 5 пасхалок: названия и даты');
+  input(doc.querySelector('#search-copy'),names[10]);assert(doc.querySelectorAll('.words-list li').length>0&&doc.querySelectorAll('.words-list li').length<names.length,'Word search failed');input(doc.querySelector('#search-copy'),'');
   await scene('news');
   assert(doc.querySelectorAll('.news-card').length===210&&doc.querySelectorAll('#materials [data-field]').length===420,'Incomplete news catalog');
   assert(visible(doc.querySelector('.news-card'))&&!visible(doc.querySelector('.preview')),'News not visible independently');
@@ -87,15 +92,38 @@ async function richChecks(data){
   const invalid=await exportData();invalid.edits[0].html='<p onclick="alert(1)">'+legacyValue+'</p>';await importData(invalid);assert(!doc.querySelector('#error').hidden&&doc.querySelector('[data-field="'+id+'"]').textContent===legacyValue,'Invalid markup accepted or damaged draft');
   win.localStorage.removeItem(storageKey);await boot();check('Старый черновик восстановлен; некорректный импорт отклонён без потерь');
 }
+async function previousDraftChecks(data){
+  const priorKey='slovo-copy-desk-v1:'+data.previous.revision;
+  const saved=win.localStorage.getItem(priorKey);
+  const news='news.'+data.news[0].uid+'.title',oldHeading='interface.7b643697071a737b';
+  const old={version:2,revision:data.previous.revision,edits:{[news]:'Сохранённая правка новости',[oldHeading]:'Прежний заголовок'},comments:{[news]:'Сверить'},formats:{},fieldScenes:{[news]:['news'],[oldHeading]:['intro-1998']}};
+  try{
+    win.localStorage.removeItem(storageKey);win.localStorage.setItem(priorKey,JSON.stringify(old));await boot();
+    const current=await exportData();
+    assert(current.edits.length===1&&current.edits[0].id===news&&current.edits[0].value===old.edits[news]&&current.edits[0].comment==='Сверить','Previous news draft not migrated correctly');
+    assert(!doc.querySelector('#old-export').hidden,'Missing previous download');
+    doc.querySelector('#old-export').click();const file=JSON.parse(await downloadBlob.text());
+    assert(file.revision===old.revision&&file.edits.length===2&&file.edits.find(e=>e.id===oldHeading).original==='Всё, чем живёт мир,','Previous draft cannot be recovered');
+    await importData(file);assert(!doc.querySelector('#error').hidden,'Changed older source unexpectedly imported');
+    assert((await exportData()).edits.length===1,'Unsuccessful import modified current edits');
+    await importData({...file,edits:file.edits.filter(e=>e.id===news)});assert(doc.querySelector('#error').hidden,'Compatible older export rejected');
+    assert(win.localStorage.getItem(priorKey)===JSON.stringify(old),'Previous draft overwritten');
+    check('Перенос прежней новости с комментарием, сохранение старого заголовка в отдельном экспорте');
+  }finally{
+    if(saved===null)win.localStorage.removeItem(priorKey);else win.localStorage.setItem(priorKey,saved);
+    win.localStorage.removeItem(storageKey);await boot();
+  }
+}
 async function run(){
   await boot();const data=JSON.parse(doc.querySelector('#desk-data').textContent);storageKey='slovo-copy-desk-v1:'+data.revision;backup=win.localStorage.getItem(storageKey);win.localStorage.removeItem(storageKey);await boot();
   assert(!doc.querySelector('#save-html'),'Obsolete HTML export button remains');
   await materialsChecks(data);
+  await previousDraftChecks(data);
   if(new URLSearchParams(location.search).has('rich')){await richChecks(data);return {ok:true,elapsedMs:Date.now()-start,tests:results}}
   if(new URLSearchParams(location.search).has('materials'))return {ok:true,elapsedMs:Date.now()-start,tests:results};
   await richChecks(data);
   const counts={};
-  for(const section of ['intro','hardcore','tutorial','reviews','finals','sharing','interface']){
+  for(const section of ['intro','hardcore','tutorial','reviews','achievements','finals','sharing','interface']){
     progress.textContent='Экраны: '+section;
     const count=rendered;doc.querySelector('[data-section="'+section+'"]').click();await until(()=>rendered>count);
     const ids=[...doc.querySelectorAll('#scene-list [data-scene]')].map(e=>e.dataset.scene);counts[section]=ids.length;
@@ -108,7 +136,7 @@ async function run(){
   for(const id of tutorials){await scene(id)}check('Мобильные шаги обучения',{count:tutorials.length});
   for(const mode of ['gain','loss','zero']){await scene('review-2026');const selects=doc.querySelectorAll('#scene-options select');count=rendered;selects[0].value=mode;selects[0].dispatchEvent(new Event('change'));await until(()=>rendered>count);count=rendered;selects[1].value='hardcore';selects[1].dispatchEvent(new Event('change'));await until(()=>rendered>count)}check('Варианты годового результата и hardcore');
   for(const format of ['post','vk','story']){await scene('share-calendar-word-loss');count=rendered;const select=doc.querySelector('#scene-options select');select.value=format;select.dispatchEvent(new Event('change'));await until(()=>rendered>count)}check('Все форматы плаката');
-  await scene('intro-1998');input(doc.querySelector('#search-copy'),'Всё, чем живёт мир,');const buttons=[...doc.querySelectorAll('.search-result')];const target=buttons.find(e=>e.querySelector('p').textContent==='Всё, чем живёт мир,');assert(target,'Text search failed');target.click();
+  await scene('intro-1998');input(doc.querySelector('#search-copy'),'Всё, чем живёт мир, попадает в поиск Яндекса');const buttons=[...doc.querySelectorAll('.search-result')];const target=buttons.find(e=>e.querySelector('p').textContent==='Всё, чем живёт мир, попадает в поиск Яндекса');assert(target,'Text search failed');target.click();
   const original=doc.querySelector('#field-original').textContent,value='Всё, чем живёт мир. Тест «ёлки» <img src=x onerror=alert(1)>';
   input(doc.querySelector('#field-rich'),value);input(doc.querySelector('#field-comment'),'Первая строка\nВторая строка — комментарий.');
   const exported=await exportData();assert(exported.edits.length===1,'Expected one edit');assert(exported.edits[0].original===original&&exported.edits[0].value===value,'Original/new mismatch');assert(exported.edits[0].comment.includes('\n'),'Multiline comment lost');assert(exported.edits[0].sources.length,'Source mapping missing');check('Экспорт: исходник, правка, комментарий, источник');
