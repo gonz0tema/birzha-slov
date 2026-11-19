@@ -92,23 +92,23 @@ async function richChecks(data){
   const invalid=await exportData();invalid.edits[0].html='<p onclick="alert(1)">'+legacyValue+'</p>';await importData(invalid);assert(!doc.querySelector('#error').hidden&&doc.querySelector('[data-field="'+id+'"]').textContent===legacyValue,'Invalid markup accepted or damaged draft');
   win.localStorage.removeItem(storageKey);await boot();check('Старый черновик восстановлен; некорректный импорт отклонён без потерь');
 }
-async function previousDraftChecks(data){
-  const priorKey='slovo-copy-desk-v1:'+data.previous.revision;
+async function previousDraftChecks(data, previous, changedField, original){
+  const priorKey='slovo-copy-desk-v1:'+previous.revision;
   const saved=win.localStorage.getItem(priorKey);
-  const news='news.'+data.news[0].uid+'.title',oldHeading='interface.7b643697071a737b';
-  const old={version:2,revision:data.previous.revision,edits:{[news]:'Сохранённая правка новости',[oldHeading]:'Прежний заголовок'},comments:{[news]:'Сверить'},formats:{},fieldScenes:{[news]:['news'],[oldHeading]:['intro-1998']}};
+  const news='news.'+data.news[0].uid+'.title';
+  const old={version:2,revision:previous.revision,edits:{[news]:'Сохранённая правка новости',[changedField]:'Прежняя правка интро'},comments:{[news]:'Сверить'},formats:{},fieldScenes:{[news]:['news'],[changedField]:['intro-1998']}};
   try{
     win.localStorage.removeItem(storageKey);win.localStorage.setItem(priorKey,JSON.stringify(old));await boot();
     const current=await exportData();
     assert(current.edits.length===1&&current.edits[0].id===news&&current.edits[0].value===old.edits[news]&&current.edits[0].comment==='Сверить','Previous news draft not migrated correctly');
     assert(!doc.querySelector('#old-export').hidden,'Missing previous download');
     doc.querySelector('#old-export').click();const file=JSON.parse(await downloadBlob.text());
-    assert(file.revision===old.revision&&file.edits.length===2&&file.edits.find(e=>e.id===oldHeading).original==='Всё, чем живёт мир,','Previous draft cannot be recovered');
+    assert(file.revision===old.revision&&file.edits.length===2&&file.edits.find(e=>e.id===changedField).original.startsWith(original),'Previous draft cannot be recovered');
     await importData(file);assert(!doc.querySelector('#error').hidden,'Changed older source unexpectedly imported');
     assert((await exportData()).edits.length===1,'Unsuccessful import modified current edits');
     await importData({...file,edits:file.edits.filter(e=>e.id===news)});assert(doc.querySelector('#error').hidden,'Compatible older export rejected');
     assert(win.localStorage.getItem(priorKey)===JSON.stringify(old),'Previous draft overwritten');
-    check('Перенос прежней новости с комментарием, сохранение старого заголовка в отдельном экспорте');
+    check('Перенос прежней новости с комментарием, сохранение старого текста интро в отдельном экспорте ('+previous.revision+')');
   }finally{
     if(saved===null)win.localStorage.removeItem(priorKey);else win.localStorage.setItem(priorKey,saved);
     win.localStorage.removeItem(storageKey);await boot();
@@ -118,7 +118,8 @@ async function run(){
   await boot();const data=JSON.parse(doc.querySelector('#desk-data').textContent);storageKey='slovo-copy-desk-v1:'+data.revision;backup=win.localStorage.getItem(storageKey);win.localStorage.removeItem(storageKey);await boot();
   assert(!doc.querySelector('#save-html'),'Obsolete HTML export button remains');
   await materialsChecks(data);
-  await previousDraftChecks(data);
+  await previousDraftChecks(data,data.previous[0],'interface.db1d2478bdb884d0','Это художественная симуляция:');
+  await previousDraftChecks(data,data.previous[1],'interface.7b643697071a737b','Всё, чем живёт мир,');
   if(new URLSearchParams(location.search).has('rich')){await richChecks(data);return {ok:true,elapsedMs:Date.now()-start,tests:results}}
   if(new URLSearchParams(location.search).has('materials'))return {ok:true,elapsedMs:Date.now()-start,tests:results};
   await richChecks(data);

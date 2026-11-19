@@ -1,3 +1,33 @@
+[
+{
+ "revision": "8d025470d91c05be1f99",
+ "successor": "2b75299b67c3fb360c34",
+ "sourceHashes": {
+  "scripts/game-template.html": "7879749d5f8585697bfced8e7d2563e08507183538bce5d8abcfa874c3429da0",
+  "scripts/game.css": "bfe950da376c507106014363fb834041049c0dec7dd011886384cdc595c2ed5b",
+  "scripts/game.js": "9e60b408fb79820ee2c8026f84a73c31da7afcac5c6e335a302c300532d994a5",
+  "scripts/year-review.css": "d69b01cad32fa2fa302bef5b2233cb845b0423b97fbd90517a0ff41beca15373",
+  "data/game-data.json": "cc0052fc54f5fb6cbdc9a2c4ae22e159feed6b7893caa49a9d1b98d20f3cfbc2",
+  "data/year-reviews.json": "3abc87e86a747092dd34432e99272f9cba2dd17ec3fe33a1af90a9c89c2f827c",
+  "news-1998-2026.md": "5e76ee1e39f4a9223d12a045e4af8a1ef6a85037bdae0e0688b279f44541397c",
+  "hosting/share.php": "8a352309a24f76eabc4ea683251fb4047270dd9d13551665b12f7dea663814b2",
+  "hosting/share-assets/wordmark.png": "dfd71e19233a97dba564c496f7bdc2c5160ccd40519a2ee929cce8572aea4f66"
+ },
+ "fields": {
+  "interface.db1d2478bdb884d0": {
+   "id": "interface.db1d2478bdb884d0",
+   "original": "Это художественная симуляция: история, новости и котировки смешивают узнаваемые события и вымысел. При нажатии «Поделиться результатом» итог отправляется на сервер и становится доступен по публичной ссылке. Закрытая игра не идёт в фоне. Новый запуск создаёт другой сценарий.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 55
+    }
+   ]
+  }
+ }
+},
 {
  "revision": "04a1da6a3830213f56b4",
  "successor": "8d025470d91c05be1f99",
@@ -5436,3 +5466,4 @@
   }
  }
 }
+]

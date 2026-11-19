@@ -213,7 +213,13 @@ console.log(vm.runInContext(`JSON.stringify({steps:tourSteps,words:TUTORIAL_WORD
     bridge = (ROOT / 'scripts/copy-review-frame.js').read_text().replace('__POSTER_LOGO__', base64.b64encode(logo).decode())
     game_html = game_html.replace('</body>', '<script>' + rich_js + '\n' + bridge + '</script></body>')
     font = base64.b64encode((ROOT / 'hosting/share-assets/golos-black.ttf').read_bytes()).decode()
-    previous = json.loads((ROOT / 'scripts/copy-review-previous.json').read_text())
+    previous = []
+    successor = revision
+    for source in json.loads((ROOT / 'scripts/copy-review-previous.json').read_text()):
+        if source['successor'] != successor:
+            break
+        previous.append(source)
+        successor = source['revision']
     payload = dict(version=1, revision=revision, previous=previous, sourceHashes=revisions, fields=fields,
                    assets=[{k: v for k, v in a.items() if k != 'prices'} for a in assets],
                    news=data['news'], reviews=[{k: v for k, v in r.items() if k != 'image'} for r in data['reviews']],

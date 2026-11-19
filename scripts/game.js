@@ -699,6 +699,18 @@ window.addEventListener('resize',()=>{if(!isMobile()&&$('mobiletime').open)$('mo
 
 function loop(now){if(g.hardcore){syncHardcore();last=now;requestAnimationFrame(loop);return}let dt=Math.min(now-last,250);last=now;if(running&&!document.hidden&&!document.querySelector('dialog[open]')){if(skipUntil!==null){const target=skipUntil;advance();if(g.m>=target)setRunning(false);requestAnimationFrame(loop);return}acc+=dt*speed;while(acc>=MONTH_MS&&running){acc-=MONTH_MS;advance()}}requestAnimationFrame(loop)}requestAnimationFrame(loop);
 
+if (window.ResizeObserver) {
+ const intro = $('intro');
+ const modal = intro.querySelector('.modal');
+ const about = intro.querySelector('[data-intro-copy="about"]');
+ new ResizeObserver(() => {
+   if (!intro.open) return;
+   // The last row includes its own spacing, so its full height can be removed.
+   const collapsedHeight = modal.getBoundingClientRect().height - about.getBoundingClientRect().height;
+   intro.style.setProperty('--intro-collapsed-height', collapsedHeight + 'px');
+ }).observe(modal);
+}
+
 (() => {
  if (!window.matchMedia || !window.MutationObserver) return;
  const intro = $('intro');

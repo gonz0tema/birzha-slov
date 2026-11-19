@@ -66,9 +66,7 @@ function persist(){
   $('change-count').textContent=changedIds().length;
 }
 // The previous desk kept unchanged field definitions in its HTML, outside localStorage.
-function previousExport(){
-  const previous=DATA.previous;
-  if(previous.successor!==DATA.revision)return null;
+function previousExport(previous){
   const raw=localStorage.getItem(CHANNEL+':'+previous.revision);
   if(!raw)return null;
   const old=JSON.parse(raw);
@@ -101,7 +99,11 @@ function load(){
     status(changedIds().length?'Восстановлено правок: '+changedIds().length:'Все тексты — исходные');
   }else status('Все тексты — исходные');
   try{
-    const previous=previousExport();
+    let previous;
+    for(const source of DATA.previous){
+      previous=previousExport(source);
+      if(previous)break;
+    }
     if(previous){
       $('old-export').hidden=false;
       $('old-export').onclick=()=>download(new Blob([JSON.stringify(previous,null,2)+'\n'],{type:'application/json'}),'birzha-slov-prezhnie-pravki.json');
@@ -303,7 +305,7 @@ function commitImport(data){
   persist();renderNav();renderContent();status('Загружено полей: '+data.edits.length);error('');
 }
 function receiveImport(data){
-  if(data?.revision===DATA.previous.revision&&DATA.previous.successor===DATA.revision&&Array.isArray(data.edits)){
+  if(Array.isArray(data?.edits)&&DATA.previous.some(source=>source.revision===data.revision)){
     const unmatched=data.edits.filter(entry=>!entry||!compatiblePrevious(entry));
     if(unmatched.length)throw new Error('В прежнем файле есть изменённые или удалённые поля ('+unmatched.length+'). Передайте исходный файл автору для сверки. Текущие правки сохранены.');
     data={...data,revision:DATA.revision};
