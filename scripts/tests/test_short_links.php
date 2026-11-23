@@ -4,6 +4,7 @@ declare(strict_types=1);
 $fixture=sys_get_temp_dir().'/slovo-short-'.bin2hex(random_bytes(8));mkdir($fixture,0700);
 mkdir($fixture.'/public_html/game',0700,true);
 copy(__DIR__.'/../../hosting/share.php',$fixture.'/public_html/game/share.php');
+copy(__DIR__.'/../../hosting/share-cache.php',$fixture.'/public_html/game/share-cache.php');
 define('SLOVO_SHARE_TEST',true);require $fixture.'/public_html/game/share.php';
 function short_check($ok,string $name): void {if(!$ok)throw new RuntimeException($name);}
 function short_cleanup(string $path): void {foreach(scandir($path) as $name){if($name==='.'||$name==='..')continue;$file=$path.'/'.$name;if(is_dir($file))short_cleanup($file);else unlink($file);}rmdir($path);}

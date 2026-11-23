@@ -166,17 +166,6 @@ function story_card(array $r): string {
     ob_start();imagepng($im,null,6);$png=ob_get_clean();imagedestroy($im);return $png;
 }
 function preview_url(string $id,string $extension='html',string $variant='post'): string {return GAME_URL.'share-preview/'.$id.($variant==='post'?'':'-'.$variant).'.'.$extension;}
-function publish_preview(array $r,string $id,string $png): void {
-    $dir=__DIR__.'/share-preview';if(!is_dir($dir)){if(!mkdir($dir,0755,true)||!chmod($dir,0755))throw new RuntimeException('preview directory');}
-    if(strlen($png)<24||substr($png,0,8)!=="\x89PNG\r\n\x1a\n")throw new RuntimeException('invalid preview image');
-    // Only the already-public card and landing page go here, never the stored payload or index.
-    foreach([$id.'.png'=>$png,$id.'.html'=>result_page($r,$id),$id.'-vk.png'=>vk_card($png),$id.'-vk.html'=>result_page($r,$id,'vk'),$id.'-story.png'=>story_card($r)] as $name=>$data){
-        $path=$dir.'/'.$name;if(is_file($path)&&filesize($path)>0&&(str_ends_with($name,'.html')||@getimagesize($path)!==false))continue;
-        $tmp=$path.'.'.bin2hex(random_bytes(6)).'.tmp';
-        if(file_put_contents($tmp,$data)!==strlen($data))throw new RuntimeException('preview write');
-        chmod($tmp,0644);if(!rename($tmp,$path)){unlink($tmp);throw new RuntimeException('preview rename');}
-    }
-}
 function result_page(array $r,string $id,string $variant='post'): string {
  [$title,$value,$period,$status,$desc]=result_text($r);$url=preview_url($id,'html',$variant);$image=preview_url($id,'png',$variant);$height=$variant==='vk'?536:630;$e=fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
  ob_start();
@@ -197,22 +186,34 @@ function atomic_file(string $path,string $data): void {
     if(file_put_contents($tmp,$data)!==strlen($data))throw new RuntimeException('write');
     chmod($tmp,0600);if(!rename($tmp,$path)){unlink($tmp);throw new RuntimeException('rename');}
 }
+require_once __DIR__.'/share-cache.php';
+
 function save_result(array $r): string {
-    $dir=storage();$lock=fopen($dir.'/write-lock.php','c');if(!$lock||!flock($lock,LOCK_EX))throw new RuntimeException('lock');
-    try{
-      $indexFile=$dir.'/index.php';$index=is_file($indexFile)?read_store($indexFile):['results'=>[],'limits'=>[]];
-      $payload=json_encode($r,JSON_UNESCAPED_UNICODE|JSON_PRESERVE_ZERO_FRACTION|JSON_THROW_ON_ERROR);$digest=hash('sha256',RESULT_CACHE_VERSION.'|'.$payload);
-      if(isset($index['results'][$digest])){
-        $id=$index['results'][$digest]['id'];$row=read_store($dir.'/'.$id.'.php');publish_preview($r,$id,base64_decode($row['image'],true));return $id;
-      }
-      $now=time();$hour=(int)floor($now/3600);$client=hash('sha256',($_SERVER['REMOTE_ADDR']??'unknown').'|'.$hour);
-      $daily=count(array_filter($index['results'],fn($row)=>$row['created']>$now-86400));
-      if(($index['limits'][$client]['hits']??0)>=30||count($index['results'])>=10000||$daily>=2000)throw new OverflowException('limit');
-      $id=bin2hex(random_bytes(16));$png=card($r);atomic_file($dir.'/'.$id.'.php',json_encode(['payload'=>$payload,'image'=>base64_encode($png)],JSON_THROW_ON_ERROR));
-      $index['results'][$digest]=['id'=>$id,'created'=>$now];$index['limits']=array_filter($index['limits'],fn($row)=>$row['hour']>=$hour-1);
-      $index['limits'][$client]=['hour'=>$hour,'hits'=>($index['limits'][$client]['hits']??0)+1];
-      atomic_file($indexFile,json_encode($index,JSON_THROW_ON_ERROR));publish_preview($r,$id,$png);return $id;
-    }finally{flock($lock,LOCK_UN);fclose($lock);}
+    $payload = json_encode($r, JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION | JSON_THROW_ON_ERROR);
+    $digest = hash('sha256', RESULT_CACHE_VERSION.'|'.$payload);
+    $dir = storage();
+    return share_locked('write-lock', static function () use ($dir, $digest, $payload) {
+        // This index is now read-only. New IDs need no growing global index.
+        $legacy = is_file($dir.'/index.php') ? read_store($dir.'/index.php') : [];
+        if (isset($legacy['results'][$digest])) return $legacy['results'][$digest]['id'];
+        $keyPath = $dir.'/result-key.php';
+        if (!is_file($keyPath)) atomic_file($keyPath, json_encode(['key'=>bin2hex(random_bytes(32))], JSON_THROW_ON_ERROR));
+        $id = substr(hash_hmac('sha256', $digest, read_store($keyPath)['key']), 0, 32);
+        $path = $dir.'/'.$id.'.php';
+        if (is_file($path)) return $id;
+
+        $hour = intdiv(time(), 3600);
+        $client = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? 'unknown').'|'.$hour);
+        $limitPath = $dir.'/hourly-'.substr($client, 0, 2).'.php';
+        $limits = is_file($limitPath) ? read_store($limitPath) : array_intersect_key($legacy['limits'] ?? [], [$client=>true]);
+        $limits = array_filter($limits, static fn($row) => $row['hour'] === $hour);
+        $hits = $limits[$client]['hits'] ?? ($legacy['limits'][$client]['hits'] ?? 0);
+        if ($hits >= 30) throw new OverflowException('hourly limit');
+        $limits[$client] = ['hour'=>$hour, 'hits'=>$hits+1];
+        atomic_file($limitPath, json_encode($limits, JSON_THROW_ON_ERROR));
+        atomic_file($path, json_encode(['payload'=>$payload, 'renderer'=>SHARE_RENDERER], JSON_THROW_ON_ERROR));
+        return $id;
+    });
 }
 // Optional YOURLS integration. Credentials stay on the server.
 const SHORT_LINK_HOST = 'https://rschpk.ru';
@@ -292,8 +293,15 @@ try {
  $id=$_GET['id']??'';if(!is_string($id)||!preg_match('/^[a-f0-9]{32}$/D',$id)){http_response_code(404);exit('Результат не найден');}
  $dir=storage();$path=$dir.'/'.$id.'.php';if(!is_file($path)){http_response_code(404);exit('Результат не найден');}$row=read_store($path);
  header('Cache-Control: public, max-age=86400');
- if(isset($_GET['image'])){$png=base64_decode($row['image'],true);if($_GET['image']==='vk')$png=vk_card($png);elseif($_GET['image']==='story')$png=story_card(json_decode($row['payload'],true,512,JSON_THROW_ON_ERROR));header('Content-Type: image/png');header('Content-Length: '.strlen($png));if($method!=='HEAD')echo $png;exit;}
- $r=json_decode($row['payload'],true);publish_preview($r,$id,base64_decode($row['image'],true));$html=result_page($r,$id);
+ if(isset($_GET['image'])){
+    $variant = match ($_GET['image']) { 'story'=>'story', 'vk'=>'vk', default=>'post' };
+    $png = result_image($id, $variant, $row);
+    header('Content-Type: image/png'); header('Content-Length: '.strlen($png));
+    if ($method !== 'HEAD') echo $png;
+    exit;
+ }
+ $r=json_decode($row['payload'],true,512,JSON_THROW_ON_ERROR);
+ $html=result_page($r,$id,($_GET['view']??'')==='vk'?'vk':'post');
  header('Content-Type: text/html; charset=utf-8');header('Content-Length: '.strlen($html));
  header("Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'");
  if($method!=='HEAD')echo $html;

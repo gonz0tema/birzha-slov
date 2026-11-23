@@ -1,1 +1,8 @@
 DirectoryIndex index.html
+
+RewriteEngine On
+# Existing static posters, diagnostic pages and the shared cover keep their URLs.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^share-preview/([a-f0-9]{32})(?:-(vk))?\.html$ share.php?id=$1&view=$2 [END]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^share-preview/([a-f0-9]{32})(?:-(vk|story))?\.png$ share.php?id=$1&image=$2 [END]
