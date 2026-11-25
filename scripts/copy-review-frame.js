@@ -145,6 +145,12 @@
   }
   function templateResult() {
     const body=$('resultbody'), paragraphs=body.querySelectorAll(':scope > p');
+    // These outcomes share the high-capital wording but have independent editorial drafts.
+    const outcome=config.scene.result;
+    if(outcome==='gain'||outcome==='zero'){
+      const heading=body.querySelector('h2');
+      paint(heading,register('result.title.'+outcome,heading.textContent,config.scene.title,[{file:'scripts/game.js',function:'showResult'}]));
+    }
     const year=1998+Math.floor(g.m/12),start=1998+(g.startM||0)/12;
     const tag=body.querySelector('.tag');
     bind(tag,'result.date.'+(g.endReason==='cashout'?'cashout':'calendar'),'{{дата}} / '+(g.endReason==='cashout'?'РЕЗУЛЬТАТ ЗАФИКСИРОВАН':'РЫНОК ЗАКРЫТ'),{дата:(g.m%12===0?'1 ЯНВАРЯ':monthNames[g.m%12])+' '+year},{function:'showResult'});

@@ -1,5 +1,82 @@
 [
 {
+ "revision": "2b75299b67c3fb360c34",
+ "successor": "f0d865c888f4a5cb9ab4",
+ "sourceHashes": {
+  "scripts/game-template.html": "4062f92541bb4ffcd54614a5bf303a53e8fe47727136fcaff5fcc1519245e493",
+  "scripts/game.css": "b913d412e0e05595ebf90ff4840cc1412991b8caa1b94b928bbc230a45872b3d",
+  "scripts/game.js": "b03964c403ee660ff4f66ca8de65644550ec087cddcdaf8ceb99af039541976e",
+  "scripts/year-review.css": "d69b01cad32fa2fa302bef5b2233cb845b0423b97fbd90517a0ff41beca15373",
+  "data/game-data.json": "cc0052fc54f5fb6cbdc9a2c4ae22e159feed6b7893caa49a9d1b98d20f3cfbc2",
+  "data/year-reviews.json": "3abc87e86a747092dd34432e99272f9cba2dd17ec3fe33a1af90a9c89c2f827c",
+  "news-1998-2026.md": "5e76ee1e39f4a9223d12a045e4af8a1ef6a85037bdae0e0688b279f44541397c",
+  "hosting/share.php": "8a352309a24f76eabc4ea683251fb4047270dd9d13551665b12f7dea663814b2",
+  "hosting/share-assets/wordmark.png": "dfd71e19233a97dba564c496f7bdc2c5160ccd40519a2ee929cce8572aea4f66"
+ },
+ "fields": {
+  "interface.e61d9478aed2d2b5": {
+   "id": "interface.e61d9478aed2d2b5",
+   "original": "Всё, чем живёт мир, попадает в поиск Яндекса",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 51
+    }
+   ]
+  },
+  "interface.12a252df37b78607": {
+   "id": "interface.12a252df37b78607",
+   "original": "Это художественная симуляция: история, новости и котировки смешивают узнаваемые события и вымысел. Игра не является инвестиционной рекомендацией. При нажатии «Поделиться результатом» итог отправляется на сервер и становится доступен по публичной ссылке.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 55
+    }
+   ]
+  },
+  "interface.dd46ffb8d7f78a59": {
+   "id": "interface.dd46ffb8d7f78a59",
+   "original": "Ваши слова ничего не стоят",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 650
+    }
+   ]
+  },
+  "interface.24c22d0de00468f9": {
+   "id": "interface.24c22d0de00468f9",
+   "original": "У внимания есть цена.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 651
+    }
+   ]
+  },
+  "interface.c4cb5be375e72614": {
+   "id": "interface.c4cb5be375e72614",
+   "original": "У рынка свои планы.",
+   "label": "Подсказка или состояние",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game.js",
+     "line": 651
+    }
+   ]
+  }
+ }
+},
+{
  "revision": "8d025470d91c05be1f99",
  "successor": "2b75299b67c3fb360c34",
  "sourceHashes": {

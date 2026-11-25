@@ -118,17 +118,34 @@ async function run(){
   await boot();const data=JSON.parse(doc.querySelector('#desk-data').textContent);storageKey='slovo-copy-desk-v1:'+data.revision;backup=win.localStorage.getItem(storageKey);win.localStorage.removeItem(storageKey);await boot();
   assert(!doc.querySelector('#save-html'),'Obsolete HTML export button remains');
   await materialsChecks(data);
-  await previousDraftChecks(data,data.previous[0],'interface.db1d2478bdb884d0','Это художественная симуляция:');
-  await previousDraftChecks(data,data.previous[1],'interface.7b643697071a737b','Всё, чем живёт мир,');
+  await previousDraftChecks(data,data.previous[0],'interface.e61d9478aed2d2b5','Всё, чем живёт мир, попадает');
+  await previousDraftChecks(data,data.previous[1],'interface.db1d2478bdb884d0','Это художественная симуляция:');
+  await previousDraftChecks(data,data.previous[2],'interface.7b643697071a737b','Всё, чем живёт мир,');
   if(new URLSearchParams(location.search).has('rich')){await richChecks(data);return {ok:true,elapsedMs:Date.now()-start,tests:results}}
   if(new URLSearchParams(location.search).has('materials'))return {ok:true,elapsedMs:Date.now()-start,tests:results};
   await richChecks(data);
-  const counts={};
+  const counts={},knownFields={...data.fields};
   for(const section of ['intro','hardcore','tutorial','reviews','achievements','finals','sharing','interface']){
     progress.textContent='Экраны: '+section;
     const count=rendered;doc.querySelector('[data-section="'+section+'"]').click();await until(()=>rendered>count);
     const ids=[...doc.querySelectorAll('#scene-list [data-scene]')].map(e=>e.dataset.scene);counts[section]=ids.length;
-    for(const id of ids){progress.textContent='Экран: '+id;await scene(id);assert(doc.querySelector('#game-frame').sandbox.contains('allow-scripts'),'Sandbox missing');assert(!doc.querySelector('#game-frame').sandbox.contains('allow-same-origin'),'Game storage not isolated');assert(lastMessage?.visible?.length>0,'No editable text: '+id)}
+    for(const id of ids){
+      progress.textContent='Экран: '+id;await scene(id);
+      assert(doc.querySelector('#game-frame').sandbox.contains('allow-scripts'),'Sandbox missing');
+      assert(!doc.querySelector('#game-frame').sandbox.contains('allow-same-origin'),'Game storage not isolated');
+      assert(lastMessage?.visible?.length>0,'No editable text: '+id);
+      for(const field of lastMessage.fields)knownFields[field.id]=field;
+      const visibleFields=lastMessage.visible.map(key=>knownFields[key]);
+      if(id.startsWith('intro-')||id==='hardcore-intro'){
+        assert(visibleFields.some(f=>f?.original.trim()==='Всё, чем живёт мир, отражается в поиске'),id+' headline');
+        assert(visibleFields.some(f=>f?.original.startsWith('В основе игры — открытые данные Google Trends и Яндекс Вордстата.')),id+' data');
+      }
+      if(section==='finals'&&id.startsWith('result-')){
+        const outcome=id.split('-').pop();
+        const expected={high:'Ни слова больше.',gain:'Ни слова больше.',zero:'Ни слова больше.',loss:'Первое слово дороже второго.',empty:'Молчание — золото.',broke:'Ваши слова ничего не стоят.'};
+        assert(visibleFields.some(f=>f?.original===expected[outcome]),id+' headline');
+      }
+    }
     check('Все экраны: '+section,{count:ids.length});
   }
   assert(counts.reviews===29&&counts.intro===30,'Incomplete catalog');
@@ -137,7 +154,7 @@ async function run(){
   for(const id of tutorials){await scene(id)}check('Мобильные шаги обучения',{count:tutorials.length});
   for(const mode of ['gain','loss','zero']){await scene('review-2026');const selects=doc.querySelectorAll('#scene-options select');count=rendered;selects[0].value=mode;selects[0].dispatchEvent(new Event('change'));await until(()=>rendered>count);count=rendered;selects[1].value='hardcore';selects[1].dispatchEvent(new Event('change'));await until(()=>rendered>count)}check('Варианты годового результата и hardcore');
   for(const format of ['post','vk','story']){await scene('share-calendar-word-loss');count=rendered;const select=doc.querySelector('#scene-options select');select.value=format;select.dispatchEvent(new Event('change'));await until(()=>rendered>count)}check('Все форматы плаката');
-  await scene('intro-1998');input(doc.querySelector('#search-copy'),'Всё, чем живёт мир, попадает в поиск Яндекса');const buttons=[...doc.querySelectorAll('.search-result')];const target=buttons.find(e=>e.querySelector('p').textContent==='Всё, чем живёт мир, попадает в поиск Яндекса');assert(target,'Text search failed');target.click();
+  await scene('intro-1998');input(doc.querySelector('#search-copy'),'Всё, чем живёт мир, отражается в поиске');const buttons=[...doc.querySelectorAll('.search-result')];const target=buttons.find(e=>e.querySelector('p').textContent.trim()==='Всё, чем живёт мир, отражается в поиске');assert(target,'Text search failed');target.click();
   const original=doc.querySelector('#field-original').textContent,value='Всё, чем живёт мир. Тест «ёлки» <img src=x onerror=alert(1)>';
   input(doc.querySelector('#field-rich'),value);input(doc.querySelector('#field-comment'),'Первая строка\nВторая строка — комментарий.');
   const exported=await exportData();assert(exported.edits.length===1,'Expected one edit');assert(exported.edits[0].original===original&&exported.edits[0].value===value,'Original/new mismatch');assert(exported.edits[0].comment.includes('\n'),'Multiline comment lost');assert(exported.edits[0].sources.length,'Source mapping missing');check('Экспорт: исходник, правка, комментарий, источник');

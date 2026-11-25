@@ -627,7 +627,8 @@ const saved=read(RK,[]).find(r=>r.seed===g.seed);assert(saved.share);const froze
 snap=makeShareSnapshot();assert.equal(snap.words.length,0);assert.equal(snap.total,100000);g.done=true;g.cash=50000;assert(sharePost(makeShareSnapshot()).startsWith('Я потерял '+sharePosterAmount(50000)));g.hardcore=true;assert(sharePost(makeShareSnapshot()).includes('HARDCORE'));
 g.hardcore=false;reset(2024);g.tutorialPending=false;selected=0;curves[0][g.m]=10;$('qty').value='100';trade(false);curves[0][g.m]=20;$('qty').value='50';trade(true);curves[0][g.m]=30;$('qty').value='50';trade(false);curves[0][g.m]=40;$('qty').value='25';trade(true);snap=makeShareSnapshot();word=snap.words[0];assert.equal(word.spent,2500);assert.equal(word.received,2000);assert.equal(word.realized,1000);assert.equal(word.unrealized,1500);assert.equal(word.profit,2500);assert.equal(word.value,3000);
 reset(1998);
-for(const [cash,title] of [[0,'Ваши слова ничего не стоят'],[90000,'У рынка свои планы.'],[INITIAL,'У внимания есть цена.'],[3*INITIAL,'Ни слова больше.'],[522086.48,'Ни слова больше.']]){
+g.trades=[{id:0,n:1,p:10,m:0,sell:false},{id:0,n:1,p:10,m:1,sell:true,profit:0}];
+for(const [cash,title] of [[0,'Ваши слова ничего не стоят.'],[90000,'Первое слово дороже второго.'],[INITIAL,'Ни слова больше.'],[125000,'Ни слова больше.'],[3*INITIAL,'Ни слова больше.'],[522086.48,'Ни слова больше.']]){
  g.cash=cash;showResult();
  const final=$('resultbody').innerHTML;
  assert(final.includes('<h2>'+title+'</h2>'));
@@ -635,7 +636,7 @@ for(const [cash,title] of [[0,'Ваши слова ничего не стоят'
 }
 // The final screen and the sharing dialog agree, even if the tie's first word
 // in the catalogue was bought second and every position lost value.
-reset(2024);showResult();assert($('resultbody').innerHTML.includes('Пока без покупок'));
+reset(2024);showResult();assert($('resultbody').innerHTML.includes('Пока без покупок'));assert($('resultbody').innerHTML.includes('<h2>Молчание — золото.</h2>'));
 for(const id of [1,0]){
  selected=id;curves[id][g.m]=10;$('qty').value='2';trade(false);curves[id][g.m]=5;
 }

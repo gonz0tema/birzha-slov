@@ -647,8 +647,10 @@ $('sharewhole').onclick=()=>{shareWordId=null;$('sharewords').value='';renderSha
 function record(){let records=read(RK,[]);if(!records.some(r=>r.seed===g.seed)){records.push({seed:g.seed,hardcore:!!g.hardcore,total:worth(),startYear:1998+(g.startM||0)/12,endYear:1998+Math.floor(g.m/12),endReason:g.endReason||'calendar',date:new Date().toLocaleDateString('ru-RU'),trades:g.trades.length,share:makeShareSnapshot()});records.sort((a,b)=>b.total-a.total);try{localStorage.setItem(RK,JSON.stringify(records.slice(0,10)))}catch(e){}}}
 function showResult(){
  const total=worth();
- const title=total===0?'Ваши слова ничего не стоят':
-  total>=INITIAL*3?'Ни слова больше.':total>=INITIAL?'У внимания есть цена.':'У рынка свои планы.';
+ let title='Ни слова больше.';
+ if(total===0)title='Ваши слова ничего не стоят.';
+ else if(!g.trades.some(trade=>!trade.sell))title='Молчание — золото.';
+ else if(total<INITIAL)title='Первое слово дороже второго.';
  let best=null;
  for(const word of wordResults()){
   if(word.spent&&(!best||word.profit>best.profit))best=word;
