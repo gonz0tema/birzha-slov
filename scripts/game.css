@@ -643,3 +643,8 @@ __YEAR_REVIEW_CSS__
  #newspanel .achievement-entry{padding:12px 16px}
  .achievement-entry .achievement-card{padding:16px;gap:12px}
 }
+
+.game-credits{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:4px 16px;color:var(--muted);font-size:12px;line-height:1.5}
+.game-credits a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.game-credits a:hover,.game-credits a:focus-visible{color:var(--ink)}
+.intro-credits,.settings-credits{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
