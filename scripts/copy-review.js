@@ -12,10 +12,20 @@ for(const r of DATA.reviews)add('intro','intro-'+r.year,'Старт в '+r.year,
 add('intro','intro-resume','Продолжение сохранённой партии','intro',{year:1998,resume:true});
 add('hardcore','hardcore-rules','Приглашение в hardcore','hardcore-rules');
 add('hardcore','hardcore-intro','Первый экран hardcore','hardcore-intro');
-DATA.tutorial.steps.forEach((step,i)=>{
-  if(step.stages)for(const [stage,s] of Object.entries(step.stages))add('tutorial','tutorial-'+i+'-'+stage,'6.'+(Object.keys(step.stages).indexOf(stage)+1)+' · '+s.practiceTitle,'tutorial',{step:i,stage,search:s.practiceText,note:'Шаг 6 из 10 · последовательность первой настоящей покупки.'});
-  else add('tutorial','tutorial-'+i,(i+1)+' · '+step.title,'tutorial',{step:i,search:step.text+' '+(step.mobileText||''),note:'Шаг '+(i+1)+' из 10. Переключатель «Телефон» показывает мобильную версию подсказки.'});
-});
+// Keep existing scene links and draft field IDs when steps are removed or reordered.
+const tutorialSceneKeys={'capital-v2':0,'market-v3':2,'practice-v2':5,'return-v2':6,'holdings-v2':7,7:8,8:9};
+for(const {index,stage} of DATA.tutorial.cards){
+  const step=DATA.tutorial.steps[index],key=tutorialSceneKeys[step.copy],card=stage?step.stages[stage]:step;
+  add('tutorial','tutorial-'+key+(stage?'-'+stage:''),card.practiceTitle||card.title,'tutorial',{
+    step:index,stage,fieldStep:key,search:card.practiceText||step.text+' '+(step.mobileText||'')
+  });
+}
+function sceneTitle(scene){
+  if(scene.type!=='tutorial')return scene.title;
+  const route=DATA.tutorial.cards;
+  const n=route.findIndex(card=>card.index===scene.step&&card.stage===scene.stage);
+  return (n+1)+' из '+route.length+' · '+scene.title;
+}
 add('tutorial','tutorial-examples','Примеры для всех 29 стартовых лет','examples',{note:'Названия учебных слов и объяснения графиков. Проценты — пример из текущих данных.'});
 for(const r of DATA.reviews)add('reviews','review-'+r.year,r.year+' · '+r.lead,'review',{year:r.year,search:r.text,note:'Итоги '+r.year+' года · иллюстрация и текст из текущей версии игры.'});
 add('words','words','Слова','words-list',{note:'Названия из игры. Пасхалки открываются при точном поиске с указанного месяца.'});
@@ -35,7 +45,7 @@ for(const [id,title,type,rest] of [['portfolio','Портфель · весь к
 
 const fields={...DATA.fields},sceneById=Object.fromEntries(scenes.map(s=>[s.id,s]));
 // Keep links and exports from the first editor version usable.
-function canonicalSceneId(id){return sceneById[id]?id:['all-news','background-news'].includes(id)?'news':DATA.assets.some(a=>'word-'+a.id===id)?'words':null}
+function canonicalSceneId(id){if(id==='tutorial-5-open')return 'tutorial-5-graph';return sceneById[id]?id:['all-news','background-news'].includes(id)?'news':DATA.assets.some(a=>'word-'+a.id===id)?'words':null}
 const nativeScene=()=>['words','news'].includes(currentScene?.id);
 let edits=Object.create(null),formats=Object.create(null),comments=Object.create(null),fieldScenes=Object.create(null),section='intro',currentScene,selectedField=null,frameHeight=860,frameReady=false,fullZoom=false,exportedAt=null,updatedAt=null,pendingImport=null,formatTarget=null;
 const draftValue=id=>Object.hasOwn(edits,id)?edits[id]:fields[id]?.original||'';
@@ -73,8 +83,10 @@ function previousExport(previous){
   if(old.revision!==previous.revision||![1,2].includes(old.version))return null;
   const ids=new Set([...Object.keys(old.edits||{}),...Object.keys(old.formats||{}),...Object.keys(old.comments||{})]);
   const entries=[];
+  // Each revision stores only fields changed on the way to its successor.
+  const revisions=DATA.previous.slice(0,DATA.previous.indexOf(previous)+1).reverse();
   for(const id of ids){
-    const original=old.customFields?.[id]||previous.fields[id]||DATA.fields[id];
+    const original=old.customFields?.[id]||revisions.find(source=>source.fields[id])?.fields[id]||DATA.fields[id];
     if(!original)throw new Error('Не удалось прочитать прежнее поле '+id);
     const field={...original,...old.presentation?.[id]};
     const mode=R.mode(field),value=old.edits?.[id]??field.original;
@@ -132,7 +144,7 @@ function renderNav(){
   $('scene-list').replaceChildren();
   $('scene-list').hidden=$('list-heading').hidden=nativeScene();
   const visible=visibleScenes();
-  for(const scene of visible){const b=document.createElement('button');b.textContent=scene.title;b.dataset.scene=scene.id;b.classList.toggle('active',currentScene?.id===scene.id);b.classList.toggle('changed',sceneChanged(scene));b.onclick=()=>showScene(scene.id);$('scene-list').append(b)}
+  for(const scene of visible){const b=document.createElement('button');b.textContent=sceneTitle(scene);b.dataset.scene=scene.id;b.classList.toggle('active',currentScene?.id===scene.id);b.classList.toggle('changed',sceneChanged(scene));b.onclick=()=>showScene(scene.id);$('scene-list').append(b)}
   $('list-heading').textContent=visible.length+' материалов';
   const at=visible.findIndex(s=>s.id===currentScene?.id);$('position').textContent=(at<0?'—':at+1)+' / '+visible.length;$('previous').disabled=at<=0;$('next').disabled=at<0||at>=visible.length-1;
   renderSearchResults();
@@ -161,7 +173,7 @@ function renderOptions(){
 function showScene(id){
   id=canonicalSceneId(id);const scene=sceneById[id];if(!scene)return;
   parkInspector();currentScene=scene;section=scene.section;location.hash=id;error('');
-  $('scene-title').textContent=scene.title;$('scene-note').textContent=scene.note||'';$('breadcrumbs').textContent='Материалы игры / '+SECTIONS.find(s=>s[0]===section)[1];
+  $('scene-title').textContent=sceneTitle(scene);$('scene-note').textContent=scene.note||'';$('breadcrumbs').textContent='Материалы игры / '+SECTIONS.find(s=>s[0]===section)[1];
   document.querySelector('.paging').hidden=nativeScene();
   $('device').parentElement.hidden=$('zoom').hidden=nativeScene();
   $('editing').parentElement.hidden=$('only-changed').parentElement.hidden=id==='words';
@@ -267,7 +279,7 @@ $('field-comment').oninput=()=>{if(!selectedField)return;if($('field-comment').v
 $('reset-field').onclick=()=>{if(selectedField){const id=selectedField;applyEdit(id,fields[id].original,true,R.baseline(fields[id]));for(const el of [$('field-rich'),...$('materials').querySelectorAll('[data-field]')])if(el.id==='field-rich'||el.dataset.field===id)R.render(el,draftHTML(id),R.mode(fields[id]))}};
 $('close-inspector').onclick=()=>$('inspector').hidden=true;
 $('editing').onchange=()=>{parkInspector();if(nativeScene())renderMaterials();else post('editing',{value:$('editing').checked})};
-$('device').onchange=loadFrame;
+$('device').onchange=()=>{if(currentScene.type==='tutorial'){$('scene-title').textContent=sceneTitle(currentScene);renderNav()}loadFrame()};
 $('zoom').onclick=()=>{fullZoom=!fullZoom;$('zoom').setAttribute('aria-pressed',String(fullZoom));$('zoom').textContent=fullZoom?'Уместить':'100%';resizeFrame()};
 $('previous').onclick=()=>{const list=visibleScenes(),i=list.findIndex(s=>s.id===currentScene.id);if(i>0)showScene(list[i-1].id)};
 $('next').onclick=()=>{const list=visibleScenes(),i=list.findIndex(s=>s.id===currentScene.id);if(i>=0&&i<list.length-1)showScene(list[i+1].id)};
@@ -322,5 +334,5 @@ $('import-file').onchange=async()=>{const file=$('import-file').files[0];if(!fil
 $('cancel-import').onclick=()=>{pendingImport=null;$('import-conflict').close()};
 $('confirm-import').onclick=()=>{const data=pendingImport;pendingImport=null;$('import-conflict').close();if(data)commitImport(data)};
 window.addEventListener('storage',event=>{if(event.key===STORAGE)status('Правки изменились в другой вкладке. Скачайте свою версию перед перезагрузкой.',true)});
-$('inventory').textContent=publicCount+' слов рынка · '+hiddenWords.length+' пасхалок · '+DATA.news.length+' новостей\n29 итогов года · 10 шагов обучения\nРаботает без интернета';
+$('inventory').textContent=publicCount+' слов рынка · '+hiddenWords.length+' пасхалок · '+DATA.news.length+' новостей\n29 итогов года · '+DATA.tutorial.cards.length+' шагов обучения\nРаботает без интернета';
 load();showScene(canonicalSceneId(location.hash.slice(1))||'intro-1998');

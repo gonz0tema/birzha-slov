@@ -24,17 +24,17 @@ async function materialsChecks(data){
     const expected=data.assets.filter(a=>!!a.searchOnly===hidden).map(a=>a.name).sort((a,b)=>a.localeCompare(b,'ru'));
     assert(JSON.stringify(actual)===JSON.stringify(expected),'Word group differs from current game: '+key);
   }
-  assert(names.length===184&&names.includes('Яндекс')&&names.includes('ЖЖ')&&names.includes('ЧМ'),'Missing current names');
+  assert(names.length===183&&!names.includes('Фейсбук')&&names.includes('Яндекс')&&names.includes('ЖЖ')&&names.includes('ЧМ'),'Missing current names');
   assert(!doc.querySelector('#materials [contenteditable],#materials input,#materials textarea'),'Word list is editable');
   assert(visible(doc.querySelector('.words-list'))&&!visible(doc.querySelector('.preview'))&&!visible(doc.querySelector('#scene-list')),'Word list hidden or game still visible');
-  assert(doc.querySelector('[data-section="words"] small').textContent===String(names.length),'Incorrect sidebar count');check('179 слов рынка и 5 пасхалок: названия и даты');
+  assert(doc.querySelector('[data-section="words"] small').textContent===String(names.length),'Incorrect sidebar count');check('178 слов рынка и 5 пасхалок: названия и даты');
   input(doc.querySelector('#search-copy'),names[10]);assert(doc.querySelectorAll('.words-list li').length>0&&doc.querySelectorAll('.words-list li').length<names.length,'Word search failed');input(doc.querySelector('#search-copy'),'');
   await scene('news');
-  assert(doc.querySelectorAll('.news-card').length===210&&doc.querySelectorAll('#materials [data-field]').length===420,'Incomplete news catalog');
+  assert(doc.querySelectorAll('.news-card').length===209&&doc.querySelectorAll('#materials [data-field]').length===418,'Incomplete news catalog');
   assert(visible(doc.querySelector('.news-card'))&&!visible(doc.querySelector('.preview')),'News not visible independently');
   const first=doc.querySelector('.news-card');assert(first.getBoundingClientRect().top<app.clientHeight,'News below blank game');
   for(const n of data.news)for(const k of ['title','text'])assert(doc.querySelector('[data-field="news.'+n.uid+'.'+k+'"]').textContent===n[k],'News text mismatch');
-  check('210 новостей: видимые карточки, все 420 текстов совпали');
+  check('209 новостей: видимые карточки, все 418 текстов совпали');
   const select=doc.querySelector('#scene-options select');select.value='2026';select.dispatchEvent(new Event('change'));assert(doc.querySelectorAll('.news-card').length===data.news.filter(n=>n.date.startsWith('2026')).length,'Year filter failed');select.value='all';select.dispatchEvent(new Event('change'));input(doc.querySelector('#search-copy'),names[10]);assert(!visible(doc.querySelector('#field-results')),'Duplicate field results shown');input(doc.querySelector('#search-copy'),'');check('Фильтры слов и новостей');
   const target=doc.querySelector('.news-card h2'),id=target.dataset.field,original=target.textContent,value=original+' — редакторская правка';target.focus();target.textContent=value;target.dispatchEvent(new Event('input',{bubbles:true}));
   assert(doc.activeElement===target&&target.isConnected,'Editing lost focus');
@@ -95,12 +95,12 @@ async function richChecks(data){
 async function previousDraftChecks(data, previous, changedField, original){
   const priorKey='slovo-copy-desk-v1:'+previous.revision;
   const saved=win.localStorage.getItem(priorKey);
-  const news='news.'+data.news[0].uid+'.title';
+  const news='news.N004.title';
   const old={version:2,revision:previous.revision,edits:{[news]:'Сохранённая правка новости',[changedField]:'Прежняя правка интро'},comments:{[news]:'Сверить'},formats:{},fieldScenes:{[news]:['news'],[changedField]:['intro-1998']}};
   try{
     win.localStorage.removeItem(storageKey);win.localStorage.setItem(priorKey,JSON.stringify(old));await boot();
     const current=await exportData();
-    assert(current.edits.length===1&&current.edits[0].id===news&&current.edits[0].value===old.edits[news]&&current.edits[0].comment==='Сверить','Previous news draft not migrated correctly');
+    assert(current.edits.length===1&&current.edits[0].id===news&&current.edits[0].value===old.edits[news]&&current.edits[0].comment==='Сверить','Previous news draft not migrated correctly for '+previous.revision+': '+current.edits.map(e=>e.id).join(', ')+' / '+doc.querySelector('#save-status').textContent);
     assert(!doc.querySelector('#old-export').hidden,'Missing previous download');
     doc.querySelector('#old-export').click();const file=JSON.parse(await downloadBlob.text());
     assert(file.revision===old.revision&&file.edits.length===2&&file.edits.find(e=>e.id===changedField).original.startsWith(original),'Previous draft cannot be recovered');
@@ -118,9 +118,17 @@ async function run(){
   await boot();const data=JSON.parse(doc.querySelector('#desk-data').textContent);storageKey='slovo-copy-desk-v1:'+data.revision;backup=win.localStorage.getItem(storageKey);win.localStorage.removeItem(storageKey);await boot();
   assert(!doc.querySelector('#save-html'),'Obsolete HTML export button remains');
   await materialsChecks(data);
-  await previousDraftChecks(data,data.previous[0],'interface.e61d9478aed2d2b5','Всё, чем живёт мир, попадает');
-  await previousDraftChecks(data,data.previous[1],'interface.db1d2478bdb884d0','Это художественная симуляция:');
-  await previousDraftChecks(data,data.previous[2],'interface.7b643697071a737b','Всё, чем живёт мир,');
+  const revision=id=>data.previous.find(source=>source.revision===id);
+  await previousDraftChecks(data,revision('21f9fc964b92ba387ace'),'news.N001.text','У группы Виктора Рыбина');
+  await previousDraftChecks(data,revision('cc48a9edd25cd1fa565b'),'achievement.184.title','Все говорят');
+  await previousDraftChecks(data,revision('17f3eecd6533c104f270'),'interface.4d104da585c6e789','Здесь покупают и продают слова');
+  await previousDraftChecks(data,revision('1913ab661f1d941a748f'),'news.N073.title','Фотографии с поездки');
+  await previousDraftChecks(data,revision('34b9206d285ce3a1fd34'),'interface.6e02db9453d246b9','Откройте отдельную вкладку');
+  await previousDraftChecks(data,revision('2ed9df5fe9f99ce75189'),'interface.a768c8ba02893d56','Выберите слово');
+  await previousDraftChecks(data,revision('f0d865c888f4a5cb9ab4'),'interface.040c8bf8ddbcca04','Эта панель переключает вкладки игры.');
+  await previousDraftChecks(data,revision('2b75299b67c3fb360c34'),'interface.e61d9478aed2d2b5','Всё, чем живёт мир, попадает');
+  await previousDraftChecks(data,revision('8d025470d91c05be1f99'),'interface.db1d2478bdb884d0','Это художественная симуляция:');
+  await previousDraftChecks(data,revision('04a1da6a3830213f56b4'),'interface.7b643697071a737b','Всё, чем живёт мир,');
   if(new URLSearchParams(location.search).has('rich')){await richChecks(data);return {ok:true,elapsedMs:Date.now()-start,tests:results}}
   if(new URLSearchParams(location.search).has('materials'))return {ok:true,elapsedMs:Date.now()-start,tests:results};
   await richChecks(data);
@@ -138,7 +146,7 @@ async function run(){
       const visibleFields=lastMessage.visible.map(key=>knownFields[key]);
       if(id.startsWith('intro-')||id==='hardcore-intro'){
         assert(visibleFields.some(f=>f?.original.trim()==='Всё, чем живёт мир, отражается в поиске'),id+' headline');
-        assert(visibleFields.some(f=>f?.original.startsWith('В основе игры — открытые данные Google Trends и Яндекс Вордстата.')),id+' data');
+        assert(visibleFields.some(f=>f?.original.startsWith('Игра использует открытые данные Google Trends и Яндекс Вордстата.')),id+' data');
       }
       if(section==='finals'&&id.startsWith('result-')){
         const outcome=id.split('-').pop();

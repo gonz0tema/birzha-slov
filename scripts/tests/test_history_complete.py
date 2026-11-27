@@ -14,6 +14,9 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from price_history import month_index as month, reviewed_history
 
 
+from archived_market import assets_by_name, catalog_documents, remaining_news, with_current_copy
+
+
 def read(path):
     return json.loads((ROOT / path).read_text())
 
@@ -22,8 +25,8 @@ class CompleteHistoryTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data = read('data/game-data.json')
-        cls.before = read('reports/history-complete-2026-11-12/before-game-data.json')
-        cls.assets = {a['name']: a for a in cls.data['assets']}
+        cls.before = with_current_copy(read('reports/history-complete-2026-11-12/before-game-data.json'))
+        cls.assets = assets_by_name(cls.data, cls.before)
         cls.old = {a['name']: a for a in cls.before['assets']}
         cls.rules = read('data/history-complete-rules.json')
         cls.reviewed = {r['name']: r for r in cls.rules['assets']}
@@ -55,6 +58,8 @@ class CompleteHistoryTests(unittest.TestCase):
         self.assertEqual(len(original), 536)
         self.assertEqual(len(exports), 39)
         for path, digest in original.items():
+            if path in catalog_documents:
+                continue
             self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest, path)
         for entry in exports:
             self.assertEqual(hashlib.sha256((ROOT / entry['file']).read_bytes()).hexdigest(), entry['sha256'])
@@ -72,8 +77,10 @@ class CompleteHistoryTests(unittest.TestCase):
             self.assertEqual(a['prices'][:a['born']], old['prices'][:a['born']])
             self.assertEqual(a['prices'][240:], old['prices'][240:], name)
             self.assertTrue(all(math.isfinite(v) and v>=3 for v in a['prices']))
-        for key in ('news','reviews','retiredPrices'):
-            self.assertEqual(self.data[key], self.before[key])
+        self.assertEqual(self.data['news'], remaining_news(self.before))
+        self.assertEqual(self.data['reviews'], self.before['reviews'])
+        for id, prices in self.before['retiredPrices'].items():
+            self.assertEqual(self.data['retiredPrices'][id], prices)
 
     def test_control_shapes_are_traceable_to_unmodified_csv_columns(self):
         for rule in self.reviewed.values():

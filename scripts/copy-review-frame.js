@@ -57,6 +57,10 @@
     .desk-poster.story .amount{top:39.58%;left:4.44%;font-size:16.67cqw}
     .desk-poster.story.word .amount{top:30.2%;font-size:15.7cqw}.desk-poster.story.word .subject{top:43.2%;font-size:6.1cqw}
     .desk-poster.story.word .word-band{top:49%;left:3%;width:94%;min-height:12%;font-size:11cqw}
+    .desk-poster.zero .amount{top:18%;font-size:10.6cqw}
+    .desk-poster.zero .subject{top:45%;font-size:4.16cqw}
+    .desk-poster.story.zero .amount{top:33%;font-size:9.8cqw}
+    .desk-poster.story.zero .subject{top:43.2%;font-size:6.1cqw}
     .desk-poster.story .period{background:#191919;color:#fafaf6;width:max-content;max-width:90%;padding:1.8% 2.7%;font-size:4cqw;white-space:nowrap}
     .desk-poster.story .start-period{top:58.85%;left:4.44%;transform:rotate(-2deg)}
     .desk-poster.story .end-period{top:65.10%;left:11.48%;transform:rotate(2deg)}
@@ -164,21 +168,21 @@
   function makePoster(scene) {
     const word=scene.word,loss=scene.result==='loss',format=config.format||'post',calendar=scene.end!=='cashout';
     const profit=loss?-24500:scene.result==='zero'?0:word?221455:1278450;
-    const verb=loss?'Я ПОТЕРЯЛ':word?'Я ПОДНЯЛ':'Я ЗАРАБОТАЛ';
-    const period='Начал в {{начало}}. '+(calendar?'Дошёл до финала':'Вышел в кэш')+' в {{конец}}.';
+    const verb=profit===0?'Я НИЧЕГО':loss?'МОЙ УБЫТОК':word?'МОЙ ВЗЛЁТ':'МОЙ ЗАРАБОТОК';
+    const period='Мой путь: от {{начало}} '+(calendar?'до финала':'до выхода в кэш')+' в {{конец}}.';
     const wrap=document.createElement('div');wrap.className='desk-poster-wrap';
-    const poster=document.createElement('div');poster.className='desk-poster'+(word?' word':'')+(format==='story'?' story':'');
-    const parts=[['verb',verb],['subject',word?'НА СЛОВЕ':'НА СЛОВАХ'],['amount',sharePosterAmount(profit)],
+    const poster=document.createElement('div');poster.className='desk-poster'+(profit===0?' zero':'')+(word?' word':'')+(format==='story'?' story':'');
+    const parts=[['verb',verb],['subject',word?'НА СЛОВЕ':'НА СЛОВАХ'],['amount',profit===0?'НЕ ЗАРАБОТАЛ':sharePosterAmount(profit)],
       ['brand','Поиск Яндекса']];
-    for(const [cls,text] of parts){const el=document.createElement('div');el.className='part '+cls;el.textContent=text;poster.append(el);if(cls!=='amount')generic(el,text)}
+    for(const [cls,text] of parts){const el=document.createElement('div');el.className='part '+cls;el.textContent=text;poster.append(el);if(cls!=='amount'||profit===0)generic(el,text)}
     const logo=document.createElement('img');logo.className='part logo';logo.alt='Биржа слов';logo.src='data:image/png;base64,__POSTER_LOGO__';poster.append(logo);
     if(word){const band=document.createElement('div');band.className='part band word-band';band.textContent='«БИТКОИН»';poster.append(band);bind(band,'poster.word','«{{слово}}»',{слово:'БИТКОИН'},{file:'hosting/share.php',function:'poster_card'})}
     if(format==='story'){
-      for(const [cls,key,text,values] of [['start-period','start','Начал в {{начало}}.',{начало:'1998'}],['end-period',calendar?'calendar':'cashout',(calendar?'Дошёл до финала':'Вышел в кэш')+' в {{конец}}.',{конец:calendar?'2027':'2018'}]]){
+      for(const [cls,key,text,values] of [['start-period','start','Мой путь: от {{начало}}',{начало:'1998'}],['end-period',calendar?'calendar':'cashout',(calendar?'до финала':'до выхода в кэш')+' в {{конец}}.',{конец:calendar?'2027':'2018'}]]){
         const band=document.createElement('div');band.className='part period '+cls;poster.append(band);bind(band,'poster.story.'+key,text,values,{file:'hosting/share.php',function:'poster_period'});
       }
     }else if(!word){const band=document.createElement('div');band.className='part band';poster.append(band);bind(band,'poster.period.'+(calendar?'calendar':'cashout'),period,{начало:'1998',конец:calendar?'2027':'2018'},{file:'hosting/share.php',function:'poster_copy'})}
-    const note=(scene.end==='hardcore'?'HARDCORE · ':'')+(calendar?'С учётом стоимости оставшихся слов':'');
+    const note=[scene.end==='hardcore'?'HARDCORE':'',calendar&&profit!==0?'С учётом стоимости оставшихся слов':''].filter(Boolean).join(' · ');
     if(note){const el=document.createElement('div');el.className='part note';el.textContent=note;poster.append(el);generic(el,note)}
     if(format==='story'){const el=document.createElement('div');el.className='part call';el.textContent='Сыграешь?';poster.append(el);generic(el,el.textContent)}
     if(format==='vk'){const vk=document.createElement('div');vk.className='desk-vk'+(word?' word-bg':'');vk.append(poster);wrap.append(vk)}else wrap.append(poster);
@@ -194,7 +198,7 @@
     const text=document.createElement('div');text.className='desk-post';$('sharetext').replaceWith(text);
     const original=sharePost(s,scene.word?71:null).replace(sharePosterAmount(scene.word?s.words[0].profit:s.total-INITIAL),'{{сумма}}').replace('1998–'+(1998+Math.floor(s.m/12)),'{{период}}').replace('«Биткоин»','«{{слово}}»');
     bind(text,'share.post.'+(scene.word?'word':'all')+'.'+scene.result+'.'+scene.end,original,{сумма:sharePosterAmount(scene.word?s.words[0].profit:s.total-INITIAL),период:'1998–'+(1998+Math.floor(s.m/12)),слово:'Биткоин'},{function:'sharePost'});
-    $('sharestatus').textContent='Карточка готова. Выберите соцсеть — публикацию подтвердите там.';
+    $('sharestatus').textContent='Карточка готова. Выберите соцсеть и подтвердите публикацию в ней.';
     modal.showModal();return modal;
   }
   function supplemental(scene) {
@@ -218,15 +222,15 @@
     }
     if(scene.type==='hardcore-rules'){setHardcorePreview(true);$('hardcoreinfo').showModal();return $('hardcoreinfo')}
     if(scene.type==='tutorial') {
-      if(scene.stage==='open'&&isMobile()){
-        const sheet=blank();const p=document.createElement('p');p.dataset.deskUi='';p.textContent='На телефоне этот подшаг пропускается: нажатие на слово сразу открывает его карточку. Для редактуры этого экрана выберите вид «Компьютер».';sheet.append(p);return sheet;
-      }
       startTutorial();tourIndex=scene.step;tourRenderedIndex=scene.step;
       g.tutorialChoice=tutorialCandidates()[0].id;
-      if(scene.stage){tourPracticeStage=scene.stage;if(['graph','quantity','done'].includes(scene.stage))openTabs=[g.tutorialChoice]}
-      if(scene.stage==='done'||scene.step>=6){g.hold[g.tutorialChoice]={n:1,cost:price(g.tutorialChoice)};g.cash-=price(g.tutorialChoice);g.trades=[{id:g.tutorialChoice,n:1,p:price(g.tutorialChoice),m:g.m,sell:false}];g.tutorialBought=true}
+      selected=marketSelected=g.tutorialChoice;
+      if(scene.stage)tourPracticeStage=scene.stage;
+      const bought=scene.step>=tourSteps.findIndex(step=>step.waitForView==='portfolio');
+      if(isMobile()&&(bought||['graph','quantity'].includes(scene.stage)))openTabs=[g.tutorialChoice];
+      if(bought){g.hold[g.tutorialChoice]={n:1,cost:price(g.tutorialChoice)};g.cash-=price(g.tutorialChoice);g.trades=[{id:g.tutorialChoice,n:1,p:price(g.tutorialChoice),m:g.m,sell:false}];g.tutorialBought=true}
       renderTutorial();const step=currentTourStep(),name=assetById[g.tutorialChoice].name;
-      const key=scene.stage?'practice.'+scene.stage:'step.'+scene.step;
+      const key=scene.stage?'practice.'+scene.stage:'step.'+scene.fieldStep;
       const mobile=isMobile()&&!!tourSteps[scene.step].mobileText?'.mobile':'';
       bind($('tourtitle'),'tutorial.'+key+'.title',$('tourtitle').textContent,{}, {function:'tourSteps'});
       let text=$('tourtext').textContent,values={};
@@ -269,7 +273,7 @@
     if(scene.type==='share')return sharing(scene);
     if(scene.type==='result-page'){
       const sheet=blank();sheet.style.cssText='display:block;max-width:1000px;margin:40px auto;padding:24px;background:#f5f5f5;border:0;font:18px/1.5 system-ui,sans-serif';
-      const title=document.createElement('h1');title.textContent='Я заработал на словах';sheet.append(title,makePoster({word:false,result:'gain',end:'calendar'}));
+      const title=document.createElement('h1');title.textContent='Мой заработок на словах';sheet.append(title,makePoster({word:false,result:'gain',end:'calendar'}));
       const p=document.createElement('p');p.style.cssText='color:#737373;font-size:14px';sheet.append(p);bind(p,'share.landing.summary','{{период}} · Финал · стоимость слов включена в итог. Результат игрока в художественной симуляции.',{период:'1998–2027'},{file:'hosting/share.php',function:'result_page'});
       const a=document.createElement('a');a.style.cssText='display:inline-block;background:#ffdb4d;color:#1a1a1a;padding:14px 24px;border-radius:12px;text-decoration:none';a.textContent='Сыграть в «Биржу слов» →';sheet.append(a);return sheet;
     }
@@ -279,7 +283,7 @@
     }
     if(scene.type==='share-texts'||scene.type==='interface-texts')return supplemental(scene);
     if(scene.type==='cashout'){openCashout();return $('cashoutdialog')}
-    if(scene.type==='story'){const box=$('storybox');$('storycanvas').replaceWith(makePoster({word:false,result:'gain',end:'calendar'}));$('storysend').hidden=false;$('storysend').disabled=false;$('storydownload').hidden=false;$('storylinktext').value='https://… / результат';$('storystatus').textContent='Карточка готова. Публикацию подтвердите в Instagram.';box.showModal();return box}
+    if(scene.type==='story'){const box=$('storybox');$('storycanvas').replaceWith(makePoster({word:false,result:'gain',end:'calendar'}));$('storysend').hidden=false;$('storysend').disabled=false;$('storydownload').hidden=false;$('storylinktext').value='https://… / результат';$('storystatus').textContent='Карточка готова. Подтвердите публикацию в приложении соцсети.';box.showModal();return box}
     if(scene.type==='records'){if(scene.filled)deskStorage.set(RK,JSON.stringify([{date:'16.11.2026',total:321455,startYear:1998,endYear:2027,trades:42,hardcore:false}]));$('records').onclick();return $('result')}
     if(scene.type==='confirm'){$('confirm').showModal();return $('confirm')}
     if(scene.type==='time'){g.hardcore=config.hardcore;renderMobileControls();$('mobiletime').showModal();return $('mobiletime')}

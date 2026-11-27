@@ -12,6 +12,9 @@ from price_history import month_index
 from refined_history import fit_scale, load_refinements, repeat_pair, wordstat_scale
 
 
+from archived_market import remaining_news, catalog_documents, with_current_copy
+
+
 def read(path):
     return json.loads((ROOT / path).read_text())
 
@@ -27,12 +30,12 @@ class RefinedHistoryTests(unittest.TestCase):
         manifest = read('reports/history-23-2026-11-12/source-manifest.json')
         self.assertEqual(len(manifest), 403)
         for path, digest in manifest.items():
-            if path == 'news-1998-2026.md':
+            if path in catalog_documents:
                 continue  # Active catalogue index changed; cards are checked separately.
             self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest, path)
 
     def test_only_23_early_histories_change_and_observed_wordstat_is_identical(self):
-        before = read('reports/history-23-2026-11-12/before-game-data.json')
+        before = with_current_copy(read('reports/history-23-2026-11-12/before-game-data.json'))
         later_rebuilds = {a['name'] for a in read('data/early-tech-rules.json')['assets']}
         later_rebuilds.update(a['name'] for a in read('data/early-games-rules.json')['assets'])
         later_rebuilds.update(a['name'] for a in read('data/history-complete-rules.json')['assets'])
@@ -49,7 +52,7 @@ class RefinedHistoryTests(unittest.TestCase):
             self.assertEqual(a['prices'][240:345], b['prices'][240:345], a['name'])
             if a['name'] not in self.refinements and a['name'] not in later_rebuilds:
                 self.assertEqual(a['prices'][:345], b['prices'][:345], a['name'])
-        self.assertEqual(self.data['news'], before['news'])
+        self.assertEqual(self.data['news'], remaining_news(before))
         # Annual-review copy evolves independently of this price regression;
         # its current source/build consistency is covered by test_game.cjs.
 

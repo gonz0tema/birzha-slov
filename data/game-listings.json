@@ -260,11 +260,6 @@
     "precision": "event-month"
   },
   {
-    "name": "Фейсбук",
-    "listed": "2004-02",
-    "precision": "legacy-month"
-  },
-  {
     "name": "Чатрулетка",
     "listed": "2009-11",
     "precision": "month"

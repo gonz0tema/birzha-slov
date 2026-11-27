@@ -88,7 +88,7 @@ for i,a in enumerate(atlas['assets']):
    corrections.append(dict(month=d,previous=round(max(3,old),2),price=round(max(3,values[j]),2),kind=kind))
   early_price_audit.append(dict(name=a['name'],start=date,before=early['before'],google_index=.5,corrections=corrections))
  assert all(math.isfinite(v) and v>=0 for v in values)
- assets.append(dict(id=i,name=a['name'],cat='Поисковый актив',born=born,listed=date,desc='Внимание меняется. Следите за лентой и историей спроса.',prices=[round(max(3,v),2) for v in values],query=a['query']))
+ assets.append(dict(id=i,name=a['name'],cat='Поисковый актив',born=born,listed=date,desc='Интерес к слову меняется вслед за новостями. Подсказки есть в ленте и на графике ниже.',prices=[round(max(3,v),2) for v in values],query=a['query']))
  # Ratios at joins must reflect the adjoining source's own movement, not its scale.
  for j,expected in [(72,max(.01,a['model'][71])/max(.01,a['model'][72])),(240,max(3,gt['2017-12']*scale)/max(3,gt['2018-01']*scale)),(345,max(3,gt['2026-10']*scale)/max(3,gt['2026-09']*scale)),(347,max(.01,a['model'][347])/max(.01,a['model'][346]))]:
   if early and early['pre_google_flat'] and j==72:expected=1
@@ -189,8 +189,11 @@ for m in re.finditer(r'### (N\d{3})\. (.*?)\n\n\*\*Дата / окно:\*\* ([^\
  parts=date.split('-'); y=int(parts[0]);mm=int(parts[1]) if len(parts)>1 else 12
  at=(y-1998)*12+mm-1+(1 if len(parts)<3 or int(parts[2])>1 else 0)
  fiction='**Вымысел.' in editor
- cards.append(dict(uid=uid,title=title,text=body.strip(),date=date,m=at,ids=ids,fiction=fiction,major=bool(ids)))
-assert len(cards)==210,len(cards)
+ bold_title=title.startswith('**') and title.endswith('**')
+ card=dict(uid=uid,title=title[2:-2] if bold_title else title,text=body.strip(),date=date,m=at,ids=ids,fiction=fiction,major=bool(ids))
+ if bold_title: card['titleBold']=True
+ cards.append(card)
+assert len(cards)==len({card['uid'] for card in cards})==209,len(cards)
 # 1998 background opens the feed; its authored month is an allowed placement window.
 for c in cards:
  if c['fiction'] and not c['ids'] and c['date']=='1998-01': c['m']=0
@@ -203,7 +206,9 @@ for review in reviews:
  assert all(uid in news_by_id and news_by_id[uid]['date'].startswith(str(review['year'])) for uid in review['news'])
 # Keep source IDs stable for saved games and already published share cards.
 # Retired quotes have no names/UI and only settle positions in older saves.
-retired_names={r['name'] for r in json.loads((R/'data/game-retirements.json').read_text())}
+retirements=json.loads((R/'data/game-retirements.json').read_text())
+retired_names={r['name'] for r in retirements}
+retired_events={lookup[key(r['name'])]:r['legacyPriceEvent'] for r in retirements if 'legacyPriceEvent' in r}
 assert retired_names <= {a['name'] for a in assets}
 retired_prices={a['id']:a['prices'] for a in assets if a['name'] in retired_names}
 assets=[a for a in assets if a['name'] not in retired_names]
@@ -233,7 +238,7 @@ display_names={
 }
 assert display_names.keys() <= {a['name'] for a in assets}
 names_by_id={a['id']:display_names[a['name']] for a in assets if a['name'] in display_names}
-payload=dict(assets=assets,retiredPrices=retired_prices,news=cards,reviews=reviews,displayNames=names_by_id)
+payload=dict(assets=assets,retiredPrices=retired_prices,retiredPriceEvents=retired_events,news=cards,reviews=reviews,displayNames=names_by_id)
 (R/'data/game-data.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2))
 precision={key(a['name']):'approved-game-month' for a in extra_words}
 precision.update({k:row['precision'] for k,row in reviewed.items()})

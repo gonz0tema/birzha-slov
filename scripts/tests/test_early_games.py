@@ -12,6 +12,9 @@ from price_history import month_index as month
 from refined_history import load_refinements
 
 
+from archived_market import assets_by_name, catalog_documents, remaining_news, with_current_copy
+
+
 def read(path):
     return json.loads((ROOT / path).read_text())
 
@@ -20,8 +23,8 @@ class EarlyGamesTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data = read('data/game-data.json')
-        cls.before = read('reports/early-games-2026-11-12/before-game-data.json')
-        cls.assets = {a['name']:a for a in cls.data['assets']}
+        cls.before = with_current_copy(read('reports/early-games-2026-11-12/before-game-data.json'))
+        cls.assets = assets_by_name(cls.data, cls.before)
         cls.rules = read('data/early-games-rules.json')['assets']
         cls.names = {a['name'] for a in cls.rules}
         cls.refinements, cls.audit = load_refinements(ROOT, read('data/chart-series.json'),
@@ -33,6 +36,8 @@ class EarlyGamesTests(unittest.TestCase):
         exports = read('reports/early-games-2026-11-12/source-checks.json')['new_export_files']
         self.assertEqual(len(exports), 8)
         for path, digest in (sources | exports).items():
+            if path in catalog_documents:
+                continue
             self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(), digest, path)
 
     def test_only_four_authorized_histories_change(self):
@@ -48,8 +53,10 @@ class EarlyGamesTests(unittest.TestCase):
                 self.assertEqual(a, b, a['name'])
             elif a['name'] in self.names:
                 self.assertNotEqual(a['prices'], b['prices'])
-        for key in ['news','reviews','retiredPrices']:
-            self.assertEqual(self.data[key], self.before[key])
+        self.assertEqual(self.data['news'], remaining_news(self.before))
+        self.assertEqual(self.data['reviews'], self.before['reviews'])
+        for id, prices in self.before['retiredPrices'].items():
+            self.assertEqual(self.data['retiredPrices'][id], prices)
 
     def test_windows_have_repeat_and_overlap_evidence(self):
         for row in self.audit:

@@ -175,9 +175,14 @@ def main():
     assert len(bank) == len(data['news'])
     for news in data['news']:
         _, news['title'], news['date'], news['text'] = bank[news['uid']]
+        if news.get('titleBold'):
+            assert news['title'].startswith('**') and news['title'].endswith('**')
+            news['title'] = news['title'][2:-2]
         for key in ('title', 'text'):
             add(news[key], 'news-1998-2026.md', news['title'], 'news',
                 key=f"news.{news['uid']}.{key}", newsId=news['uid'], property=key)
+        if news.get('titleBold'):
+            fields[f"news.{news['uid']}.title"].update(format='inline', originalHtml='<strong>'+html.escape(news['title'])+'</strong>')
     for review in data['reviews']:
         for key in ('intro', 'lead', 'text'):
             add(review[key], 'data/year-reviews.json', f"{review['year']} · {key}", 'review',
@@ -190,7 +195,7 @@ const fs=require('node:fs'),vm=require('node:vm');
 const {createGameSandbox}=require('./scripts/tests/game-sandbox.cjs');
 const {sandbox}=createGameSandbox();vm.createContext(sandbox);
 vm.runInContext(fs.readFileSync('scripts/game.js','utf8').replace('__GAME_DATA__',fs.readFileSync('data/game-data.json','utf8')),sandbox);
-console.log(vm.runInContext(`JSON.stringify({steps:tourSteps,words:TUTORIAL_WORDS},(k,v)=>typeof v==='function'?v.toString():v)`,sandbox));
+console.log(vm.runInContext(`JSON.stringify({steps:tourSteps,words:TUTORIAL_WORDS,cards:tutorialCards()},(k,v)=>typeof v==='function'?v.toString():v)`,sandbox));
 """
     tutorial = json.loads(subprocess.check_output(['node', '-e', node], cwd=ROOT, text=True))
     revisions = {p: digest(s) for p, s in sources.items()}

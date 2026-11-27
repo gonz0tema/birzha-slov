@@ -9,7 +9,7 @@
 
 .intro-footer{display:grid;grid-template-columns:1fr auto;align-items:start;margin-top:20px}.intro-footer details{display:contents}.intro-footer summary{grid-column:1;grid-row:1;font-size:11px;color:#737373;white-space:nowrap}.intro-footer details p{grid-column:1/-1;font-size:11px}.skip-tutorial{grid-column:2;grid-row:1;display:flex;align-items:center;gap:6px;margin:0;color:#737373;font-size:11px;cursor:pointer}.skip-tutorial input{width:13px;height:13px;margin:0;}
 #intro [data-intro-copy]{white-space:pre-wrap}[contenteditable="plaintext-only"]{outline:1px dashed #e5b900;outline-offset:4px;cursor:text}#intro .intro-heading{color:inherit}
-#tourtext[data-intro-copy="tour-capital-v2-text"]{white-space:pre-line}
+#tourtext{white-space:pre-line}
 #tutorial{z-index:1000;position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden;}#tutorial::backdrop{background:transparent;backdrop-filter:none}#tutorial.tour-interactive{pointer-events:none}#tutorial.tour-interactive .tour-card{pointer-events:auto}
 .tour-highlight{position:fixed;border:2px solid #15804a;pointer-events:none;z-index:1}.tour-card{position:fixed;width:min(340px,calc(100vw - 32px));z-index:2;max-height:calc(100dvh - 48px);overflow:auto}.tour-card h2{font-size:23px;letter-spacing:-.6px;line-height:1.2;margin:9px 0 12px}.tour-card p{font-size:14px;line-height:1.6;margin:0}.tour-count{font:10px ui-monospace,monospace;letter-spacing:1.5px;color:#737373}.tour-actions{display:flex;gap:8px;margin-top:20px}.tour-actions button{border-color:#dddddd}.tour-actions .primary{flex:1;color:#e3ffd7;background:#1a1a1a;border-color:#1a1a1a}.tour-note{font-size:10px;color:#737373;margin-top:12px}.tour-close{position:fixed;right:16px;top:16px;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;font-size:27px;line-height:1;z-index:3}.tour-close:hover{color:#1a1a1a;}
 
@@ -472,6 +472,33 @@ body.mobile-portfolio .mobile-heading{display:none}#portfoliopanel{border:0;bord
  body:has(#tutorial[open]) .tradesummary{margin:6px 0}
  body:has(#tutorial[open]) .tradeexecute{min-height:40px;padding:8px}
  body:has(#tutorial[open]) .tradestatus{display:none}
+}
+
+/* Give the purchase instructions and the live order form room together. */
+@media(min-width:681px){
+ #tutorial[data-tour-target="tradepanel"] .tour-card{width:min(700px,calc(100vw - 48px));padding:14px 20px}
+ #tutorial[data-tour-target="tradepanel"] p{line-height:1.45}
+ #tutorial[data-tour-target="tradepanel"] .tour-actions{margin-top:10px}
+}
+@media(max-width:680px) and (max-height:650px), (max-width:360px) and (max-height:710px){
+ body:has(#tutorial[open][data-tour-target="tradepanel"]) #mobiletop{display:none}
+}
+@media(max-width:680px){
+ body:has(#tutorial[open][data-tour-target="tradepanel"]) #tradepanel{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:4px 0;
+ }
+ body:has(#tutorial[open][data-tour-target="tradepanel"]) #tradepanel .trademodes{grid-column:1/-1;margin:0}
+ body:has(#tutorial[open][data-tour-target="tradepanel"]) #tradepanel .quantity-label{grid-column:1;grid-row:2;margin:0}
+ body:has(#tutorial[open][data-tour-target="tradepanel"]) #tradepanel .quantity-row{grid-column:1/-1;grid-row:3;min-width:0}
+ body:has(#tutorial[open][data-tour-target="tradepanel"]) #tradepanel .tradeinfo{grid-column:1/-1;grid-row:4;margin:0}
+ body:has(#tutorial[open][data-tour-target="tradepanel"]) #tradepanel .tradesummary{grid-column:1;grid-row:5;align-self:center;margin:0}
+ body:has(#tutorial[open][data-tour-target="tradepanel"]) #tradepanel .tradeexecute{grid-column:2;grid-row:5;margin:0}
+ body:has(#tutorial[open][data-tour-target="tradepanel"]) #tradepanel .tradestatus{grid-column:1/-1}
+ #tutorial[data-tour-target="tradepanel"] .tour-card{padding:10px 14px}
+ #tutorial[data-tour-target="tradepanel"] .tour-count{min-height:20px}
+ #tutorial[data-tour-target="tradepanel"] h2{font-size:18px;margin:0 0 6px}
+ #tutorial[data-tour-target="tradepanel"] p{line-height:1.4}
+ #tutorial[data-tour-target="tradepanel"] .tour-actions{margin-top:6px}
 }
 
 /* Annual review styles shared with the editorial gallery. */

@@ -16,7 +16,7 @@ function validate_result(array $p): array {
     if ($start<0 || $start>336 || $start%12 || $end<$start || !is_bool($hard)) invalid();
     if (!(($reason==='calendar' && $end===348) || ($reason==='cashout' && $end<348))) invalid();
     if ($hard && ($start!==0 || $end!==348 || $reason!=='calendar')) invalid();
-    $r=['v'=>1,'done'=>true,'startM'=>$start,'m'=>$end,'endReason'=>$reason,'hardcore'=>$hard,'total'=>num($p['total']??null),'word'=>null,'series'=>[]];
+    $r=['v'=>3,'done'=>true,'startM'=>$start,'m'=>$end,'endReason'=>$reason,'hardcore'=>$hard,'total'=>num($p['total']??null),'word'=>null,'series'=>[]];
     $series=$p['series']??[];if(!is_array($series)||!array_is_list($series)||count($series)>70)invalid();
     foreach($series as $n)$r['series'][]=num($n);
     if (($p['word']??null)!==null) {
@@ -40,19 +40,33 @@ function poster_amount(float $n): string {
 }
 function poster_period(array $r): array {
     $start=1998+intdiv($r['startM'],12);$end=1998+intdiv($r['m'],12);
+    if (($r['v'] ?? 1) >= 3) {
+        return ['Мой путь: от '.$start,($r['endReason']==='cashout'?'до выхода в кэш':'до финала').' в '.$end.'.'];
+    }
     return ['Начал в '.$start.'.',($r['endReason']==='cashout'?'Вышел в кэш':'Дошёл до финала').' в '.$end.'.'];
 }
 function poster_copy(array $r): array {
     $profit=$r['word']?$r['word']['profit']:$r['total']-100000;
+    if (($r['v'] ?? 1) >= 2 && $profit == 0) return ['Я НИЧЕГО НЕ ЗАРАБОТАЛ','',implode(' ',poster_period($r))];
+    if (($r['v'] ?? 1) >= 3) {
+        $verb=$profit<0?'МОЙ УБЫТОК':($r['word']?'МОЙ ВЗЛЁТ':'МОЙ ЗАРАБОТОК');
+        return [$verb,poster_amount($profit),implode(' ',poster_period($r))];
+    }
     $verb=$profit<0?'Я ПОТЕРЯЛ':($r['word']?'Я ПОДНЯЛ':'Я ЗАРАБОТАЛ');
     return [$verb,poster_amount($profit),implode(' ',poster_period($r))];
+}
+function poster_note(array $r,string $value): string {
+    $parts=[];
+    if ($r['hardcore']) $parts[]='HARDCORE';
+    if ($value!=='' && $r['endReason']==='calendar') $parts[]='С учётом стоимости оставшихся слов';
+    return implode(' · ',$parts);
 }
 function result_text(array $r): array {
     $period=(1998+intdiv($r['startM'],12)).'–'.(1998+intdiv($r['m'],12));
     [$verb,$value]=poster_copy($r);
-    $title=('Я '.mb_strtolower(mb_substr($verb,2,null,'UTF-8'),'UTF-8')).($r['word']?' на слове «'.$r['word']['name'].'»':' на словах');
+    $title=(mb_substr($verb,0,1,'UTF-8').mb_strtolower(mb_substr($verb,1,null,'UTF-8'),'UTF-8')).($r['word']?' на слове «'.$r['word']['name'].'»':' на словах');
     $status=$r['endReason']==='cashout'?'Выход в кэш · партия завершена':'Финал · стоимость слов включена в итог';
-    $desc=$title.' '.$value.'. '.$period.'. '.$status.'. Игровые рубли.'.($r['hardcore']?' HARDCORE.':'');
+    $desc=$title.($value!==''?' '.$value:'').'. '.$period.'. '.$status.'. Игровые рубли.'.($r['hardcore']?' HARDCORE.':'');
     return [$title,$value,$period,$status,$desc];
 }
 function card(?array $r): string {
@@ -85,10 +99,16 @@ function poster_card(array $r): string {
     $ink=imagecolorallocate($im,25,25,25);$yellow=imagecolorallocate($im,255,219,77);$white=imagecolorallocate($im,250,250,246);
     $word=$r['word'];imagefill($im,0,0,$word?$white:$yellow);
     [$verb,$value,$period]=poster_copy($r);
+    if($word || $value===''){
+        poster_text($im,$value===''?'Я НИЧЕГО':$verb,30,22,1140,62,62,$ink);
+        poster_text($im,$value===''?'НЕ ЗАРАБОТАЛ':$value,25,98,1150,175,174,$ink);
+        poster_text($im,$word?'НА СЛОВЕ':'НА СЛОВАХ',32,284,1100,52,50,$ink);
+    }else{
+        poster_text($im,$verb,30,22,1140,72,72,$ink);
+        poster_text($im,'НА СЛОВАХ',30,103,1140,72,72,$ink);
+        poster_text($im,$value,22,198,1156,225,200,$ink);
+    }
     if($word){
-        poster_text($im,$verb,30,22,1140,62,62,$ink);
-        poster_text($im,$value,25,98,1150,175,174,$ink);
-        poster_text($im,'НА СЛОВЕ',32,284,1100,52,50,$ink);
         $label='«'.mb_strtoupper($word['name'],'UTF-8').'»';
         $band=imagecreatetruecolor(1130,180);imagefill($band,0,0,imagecolorallocate($band,255,219,77));
         $black=imagecolorallocate($band,25,25,25);
@@ -104,17 +124,13 @@ function poster_card(array $r): string {
         imagecopy($im,$rotated,(int)((1200-imagesx($rotated))/2),336,0,0,imagesx($rotated),imagesy($rotated));
         imagedestroy($band);imagedestroy($rotated);
     }else{
-        poster_text($im,$verb,30,22,1140,72,72,$ink);
-        poster_text($im,'НА СЛОВАХ',30,103,1140,72,72,$ink);
-        poster_text($im,$value,22,198,1156,225,200,$ink);
         $band=imagecreatetruecolor(1130,76);imagefill($band,0,0,imagecolorallocate($band,25,25,25));
         poster_text($band,$period,22,8,1086,60,42,imagecolorallocate($band,250,250,246));
         $rotated=imagerotate($band,2,imagecolorallocatealpha($band,0,0,0,127));
         imagecopy($im,$rotated,(int)((1200-imagesx($rotated))/2),436,0,0,imagesx($rotated),imagesy($rotated));
         imagedestroy($band);imagedestroy($rotated);
     }
-    $note=$r['endReason']==='calendar'?'С учётом стоимости оставшихся слов':'';
-    if($r['hardcore'])$note=trim('HARDCORE · '.$note,' ·');
+    $note=poster_note($r,$value);
     poster_logo($im,32,550,490);
     if($note)poster_text($im,$note,538,554,630,20,14,$ink,true);
     poster_text($im,'Поиск Яндекса',650,579,518,36,24,$ink,true);
@@ -145,22 +161,25 @@ function story_card(array $r): string {
     // Keep essential content away from the story editor's top and bottom controls.
     poster_logo($im,60,183,895);
     poster_text($im,'Поиск Яндекса',64,328,952,43,28,$ink);
-    poster_text($im,$verb,64,448,952,90,90,$ink);
+    poster_text($im,$value===''?'Я НИЧЕГО':$verb,64,448,952,90,90,$ink);
+    if($r['word'] || $value===''){
+        poster_text($im,$value===''?'НЕ ЗАРАБОТАЛ':$value,48,580,984,210,170,$ink);
+        poster_text($im,$r['word']?'НА СЛОВЕ':'НА СЛОВАХ',64,830,952,70,66,$ink);
+    }else{
+        poster_text($im,'НА СЛОВАХ',64,550,952,90,90,$ink);poster_text($im,$value,48,760,984,260,180,$ink);
+    }
     if($r['word']){
-        poster_text($im,$value,48,580,984,210,170,$ink);poster_text($im,'НА СЛОВЕ',64,830,952,70,66,$ink);
         $label='«'.mb_strtoupper($r['word']['name'],'UTF-8').'»';$parts=explode(' ',$label);$lines=[$label];
         if(mb_strlen($label,'UTF-8')>22&&count($parts)>1){$best=PHP_INT_MAX;for($i=1;$i<count($parts);$i++){$a=implode(' ',array_slice($parts,0,$i));$b=implode(' ',array_slice($parts,$i));$delta=abs(mb_strlen($a)-mb_strlen($b));if($delta<$best){$best=$delta;$lines=[$a,$b];}}}
         $band=imagecreatetruecolor(1010,230);imagefill($band,0,0,imagecolorallocate($band,255,219,77));$black=imagecolorallocate($band,25,25,25);
         foreach($lines as $i=>$line)poster_text($band,$line,28,16+$i*100,954,count($lines)===1?198:94,160,$black);
         $rotated=imagerotate($band,2,imagecolorallocatealpha($band,0,0,0,127));imagecopy($im,$rotated,(int)((1080-imagesx($rotated))/2),930,0,0,imagesx($rotated),imagesy($rotated));imagedestroy($band);imagedestroy($rotated);
-    }else{
-        poster_text($im,'НА СЛОВАХ',64,550,952,90,90,$ink);poster_text($im,$value,48,760,984,260,180,$ink);
     }
     [$start,$finish]=poster_period($r);
     $bandY=$r['word']?1236:1130;
     story_period_band($im,$start,48,$bandY,2);
     story_period_band($im,$finish,124,$bandY+120,-2);
-    $note=$r['endReason']==='calendar'?'С учётом стоимости оставшихся слов':'';if($r['hardcore'])$note=trim('HARDCORE · '.$note,' ·');
+    $note=poster_note($r,$value);
     if($note)poster_text($im,$note,64,$bandY+262,952,40,23,$ink);
     poster_text($im,'Сыграешь?',64,1584,952,80,64,$ink);
     ob_start();imagepng($im,null,6);$png=ob_get_clean();imagedestroy($im);return $png;
@@ -170,7 +189,7 @@ function result_page(array $r,string $id,string $variant='post'): string {
  [$title,$value,$period,$status,$desc]=result_text($r);$url=preview_url($id,'html',$variant);$image=preview_url($id,'png',$variant);$height=$variant==='vk'?536:630;$e=fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
  ob_start();
 ?>
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $e($title) ?> — Биржа слов</title><meta name="description" content="<?= $e($desc) ?>"><link rel="canonical" href="<?= $e($url) ?>"><meta name="robots" content="noindex,follow"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Биржа слов — Поиск Яндекса"><meta property="og:title" content="<?= $e($title.' · '.$value) ?>"><meta property="og:description" content="<?= $e($desc) ?>"><meta property="og:url" content="<?= $e($url) ?>"><meta property="og:image" content="<?= $e($image) ?>"><meta property="og:image:secure_url" content="<?= $e($image) ?>"><link rel="image_src" href="<?= $e($image) ?>"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="<?= $height ?>"><meta property="og:image:alt" content="<?= $e($desc) ?>"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="<?= $e($title) ?>"><meta name="twitter:description" content="<?= $e($desc) ?>"><meta name="twitter:image" content="<?= $e($image) ?>"><style>body{margin:0;background:#f5f5f5;color:#1a1a1a;font:18px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:40px auto;padding:24px}img{display:block;width:100%;height:auto;border-radius:20px}a{display:inline-block;background:#ffdb4d;color:#1a1a1a;padding:14px 24px;border-radius:12px;text-decoration:none}p{color:#737373;font-size:14px}</style></head><body><main><h1><?= $e($title) ?></h1><img src="<?= $e($image) ?>" alt="<?= $e($desc) ?>"><p><?= $e($period.' · '.$status) ?>. Результат игрока в художественной симуляции.</p><a href="<?= GAME_URL ?>">Сыграть в «Биржу слов» →</a></main></body></html>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $e($title) ?> — Биржа слов</title><meta name="description" content="<?= $e($desc) ?>"><link rel="canonical" href="<?= $e($url) ?>"><meta name="robots" content="noindex,follow"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Биржа слов — Поиск Яндекса"><meta property="og:title" content="<?= $e($title.($value!==''?' · '.$value:'')) ?>"><meta property="og:description" content="<?= $e($desc) ?>"><meta property="og:url" content="<?= $e($url) ?>"><meta property="og:image" content="<?= $e($image) ?>"><meta property="og:image:secure_url" content="<?= $e($image) ?>"><link rel="image_src" href="<?= $e($image) ?>"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="<?= $height ?>"><meta property="og:image:alt" content="<?= $e($desc) ?>"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="<?= $e($title) ?>"><meta name="twitter:description" content="<?= $e($desc) ?>"><meta name="twitter:image" content="<?= $e($image) ?>"><style>body{margin:0;background:#f5f5f5;color:#1a1a1a;font:18px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:40px auto;padding:24px}img{display:block;width:100%;height:auto;border-radius:20px}a{display:inline-block;background:#ffdb4d;color:#1a1a1a;padding:14px 24px;border-radius:12px;text-decoration:none}p{color:#737373;font-size:14px}</style></head><body><main><h1><?= $e($title) ?></h1><img src="<?= $e($image) ?>" alt="<?= $e($desc) ?>"><p><?= $e($period.' · '.$status) ?>. Результат игрока в художественной симуляции.</p><a href="<?= GAME_URL ?>">Сыграть в «Биржу слов» →</a></main></body></html>
 <?php
  return ob_get_clean();
 }

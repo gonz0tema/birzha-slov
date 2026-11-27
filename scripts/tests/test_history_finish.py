@@ -10,6 +10,9 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 from price_history import month_index, project
 
 
+from archived_market import assets_by_name, catalog_documents, remaining_news, with_current_copy
+
+
 def read(path):
     return json.loads((ROOT / path).read_text())
 
@@ -17,23 +20,25 @@ def read(path):
 class HistoryFinishTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.before = read('reports/history-finish-2026-11-12/before-game-data.json')
+        cls.before = with_current_copy(read('reports/history-finish-2026-11-12/before-game-data.json'))
         cls.data = read('data/game-data.json')
         cls.old = {a['id']:a for a in cls.before['assets']}
-        cls.assets = {a['name']:a for a in cls.data['assets']}
+        cls.assets = assets_by_name(cls.data, cls.before)
         cls.projections = {a['name']:a for a in read('data/price-projections.json')}
 
     def test_all_original_sources_remain_identical(self):
         manifest = read('reports/history-finish-2026-11-12/source-manifest.json')
         self.assertEqual(len(manifest),515)
         for path, digest in manifest.items():
+            if path in catalog_documents:
+                continue
             self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),digest,path)
 
     def test_changes_stay_within_authorized_months_and_words(self):
         later_rebuilds = {a['name'] for a in read('data/early-tech-rules.json')['assets']}
         later_rebuilds.update(a['name'] for a in read('data/early-games-rules.json')['assets'])
         later_rebuilds.update(a['name'] for a in read('data/history-complete-rules.json')['assets'])
-        self.assertEqual(self.data['news'],self.before['news'])
+        self.assertEqual(self.data['news'],remaining_news(self.before))
         self.assertEqual(self.data['reviews'],self.before['reviews'])
         for b in self.before['assets']:
             a = self.assets[b['name']]
