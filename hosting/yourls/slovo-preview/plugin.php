@@ -7,7 +7,7 @@ Version: 1.0
 if (!defined('YOURLS_ABSPATH')) die();
 
 function slovo_result_preview_url($url): bool {
-    return is_string($url) && preg_match('~^https://roschupka\.ru/ya-u-mami-investor/share-preview/[a-f0-9]{32}(?:-vk)?\.html$~D', $url) === 1;
+    return is_string($url) && preg_match('~^https://(?:birzha-slov\.ru/|roschupka\.ru/ya-u-mami-investor/)share-preview/[a-f0-9]{32}(?:-vk)?\.html$~D', $url) === 1;
 }
 
 yourls_add_action('redirect_shorturl', function ($args) {
