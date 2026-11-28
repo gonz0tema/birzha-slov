@@ -247,7 +247,10 @@ precision.update({k:row['precision'] for k,row in reviewed.items()})
 (R/'data/early-price-audit.json').write_text(json.dumps(early_price_audit,ensure_ascii=False,indent=2)+'\n')
 template=(R/'scripts/game-template.html').read_text()
 template=template.replace('__GAME_CREDITS__',
-    '<span class="game-credits"><span>Автор игры — <a href="https://roschupka.ru/" target="_blank" rel="noopener">Артём Рощупка</a></span><a href="https://github.com/gonz0tema/slovo" target="_blank" rel="noopener">Закрытый репозиторий на GitHub</a></span>')
+    '<span class="game-credits"><span>(с) <a href="https://roschupka.ru/" target="_blank" rel="noopener">Артем Рощупка</a>, 2026</span>'
+    '<a class="github-link" href="https://github.com/gonz0tema/slovo" target="_blank" rel="noopener" '
+    'aria-label="Закрытый репозиторий игры на GitHub" title="Закрытый репозиторий игры на GitHub">'
+    '<svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#github-mark"/></svg></a></span>')
 template=template.replace('__PUBLIC_WORD_COUNT__',str(sum(not a.get('searchOnly') for a in assets)))
 css=(R/'scripts/game.css').read_text()
 script=(R/'scripts/game.js').read_text()
