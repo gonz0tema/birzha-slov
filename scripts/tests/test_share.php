@@ -3,7 +3,7 @@ declare(strict_types=1);
 define('SLOVO_SHARE_TEST',true);
 require $argv[1];
 function check($ok,$name){if(!$ok)throw new RuntimeException($name);}
-$p=['done'=>true,'startM'=>312,'m'=>324,'endReason'=>'cashout','hardcore'=>false,'total'=>127527.92,'series'=>[100000,110000,127527.92]];
+$p=['done'=>true,'startM'=>312,'m'=>324,'endReason'=>'cashout','hardcore'=>false,'total'=>127527.92];
 $r=validate_result($p);check($r['total']===127527.92,'total');check(str_contains(result_text($r)[2],'2024–2025'),'period');
 check(poster_copy($r)[1]==='27 528 ₽','profit excludes initial capital');
 check(poster_copy(validate_result(array_replace($p,['total'=>50000])))[0]==='МОЙ УБЫТОК','loss verb');
@@ -19,7 +19,8 @@ check(result_text($evenWord)[0]==='Я ничего не заработал на 
 check(poster_copy(array_replace($evenWord,['v'=>1]))[0]==='Я ПОДНЯЛ','existing word link keeps its original caption');
 check(poster_amount(1e18)==='1 000 квадрлн ₽','large amount');
 check(poster_amount(0.25)==='0,25 ₽','fractional ruble');
-foreach([['done'=>false],['startM'=>313],['m'=>311],['m'=>348],['m'=>349],['hardcore'=>true],['total'=>-1],['total'=>INF],['series'=>array_fill(0,71,1)],['series'=>['1']]] as $bad){$caught=false;try{validate_result(array_replace($p,$bad));}catch(InvalidArgumentException $e){$caught=true;}check($caught,'reject '.json_encode($bad));}
+check(!array_key_exists('series',$r) && validate_result($p+['series'=>[100000,127527.92]])===$r,'history is excluded from stored results and link identity');
+foreach([['done'=>false],['startM'=>313],['m'=>311],['m'=>348],['m'=>349],['hardcore'=>true],['total'=>-1],['total'=>INF]] as $bad){$caught=false;try{validate_result(array_replace($p,$bad));}catch(InvalidArgumentException $e){$caught=true;}check($caught,'reject '.json_encode($bad));}
 foreach ([312,313,324,325,347] as $end) {
     $cashout=validate_result(array_replace($p,['m'=>$end]));
     check(result_text($cashout)[2]==='2024–'.(1998+intdiv($end,12)),'cash-out month and displayed year');
@@ -39,4 +40,4 @@ check(str_contains($html,'property="og:url" content="'.preview_url($id).'"'),'st
 check(!str_contains($html,'image=1'),'no query image URL');
 $r['word']=['name'=>'<script>"bad"</script>','profit'=>1,'realized'=>1,'unrealized'=>0,'value'=>0];
 check(!str_contains(result_page($r,$id),'<script>'),'HTML escaping');
-echo "PASS: schema, dates, finish-only, hardcore, bounds, graph limits, authoritative word names, PNG rendering and cover.\n";
+echo "PASS: schema, dates, finish-only, hardcore, bounds, compact results, authoritative word names, PNG rendering and cover.\n";

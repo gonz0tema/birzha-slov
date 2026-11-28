@@ -116,9 +116,16 @@ async function previousDraftChecks(data, previous, changedField, original){
 }
 async function run(){
   await boot();const data=JSON.parse(doc.querySelector('#desk-data').textContent);storageKey='slovo-copy-desk-v1:'+data.revision;backup=win.localStorage.getItem(storageKey);win.localStorage.removeItem(storageKey);await boot();
+  const preview=new DOMParser().parseFromString(data.game,'text/html');
+  for(const footer of ['.foot','.settings-credits','.intro-credits']){
+    const links=preview.querySelectorAll(footer+' .game-credits a');
+    assert(links.length===2&&links[0].textContent==='Артем Рощупка'&&links[1].classList.contains('github-link'),'Missing game credits in '+footer);
+  }
+  check('Подпись автора и ссылка на GitHub во всех трёх подвалах игры');
   assert(!doc.querySelector('#save-html'),'Obsolete HTML export button remains');
   await materialsChecks(data);
   const revision=id=>data.previous.find(source=>source.revision===id);
+  await previousDraftChecks(data,revision('07b2ddb6e0e06fd1b06e'),'interface.2abbb01ef66d8a6a','Чем живёт мир — что ищут в Яндексе.');
   await previousDraftChecks(data,revision('21f9fc964b92ba387ace'),'news.N001.text','У группы Виктора Рыбина');
   await previousDraftChecks(data,revision('cc48a9edd25cd1fa565b'),'achievement.184.title','Все говорят');
   await previousDraftChecks(data,revision('17f3eecd6533c104f270'),'interface.4d104da585c6e789','Здесь покупают и продают слова');

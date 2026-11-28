@@ -2,6 +2,7 @@
 """Assemble the standalone game from the reviewed catalog, observations and news."""
 import json, re, math, statistics, datetime, calendar, base64
 from pathlib import Path
+from game_template import prepare_game_template
 R=Path(__file__).resolve().parents[1]
 atlas=json.loads((R/'data/chart-series.json').read_text())
 news=(R/'news-1998-2026.md').read_text()
@@ -245,13 +246,7 @@ precision.update({k:row['precision'] for k,row in reviewed.items()})
 (R/'data/game-listings.json').write_text(json.dumps([dict(name=a['name'],listed=a['listed'],precision=precision.get(key(a['name']),'legacy-month' if key(a['name']) in listing else 'year')) for a in assets],ensure_ascii=False,indent=2))
 (R/'data/game-seams.json').write_text(json.dumps(seams,ensure_ascii=False,indent=2))
 (R/'data/early-price-audit.json').write_text(json.dumps(early_price_audit,ensure_ascii=False,indent=2)+'\n')
-template=(R/'scripts/game-template.html').read_text()
-template=template.replace('__GAME_CREDITS__',
-    '<span class="game-credits"><span>(с) <a href="https://roschupka.ru/" target="_blank" rel="noopener">Артем Рощупка</a>, 2026</span>'
-    '<a class="github-link" href="https://github.com/gonz0tema/slovo" target="_blank" rel="noopener" '
-    'aria-label="Закрытый репозиторий игры на GitHub" title="Закрытый репозиторий игры на GitHub">'
-    '<svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="#github-mark"/></svg></a></span>')
-template=template.replace('__PUBLIC_WORD_COUNT__',str(sum(not a.get('searchOnly') for a in assets)))
+template=prepare_game_template((R/'scripts/game-template.html').read_text(),assets,(R/'scripts/game-credits.html').read_text())
 css=(R/'scripts/game.css').read_text()
 script=(R/'scripts/game.js').read_text()
 assert template.count('__GAME_CSS__')==1, 'Expected one game stylesheet placeholder'

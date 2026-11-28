@@ -34,7 +34,18 @@ let curves=[];
 function newsEffect(number){return hash(number)<.35?-.18:.22}
 function priceImpact(effect,dt){return dt>=0&&dt<24?effect*Math.sin(Math.PI*dt/24)*Math.exp(-dt/8):0}
 function adjustedQuote(base,impact){return Math.max(3,Math.round(base*Math.exp(impact)*100)/100)}
-function buildEvents(){events=GAME_DATA.news.map(e=>({...e,effect:e.fiction&&e.ids.length?newsEffect(Number(e.uid.slice(1))):0})).sort((a,b)=>a.m-b.m||a.uid.localeCompare(b.uid));curves=Object.fromEntries(assets.map(a=>[a.id,a.prices.map((p,m)=>{let impact=0;for(const e of events){const dt=m-e.m;if(e.ids.includes(a.id))impact+=priceImpact(e.effect,dt)}return adjustedQuote(p,impact)})]))}
+function buildEvents(){
+ events=GAME_DATA.news.map(e=>({...e,effect:e.fiction&&e.ids.length?newsEffect(Number(e.uid.slice(1))):0}))
+  .sort((a,b)=>a.m-b.m||a.uid.localeCompare(b.uid));
+ curves=Object.fromEntries(assets.map(asset=>{
+  const related=events.filter(event=>event.effect&&event.ids.includes(asset.id));
+  const prices=asset.prices.map((base,month)=>{
+   const impact=related.reduce((sum,event)=>sum+priceImpact(event.effect,month-event.m),0);
+   return adjustedQuote(base,impact);
+  });
+  return [asset.id,prices];
+ }));
+}
 function price(id,m=g.m){const a=assetById[id];if(!a||m<a.born)return 0;return curves[id][Math.min(m,347)]}
 function reconcileListings(){
  let refunded=0,changed=false;
@@ -476,7 +487,7 @@ function renderMarket(available=assets.filter(a=>a.born<=g.m)){
  }
  $('market').innerHTML=list.map(a=>{let v=price(a.id),d=(v/price(a.id,Math.max(a.born,m-1))-1)*100;return `<button class="word ${a.id===marketSelected?'selected':''}${a===practiceWord?' tutorial-choice':''}" data-id="${a.id}"${a===practiceWord?' id="tour-choice" aria-describedby="tourtext"':practiceWord?' disabled':''}><span class="wordname">${a.name}${m-a.born<3&&a.born>0?'<span class="newtag">NEW</span>':''}${g.hold[a.id]?'<small class="word-holding">'+units(g.hold[a.id].n)+' шт. в портфеле</small><span class="word-owned">В портфеле</span>':''}</span><span class="price mono">${fmt(v)}</span><span class="change mono ${d>=0?'up':'down'}">${pct(d)}</span></button>`}).join('');
 }
-function render(){renderOffice();renderMode();renderCenter();updateContinueSummary();let m=g.m,total=worth(),inv=total-g.cash,available=assets.filter(a=>a.born<=m);
+function render(){renderOffice();renderCenter();renderMode();updateContinueSummary();let m=g.m,total=worth(),inv=total-g.cash,available=assets.filter(a=>a.born<=m);
 $('date').textContent=monthNames[m%12]+' '+(1998+Math.floor(m/12));$('progress').style.width=((m-(g.startM||0))/(TOTAL-(g.startM||0))*100)+'%';$('cash').textContent=fmt(g.cash);$('invested').textContent=fmt(inv);$('positions').textContent='Слов в портфеле: '+Object.keys(g.hold).length;$('remaining').textContent=g.done?'Партия завершена':formatRemainingMonths(TOTAL-m);
 renderMarket(available);
 renderAsset();
@@ -484,7 +495,7 @@ $('cash').title=g.cash.toLocaleString('ru-RU',{maximumFractionDigits:2});$('inve
 $('pnl').textContent=inv?'РЕЗУЛЬТАТ '+pct((inv/Object.values(g.hold).reduce((s,h)=>s+h.cost,0)-1)*100):'';
 $('holdings').innerHTML=Object.entries(g.hold).map(([id,h])=>{let val=h.n*price(+id),d=val-h.cost;return `<div class="holding" tabindex="0" role="button" data-id="${id}" aria-label="Выбрать ${assetById[id].name}"><b>${assetById[id].name}</b><span class="mono">${fmt(val)}</span><small>${units(h.n)} шт. · средняя ${fmt(h.cost/h.n)}</small><span class="mono ${d>=0?'up':'down'}">${d>=0?'+':''}${fmt(d)}</span></div>`}).join('')||'<div class="empty">Здесь начнётся ваша история.<br>Выберите слово и сделайте первую покупку.</div>';
 renderNews();
-renderTicker(available);renderMobileControls();drawCharts();}
+renderTicker(available);drawCharts();}
 function renderTicker(available){const quotes=available.filter(a=>!a.searchOnly).sort((a,b)=>price(b.id)-price(a.id)).slice(0,10).map(a=>{const current=price(a.id),previous=price(a.id,Math.max(a.born,g.m-1)),change=(current/previous-1)*100,direction=change>0?'up':change<0?'down':'muted',arrow=change>0?'▲':change<0?'▼':'—';return `<span class="ticker-quote"><span class="ticker-name">${a.name}</span><b>${fmt(current)}</b><span class="ticker-change ${direction}">${arrow} ${pct(change)}</span></span>`}).join('');if($('tickergroup').innerHTML!==quotes){$('tickergroup').innerHTML=quotes;$('tickercopy').innerHTML=quotes}}
 function applyMarketTheme(){document.body.classList.toggle('hardcore-theme',!!g.hardcore||hardcoreSelected)}
 function chartMonth(m){return monthNames[m%12]+' '+(1998+Math.floor(m/12))}
@@ -567,7 +578,6 @@ function drawCharts(){if(centerView==='settings'||centerView==='news')return;if(
 const SHARE_URL='https://birzha-slov.ru/';
 let shareSnapshot=null,shareWordId=null,shareRenderVersion=0;const shareCache=new Map();
 let shareReadyResult=null,storyFile=null,storyObjectUrl=null,storyRequest=null,storyResultUrl=null;
-function shareSample(values){if(values.length<=70)return values.slice();return Array.from({length:70},(_,i)=>values[Math.round(i*(values.length-1)/69)])}
 function wordResults(){
  const totals=new Map();
  for(const trade of g.trades){
@@ -585,11 +595,7 @@ function wordResults(){
  });
 }
 function makeShareSnapshot(){
- const words=wordResults().map(word=>{
-  const start=Math.max(g.startM||0,assetById[word.id].born);
-  return {...word,series:shareSample(Array.from({length:g.m-start+1},(_,i)=>price(word.id,start+i)))}
- });
- return {v:1,startM:g.startM||0,m:g.m,total:worth(),done:!!g.done,endReason:g.endReason||'calendar',hardcore:!!g.hardcore,trades:g.trades.length,equity:shareSample(g.equity),words};
+ return {v:1,startM:g.startM||0,m:g.m,total:worth(),done:!!g.done,endReason:g.endReason||'calendar',hardcore:!!g.hardcore,trades:g.trades.length,words:wordResults()};
 }
 function sharePosterAmount(value){
  const n=Math.abs(value);for(const [scale,unit] of [[1e15,'квадрлн'],[1e12,'трлн'],[1e9,'млрд']])if(n>=scale)return (n/scale).toLocaleString('ru-RU',{maximumFractionDigits:2})+' '+unit+' ₽';
@@ -645,7 +651,7 @@ function openShare(snapshot=null,id=null){
 }
 function sharePayload(s,id=null){
  if(!s.done)return null;const w=s.words.find(w=>w.id===id);
- return {done:true,startM:s.startM,m:s.m,endReason:s.endReason,hardcore:!!s.hardcore,total:s.total,word:w?{id:w.id,profit:w.profit,realized:w.realized,unrealized:w.unrealized,value:w.value}:null,series:w?w.series:s.equity};
+ return {done:true,startM:s.startM,m:s.m,endReason:s.endReason,hardcore:!!s.hardcore,total:s.total,word:w?{id:w.id,profit:w.profit,realized:w.realized,unrealized:w.unrealized,value:w.value}:null};
 }
 async function renderShare(){
  const version=++shareRenderVersion,s=shareSnapshot,id=shareWordId,payload=sharePayload(s,id);if(!payload)return;
@@ -759,7 +765,7 @@ function syncResponsiveLayout(){const mobile=isMobile();if(responsiveMobile===mo
 function renderMobileControls(){if(!g)return;const date=chartMonth(g.m),pace='x'+speed;$('mobilemonth').textContent=date;$('mobilepace').textContent=g.hardcore?'HARDCORE':'Время х'+speed;$('mobiledate').setAttribute('aria-label','Управление временем, '+date+', '+(g.hardcore?'HARDCORE':'скорость '+pace));$('mobilecash').textContent=fmt(g.cash);$('mobilecash').title=fmt(g.cash);$('mobilepause').textContent=g.done?'■':g.hardcore?'▶':running?'Ⅱ':'▶';$('mobilepause').disabled=!!(g.hardcore&&!g.done||g.pendingEpoch||g.tutorialPending);$('mobilepause').setAttribute('aria-label',g.done?'Посмотреть результат':g.hardcore?'В режиме HARDCORE время нельзя остановить':running?'Пауза':'Продолжить игру');$('mobilepause').setAttribute('aria-pressed',String(!running));$('mobiletimedate').textContent=date+' · '+(g.done?'партия завершена':g.hardcore?'HARDCORE':running?'время идёт':'на паузе');$('mobiletimehint').textContent=g.hardcore?'HARDCORE: 5 минут = 1 месяц. Пауза и ускорение недоступны.':({'1':'1 минута = 1 игровой месяц','4':'15 секунд = 1 игровой месяц','16':'3,75 секунды = 1 игровой месяц'})[String(speed)];$('mobileskipyear').disabled=!!(g.hardcore||g.done||g.pendingEpoch||g.tutorialPending);$('mobileyearhint').textContent=g.hardcore?'В режиме HARDCORE нет перемотки и остановок на итогах года.':'До 12 месяцев, с остановкой на итогах года и в финале.';if(centerView==='news'){newsReadMonth=g.m;unreadAchievement=false}$('mobilenewsdot').hidden=!unreadAchievement&&!events.some(e=>e.m>newsReadMonth&&e.m<=g.m);$('mobileportfolioinfo').textContent=g.hardcore?'HARDCORE · финал 1 января 2027':g.done?'Партия завершена':'До финала: '+formatRemainingMonths(TOTAL-g.m)}
 function setGameSpeed(value){if(g.hardcore||g.done||g.pendingEpoch||g.tutorialPending||tourActive||![1,4,16].includes(value))return;speed=value;syncTickerSpeed();renderMode()}
 function skipGameYear(){if(g.hardcore||g.done||g.pendingEpoch||g.tutorialPending||tourActive)return;skipUntil=Math.min(TOTAL,g.m+12);setRunning(true)}
-function openMobileTime(){if(tourActive)return;mobileTimeResume=running;if(!g.hardcore)setRunning(false);renderMode();$('mobiledate').setAttribute('aria-expanded','true');$('mobiletime').showModal()}
+function openMobileTime(){if(tourActive)return;mobileTimeResume=running;if(g.hardcore)renderMode();else setRunning(false);$('mobiledate').setAttribute('aria-expanded','true');$('mobiletime').showModal()}
 function finishMobileTime(){const resume=mobileTimeResume;mobileTimeResume=false;$('mobiledate').setAttribute('aria-expanded','false');if(resume&&!g.done&&!g.pendingEpoch&&!g.tutorialPending)setRunning(true);$('mobiledate').focus({preventScroll:true})}
 $('mobiledate').onclick=openMobileTime;$('mobiletimeclose').onclick=()=>$('mobiletime').close();$('mobiletime').addEventListener('close',finishMobileTime);$('mobiletime').addEventListener('click',e=>{if(e.target!==$('mobiletime'))return;const r=$('mobiletime').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('mobiletime').close()});
 $('mobileskipyear').onclick=()=>{if(g.hardcore||g.done||g.pendingEpoch||g.tutorialPending)return;mobileTimeResume=false;$('mobiletime').close();skipGameYear()};$('mobilepause').onclick=()=>{if(g.hardcore&&!g.done||g.pendingEpoch||g.tutorialPending)return;$('pause').onclick()};$('mobileback').onclick=()=>showCenter(mobileReturnView);$('mobilemarket').onclick=()=>showCenter('market');$('mobileportfolio').onclick=()=>showCenter('portfolio');$('mobilenews').onclick=()=>showCenter('news');$('mobilesettings').onclick=()=>showCenter('settings');$('mobilehelp').onclick=()=>$('help').onclick();$('mobilerecords').onclick=()=>$('records').onclick();$('mobilerestart').onclick=openStartPicker;

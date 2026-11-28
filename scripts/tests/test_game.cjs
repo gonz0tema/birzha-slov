@@ -635,10 +635,11 @@ let snap=makeShareSnapshot(),word=snap.words.find(w=>w.id===0);
 assert.equal(word.spent,1000);assert.equal(word.received,1000);assert.equal(word.value,1000);assert.equal(word.realized,500);assert.equal(word.unrealized,500);assert.equal(word.profit,1000);
 assert(!snap.done);assert.equal(sharePayload(snap,0),null);assert.equal(snap.startM,312);
 curves[0][g.m]=30000000;snap=makeShareSnapshot();word=snap.words[0];assert.equal(word.value,1500000000);assert.equal(word.unrealized,1499999500);assert.notEqual(word.value,word.unrealized);assert.equal(word.profit,word.realized+word.unrealized);
-assert(snap.words[0].series.length<=70);assert.equal(snap.words[0].series.at(-1),price(0));
+assert(!('equity' in snap));assert(snap.words.every(w=>!('series' in w)));
 g.m=324;g.pendingEpoch=2025;curves[0][g.m]=20;resolveEpoch(true);
 snap=makeShareSnapshot();assert(snap.done);assert.equal(snap.endReason,'cashout');assert.equal(snap.startM,312);assert.equal(snap.m,324);assert.equal(snap.words[0].value,0);assert.equal(snap.words[0].unrealized,0);assert.equal(snap.words[0].realized,1000);assert(sharePost(snap,0).includes('2024–2025 · Выход в кэш'));assert.deepEqual(sharePayload(snap,0).word,{id:0,profit:1000,realized:1000,unrealized:0,value:0});
 const saved=read(RK,[]).find(r=>r.seed===g.seed);assert(saved.share);const frozen=JSON.stringify(saved.share);reset(2026);assert.equal(JSON.stringify(saved.share),frozen);
+for(const id of [null,0])assert(!('series' in sharePayload(saved.share,id)));
 snap=makeShareSnapshot();assert.equal(snap.words.length,0);assert.equal(snap.total,100000);g.done=true;g.cash=50000;assert(sharePost(makeShareSnapshot()).startsWith('Мой убыток на словах '+sharePosterAmount(50000)));g.hardcore=true;assert(sharePost(makeShareSnapshot()).includes('HARDCORE'));
 g.hardcore=false;reset(2024);g.tutorialPending=false;selected=0;curves[0][g.m]=10;$('qty').value='100';trade(false);curves[0][g.m]=20;$('qty').value='50';trade(true);curves[0][g.m]=30;$('qty').value='50';trade(false);curves[0][g.m]=40;$('qty').value='25';trade(true);snap=makeShareSnapshot();word=snap.words[0];assert.equal(word.spent,2500);assert.equal(word.received,2000);assert.equal(word.realized,1000);assert.equal(word.unrealized,1500);assert.equal(word.profit,2500);assert.equal(word.value,3000);
 reset(1998);
@@ -842,6 +843,14 @@ console.log('PASS: 1000-unit aggregate cap, repeat-buy rejection, form warning, 
 const mobileWindow={...sandbox.window,innerWidth:390,innerHeight:844,scrollY:0,scrollTo({top}){this.scrollY=top}};
 vm.runInNewContext(code+`
 reset(2016);setRunning(false);showCenter('portfolio');setCapitalMode('words');assert.equal(capitalMode,'capital');
+{
+ let updates=0;
+ const updatePanel=renderMobileControls;
+ renderMobileControls=()=>{updates++;updatePanel()};
+ render();
+ assert.equal(updates,1,'a full render updates the mobile controls once');
+ renderMobileControls=updatePanel;
+}
 window.innerWidth=1440;renderCenter();setCapitalMode('words');assert.equal(capitalMode,'words');window.innerWidth=390;renderCenter();assert.equal(capitalMode,'portfolio');
 setRunning(true);$('mobilesettings').onclick();assert.equal(centerView,'settings');assert(!$('settingspanel').hidden);assert($('assetpanel').hidden);assert($('portfoliopanel').hidden);assert($('newspanel').hidden);assert(running);
 $('mobilehelp').onclick();assert($('intro').open);$('intro').close();

@@ -16,7 +16,7 @@ function remove_fixture(string $dir): void {
     rmdir($dir);
 }
 try {
-    $base = ['done'=>true,'startM'=>312,'m'=>324,'endReason'=>'cashout','hardcore'=>false,'total'=>127527.92,'series'=>[100000,110000,127527.92]];
+    $base = ['done'=>true,'startM'=>312,'m'=>324,'endReason'=>'cashout','hardcore'=>false,'total'=>127527.92];
     $r = validate_result($base);
     $payload = json_encode($r, JSON_UNESCAPED_UNICODE|JSON_PRESERVE_ZERO_FRACTION|JSON_THROW_ON_ERROR);
     $oldId = str_repeat('a',32);
@@ -62,7 +62,10 @@ try {
     check(!is_file($main) && result_image($id,'post',$row)===$post && !is_file($main),'reserve and delivery');
     maintain_cache(fn()=>null,true);
     check(result_image($id,'post',$row)===$post && !is_file($main),'unknown account quota');
-    for ($i=0;$i<29;$i++) save_result(validate_result(array_replace($base,['total'=>$i])));
+    $word = validate_result($base+['word'=>['id'=>0,'profit'=>1000,'realized'=>1000,'unrealized'=>0,'value'=>0]]);
+    $wordId = save_result($word);
+    check($wordId!==$id && save_result($word)===$wordId,'word card has its own stable URL');
+    for ($i=0;$i<28;$i++) save_result(validate_result(array_replace($base,['total'=>$i])));
     try { save_result(validate_result(array_replace($base,['total'=>50]))); throw new RuntimeException('hourly protection lost'); }
     catch (OverflowException $expected) {}
     check(save_result($r)===$id,'duplicates still allowed at hourly cap');

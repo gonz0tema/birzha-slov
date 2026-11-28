@@ -16,9 +16,7 @@ function validate_result(array $p): array {
     if ($start<0 || $start>336 || $start%12 || $end<$start || !is_bool($hard)) invalid();
     if (!(($reason==='calendar' && $end===348) || ($reason==='cashout' && $end<348))) invalid();
     if ($hard && ($start!==0 || $end!==348 || $reason!=='calendar')) invalid();
-    $r=['v'=>3,'done'=>true,'startM'=>$start,'m'=>$end,'endReason'=>$reason,'hardcore'=>$hard,'total'=>num($p['total']??null),'word'=>null,'series'=>[]];
-    $series=$p['series']??[];if(!is_array($series)||!array_is_list($series)||count($series)>70)invalid();
-    foreach($series as $n)$r['series'][]=num($n);
+    $r=['v'=>3,'done'=>true,'startM'=>$start,'m'=>$end,'endReason'=>$reason,'hardcore'=>$hard,'total'=>num($p['total']??null),'word'=>null];
     if (($p['word']??null)!==null) {
         $w=$p['word'];if(!is_array($w)||!is_int($w['id']??null))invalid();
         $words=json_decode(file_get_contents(__DIR__.'/share-assets/words.json'),true,512,JSON_THROW_ON_ERROR);
@@ -71,13 +69,15 @@ function result_text(array $r): array {
 }
 function card(?array $r): string {
     if($r!==null)return poster_card($r);
-    $im=imagecreatetruecolor(1200,630);$dark=$r && $r['hardcore'];
-    $color=fn($hex)=>imagecolorallocate($im,hexdec(substr($hex,0,2)),hexdec(substr($hex,2,2)),hexdec(substr($hex,4,2)));
-    $bg=$color($dark?'101a14':'ffffff');$ink=$color($dark?'e2eddf':'1a1a1a');$muted=$color($dark?'a3b98c':'737373');$accent=$color($dark?'c8ff80':'ffdb4d');$green=$color($dark?'c8ff80':'15804a');$line=$color($dark?'304c3a':'e6e6e6');
-    imagefill($im,0,0,$bg);$font=__DIR__.'/share-assets/yandex-sans.ttf';
+    $im=imagecreatetruecolor(1200,630);
+    $ink=0x1a1a1a;$muted=0x737373;
+    imagefill($im,0,0,0xffffff);$font=__DIR__.'/share-assets/yandex-sans.ttf';
     $text=function($s,$x,$y,$size,$c,$max=1080)use($im,$font){do{$box=imagettfbbox($size,0,$font,$s);$width=$box[2]-$box[0];if($width<=$max||$size<=12)break;$size--;}while(true);imagettftext($im,$size,0,$x,$y,$c,$font,$s);};
-    $text('Поиск Яндекса',60,72,28,$ink);$text('Биржа слов',60,110,21,$muted);imagefilledrectangle($im,60,137,1140,142,$accent);
-    if(!$r){$text('Всё, чем живёт мир,',60,250,48,$ink);$text('становится поиском.',60,320,48,$ink);$text('Покупайте слова. Замечайте тренды.',60,400,27,$muted);$text('1998 — 2027',60,490,30,$green);}
+    $text('Поиск Яндекса',60,72,28,$ink);$text('Биржа слов',60,110,21,$muted);imagefilledrectangle($im,60,137,1140,142,0xffdb4d);
+    $text('Всё, чем живёт мир,',60,250,48,$ink);
+    $text('становится поиском.',60,320,48,$ink);
+    $text('Покупайте слова. Замечайте тренды.',60,400,27,$muted);
+    $text('1998 — 2027',60,490,30,0x15804a);
     $text('Игровой результат · birzha-slov.ru',60,598,18,$muted);
     ob_start();imagepng($im,null,6);$png=ob_get_clean();imagedestroy($im);return $png;
 }

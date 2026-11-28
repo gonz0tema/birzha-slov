@@ -1,5 +1,97 @@
 [
 {
+ "revision": "d5b46286ee7813368077",
+ "successor": "1e3a75d78ad4aea2b897",
+ "sourceHashes": {
+  "scripts/game-template.html": "ba7f3063ee9eb6008e1b3182da43acae468b61424d051f8345b6e238b881524d",
+  "scripts/game.css": "02fe933ddc702bf18fffc051e4515452902297df5d98f78de482559c1e550822",
+  "scripts/game.js": "3a41d4543ebd39860781b27eb79d76a1ac0c024ff5e8fbf56692b343366ae48f",
+  "scripts/year-review.css": "d69b01cad32fa2fa302bef5b2233cb845b0423b97fbd90517a0ff41beca15373",
+  "data/game-data.json": "501a049010ed5f07175bc6b018d45c2427a07c475bd7b79516807d3f4f48c0ff",
+  "data/year-reviews.json": "831eb4a6eb444dc8838e15d24c5b0a2f9505d53166e126fd8f4c274455533e8a",
+  "news-1998-2026.md": "bcbb5b83d9721ebfa6b524c80d26e6408f74ae003dfa972fcbed5d4bcb5cab9d",
+  "hosting/share.php": "bf8ab2896947e30791ed672eed6d8a2999d819b7b53ff658ce20851de84e9039",
+  "scripts/game-credits.html": "6a4b21fcffe6190f26870ece10046aca9ebdf53e032f65c2bce8fd842eef8f95",
+  "hosting/share-assets/wordmark.png": "dfd71e19233a97dba564c496f7bdc2c5160ccd40519a2ee929cce8572aea4f66"
+ },
+ "fields": {}
+},
+{
+ "revision": "124bb85a9421af1d0258",
+ "successor": "d5b46286ee7813368077",
+ "sourceHashes": {
+  "scripts/game-template.html": "ba7f3063ee9eb6008e1b3182da43acae468b61424d051f8345b6e238b881524d",
+  "scripts/game.css": "02fe933ddc702bf18fffc051e4515452902297df5d98f78de482559c1e550822",
+  "scripts/game.js": "6bc8d4e0b0dd069942e37e27513e44ea4c155fbb9cf27aeadd9511e83f9a2d4f",
+  "scripts/year-review.css": "d69b01cad32fa2fa302bef5b2233cb845b0423b97fbd90517a0ff41beca15373",
+  "data/game-data.json": "501a049010ed5f07175bc6b018d45c2427a07c475bd7b79516807d3f4f48c0ff",
+  "data/year-reviews.json": "831eb4a6eb444dc8838e15d24c5b0a2f9505d53166e126fd8f4c274455533e8a",
+  "news-1998-2026.md": "bcbb5b83d9721ebfa6b524c80d26e6408f74ae003dfa972fcbed5d4bcb5cab9d",
+  "hosting/share.php": "2daa2ee3d933e90db6d1d6be301b98eb36959c9f8ecbf9ee456da67afe561849",
+  "scripts/game-credits.html": "6a4b21fcffe6190f26870ece10046aca9ebdf53e032f65c2bce8fd842eef8f95",
+  "hosting/share-assets/wordmark.png": "dfd71e19233a97dba564c496f7bdc2c5160ccd40519a2ee929cce8572aea4f66"
+ },
+ "fields": {}
+},
+{
+ "revision": "a13852fd449d85be97d0",
+ "successor": "124bb85a9421af1d0258",
+ "sourceHashes": {
+  "scripts/game-template.html": "ba7f3063ee9eb6008e1b3182da43acae468b61424d051f8345b6e238b881524d",
+  "scripts/game.css": "f51536787d86213630a0c1c581b3f13a367ca25fc24bd89e2e6c8af95cccd2f0",
+  "scripts/game.js": "6bc8d4e0b0dd069942e37e27513e44ea4c155fbb9cf27aeadd9511e83f9a2d4f",
+  "scripts/year-review.css": "d69b01cad32fa2fa302bef5b2233cb845b0423b97fbd90517a0ff41beca15373",
+  "data/game-data.json": "501a049010ed5f07175bc6b018d45c2427a07c475bd7b79516807d3f4f48c0ff",
+  "data/year-reviews.json": "831eb4a6eb444dc8838e15d24c5b0a2f9505d53166e126fd8f4c274455533e8a",
+  "news-1998-2026.md": "bcbb5b83d9721ebfa6b524c80d26e6408f74ae003dfa972fcbed5d4bcb5cab9d",
+  "hosting/share.php": "2daa2ee3d933e90db6d1d6be301b98eb36959c9f8ecbf9ee456da67afe561849",
+  "scripts/game-credits.html": "6a4b21fcffe6190f26870ece10046aca9ebdf53e032f65c2bce8fd842eef8f95",
+  "hosting/share-assets/wordmark.png": "dfd71e19233a97dba564c496f7bdc2c5160ccd40519a2ee929cce8572aea4f66"
+ },
+ "fields": {}
+},
+{
+ "revision": "07b2ddb6e0e06fd1b06e",
+ "successor": "a13852fd449d85be97d0",
+ "sourceHashes": {
+  "scripts/game-template.html": "bf5fe5edf7c76464957e3fa27c88cb14ae8441cfb28d06ce7cf0370fea8f22b7",
+  "scripts/game.css": "1b7afd151d369646740cd1f94461c447364f3d891dbd7f2abba3b4f157f247cc",
+  "scripts/game.js": "e45e5dd932991725d396691c9f70bc68ba823b057ba6fb2f883a37254896a4c1",
+  "scripts/year-review.css": "d69b01cad32fa2fa302bef5b2233cb845b0423b97fbd90517a0ff41beca15373",
+  "data/game-data.json": "501a049010ed5f07175bc6b018d45c2427a07c475bd7b79516807d3f4f48c0ff",
+  "data/year-reviews.json": "831eb4a6eb444dc8838e15d24c5b0a2f9505d53166e126fd8f4c274455533e8a",
+  "news-1998-2026.md": "bcbb5b83d9721ebfa6b524c80d26e6408f74ae003dfa972fcbed5d4bcb5cab9d",
+  "hosting/share.php": "645b36ceaaef08c3439411c5f818ca36455641e21d94752b89dbc2220fb8292a",
+  "hosting/share-assets/wordmark.png": "dfd71e19233a97dba564c496f7bdc2c5160ccd40519a2ee929cce8572aea4f66"
+ },
+ "fields": {
+  "interface.2abbb01ef66d8a6a": {
+   "id": "interface.2abbb01ef66d8a6a",
+   "original": "Чем живёт мир — что ищут в Яндексе.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 45
+    }
+   ]
+  },
+  "sharing.4b172c6d93bbbbad": {
+   "id": "sharing.4b172c6d93bbbbad",
+   "original": "Игровой результат · roschupka.ru",
+   "label": "Текст шеринга",
+   "kind": "sharing",
+   "sources": [
+    {
+     "file": "hosting/share.php",
+     "line": 81
+    }
+   ]
+  }
+ }
+},
+{
  "revision": "21f9fc964b92ba387ace",
  "successor": "07b2ddb6e0e06fd1b06e",
  "sourceHashes": {

@@ -8,6 +8,7 @@ import re
 import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
+from game_template import prepare_game_template
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'game-copy.html'
@@ -132,7 +133,7 @@ def script_strings(text):
 def main():
     paths = ['scripts/game-template.html', 'scripts/game.css', 'scripts/game.js',
              'scripts/year-review.css', 'data/game-data.json', 'data/year-reviews.json',
-             'news-1998-2026.md', 'hosting/share.php']
+             'news-1998-2026.md', 'hosting/share.php', 'scripts/game-credits.html']
     sources = {p: (ROOT / p).read_text() for p in paths}
     data = json.loads(sources['data/game-data.json'])
     # The source JSON owns current authored reviews, including changes since the last game build.
@@ -141,11 +142,12 @@ def main():
     assert assets and len({a['id'] for a in assets}) == len(assets)
     assert all(a.get('achievement') for a in assets if a.get('searchOnly'))
     assert len(data['reviews']) == 29
-    template = sources['scripts/game-template.html'].replace(
-        '__PUBLIC_WORD_COUNT__', str(sum(not a.get('searchOnly') for a in assets)))
-    CopyHTML('scripts/game-template.html').feed(template)
+    credits = sources['scripts/game-credits.html'].strip()
+    template = prepare_game_template(sources['scripts/game-template.html'], assets, credits)
+    CopyHTML('scripts/game-template.html').feed(template.replace(credits, ''))
+    CopyHTML('scripts/game-credits.html').feed(credits)
     for file, kind in [('scripts/game.js', 'interface'), ('hosting/share.php', 'sharing')]:
-        share_start = sources[file].find('function shareSample(')
+        share_start = sources[file].find('const SHARE_URL=')
         share_end = sources[file].find('function showResult(')
         for pos, value in script_strings(sources[file]):
             if not re.search('[А-Яа-яЁё]', value) or '<svg' in value:

@@ -3,7 +3,7 @@ declare(strict_types=1);
 define('SLOVO_SHARE_TEST',true);
 require $argv[1];
 function format_check($ok,string $name): void {if(!$ok)throw new RuntimeException($name);}
-$p=['done'=>true,'startM'=>312,'m'=>324,'endReason'=>'cashout','hardcore'=>false,'total'=>328450.25,'series'=>[100000,328450.25]];
+$p=['done'=>true,'startM'=>312,'m'=>324,'endReason'=>'cashout','hardcore'=>false,'total'=>328450.25];
 $r=validate_result($p);$cases=[$r];
 $word=validate_result($p+['word'=>['id'=>10,'profit'=>228450.25,'realized'=>228450.25,'unrealized'=>0,'value'=>0]]);$cases[]=$word;
 $long=$word;$long['word']['name']='Чемпионат мира по хоккею';$cases[]=$long;

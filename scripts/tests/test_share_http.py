@@ -8,7 +8,7 @@ from urllib.request import Request, urlopen
 
 base = sys.argv[1].rstrip('/') + '/'
 payload = {'done': True, 'startM': 312, 'm': 324, 'endReason': 'cashout',
-           'hardcore': False, 'total': 127527.92, 'series': [100000, 110000, 127527.92]}
+           'hardcore': False, 'total': 127527.92}
 
 
 def fetch(url, method='GET', body=None, origin=None):
