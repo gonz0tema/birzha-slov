@@ -255,7 +255,7 @@ assert css.count('__YEAR_REVIEW_CSS__')==1, 'Expected one annual review styleshe
 review_css=(R/'scripts/year-review.css').read_text()
 css=css.replace('__YEAR_REVIEW_CSS__',review_css)
 gallery=(R/'scripts/year-reviews-template.html').read_text()
-gallery=gallery.replace('__REVIEW_FONTS__','\n'.join(re.findall(r'@font-face\{font-family:"Yandex Sans Text";.*?\}',css)))
+gallery=gallery.replace('__REVIEW_FONTS__','/*\n'+'\n'.join(line.rstrip() for line in (R/'assets/fonts/ibm-plex-sans/OFL.txt').read_text().splitlines())+'\n*/\n'+'\n'.join(re.findall(r'@font-face\{font-family:"IBM Plex Sans";.*?\}',css)))
 gallery=gallery.replace('__YEAR_REVIEW_CSS__',review_css).replace('__YEAR_REVIEWS__',json.dumps(reviews,ensure_ascii=False,separators=(',',':')).replace('</','<\\/'))
 (R/'year-reviews.html').write_text(gallery)
 assert script.count('__GAME_DATA__')==1, 'Expected exactly one game data placeholder'

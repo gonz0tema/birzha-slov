@@ -219,7 +219,7 @@ console.log(vm.runInContext(`JSON.stringify({steps:tourSteps,words:TUTORIAL_WORD
     game_html = game_html.replace('<body>', '<body>' + prelude)
     bridge = (ROOT / 'scripts/copy-review-frame.js').read_text().replace('__POSTER_LOGO__', base64.b64encode(logo).decode())
     game_html = game_html.replace('</body>', '<script>' + rich_js + '\n' + bridge + '</script></body>')
-    font = base64.b64encode((ROOT / 'hosting/share-assets/golos-black.ttf').read_bytes()).decode()
+    font = base64.b64encode((ROOT / 'hosting/share-assets/IBMPlexSans-Bold.ttf').read_bytes()).decode()
     previous = []
     successor = revision
     for source in json.loads((ROOT / 'scripts/copy-review-previous.json').read_text()):
@@ -232,7 +232,8 @@ console.log(vm.runInContext(`JSON.stringify({steps:tourSteps,words:TUTORIAL_WORD
                    news=data['news'], reviews=[{k: v for k, v in r.items() if k != 'image'} for r in data['reviews']],
                    tutorial=tutorial, game=game_html, posterFont=font)
     page = (ROOT / 'scripts/copy-review-template.html').read_text()
-    page = page.replace('__DESK_CSS__', (ROOT / 'scripts/copy-review.css').read_text() + '\n' + rich_css)
+    desk_font = re.search(r'@font-face\{font-family:"IBM Plex Sans";[^}]+\}', css).group()
+    page = page.replace('__DESK_CSS__', desk_font + '\n' + (ROOT / 'scripts/copy-review.css').read_text() + '\n' + rich_css)
     page = page.replace('__DESK_DATA__', embedded(payload))
     page = page.replace('__DESK_JS__', rich_js + '\n' + (ROOT / 'scripts/copy-review.js').read_text())
     OUT.write_text(page)

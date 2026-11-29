@@ -37,7 +37,7 @@
     .desk-sheet a{color:inherit;text-decoration:underline}.desk-post{white-space:pre-wrap;font:inherit;background:#f5f5f5;color:#1a1a1a;padding:16px;border-radius:8px}
     #sharebox{max-width:900px}#sharebox .modal{overflow:visible}#sharebox .share-tools{flex-wrap:wrap}
     .desk-poster-wrap{container-type:inline-size;width:100%;overflow:visible;margin:16px 0}
-    .desk-poster{position:relative;aspect-ratio:1200/630;background:#ffdb4d;color:#191919;font-family:'Desk Golos',sans-serif;font-weight:900;overflow:visible}
+    .desk-poster{position:relative;aspect-ratio:1200/630;background:#ffdb4d;color:#191919;font-family:'Desk Plex',sans-serif;font-weight:700;overflow:visible}
     .desk-poster.word{background:#fafaf6;display:block;width:100%;border:0;padding:0;border-radius:0;text-align:left}
     .desk-poster .part{position:absolute;line-height:1.05;margin:0;display:block}
     .desk-poster .verb{left:2.5%;top:3.5%;font-size:6cqw}
@@ -272,7 +272,7 @@
     }
     if(scene.type==='share')return sharing(scene);
     if(scene.type==='result-page'){
-      const sheet=blank();sheet.style.cssText='display:block;max-width:1000px;margin:40px auto;padding:24px;background:#f5f5f5;border:0;font:18px/1.5 system-ui,sans-serif';
+      const sheet=blank();sheet.style.cssText='display:block;max-width:1000px;margin:40px auto;padding:24px;background:#f5f5f5;border:0;font:18px/1.5 "IBM Plex Sans",sans-serif';
       const title=document.createElement('h1');title.textContent='Мой заработок на словах';sheet.append(title,makePoster({word:false,result:'gain',end:'calendar'}));
       const p=document.createElement('p');p.style.cssText='color:#737373;font-size:14px';sheet.append(p);bind(p,'share.landing.summary','{{период}} · Финал · стоимость слов включена в итог. Результат игрока в художественной симуляции.',{период:'1998–2027'},{file:'hosting/share.php',function:'result_page'});
       const a=document.createElement('a');a.style.cssText='display:inline-block;background:#ffdb4d;color:#1a1a1a;padding:14px 24px;border-radius:12px;text-decoration:none';a.textContent='Сыграть в «Биржу слов» →';sheet.append(a);return sheet;
@@ -307,7 +307,7 @@
     for(const asset of assets){const old=asset.name;for(const key of ['name','cat','desc'])if(Object.hasOwn(drafts,`asset.${asset.id}.${key}`))asset[key]=drafts[`asset.${asset.id}.${key}`];const i=TUTORIAL_WORDS.indexOf(old);if(i>=0)TUTORIAL_WORDS[i]=asset.name}
     for(const news of GAME_DATA.news)for(const key of ['title','text'])if(Object.hasOwn(drafts,`news.${news.uid}.${key}`))news[key]=esc(drafts[`news.${news.uid}.${key}`]);
     for(const review of GAME_DATA.reviews)for(const key of ['intro','lead','text'])if(Object.hasOwn(drafts,`review.${review.year}.${key}`))review[key]=drafts[`review.${review.year}.${key}`];
-    const font=document.createElement('style');font.textContent="@font-face{font-family:'Desk Golos';src:url(data:font/ttf;base64,"+message.posterFont+") format('truetype');font-weight:900}";document.head.append(font);
+    const font=document.createElement('style');font.textContent="@font-face{font-family:'Desk Plex';src:url(data:font/ttf;base64,"+message.posterFont+") format('truetype');font-weight:700}";document.head.append(font);
     const root=sceneRoot(config.scene);
     await document.fonts.ready;
     annotate(root);document.body.classList.toggle('desk-editing',config.editing);

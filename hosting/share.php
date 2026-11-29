@@ -4,7 +4,7 @@ declare(strict_types=1);
 const GAME_URL = 'https://birzha-slov.ru/';
 const SHARE_URL = GAME_URL . 'share.php';
 // A new identity creates fresh HTML and PNG URLs, without touching previous cards.
-const RESULT_CACHE_VERSION = 'poster-v5|preview-v3';
+const RESULT_CACHE_VERSION = 'poster-v5-plex|preview-v3';
 function invalid(): never { throw new InvalidArgumentException('Некорректный результат'); }
 function num($v, float $min = 0, float $max = 1e18): float {
     if ((!is_int($v) && !is_float($v)) || !is_finite((float)$v) || $v < $min || $v > $max) invalid();
@@ -71,7 +71,7 @@ function card(?array $r): string {
     if($r!==null)return poster_card($r);
     $im=imagecreatetruecolor(1200,630);
     $ink=0x1a1a1a;$muted=0x737373;
-    imagefill($im,0,0,0xffffff);$font=__DIR__.'/share-assets/yandex-sans.ttf';
+    imagefill($im,0,0,0xffffff);$font=__DIR__.'/share-assets/IBMPlexSans-Regular.ttf';
     $text=function($s,$x,$y,$size,$c,$max=1080)use($im,$font){do{$box=imagettfbbox($size,0,$font,$s);$width=$box[2]-$box[0];if($width<=$max||$size<=12)break;$size--;}while(true);imagettftext($im,$size,0,$x,$y,$c,$font,$s);};
     $text('Поиск Яндекса',60,72,28,$ink);$text('Биржа слов',60,110,21,$muted);imagefilledrectangle($im,60,137,1140,142,0xffdb4d);
     $text('Всё, чем живёт мир,',60,250,48,$ink);
@@ -83,7 +83,7 @@ function card(?array $r): string {
 }
 // Text is fitted to real font bounds, including long names and very large results.
 function poster_text($im,string $s,int $x,int $y,int $width,int $height,int $size,int $color,bool $alignRight=false): void {
-    $font=__DIR__.'/share-assets/golos-black.ttf';
+    $font=__DIR__.'/share-assets/IBMPlexSans-Bold.ttf';
     do{$b=imagettfbbox($size,0,$font,$s);$w=$b[2]-$b[0];$h=$b[1]-$b[7];if($w<=$width&&$h<=$height)break;$size--;}while($size>1);
     $left=$alignRight?$x+$width-$w:$x;
     imagettftext($im,$size,0,$left-$b[0],$y+(int)(($height-$h)/2)-$b[7],$color,$font,$s);
@@ -146,7 +146,7 @@ function vk_card(string $png): string {
 }
 function story_period_band($im,string $text,int $x,int $y,int $angle): void {
     $size=44;$padding=30;$height=96;
-    $box=imagettfbbox($size,0,__DIR__.'/share-assets/golos-black.ttf',$text);
+    $box=imagettfbbox($size,0,__DIR__.'/share-assets/IBMPlexSans-Bold.ttf',$text);
     $width=min(1080-$x-48,$box[2]-$box[0]+2*$padding);
     $band=imagecreatetruecolor($width,$height);
     imagefill($band,0,0,imagecolorallocate($band,25,25,25));
@@ -189,7 +189,7 @@ function result_page(array $r,string $id,string $variant='post'): string {
  [$title,$value,$period,$status,$desc]=result_text($r);$url=preview_url($id,'html',$variant);$image=preview_url($id,'png',$variant);$height=$variant==='vk'?536:630;$e=fn($s)=>htmlspecialchars((string)$s,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
  ob_start();
 ?>
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $e($title) ?> — Биржа слов</title><meta name="description" content="<?= $e($desc) ?>"><link rel="canonical" href="<?= $e($url) ?>"><meta name="robots" content="noindex,follow"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Биржа слов — Поиск Яндекса"><meta property="og:title" content="<?= $e($title.($value!==''?' · '.$value:'')) ?>"><meta property="og:description" content="<?= $e($desc) ?>"><meta property="og:url" content="<?= $e($url) ?>"><meta property="og:image" content="<?= $e($image) ?>"><meta property="og:image:secure_url" content="<?= $e($image) ?>"><link rel="image_src" href="<?= $e($image) ?>"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="<?= $height ?>"><meta property="og:image:alt" content="<?= $e($desc) ?>"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="<?= $e($title) ?>"><meta name="twitter:description" content="<?= $e($desc) ?>"><meta name="twitter:image" content="<?= $e($image) ?>"><style>body{margin:0;background:#f5f5f5;color:#1a1a1a;font:18px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:40px auto;padding:24px}img{display:block;width:100%;height:auto;border-radius:20px}a{display:inline-block;background:#ffdb4d;color:#1a1a1a;padding:14px 24px;border-radius:12px;text-decoration:none}p{color:#737373;font-size:14px}</style></head><body><main><h1><?= $e($title) ?></h1><img src="<?= $e($image) ?>" alt="<?= $e($desc) ?>"><p><?= $e($period.' · '.$status) ?>. Результат игрока в художественной симуляции.</p><a href="<?= GAME_URL ?>">Сыграть в «Биржу слов» →</a></main></body></html>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?= $e($title) ?> — Биржа слов</title><meta name="description" content="<?= $e($desc) ?>"><link rel="canonical" href="<?= $e($url) ?>"><meta name="robots" content="noindex,follow"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Биржа слов — Поиск Яндекса"><meta property="og:title" content="<?= $e($title.($value!==''?' · '.$value:'')) ?>"><meta property="og:description" content="<?= $e($desc) ?>"><meta property="og:url" content="<?= $e($url) ?>"><meta property="og:image" content="<?= $e($image) ?>"><meta property="og:image:secure_url" content="<?= $e($image) ?>"><link rel="image_src" href="<?= $e($image) ?>"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="<?= $height ?>"><meta property="og:image:alt" content="<?= $e($desc) ?>"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="<?= $e($title) ?>"><meta name="twitter:description" content="<?= $e($desc) ?>"><meta name="twitter:image" content="<?= $e($image) ?>"><style>@font-face{font-family:Plex;src:url(<?= GAME_URL ?>share-assets/IBMPlexSans-Regular.ttf)}@font-face{font-family:Plex;font-weight:700;src:url(<?= GAME_URL ?>share-assets/IBMPlexSans-Bold.ttf)}body{margin:0;background:#f5f5f5;color:#1a1a1a;font:18px/1.5 Plex,sans-serif}main{max-width:1000px;margin:40px auto;padding:24px}img{display:block;width:100%;height:auto;border-radius:20px}a{display:inline-block;background:#ffdb4d;color:#1a1a1a;padding:14px 24px;border-radius:12px;text-decoration:none}p{color:#737373;font-size:14px}</style></head><body><main><h1><?= $e($title) ?></h1><img src="<?= $e($image) ?>" alt="<?= $e($desc) ?>"><p><?= $e($period.' · '.$status) ?>. Результат игрока в художественной симуляции.</p><a href="<?= GAME_URL ?>">Сыграть в «Биржу слов» →</a></main></body></html>
 <?php
  return ob_get_clean();
 }
@@ -322,6 +322,6 @@ try {
  $r=json_decode($row['payload'],true,512,JSON_THROW_ON_ERROR);
  $html=result_page($r,$id,($_GET['view']??'')==='vk'?'vk':'post');
  header('Content-Type: text/html; charset=utf-8');header('Content-Length: '.strlen($html));
- header("Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'");
+ header("Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; font-src 'self'; base-uri 'none'; frame-ancestors 'none'");
  if($method!=='HEAD')echo $html;
 } catch(OverflowException $e){header('Retry-After: 3600');json_response(['error'=>'Слишком много карточек. Попробуйте позже.'],429);} catch(InvalidArgumentException|JsonException $e){json_response(['error'=>'Не удалось прочитать результат партии'],400);}catch(Throwable $e){json_response(['error'=>'Не удалось создать карточку. Попробуйте ещё раз.'],503);}

@@ -1,5 +1,47 @@
 [
 {
+ "revision": "1e3a75d78ad4aea2b897",
+ "successor": "68d5efc61ae07db96f56",
+ "sourceHashes": {
+  "scripts/game-template.html": "ba7f3063ee9eb6008e1b3182da43acae468b61424d051f8345b6e238b881524d",
+  "scripts/game.css": "02fe933ddc702bf18fffc051e4515452902297df5d98f78de482559c1e550822",
+  "scripts/game.js": "f202db70dc20f77d083bbc1628b7f738b16875020f68e5bd0d43e49a903a3aa4",
+  "scripts/year-review.css": "d69b01cad32fa2fa302bef5b2233cb845b0423b97fbd90517a0ff41beca15373",
+  "data/game-data.json": "501a049010ed5f07175bc6b018d45c2427a07c475bd7b79516807d3f4f48c0ff",
+  "data/year-reviews.json": "831eb4a6eb444dc8838e15d24c5b0a2f9505d53166e126fd8f4c274455533e8a",
+  "news-1998-2026.md": "bcbb5b83d9721ebfa6b524c80d26e6408f74ae003dfa972fcbed5d4bcb5cab9d",
+  "hosting/share.php": "8818fe40f257d4e0779fd8efc250929594dce7181de3177a2fce50e175faa046",
+  "scripts/game-credits.html": "6a4b21fcffe6190f26870ece10046aca9ebdf53e032f65c2bce8fd842eef8f95",
+  "hosting/share-assets/wordmark.png": "dfd71e19233a97dba564c496f7bdc2c5160ccd40519a2ee929cce8572aea4f66"
+ },
+ "fields": {
+  "interface.b2493c4e75da0761": {
+   "id": "interface.b2493c4e75da0761",
+   "original": "Покупайте слова до того, как они станут популярными. Следите за новостями и продавайте, пока интерес не угас.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 77
+    }
+   ]
+  },
+  "interface.36b10961ec40bfaf": {
+   "id": "interface.36b10961ec40bfaf",
+   "original": "На старте у вас 100 000 игровых единиц. Всего на рынке 178 слов, они появляются постепенно. Слова можно покупать не целиком, а долями от 0,001. Ваш результат — деньги плюс стоимость слов.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 79
+    }
+   ]
+  }
+ }
+},
+{
  "revision": "d5b46286ee7813368077",
  "successor": "1e3a75d78ad4aea2b897",
  "sourceHashes": {

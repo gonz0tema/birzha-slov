@@ -1,0 +1,503 @@
+{
+  "comparison": "Local Roboto build with IBM Plex Sans intro vs. global IBM Plex Sans and revised intro",
+  "baseline": "360x640 rechecked on final CSS across all three engines",
+  "new_layout_issues": 0,
+  "comparisons": 3597,
+  "runs": [
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.88",
+      "viewport": [
+        320,
+        568
+      ],
+      "states": 81,
+      "intro_before": 556,
+      "intro_after": 556
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.88",
+      "viewport": [
+        360,
+        640
+      ],
+      "states": 81,
+      "intro_before": 628,
+      "intro_after": 628
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.88",
+      "viewport": [
+        375,
+        667
+      ],
+      "states": 81,
+      "intro_before": 655,
+      "intro_after": 655
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.88",
+      "viewport": [
+        390,
+        844
+      ],
+      "states": 81,
+      "intro_before": 797.515625,
+      "intro_after": 782.921875
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.88",
+      "viewport": [
+        430,
+        932
+      ],
+      "states": 81,
+      "intro_before": 781.5,
+      "intro_after": 783.15625
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.88",
+      "viewport": [
+        680,
+        800
+      ],
+      "states": 81,
+      "intro_before": 759.328125,
+      "intro_after": 743.078125
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.88",
+      "viewport": [
+        681,
+        800
+      ],
+      "states": 79,
+      "intro_before": 705.15625,
+      "intro_after": 690.078125
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.88",
+      "viewport": [
+        768,
+        1024
+      ],
+      "states": 79,
+      "intro_before": 682.734375,
+      "intro_after": 628.015625
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.88",
+      "viewport": [
+        1024,
+        768
+      ],
+      "states": 79,
+      "intro_before": 656.640625,
+      "intro_after": 619.28125
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.88",
+      "viewport": [
+        1280,
+        800
+      ],
+      "states": 79,
+      "intro_before": 656.640625,
+      "intro_after": 619.28125
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.88",
+      "viewport": [
+        1366,
+        768
+      ],
+      "states": 79,
+      "intro_before": 656.640625,
+      "intro_after": 619.28125
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.88",
+      "viewport": [
+        1440,
+        900
+      ],
+      "states": 79,
+      "intro_before": 656.640625,
+      "intro_after": 619.28125
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.88",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "states": 79,
+      "intro_before": 656.640625,
+      "intro_after": 619.28125
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.88",
+      "viewport": [
+        667,
+        375
+      ],
+      "states": 81,
+      "intro_before": 363,
+      "intro_after": 363
+    },
+    {
+      "browser": "chromium",
+      "version": "158.0.8127.88",
+      "viewport": [
+        844,
+        390
+      ],
+      "states": 79,
+      "intro_before": 326,
+      "intro_after": 326
+    },
+    {
+      "browser": "firefox",
+      "version": "153.0",
+      "viewport": [
+        320,
+        568
+      ],
+      "states": 81,
+      "intro_before": 556,
+      "intro_after": 556
+    },
+    {
+      "browser": "firefox",
+      "version": "153.0",
+      "viewport": [
+        360,
+        640
+      ],
+      "states": 81,
+      "intro_before": 628,
+      "intro_after": 628
+    },
+    {
+      "browser": "firefox",
+      "version": "153.0",
+      "viewport": [
+        375,
+        667
+      ],
+      "states": 81,
+      "intro_before": 655,
+      "intro_after": 655
+    },
+    {
+      "browser": "firefox",
+      "version": "153.0",
+      "viewport": [
+        390,
+        844
+      ],
+      "states": 81,
+      "intro_before": 797.6500244140625,
+      "intro_after": 783.066650390625
+    },
+    {
+      "browser": "firefox",
+      "version": "153.0",
+      "viewport": [
+        430,
+        932
+      ],
+      "states": 81,
+      "intro_before": 781.61669921875,
+      "intro_after": 783.2833251953125
+    },
+    {
+      "browser": "firefox",
+      "version": "153.0",
+      "viewport": [
+        680,
+        800
+      ],
+      "states": 81,
+      "intro_before": 759.4500122070312,
+      "intro_after": 743.2000122070312
+    },
+    {
+      "browser": "firefox",
+      "version": "153.0",
+      "viewport": [
+        681,
+        800
+      ],
+      "states": 79,
+      "intro_before": 705.2333374023438,
+      "intro_after": 690.2000122070312
+    },
+    {
+      "browser": "firefox",
+      "version": "153.0",
+      "viewport": [
+        768,
+        1024
+      ],
+      "states": 79,
+      "intro_before": 682.8333740234375,
+      "intro_after": 628.0999755859375
+    },
+    {
+      "browser": "firefox",
+      "version": "153.0",
+      "viewport": [
+        1024,
+        768
+      ],
+      "states": 79,
+      "intro_before": 656.7166748046875,
+      "intro_after": 619.3499755859375
+    },
+    {
+      "browser": "firefox",
+      "version": "153.0",
+      "viewport": [
+        1280,
+        800
+      ],
+      "states": 79,
+      "intro_before": 656.7166748046875,
+      "intro_after": 619.3499755859375
+    },
+    {
+      "browser": "firefox",
+      "version": "153.0",
+      "viewport": [
+        1366,
+        768
+      ],
+      "states": 79,
+      "intro_before": 656.7166748046875,
+      "intro_after": 619.3499755859375
+    },
+    {
+      "browser": "firefox",
+      "version": "153.0",
+      "viewport": [
+        1440,
+        900
+      ],
+      "states": 79,
+      "intro_before": 656.7166748046875,
+      "intro_after": 619.3499755859375
+    },
+    {
+      "browser": "firefox",
+      "version": "153.0",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "states": 79,
+      "intro_before": 656.7166748046875,
+      "intro_after": 619.3499755859375
+    },
+    {
+      "browser": "firefox",
+      "version": "153.0",
+      "viewport": [
+        667,
+        375
+      ],
+      "states": 81,
+      "intro_before": 363,
+      "intro_after": 363
+    },
+    {
+      "browser": "firefox",
+      "version": "153.0",
+      "viewport": [
+        844,
+        390
+      ],
+      "states": 79,
+      "intro_before": 326,
+      "intro_after": 326
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "viewport": [
+        320,
+        568
+      ],
+      "states": 81,
+      "intro_before": 556,
+      "intro_after": 556
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "viewport": [
+        360,
+        640
+      ],
+      "states": 81,
+      "intro_before": 628,
+      "intro_after": 628
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "viewport": [
+        375,
+        667
+      ],
+      "states": 81,
+      "intro_before": 655,
+      "intro_after": 655
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "viewport": [
+        390,
+        844
+      ],
+      "states": 81,
+      "intro_before": 797.484375,
+      "intro_after": 782.890625
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "viewport": [
+        430,
+        932
+      ],
+      "states": 81,
+      "intro_before": 781.46875,
+      "intro_after": 783.125
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "viewport": [
+        680,
+        800
+      ],
+      "states": 81,
+      "intro_before": 759.328125,
+      "intro_after": 743.078125
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "viewport": [
+        681,
+        800
+      ],
+      "states": 79,
+      "intro_before": 705.15625,
+      "intro_after": 690.078125
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "viewport": [
+        768,
+        1024
+      ],
+      "states": 79,
+      "intro_before": 682.71875,
+      "intro_after": 628
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "viewport": [
+        1024,
+        768
+      ],
+      "states": 79,
+      "intro_before": 656.640625,
+      "intro_after": 619.28125
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "viewport": [
+        1280,
+        800
+      ],
+      "states": 79,
+      "intro_before": 656.640625,
+      "intro_after": 619.28125
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "viewport": [
+        1366,
+        768
+      ],
+      "states": 79,
+      "intro_before": 656.640625,
+      "intro_after": 619.28125
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "viewport": [
+        1440,
+        900
+      ],
+      "states": 79,
+      "intro_before": 656.640625,
+      "intro_after": 619.28125
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "states": 79,
+      "intro_before": 656.640625,
+      "intro_after": 619.28125
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "viewport": [
+        667,
+        375
+      ],
+      "states": 81,
+      "intro_before": 363,
+      "intro_after": 363
+    },
+    {
+      "browser": "webkit",
+      "version": "26.5",
+      "viewport": [
+        844,
+        390
+      ],
+      "states": 79,
+      "intro_before": 326,
+      "intro_after": 326
+    }
+  ]
+}
