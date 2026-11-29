@@ -551,13 +551,13 @@ __YEAR_REVIEW_CSS__
 #intro{
  --intro-edge:16px;
  --intro-top:max(var(--intro-edge),calc((100dvh - var(--intro-collapsed-height,100dvh)) / 2));
- inset-block:var(--intro-top) auto;
- max-height:calc(100dvh - var(--intro-top) - var(--intro-edge));
- width:min(952px,calc(100% - 40px));max-width:none;margin:0 auto;border:0;border-radius:22px;background:white;color:#101010;box-shadow:none;
- scrollbar-gutter:stable both-edges;
+ inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;
+ overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable both-edges;
+ border:0;border-radius:0;background:#e3e3e3;color:#101010;box-shadow:none;
 }
 #intro::backdrop{background:#e3e3e3;backdrop-filter:none}
-#intro .modal{padding:17px 26px 18px;background:#fff;color:#101010}
+#intro .intro-page{position:relative;min-height:100%;padding-block:var(--intro-top) var(--intro-edge)}
+#intro .modal{width:min(952px,calc(100% - 40px));margin-inline:auto;padding:17px 26px 18px;border-radius:22px;background:#fff;color:#101010}
 
 #intro .intro-layout{display:grid;grid-template-columns:0.82fr 1fr;align-items:start;gap:32px}
 #intro .intro-story{padding:16px 0 0 8px;min-width:0}
@@ -585,8 +585,8 @@ __YEAR_REVIEW_CSS__
 #intro .intro-footer summary,#intro .skip-tutorial{font-size:13px;min-height:22px;color:#191919}
 #intro .intro-footer details p{font-size:12px;color:#444;grid-row:2;margin:0;padding-top:17px}
 @media(max-width:720px){
- #intro{--intro-edge:6px;width:min(520px,calc(100% - 16px));border-radius:16px}
- #intro .modal{padding:12px 15px 14px}
+ #intro{--intro-edge:6px}
+ #intro .modal{width:min(520px,calc(100% - 16px));padding:12px 15px 14px;border-radius:16px}
  #intro .intro-layout{display:flex;flex-direction:column;align-items:stretch;gap:13px}
  #intro .intro-story{padding:0 2px} #intro h1{font-size:clamp(24px,7vw,31px);line-height:1.08;margin-bottom:10px}
  #intro .story-copy{font-size:14px;line-height:1.28} #intro .typing-demo{margin:12px 0 0;font-size:15px;min-height:36px}
@@ -618,7 +618,6 @@ __YEAR_REVIEW_CSS__
 .header-wordmark .brand-line{stroke-width:9}
 #intro .brand-line-mobile{display:none}
 @media(max-width:720px){
- #intro{height:fit-content}
  #intro .typing-demo{display:none}
  #intro .brand-scale{margin-bottom:13px}
  #intro .brand-lockup{transform:scale(.95);transform-origin:top left}
@@ -633,7 +632,8 @@ __YEAR_REVIEW_CSS__
 }
 #intro .brand-type{text-transform:lowercase}
 #intro .story-copy [data-intro-copy]{font:inherit;color:inherit;margin:0}
-.hardcore-theme #intro,.hardcore-theme #intro .modal{background:var(--panel);color:var(--ink)}
+.hardcore-theme #intro{background:var(--bg)}
+.hardcore-theme #intro .modal{background:var(--panel);color:var(--ink)}
 .hardcore-theme #intro::backdrop{background:var(--bg)}
 .hardcore-theme #intro .intro-setup,.hardcore-theme #intro .typing-demo{background:var(--bg);color:var(--ink);border-color:var(--green)}
 .hardcore-theme .brand-type,.hardcore-theme #intro #startyearvalue,.hardcore-theme #intro #playtime{color:var(--ink)}
@@ -707,8 +707,8 @@ __YEAR_REVIEW_CSS__
 }
 .settings-credits .github-link{min-width:44px;min-height:44px;justify-content:flex-end}
 @media(min-width:681px){
- #intro{max-height:calc(100dvh - var(--intro-top) - 48px)}
- .intro-credits{position:fixed;inset:auto 24px 8px;margin:0;padding:0;border:0;font-size:11px}
+ #intro .intro-page{padding-bottom:48px}
+ .intro-credits{position:absolute;inset:auto 24px 8px;margin:0;padding:0;border:0;font-size:11px}
 }
 
 /* Keep full result amounts inside narrow phone dialogs. */
