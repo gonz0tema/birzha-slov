@@ -575,7 +575,7 @@ function showCapitalTip(e){
 }
 function drawCharts(){if(centerView==='settings'||centerView==='news')return;if(centerView==='portfolio'){drawCapital();return}let start=assetById[selected].born,vals=[];for(let m=start;m<=g.m;m++)vals.push(price(selected,m));chartPoints=draw($('chart'),vals,(g.hardcore||hardcoreSelected)?'#c8ff80':'#5282ff',true,start);const c=$('chart').getContext('2d');for(const t of g.trades.filter(t=>t.id===selected)){const pt=chartPoints[t.m-start];if(!pt)continue;c.fillStyle=t.sell?'#d84636':'#15804a';c.beginPath();c.arc(pt[0],pt[1],4,0,Math.PI*2);c.fill()}}
 
-const SHARE_URL='https://birzha-slov.ru/';
+const SHARE_URL='https://roschupka.ru/ya-u-mami-investor/';
 let shareSnapshot=null,shareWordId=null,shareRenderVersion=0;const shareCache=new Map();
 let shareReadyResult=null,storyFile=null,storyObjectUrl=null,storyRequest=null,storyResultUrl=null;
 function wordResults(){
@@ -633,8 +633,8 @@ function sharePost(s,id=null){
 function shareWordChoices(s){return s.words.slice().sort((a,b)=>b.profit-a.profit)}
 function shareImageUrl(resultUrl){
  if(typeof resultUrl!=='string')return null;
- if(/^https:\/\/birzha-slov\.ru\/share-preview\/[a-f0-9]{32}\.html$/.test(resultUrl))return resultUrl.replace(/\.html$/,'.png');
- if(/^https:\/\/birzha-slov\.ru\/share\.php\?id=[a-f0-9]{32}$/.test(resultUrl))return resultUrl+'&image=1';
+ if(/^https:\/\/roschupka\.ru\/ya-u-mami-investor\/share-preview\/[a-f0-9]{32}\.html$/.test(resultUrl))return resultUrl.replace(/\.html$/,'.png');
+ if(/^https:\/\/roschupka\.ru\/ya-u-mami-investor\/share\.php\?id=[a-f0-9]{32}$/.test(resultUrl))return resultUrl+'&image=1';
  return null;
 }
 function sharePublicUrl(resultUrl,shortUrl){return typeof shortUrl==='string'&&/^https:\/\/rschpk\.ru\/[A-Za-z0-9_-]{1,80}$/.test(shortUrl)?shortUrl:resultUrl}
@@ -671,7 +671,7 @@ async function renderShare(){
  finally{clearTimeout(timeout)}
 }
 function shareVariantUrl(resultUrl,variant,extension='png'){
- const match=typeof resultUrl==='string'&&resultUrl.match(/^https:\/\/birzha-slov\.ru\/(?:share-preview\/([a-f0-9]{32})\.html|share\.php\?id=([a-f0-9]{32}))$/);
+ const match=typeof resultUrl==='string'&&resultUrl.match(/^https:\/\/roschupka\.ru\/ya-u-mami-investor\/(?:share-preview\/([a-f0-9]{32})\.html|share\.php\?id=([a-f0-9]{32}))$/);
  return match?SHARE_URL+'share-preview/'+(match[1]||match[2])+'-'+variant+'.'+extension:null;
 }
 function clearStoryAssets(){

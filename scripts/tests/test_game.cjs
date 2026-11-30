@@ -777,7 +777,7 @@ console.log('PASS: trading audit changes source zeros/zero anchors only; positiv
 (async()=>{
  const img=element('sharecanvas');img.complete=false;img.naturalWidth=0;
  for(const network of ['vk','tg','x'])element('share'+network).removeAttribute=function(name){delete this[name]};
- const sharing={...sandbox,URL,AbortController,setImmediate,fetch:async()=>({ok:true,json:async()=>({url:'https://birzha-slov.ru/share-preview/'+ 'a'.repeat(32)+'.html',shortUrl:'https://rschpk.ru/post123'})})};
+ const sharing={...sandbox,URL,AbortController,setImmediate,fetch:async()=>({ok:true,json:async()=>({url:'https://roschupka.ru/ya-u-mami-investor/share-preview/'+ 'a'.repeat(32)+'.html',shortUrl:'https://rschpk.ru/post123'})})};
  await vm.runInNewContext(code+`(async()=>{
  reset(2000);g.m=35;advance();resolveEpoch(true);shareSnapshot=makeShareSnapshot();shareWordId=null;
  const pending=renderShare();await new Promise(setImmediate);assert(!$('sharetg').href);assert.equal(typeof $('sharecanvas').onload,'function');$('sharecanvas').onload();await pending;assert($('sharetg').href.startsWith('https://t.me/share/url?'));assert.equal(new URL($('sharetg').href).searchParams.get('url'),'https://rschpk.ru/post123');assert($('sharetext').value.endsWith('https://rschpk.ru/post123'));assert($('sharecanvas').src.endsWith('.png'));

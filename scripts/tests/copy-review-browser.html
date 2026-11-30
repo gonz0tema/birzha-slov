@@ -153,7 +153,7 @@ async function run(){
       const visibleFields=lastMessage.visible.map(key=>knownFields[key]);
       if(id.startsWith('intro-')||id==='hardcore-intro'){
         assert(visibleFields.some(f=>f?.original.trim()==='Всё, чем живёт мир, отражается в поиске'),id+' headline');
-        assert(visibleFields.some(f=>f?.original.startsWith('Игра использует открытые данные Google Trends и Яндекс Вордстата.')),id+' data');
+        assert(visibleFields.some(f=>f?.original.includes('открытые данные Google Trends и Яндекс Вордстата.')),id+' data');
       }
       if(section==='finals'&&id.startsWith('result-')){
         const outcome=id.split('-').pop();

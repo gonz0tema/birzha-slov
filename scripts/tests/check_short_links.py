@@ -37,7 +37,7 @@ for key, canonical, dimensions in [('shortUrl', 'url', (1200, 630)),
                                     ('shortVkUrl', 'vkUrl', (1200, 536))]:
     short, destination = result[key], result[canonical]
     assert re.fullmatch(r'https://rschpk\.ru/[A-Za-z0-9_-]{1,80}', short)
-    assert re.fullmatch(r'https://birzha-slov\.ru/share-preview/[a-f0-9]{32}(?:-vk)?\.html', destination)
+    assert re.fullmatch(r'https://roschupka\.ru/ya-u-mami-investor/share-preview/[a-f0-9]{32}(?:-vk)?\.html', destination)
     for user_agent in ['TelegramBot (like TwitterBot)', 'vkShare']:
         redirects = Redirects(destination)
         opener = build_opener(redirects)

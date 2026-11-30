@@ -1,5 +1,101 @@
 [
 {
+ "revision": "935b9502502c6d6e9785",
+ "successor": "eff768cbd789fde19fe6",
+ "sourceHashes": {
+  "scripts/game-template.html": "2679f2d5107ee97afe5b63341797d73ce0204f1510348155954a38c451c4fab6",
+  "scripts/game.css": "c9e1419d2fcfce25304466ec7bde452fa100d52423043a2844e3004843de2716",
+  "scripts/game.js": "f202db70dc20f77d083bbc1628b7f738b16875020f68e5bd0d43e49a903a3aa4",
+  "scripts/year-review.css": "d69b01cad32fa2fa302bef5b2233cb845b0423b97fbd90517a0ff41beca15373",
+  "data/game-data.json": "501a049010ed5f07175bc6b018d45c2427a07c475bd7b79516807d3f4f48c0ff",
+  "data/year-reviews.json": "831eb4a6eb444dc8838e15d24c5b0a2f9505d53166e126fd8f4c274455533e8a",
+  "news-1998-2026.md": "bcbb5b83d9721ebfa6b524c80d26e6408f74ae003dfa972fcbed5d4bcb5cab9d",
+  "hosting/share.php": "8818fe40f257d4e0779fd8efc250929594dce7181de3177a2fce50e175faa046",
+  "scripts/game-credits.html": "6a4b21fcffe6190f26870ece10046aca9ebdf53e032f65c2bce8fd842eef8f95",
+  "hosting/share-assets/wordmark.png": "d50b2a517c698368e23763c4490e7f5e10f7cb3cbdea72a3e1fc7676caae5035"
+ },
+ "fields": {
+  "interface.b2493c4e75da0761": {
+   "id": "interface.b2493c4e75da0761",
+   "original": "Покупайте слова до того, как они станут популярными. Следите за новостями и продавайте, пока интерес не угас.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 77
+    }
+   ]
+  },
+  "interface.36b10961ec40bfaf": {
+   "id": "interface.36b10961ec40bfaf",
+   "original": "На старте у вас 100 000 игровых единиц. Всего на рынке 178 слов, они появляются постепенно. Слова можно покупать не целиком, а долями от 0,001. Ваш результат — деньги плюс стоимость слов.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 79
+    }
+   ]
+  }
+ }
+},
+{
+ "revision": "68d5efc61ae07db96f56",
+ "successor": "935b9502502c6d6e9785",
+ "sourceHashes": {
+  "scripts/game-template.html": "dda42e1fe7afdce79319d256ed3aeeb5013fa9568abe9419a1d901fe76a82d36",
+  "scripts/game.css": "5a1a8a017172128bcd445096c0b066cb66a6ffae10c3d89f4bc67f5a394d4ff7",
+  "scripts/game.js": "a9f6bb858e585d83fa1e87181a7b70c07ade27e813b20dfc318dd4cc8588d819",
+  "scripts/year-review.css": "d69b01cad32fa2fa302bef5b2233cb845b0423b97fbd90517a0ff41beca15373",
+  "data/game-data.json": "501a049010ed5f07175bc6b018d45c2427a07c475bd7b79516807d3f4f48c0ff",
+  "data/year-reviews.json": "831eb4a6eb444dc8838e15d24c5b0a2f9505d53166e126fd8f4c274455533e8a",
+  "news-1998-2026.md": "bcbb5b83d9721ebfa6b524c80d26e6408f74ae003dfa972fcbed5d4bcb5cab9d",
+  "hosting/share.php": "e0c05bf627812f523221f26e8eda2444b19c1bd71c8aef65e0cee0bcd1a0ba63",
+  "scripts/game-credits.html": "6a4b21fcffe6190f26870ece10046aca9ebdf53e032f65c2bce8fd842eef8f95",
+  "hosting/share-assets/wordmark.png": "dfd71e19233a97dba564c496f7bdc2c5160ccd40519a2ee929cce8572aea4f66"
+ },
+ "fields": {
+  "interface.8fa5285c7ecc8a43": {
+   "id": "interface.8fa5285c7ecc8a43",
+   "original": "Следите за новостями, покупайте слова до того, как они станут популярными и продавайте, пока интерес не угас. Цель игры — заработать как можно больше.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 77
+    }
+   ]
+  },
+  "interface.1a5c38517a1caaed": {
+   "id": "interface.1a5c38517a1caaed",
+   "original": "На старте у вас 100 000 игровых рублей и какое-то количество слов на рынке. Всего в игре 178 слов, они появляются постепенно.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 79
+    }
+   ]
+  },
+  "interface.577a1a52933e205d": {
+   "id": "interface.577a1a52933e205d",
+   "original": "Игра использует открытые данные Google Trends и Яндекс Вордстата. Слова для биржи отобраны вручную, это не топ запросов. В событиях, новостях и котировках есть вымысел. Игра не является инвестиционной рекомендацией. Если нажать «Поделиться результатом», итог отправится на сервер и будет доступен по публичной ссылке.",
+   "label": "Текст интерфейса",
+   "kind": "interface",
+   "sources": [
+    {
+     "file": "scripts/game-template.html",
+     "line": 80
+    }
+   ]
+  }
+ }
+},
+{
  "revision": "1e3a75d78ad4aea2b897",
  "successor": "68d5efc61ae07db96f56",
  "sourceHashes": {

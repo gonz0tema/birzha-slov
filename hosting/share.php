@@ -1,7 +1,7 @@
 <?php
 // Personal results: no accounts, client-claimed scores, immutable public links.
 declare(strict_types=1);
-const GAME_URL = 'https://birzha-slov.ru/';
+const GAME_URL = 'https://roschupka.ru/ya-u-mami-investor/';
 const SHARE_URL = GAME_URL . 'share.php';
 // A new identity creates fresh HTML and PNG URLs, without touching previous cards.
 const RESULT_CACHE_VERSION = 'poster-v5-plex|preview-v3';
@@ -78,7 +78,7 @@ function card(?array $r): string {
     $text('становится поиском.',60,320,48,$ink);
     $text('Покупайте слова. Замечайте тренды.',60,400,27,$muted);
     $text('1998 — 2027',60,490,30,0x15804a);
-    $text('Игровой результат · birzha-slov.ru',60,598,18,$muted);
+    $text('Игровой результат · roschupka.ru',60,598,18,$muted);
     ob_start();imagepng($im,null,6);$png=ob_get_clean();imagedestroy($im);return $png;
 }
 // Text is fitted to real font bounds, including long names and very large results.
@@ -263,7 +263,7 @@ function yourls_signature(): ?string {
 }
 function yourls_short_link(string $url,?callable $request=null): ?string {
     // Never shorten a user-supplied external destination through our credential.
-    if(!preg_match('~^https://birzha-slov\.ru/share-preview/[a-f0-9]{32}(?:-vk)?\.html$~D',$url))return null;
+    if(!preg_match('~^https://roschupka\.ru/ya-u-mami-investor/share-preview/[a-f0-9]{32}(?:-vk)?\.html$~D',$url))return null;
     $signature=yourls_signature();if(!$signature)return null;
     try{
         $data=($request??'yourls_request')(['signature'=>$signature,'action'=>'shorturl','format'=>'json','url'=>$url,'title'=>'Биржа слов — результат игры']);
@@ -298,11 +298,11 @@ function json_response(array $data,int $code=200): never {http_response_code($co
 if(defined('SLOVO_SHARE_TEST'))return;
 header('X-Content-Type-Options: nosniff');header('Referrer-Policy: no-referrer');
 $origin=$_SERVER['HTTP_ORIGIN']??'';
-if($origin==='null'||$origin.'/'===GAME_URL||preg_match('~^http://(localhost|127\.0\.0\.1)(:[0-9]+)?$~D',$origin)){header('Access-Control-Allow-Origin: '.$origin);header('Vary: Origin');header('Access-Control-Allow-Methods: POST, OPTIONS');header('Access-Control-Allow-Headers: Content-Type');}
+if($origin==='null'||$origin==='https://roschupka.ru'||preg_match('~^http://(localhost|127\.0\.0\.1)(:[0-9]+)?$~D',$origin)){header('Access-Control-Allow-Origin: '.$origin);header('Vary: Origin');header('Access-Control-Allow-Methods: POST, OPTIONS');header('Access-Control-Allow-Headers: Content-Type');}
 $method=$_SERVER['REQUEST_METHOD']??'GET';if($method==='OPTIONS'){http_response_code(204);exit;}
 try {
  if($method==='POST') {
-    if($origin && !($origin==='null'||$origin.'/'===GAME_URL||preg_match('~^http://(localhost|127\.0\.0\.1)(:[0-9]+)?$~D',$origin)))json_response(['error'=>'Этот адрес не поддерживается'],403);
+    if($origin && !($origin==='null'||$origin==='https://roschupka.ru'||preg_match('~^http://(localhost|127\.0\.0\.1)(:[0-9]+)?$~D',$origin)))json_response(['error'=>'Этот адрес не поддерживается'],403);
     if(stripos($_SERVER['CONTENT_TYPE']??'','application/json')!==0)json_response(['error'=>'Ожидается JSON'],415);
     $raw=file_get_contents('php://input',false,null,0,20001);if(strlen($raw)>20000)json_response(['error'=>'Слишком большой результат'],413);
     $p=json_decode($raw,true,32,JSON_THROW_ON_ERROR);if(!is_array($p))invalid();$r=validate_result($p);$id=save_result($r);json_response((isset($_GET['static'])?['url'=>preview_url($id),'image'=>preview_url($id,'png')]:['url'=>SHARE_URL.'?id='.$id,'image'=>SHARE_URL.'?id='.$id.'&image=1'])+['vkUrl'=>preview_url($id,'html','vk'),'storyImage'=>preview_url($id,'png','story')]+result_short_links($id));

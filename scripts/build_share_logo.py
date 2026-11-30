@@ -1,6 +1,7 @@
 """Export the compact intro wordmark on transparency for the PHP/GD renderer."""
 import base64
 import io
+import math
 import re
 from pathlib import Path
 
@@ -11,23 +12,34 @@ from PIL import Image, ImageDraw, ImageFont
 root = Path(__file__).resolve().parents[1]
 css = (root / 'scripts/game.css').read_text()
 template = (root / 'scripts/game-template.html').read_text()
-embedded = re.search(r'font-family:IntroDruk;src:url\(data:font/woff;base64,([^)]*)', css)[1]
+embedded = re.search(r'font-family:"Climate Crisis";src:url\(data:font/woff;base64,([^)]*)', css)[1]
 face = TTFont(io.BytesIO(base64.b64decode(embedded)))
 face.flavor = None
 outlines = io.BytesIO()
 face.save(outlines)
 outlines.seek(0)
 
-# The desktop lockup is 1000 units wide, with 8 units of horizontal padding,
-# a 106.5-unit em, and a baseline 79% of an em below its 26-unit top padding.
+# Match the desktop CSS at a logo width of 1000 units.
 scale = 4
-height = 26 + 106.5 + 12
+em = 114.5
+top = 17.3
+height = top + em + 12.7
 im = Image.new('RGBA', (1000 * scale, round(height * scale)))
 draw = ImageDraw.Draw(im)
-font = ImageFont.truetype(outlines, round(106.5 * scale))
-baseline = round((26 + 106.5 * .79) * scale)
-for word, x, anchor in [('биржа', 8, 'ls'), ('слов', 992, 'rs')]:
+font = ImageFont.truetype(outlines, round(em * scale))
+ascent, descent = font.getmetrics()
+center = (top + em / 2) * scale
+baseline = round(center + (ascent - descent) / 2)
+for word, x, anchor in [('биржа', 10, 'ls'), ('слов', 998, 'rs')]:
     draw.text((x * scale, baseline), word, font=font, fill='#070707', anchor=anchor)
+
+# Pillow maps output pixels back to the original outlines.
+shear = math.tan(math.radians(13.7))
+stretch = 1.025
+im = im.transform(im.size, Image.Transform.AFFINE,
+                  (1, shear, -shear * center, 0, 1 / stretch, center * (1 - 1 / stretch)),
+                  Image.Resampling.BICUBIC)
+draw = ImageDraw.Draw(im)
 
 curve = re.search(r'<polyline id="brand-curve" points="([^"]+)"', template)[1]
 points = []
